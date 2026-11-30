@@ -456,6 +456,12 @@ class SqliteRecommendationRepository:
 
     def _read(self, conn, user_id, identifier,eligible=None,*,account_history=False,_local_verification=None):
         probe=conn.execute('SELECT m.provenance_json FROM recommendation_metadata m JOIN recommendations r ON r.id=m.recommendation_id WHERE r.id=? AND r.user_id=?',(identifier,user_id)).fetchone()
+        if probe is not None and 'registered_wardrobe_selection' in json.loads(probe[0]):
+            from app.application.recommendation.registered_recommendations import record_from_conn
+            record=record_from_conn(conn,user_id,identifier)
+            if not account_history and current_profile_id() is not None and current_profile_id()!=record['profile_id']:
+                raise LookupError('Recommendation not found.')
+            return record
         if probe is not None and 'phase2nd_mixed_selection' in json.loads(probe[0]):
             from app.development.mixed_wardrobe.gateway import record_from_conn
             record=record_from_conn(conn,user_id,identifier)

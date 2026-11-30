@@ -1,0 +1,87 @@
+{
+  "version": "registered-practical-historical-resources-1.0.0",
+  "resources": {
+    "registered-wardrobe-quality-1.1.0": {
+      "shared": {
+        "C1": {
+          "version": "compatibility-decision-1.0.0",
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1"
+        },
+        "raw_C1": {
+          "version": "rule-based-compatibility-1.0.0",
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784"
+        },
+        "structure": "1.0.0",
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "ranking": "request_local_bounded_preference_v1"
+      },
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "quality_implementation_sha256": "be6b37a8efaa9521c476ad4d46e5ff916d3f467315071ff139bf8d3bf556a299",
+      "grammar_sha256": "4d836bd120ea6d02d09349d88add7df627eaabf591ba75afc39a654e43101e22",
+      "model_identity": {
+        "models": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "compiler_sha256": "4d836bd120ea6d02d09349d88add7df627eaabf591ba75afc39a654e43101e22",
+        "selection": "dialogue-dependency-bindings-1.0.0"
+      },
+      "attribute_contract": {
+        "version": "recommendation-attribute-support-1.0.0",
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "interpretation": "Execution support is separate from active natural-language grammar coverage."
+      }
+    }
+  }
+}

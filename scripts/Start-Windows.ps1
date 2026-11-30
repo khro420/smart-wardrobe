@@ -1,32 +1,19 @@
 [CmdletBinding()]
-param([int]$BackendPort=8000,[int]$FrontendPort=3000,[switch]$Stop)
+param([int]$BackendPort=8000,[int]$FrontendPort=3000,[switch]$Stop,[switch]$BackendOnly)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
 $runtimeRoot=Join-Path $projectRoot 'storage\launcher'
 $recordPath=Join-Path $runtimeRoot 'processes.private.json'
-function Descendants([int]$parentId) {
-  $found=@(Get-CimInstance Win32_Process -Filter "ParentProcessId=$parentId")
-  foreach($child in $found){Descendants $child.ProcessId;$child}
-}
 if($Stop){
-  if(-not (Test-Path -LiteralPath $recordPath)){Write-Output 'No launcher-owned process record.';return}
-  $record=Get-Content -LiteralPath $recordPath -Raw | ConvertFrom-Json
-  if($record.root -ne $projectRoot){throw 'Foreign launcher record; nothing stopped.'}
-  foreach($entry in $record.parents){
-    $p=Get-CimInstance Win32_Process -Filter "ProcessId=$($entry.pid)"
-    if($p -and $p.CreationDate.ToString('o') -eq $entry.created -and $p.CommandLine -eq $entry.command){
-      $children=@(Descendants $p.ProcessId)
-      # Capture actual creation identities before terminating any owned tree.
-      $held=@($p)+@($children)
-      foreach($owned in $held){
-        $now=Get-CimInstance Win32_Process -Filter "ProcessId=$($owned.ProcessId)"
-        if($now -and $now.CreationDate -eq $owned.CreationDate){Stop-Process -Id $now.ProcessId -ErrorAction SilentlyContinue}
-      }
-    }
-  }
-  Write-Output 'Stopped only processes matching this checkout launcher record.';return
+  $ownedPython=Join-Path $projectRoot 'backend\.venv\Scripts\python.exe'
+  $arguments=@((Join-Path $PSScriptRoot 'owned_services.py'),'--root',$projectRoot,'--backend-port',"$BackendPort",'--frontend-port',"$FrontendPort",'--stop')
+  if($BackendOnly){$arguments+='--backend-only'}
+  & $ownedPython @arguments
+  if($LASTEXITCODE -ne 0){throw 'Owned-service cleanup refused or incomplete. No unverified process was stopped.'}
+  Write-Output 'Verified requested project services stopped; requested ports are free.';return
 }
-foreach($port in @($BackendPort,$FrontendPort)){
+$requestedPorts=if($BackendOnly){@($BackendPort)}else{@($BackendPort,$FrontendPort)}
+foreach($port in $requestedPorts){
   if(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue){throw "Port $port is occupied. No process was stopped. Use the owning terminal or this script's -Stop option first."}
 }
 $python=Join-Path $projectRoot 'backend\.venv\Scripts\python.exe'
@@ -43,6 +30,11 @@ for($i=0;$i -lt 45;$i++){
   if($backend.HasExited){break};Start-Sleep -Seconds 1
 }
 if(-not $ready){throw "Backend not ready; inspect $runtimeRoot\backend.stderr.log. Use -Stop for owned cleanup."}
+if($BackendOnly){
+  & $python (Join-Path $PSScriptRoot 'owned_services.py') --root $projectRoot --backend-port $BackendPort --frontend-port $FrontendPort --register
+  if($LASTEXITCODE -ne 0){throw 'Backend ready, but ownership registration failed. Inspect the verified listener before cleanup.'}
+  Write-Output 'Backend ready and registered. Existing frontend preserved.';return
+}
 $env:SMART_WARDROBE_BACKEND_URL="http://127.0.0.1:$BackendPort"
 $next=Join-Path $projectRoot 'frontend\node_modules\next\dist\bin\next'
 $frontend=Start-Process -FilePath (Get-Command node.exe).Source -ArgumentList @(('"'+$next+'"'),'dev','--webpack','--hostname','127.0.0.1','--port',"$FrontendPort") -WorkingDirectory (Join-Path $projectRoot 'frontend') -WindowStyle Hidden -RedirectStandardOutput (Join-Path $runtimeRoot 'frontend.stdout.log') -RedirectStandardError (Join-Path $runtimeRoot 'frontend.stderr.log') -PassThru
@@ -56,4 +48,6 @@ for($i=0;$i -lt 12;$i++){
   Start-Sleep -Seconds 1
 }
 if(-not $frontReady){throw "Frontend not ready; inspect $runtimeRoot\frontend.stderr.log. Use -Stop for owned cleanup."}
+& $python (Join-Path $PSScriptRoot 'owned_services.py') --root $projectRoot --backend-port $BackendPort --frontend-port $FrontendPort --register
+if($LASTEXITCODE -ne 0){throw 'Services ready, but ownership registration failed.'}
 Write-Output "Both services ready. Open http://localhost:$FrontendPort (backend 127.0.0.1:$BackendPort). Logs: $runtimeRoot. Stop with .\scripts\Start-Windows.ps1 -Stop."

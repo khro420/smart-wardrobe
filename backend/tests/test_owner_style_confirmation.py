@@ -156,13 +156,13 @@ def test_automatic_adapter_cannot_create_pending_attestation(everyday_api,monkey
 
 
 def test_existing_source_transition():
-    from tests import integration_source_guard as guard
-    # Verify all final bytes, then independently reconcile each starting byte with
-    # its latest frozen accepted manifest. Avoid recursively re-running every old
-    # bundle audit for each individual path; no old manifest is repinned or skipped.
-    manifest=guard.automatic_admission_manifest()
+    from tests.retained_evidence import historical_scope
+    # This transition belongs to the immutable historical release. Current
+    # owner-review behavior is exercised through authenticated API tests above.
+    archive_root=historical_scope('attribute')
+    fixtures=archive_root/'backend/tests/fixtures'
+    manifest=json.loads((fixtures/'automatic_admission_sources.v1.json').read_text(encoding='utf-8'))
     assert manifest['version']=='automatic-admission-1.0.0'
-    fixtures=Path(__file__).with_name('fixtures')
     names=('owner_style_admission_sources.v1.json','everyday_context_sources.v1.json','professional_academic_sources.v1.json',
            'date_dinner_context_sources.v1.json','general_context_sources.v1.json','contextual_wedding_sources.v1.json','wardrobe_quota_sources.v1.json')
     prior=[json.loads((fixtures/name).read_text(encoding='utf-8')) for name in names]

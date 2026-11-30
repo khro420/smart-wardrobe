@@ -1,0 +1,35 @@
+"""Portable public configuration; never copies source-machine credentials."""
+from pathlib import Path
+import argparse,json,secrets
+from configure_portable_development import parse,write,ROOT
+
+def destination(explicit=None):
+    old=parse(ROOT/'backend/.env')
+    value=explicit or old.get('SMART_WARDROBE_DATA_DIR') or str(ROOT/'storage/finalized-development')
+    path=Path(value)
+    return (path if path.is_absolute() else ROOT/'backend'/path).resolve()
+
+def configure(storage=None,mode='GPU',port=8000):
+    storage=destination(storage);old=parse(ROOT/'backend/.env')
+    values=parse(ROOT/'backend/.env.portable')
+    token=old.get('SMART_WARDROBE_TOKEN_SECRET','')
+    if len(token)<32 or token.startswith(('GENERATE','change-','replace-')):token=secrets.token_hex(32)
+    database=old.get('SMART_WARDROBE_DATABASE') if storage==destination() else None
+    values.update(SMART_WARDROBE_TOKEN_SECRET=token,SMART_WARDROBE_DATA_DIR=str(storage),
+      SMART_WARDROBE_DATABASE=database or str(storage/'smart_wardrobe.db'),
+      SMART_WARDROBE_MAIN_FIXTURE_CONFIG=str(storage/'phase2nd/runtime.private.json'))
+    if mode=='CPU':
+        # Deliberate core-only mode; never describe this as full CUDA parity.
+        values.update(SMART_WARDROBE_AI_MODE='development',SMART_WARDROBE_VTOFF_ENABLED='false',
+          SMART_WARDROBE_VTON_ENABLED='false',SMART_WARDROBE_EMBEDDING_ENABLED='false',
+          SMART_WARDROBE_FASHIONPEDIA_ATTRIBUTES_ENABLED='false')
+    write(ROOT/'backend/.env',values)
+    write(ROOT/'frontend/.env.local',dict(NEXT_PUBLIC_API_URL='/api/v1',
+      SMART_WARDROBE_BACKEND_URL='http://127.0.0.1:'+str(port),SMART_WARDROBE_LOCAL_PROXY_PROFILE='verified_mixed_v1'))
+    print(json.dumps(dict(storage=str(storage),mode=mode,local_secret='preserved or generated; never printed',
+      assistant='registered-wardrobe-quality-1.2.1',reviewer='active-review-request-feedback-1.4.7')))
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('--storage');ap.add_argument('--mode',choices=('CPU','GPU'),default='GPU');ap.add_argument('--backend-port',type=int,default=8000);ap.add_argument('--show-storage',action='store_true');a=ap.parse_args()
+    if a.show_storage:print(destination(a.storage))
+    else:configure(a.storage,a.mode,a.backend_port)

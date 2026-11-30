@@ -4,6 +4,9 @@ export function relativeCoverageMessage(certified: boolean, unresolved: number) 
     : `Best among outfits with computable style alignment. ${unresolved} other eligible outfit${unresolved === 1 ? " has" : "s have"} missing relative evidence and could rank higher.`;
 }
 const messages: Record<string,string> = {
+  SemanticResourceUnavailable: "There is not enough available RAM for local language interpretation. Close optional apps or tabs and retry when resources are available. No conditions were dropped.",
+  RegisteredRecommendationDisabled: "Registered wardrobe recommendations are disabled on this backend. Saved history is retained.",
+  ChangedFixtureSource: "Your wardrobe or preferences changed during selection. Start a new request so the complete current wardrobe can be checked.",
   SemanticInterpreterUnavailable: "The local semantic NLP models are unavailable or failed integrity checks. Run the documented semantic model setup and restart the backend. No older interpretation was substituted.",
   SemanticProfileUnavailable: "The semantic interpreter configuration conflicts with its required context profiles. Check the documented settings; no older interpreter was substituted.",
   SemanticInterpretationChanged: "Independent interpretation did not agree during saving. Nothing was saved. Start a new chat after checking the backend model configuration.",

@@ -12,6 +12,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import account_routes, garment_processing_routes, health_routes, media_routes, recommendation_routes, visualisation_routes, wardrobe_routes
 from app.api import chat_history_routes, activity_routes, outfit_review_routes
+from app.api import outfit_review_pilot_routes
+from app.api import outfit_review_active_routes
+from app.api import student1_desktop_experiment_routes
+from app.development.student1_desktop_experiment import request_barrier
 from app.infrastructure.persistence.postgresql_repository import initialise_database
 from app.infrastructure.workflow_runtime import configure_local_workflow
 from app.application.garment_processing.processing_job_service import recover_interrupted_jobs
@@ -42,6 +46,7 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type", "X-User-Id", "X-Wardrobe-Profile-Id"],
 )
+app.middleware('http')(request_barrier)
 app.include_router(health_routes.router)
 app.include_router(account_routes.router, prefix="/api/v1")
 app.include_router(media_routes.router, prefix="/api/v1")
@@ -52,3 +57,6 @@ app.include_router(chat_history_routes.router, prefix="/api/v1")
 app.include_router(visualisation_routes.router, prefix="/api/v1")
 app.include_router(activity_routes.router, prefix="/api/v1")
 app.include_router(outfit_review_routes.router, prefix="/api/v1")
+app.include_router(outfit_review_pilot_routes.router, prefix="/api/v1")
+app.include_router(outfit_review_active_routes.router, prefix="/api/v1")
+app.include_router(student1_desktop_experiment_routes.router, prefix="/api/v1")

@@ -14,6 +14,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
+        // Grammarly adds data-new-gr-c-s-check-loaded/data-gr-ext-installed
+        // before React starts. Ignore root attribute noise only; hydration
+        // diagnostics inside the application remain enabled.
+        suppressHydrationWarning
         style={{
           background: "var(--aura-cream)",
           minHeight: "100vh",

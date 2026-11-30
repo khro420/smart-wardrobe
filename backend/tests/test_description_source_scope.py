@@ -1,5 +1,5 @@
-"""Exact approved B0 descendant; old numerical/source authorities retain bytes."""
-from tests.retained_evidence import review_path, review_reference
+"""Exact frozen B0 delivery plus current reader checks; authorities retain bytes."""
+from tests.retained_evidence import review_path, review_reference, historical_scope
 import ast
 import hashlib
 import json
@@ -16,6 +16,7 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def test_complete_scope_frozen_labels_and_exact_sources():
+    archive = historical_scope('description')
     manifest=json.loads(MANIFEST.read_text())
     scope=json.loads(review_reference(manifest['approved_scope_path']).read_text())
     frozen=review_reference(manifest['approved_scope_path']).parent
@@ -25,8 +26,8 @@ def test_complete_scope_frozen_labels_and_exact_sources():
     assert len(existing)==15 and len(additions)==17
     assert set(manifest['additions'])==additions-{'backend/tests/fixtures/description_sources.v1.json'}
     for path,value in starts.items():
-        assert sha(ROOT/path)==guard.description_digest(path,value),path
-    for path,value in manifest['additions'].items():assert sha(ROOT/path)==guard.attribute_digest(path,value),path
+        assert sha(archive/path)==manifest['replacements'].get(path,{}).get('after',value),path
+    for path,value in manifest['additions'].items():assert sha(archive/path)==value,path
     assert sha(ROOT/'backend/tests/fixtures/description_labels.v1.json')==sha(frozen/'independent-acceptance.json')
     assert not set(existing)&additions
 

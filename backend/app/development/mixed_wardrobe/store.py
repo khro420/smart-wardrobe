@@ -13,6 +13,38 @@ SCHEMA="""CREATE TABLE IF NOT EXISTS phase2nd_mixed_proofs (
  proof_json TEXT NOT NULL,proof_sha256 TEXT NOT NULL,signature TEXT NOT NULL,created_at TEXT NOT NULL,UNIQUE(owner_id,receipt))"""
 
 class Store(BaseStore):
+    proof_table='phase2nd_mixed_proofs'
+    proof_schema=SCHEMA
+
+    @staticmethod
+    def semantic_version(version):
+        from .semantic_conversation_contract import owns
+        return owns(version)
+
+    @staticmethod
+    def personal_version(version):
+        from .personalization import base_version
+        return base_version(version) is not None
+
+    def validate_catalog(self,proof,owner):
+        if digest(proof['catalog']['fixture']) not in self.accepted_catalogs or proof['grammar_sha256']!=self.grammar_for(proof['version']):raise FixtureError('UnregisteredFixtureProof')
+        if proof['catalog']['fixture']['owner_id']!=owner:raise FixtureError('ForeignFixtureProof')
+
+    def capture_personal(self,c,owner,wearer,version,parent=None):
+        from .personalization import capture
+        return parent.get('personalization') if parent else capture(self,c,owner,wearer) if self.personal_version(version) else None
+
+    @staticmethod
+    def proposer(version):
+        from .semantic_conversation_contract import base
+        from . import semantic_model,semantic_reliability,semantic_structured,semantic_unified,semantic_appearance,semantic_conversation
+        modules=(semantic_reliability,semantic_structured,semantic_unified,semantic_appearance,semantic_conversation)
+        chosen=base(version)
+        for module in modules:
+            from importlib import import_module
+            contract=import_module(module.__package__+'.'+module.__name__.rsplit('.',1)[1]+'_contract')
+            if chosen==contract.VERSION:return module.propose
+        return semantic_model.propose
     def require_owner(self,c,owner,wearer=None):
         from .personalization import PROFILE as PERSONAL
         if self.config.get('personalization_profile')!=PERSONAL:return super().require_owner(c,owner,wearer)
@@ -42,12 +74,16 @@ class Store(BaseStore):
             from .semantic_unified_contract import PROFILE as UNIFIED_PROFILE,VERSION as UNIFIED_VERSION
             unified=self.config.get('semantic_frame_profile')==UNIFIED_PROFILE
             from .semantic_appearance_contract import PROFILE as APPEARANCE_PROFILE,VERSION as APPEARANCE_VERSION
+            from .semantic_conversation_contract import PROFILE as CONVERSATION_PROFILE,VERSION as CONVERSATION_VERSION
+            conversation=self.config.get('semantic_frame_profile')==CONVERSATION_PROFILE
             appearance=self.config.get('semantic_frame_profile')==APPEARANCE_PROFILE
             typed=self.config.get('semantic_frame_profile')==TYPED_PROFILE
             scoped=self.config.get('semantic_frame_profile')==SCOPED_PROFILE
-            if self.config.get('semantic_frame_profile') in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE):
+            if self.config.get('semantic_frame_profile') in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE):
                 try:
-                    if appearance:
+                    if conversation:
+                        from .semantic_conversation import identity as frame_identity
+                    elif appearance:
                         from .semantic_appearance import identity as frame_identity
                     elif unified:
                         from .semantic_unified import identity as frame_identity
@@ -62,7 +98,7 @@ class Store(BaseStore):
                     raise FixtureError('SemanticInterpreterUnavailable',503) from error
                 from .semantic_reliability_contract import VERSION as SCOPED_VERSION
                 from .semantic_constraint_contract import VERSION as NOUN_VERSION
-                return APPEARANCE_VERSION if appearance else UNIFIED_VERSION if unified else TYPED_VERSION if typed else SCOPED_VERSION if scoped else NOUN_VERSION
+                return CONVERSATION_VERSION if conversation else APPEARANCE_VERSION if appearance else UNIFIED_VERSION if unified else TYPED_VERSION if typed else SCOPED_VERSION if scoped else NOUN_VERSION
             from .interview_default_contract import PROFILE as DEFAULT_PROFILE,VERSION as DEFAULT_VERSION
             if self.config.get('interview_default_profile')==DEFAULT_PROFILE:
                 from .interview_default import contextual as interview_contextual
@@ -94,8 +130,11 @@ class Store(BaseStore):
         from .semantic_structured_contract import VERSION as TYPED_VERSION
         from .semantic_unified_contract import VERSION as UNIFIED_VERSION
         from .semantic_appearance_contract import VERSION as APPEARANCE_VERSION
-        if version in (FRAME_VERSION,NOUN_VERSION,SCOPED_VERSION,TYPED_VERSION,UNIFIED_VERSION,APPEARANCE_VERSION):
-            if version==APPEARANCE_VERSION:
+        from .semantic_conversation_contract import VERSION as CONVERSATION_VERSION
+        if version in (FRAME_VERSION,NOUN_VERSION,SCOPED_VERSION,TYPED_VERSION,UNIFIED_VERSION,APPEARANCE_VERSION,CONVERSATION_VERSION):
+            if version==CONVERSATION_VERSION:
+                from .semantic_conversation import document as frame_document
+            elif version==APPEARANCE_VERSION:
                 from .semantic_appearance import document as frame_document
             elif version==UNIFIED_VERSION:
                 from .semantic_unified import document as frame_document
@@ -160,6 +199,10 @@ class Store(BaseStore):
         if version==APPEARANCE_VERSION:
             from .semantic_appearance import identity as appearance_identity
             return appearance_identity()
+        from .semantic_conversation_contract import VERSION as CONVERSATION_VERSION
+        if version==CONVERSATION_VERSION:
+            from .semantic_conversation import identity as conversation_identity
+            return conversation_identity()
         from .interview_default_contract import VERSION as DEFAULT_VERSION
         if version==DEFAULT_VERSION:
             from .interview_default import identity as default_identity
@@ -174,8 +217,8 @@ class Store(BaseStore):
         return identity()
 
     def lookup(self,c,owner,receipt):
-        if not c.execute("select 1 from sqlite_master where name='phase2nd_mixed_proofs' and type='table'").fetchone():return None
-        return c.execute('select * from phase2nd_mixed_proofs where owner_id=? and receipt=?',(owner,receipt)).fetchone()
+        if not c.execute("select 1 from sqlite_master where name=? and type='table'",(self.proof_table,)).fetchone():return None
+        return c.execute(f'select * from {self.proof_table} where owner_id=? and receipt=?',(owner,receipt)).fetchone()
 
     def capture(self,c,owner,wearer):
         fixture=super().capture(c,owner,wearer)
@@ -211,17 +254,17 @@ class Store(BaseStore):
         proof=json.loads(text)
         if digest(proof)!=row['proof_sha256'] or not hmac.compare_digest(self.sign(proof),row['signature']): raise FixtureError('ChangedFixtureProof')
         from .personalization import base_version as personal_base
-        personal=personal_base(proof.get('version')) is not None
-        from .semantic_appearance_contract import owns as semantic_version
-        semantic=semantic_version(proof.get('version'))
+        personal=self.personal_version(proof.get('version'))
+        from .semantic_conversation_contract import owns as semantic_version
+        semantic=self.semantic_version(proof.get('version'))
         if set(proof)!=({'version','catalog','grammar_sha256','raw','wearer_id','engine','seen','floor','decision','parent_id','ordinal','receipt','fingerprint','record_id'}|({'personalization'} if personal else set())|({'semantic_proposal'} if semantic else set())): raise FixtureError('UnknownFixtureProofField')
-        if digest(proof['catalog']['fixture']) not in self.accepted_catalogs or proof['grammar_sha256']!=self.grammar_for(proof['version']): raise FixtureError('UnregisteredFixtureProof')
+        self.validate_catalog(proof,owner)
         for k in ('wearer_id','parent_id','ordinal','receipt','fingerprint'):
             if proof[k]!=row[k]: raise FixtureError('ChangedFixtureRecord')
-        if proof['record_id']!=row['id'] or proof['catalog']['fixture']['owner_id']!=owner: raise FixtureError('ForeignFixtureProof')
+        if proof['record_id']!=row['id']: raise FixtureError('ForeignFixtureProof')
         expected_seen=[];floor='0';ordinal=0
         if row['parent_id']:
-            parent=c.execute('select * from phase2nd_mixed_proofs where id=? and owner_id=?',(row['parent_id'],owner)).fetchone()
+            parent=c.execute(f'select * from {self.proof_table} where id=? and owner_id=?',(row['parent_id'],owner)).fetchone()
             if not parent: raise FixtureError('MissingFixtureParent')
             pp=self.verify_record(c,parent,owner,depth+1)
             if pp['wearer_id']!=proof['wearer_id'] or pp['raw']!=proof['raw'] or pp['decision']['intent']['optional']: raise FixtureError('ChangedFixtureLineage')
@@ -257,12 +300,14 @@ class Store(BaseStore):
         from .semantic_structured_contract import VERSION as TYPED_VERSION,PROFILE as TYPED_PROFILE
         from .semantic_unified_contract import VERSION as UNIFIED_VERSION,PROFILE as UNIFIED_PROFILE
         from .semantic_appearance_contract import VERSION as APPEARANCE_VERSION,PROFILE as APPEARANCE_PROFILE
-        if version==APPEARANCE_VERSION and (self.config.get('semantic_frame_profile')!=APPEARANCE_PROFILE or self.config.get('semantic_error')):return None
-        if version==UNIFIED_VERSION and (self.config.get('semantic_frame_profile') not in (UNIFIED_PROFILE,APPEARANCE_PROFILE) or self.config.get('semantic_error')):return None
-        if version==TYPED_VERSION and (self.config.get('semantic_frame_profile') not in (TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE) or self.config.get('semantic_error')):return None
-        if version in (FRAME_VERSION,NOUN_VERSION,SCOPED_VERSION) and (self.config.get('semantic_frame_profile') not in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE) or self.config.get('semantic_error')):return None
-        if version==SCOPED_VERSION and self.config.get('semantic_frame_profile') not in (SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE):return None
-        if version!=VERSION and not (version in (FRAME_VERSION,NOUN_VERSION,SCOPED_VERSION,TYPED_VERSION,UNIFIED_VERSION,APPEARANCE_VERSION) and 'context' not in proof['decision']):
+        from .semantic_conversation_contract import VERSION as CONVERSATION_VERSION,PROFILE as CONVERSATION_PROFILE
+        if version==CONVERSATION_VERSION and (self.config.get('semantic_frame_profile')!=CONVERSATION_PROFILE or self.config.get('semantic_error')):return None
+        if version==APPEARANCE_VERSION and (self.config.get('semantic_frame_profile') not in (APPEARANCE_PROFILE,CONVERSATION_PROFILE) or self.config.get('semantic_error')):return None
+        if version==UNIFIED_VERSION and (self.config.get('semantic_frame_profile') not in (UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE) or self.config.get('semantic_error')):return None
+        if version==TYPED_VERSION and (self.config.get('semantic_frame_profile') not in (TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE) or self.config.get('semantic_error')):return None
+        if version in (FRAME_VERSION,NOUN_VERSION,SCOPED_VERSION) and (self.config.get('semantic_frame_profile') not in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE) or self.config.get('semantic_error')):return None
+        if version==SCOPED_VERSION and self.config.get('semantic_frame_profile') not in (SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE):return None
+        if version!=VERSION and not (version in (FRAME_VERSION,NOUN_VERSION,SCOPED_VERSION,TYPED_VERSION,UNIFIED_VERSION,APPEARANCE_VERSION,CONVERSATION_VERSION) and 'context' not in proof['decision']):
             from .context_contract import PROFILE as CONTEXT_PROFILE
             if self.config.get('context_profile')!=CONTEXT_PROFILE or proof['decision']['context']['selection_mode']!='best_evidenced_with_coverage_v1':return None
             from .context_language_contract import VERSION as LANGUAGE_VERSION,PROFILE as LANGUAGE_PROFILE
@@ -278,10 +323,10 @@ class Store(BaseStore):
         with self.connection() as c:
             self.require_owner(c,owner)
             if record_id:
-                r=c.execute('select * from phase2nd_mixed_proofs where id=? and owner_id=?',(record_id,owner)).fetchone()
+                r=c.execute(f'select * from {self.proof_table} where id=? and owner_id=?',(record_id,owner)).fetchone()
                 if not r: raise FixtureError('RecommendationNotFound',404)
                 return self.view(r,self.verify_record(c,r,owner))
-            rows=c.execute('select * from phase2nd_mixed_proofs where owner_id=? order by created_at desc,id desc limit 100',(owner,)).fetchall()
+            rows=c.execute(f'select * from {self.proof_table} where owner_id=? order by created_at desc,id desc limit 100',(owner,)).fetchall()
             # Full verification is performed on opening/replaying a record; list
             # contains only IDs/text, never unverified winners or score claims.
             return [{'id':r['id'],'created_at':r['created_at']} for r in rows]
@@ -300,7 +345,7 @@ class Store(BaseStore):
                 return self.view(existing,self.verify_record(c,existing,owner),True)
             catalog=self.capture(c,owner,wearer);seen=[];floor='0';ordinal=0
             if parent_id:
-                p=c.execute('select * from phase2nd_mixed_proofs where id=? and owner_id=?',(parent_id,owner)).fetchone()
+                p=c.execute(f'select * from {self.proof_table} where id=? and owner_id=?',(parent_id,owner)).fetchone()
                 if not p: raise FixtureError('RecommendationNotFound',404)
                 pp=self.verify_record(c,p,owner);action=self.action(parent_id,pp)
                 # A saved parent's original interpretation revision owns its
@@ -313,23 +358,14 @@ class Store(BaseStore):
             elif action_key: raise FixtureError('MissingFixtureParent',422)
             else:version=self.selection_version(raw)
             from .personalization import base_version as personal_base,capture as capture_personal
-            personal=pp.get('personalization') if parent_id else capture_personal(self,c,owner,wearer) if personal_base(version) else None
+            personal=self.capture_personal(c,owner,wearer,version,pp if parent_id else None)
         options={'_personalization':personal} if personal is not None else {}
-        from .semantic_appearance_contract import owns as semantic_version,base as semantic_base
+        from .semantic_conversation_contract import owns as semantic_version,base as semantic_base
         from .semantic_reliability_contract import VERSION as SCOPED_VERSION
+        semantic_version=self.semantic_version
         if semantic_version(version):
-            from .semantic_model import propose,ModelUnavailable
-            if semantic_base(version)==SCOPED_VERSION:
-                from .semantic_reliability import propose
-            from .semantic_structured_contract import VERSION as TYPED_VERSION
-            if semantic_base(version)==TYPED_VERSION:
-                from .semantic_structured import propose
-            from .semantic_unified_contract import VERSION as UNIFIED_VERSION
-            if semantic_base(version)==UNIFIED_VERSION:
-                from .semantic_unified import propose
-            from .semantic_appearance_contract import VERSION as APPEARANCE_VERSION
-            if semantic_base(version)==APPEARANCE_VERSION:
-                from .semantic_appearance import propose
+            from .semantic_model import ModelUnavailable
+            propose=self.proposer(version)
             try:proposal=pp['semantic_proposal'] if parent_id else propose(raw)
             except ModelUnavailable as error:raise FixtureError('SemanticInterpreterUnavailable',503) from error
             options['_semantic_proposal']=proposal
@@ -344,9 +380,9 @@ class Store(BaseStore):
                 return self.view(existing,self.verify_record(c,existing,owner),True)
             fresh=self.capture(c,owner,wearer)
             if fresh!=catalog: raise FixtureError('ChangedFixtureSource')
-            if personal is not None and not parent_id and capture_personal(self,c,owner,wearer)!=personal:raise FixtureError('ChangedPersonalizationSources')
+            if personal is not None and not parent_id and self.capture_personal(c,owner,wearer,version)!=personal:raise FixtureError('ChangedPersonalizationSources')
             if parent_id:
-                parent=c.execute('select * from phase2nd_mixed_proofs where id=? and owner_id=?',(parent_id,owner)).fetchone()
+                parent=c.execute(f'select * from {self.proof_table} where id=? and owner_id=?',(parent_id,owner)).fetchone()
                 if not parent or self.verify_record(c,parent,owner)!=pp: raise FixtureError('ChangedFixtureParent')
             elif semantic_version(version):
                 # Re-run extraction independently under the write lock. History
@@ -364,9 +400,9 @@ class Store(BaseStore):
             if personal is not None:proof['personalization']=personal
             wire=encoded(proof)
             if len(wire)>MAX_PROOF: raise FixtureError('OversizedFixtureProof')
-            c.execute(SCHEMA)
-            c.execute('insert into phase2nd_mixed_proofs values (?,?,?,?,?,?,?,?,?,?,?)',
+            c.execute(self.proof_schema)
+            c.execute(f'insert into {self.proof_table} values (?,?,?,?,?,?,?,?,?,?,?)',
                 (proof['record_id'],owner,wearer,receipt,fingerprint,parent_id,ordinal,wire.decode(),digest(proof),self.sign(proof),datetime.now(timezone.utc).isoformat()))
             if after_insert: after_insert(c,wire)
-            row=c.execute('select * from phase2nd_mixed_proofs where id=?',(proof['record_id'],)).fetchone()
+            row=c.execute(f'select * from {self.proof_table} where id=?',(proof['record_id'],)).fetchone()
             return self.view(row,proof)

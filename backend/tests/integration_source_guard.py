@@ -1,5 +1,5 @@
 """Pin explicitly authorized integration changes without weakening scoring oracles."""
-from tests.retained_evidence import review_path, review_reference, assert_relocated_authority
+from tests.retained_evidence import review_path, review_reference, assert_relocated_authority, historical_authority
 import hashlib
 import json
 import os
@@ -188,7 +188,12 @@ def attribute_manifest():
     for p,h in data['ancestry_authorities'].items():
         assert starting[p]==h,p
         if hashlib.sha256((BACKEND.parent/p).read_bytes()).hexdigest()!=h:
-            assert_relocated_authority(p,BACKEND.parent,h)
+            if p == 'backend/tests/fixtures/context_18_activation_correction_sources.v1.json':
+                # Its live successor changed source hashes as well as paths.
+                # Read the real ancestor; do not bless that as transport-only.
+                historical_authority(p, h)
+            else:
+                assert_relocated_authority(p,BACKEND.parent,h)
     allowed={e['path']:e['before_sha256'] for k in ('existing_production','existing_verification') for e in scope[k]}
     assert set(data['replacements'])<=set(allowed)
     assert set(data['additions'])<={e['path'] for k in ('new_production','new_verification') for e in scope[k]}
@@ -270,7 +275,10 @@ def recommendation_refinement_digest(path, previous):
 
 
 def context_18_activation_correction_manifest(verify=False):
-    data=json.loads((BACKEND/'tests/fixtures/context_18_activation_correction_sources.v1.json').read_text(encoding='utf-8'))
+    # The legacy descendant chain must consume the same immutable ancestor it
+    # authenticates. A changed live manifest cannot authorize new source hashes.
+    data=historical_authority('backend/tests/fixtures/context_18_activation_correction_sources.v1.json',
+        '6672f38daea71390d95c5e55ffcabd914910ce8c104f895b85622cd37a5efc98')
     assert data['version']=='context-18-activation-correction-sources-1.0.0' and data['default_activation'] is False
     assert set(data['replacements'])=={'backend/app/application/nlp/context_expression_matcher.py','backend/tests/test_context_expansion_nlp.py','backend/tests/test_context_expansion_integration.py'}
     assert hashlib.sha256((BACKEND/'tests/fixtures/context_expansion_sources.v1.json').read_bytes()).hexdigest()==data['original_expansion_manifest_sha256']

@@ -11,6 +11,7 @@ venv/
 .env
 .env.*
 !backend/.env.example
+!backend/.env.portable
 
 # ======================
 # ML / AI ARTIFACTS
@@ -134,3 +135,10 @@ storage/smart_wardrobe.seed.db
 
 # Verified local semantic weights are installed, never committed.
 /backend/models/semantic_nlp/
+
+# Generated diagnostics and private collaboration/runtime bundles are not source.
+.outfit-review-browser-results/
+*.private.json
+*.private.zip
+model-transfer/
+retained-verification-transfer/

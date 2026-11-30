@@ -1,0 +1,7164 @@
+{
+  "scope": "Actual corrected 60-request batch; later replay is exposed development evidence, not fresh validation",
+  "results_sha256": "b52156f1d600064d15be7f61258e45e4621fc89577a555dd9e5c6a6157c6d9f6",
+  "cases": [
+    {
+      "id": "V01",
+      "raw": "Help me pick clothes for a wedding where I am a guest.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "ceremony.wedding",
+        "role": "guest"
+      },
+      "tokens": [
+        {
+          "text": "help",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "help",
+          "sent_start": true
+        },
+        {
+          "text": "me",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "pick",
+          "space": true,
+          "head": 0,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "pick",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "wedding",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "wedding",
+          "sent_start": false
+        },
+        {
+          "text": "where",
+          "space": true,
+          "head": 9,
+          "dep": "advmod",
+          "pos": "SCONJ",
+          "tag": "WRB",
+          "lemma": "where",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 9,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 6,
+          "dep": "relcl",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 11,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "guest",
+          "space": false,
+          "head": 9,
+          "dep": "attr",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "guest",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "ceremony.wedding",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V02",
+      "raw": "I am joining friends for supper; suggest an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.meal",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "joining",
+          "space": true,
+          "head": 7,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "join",
+          "sent_start": false
+        },
+        {
+          "text": "friends",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "friend",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "supper",
+          "space": false,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "supper",
+          "sent_start": false
+        },
+        {
+          "text": ";",
+          "space": true,
+          "head": 7,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ";",
+          "sent_start": false
+        },
+        {
+          "text": "suggest",
+          "space": true,
+          "head": 7,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "suggest",
+          "sent_start": false
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 9,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 7,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 7,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V03",
+      "raw": "I have planned a date tonight; what could I wear?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.date",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "have",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "have",
+          "sent_start": false
+        },
+        {
+          "text": "planned",
+          "space": true,
+          "head": 10,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VBN",
+          "lemma": "plan",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "date",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "date",
+          "sent_start": false
+        },
+        {
+          "text": "tonight",
+          "space": false,
+          "head": 2,
+          "dep": "npadvmod",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "tonight",
+          "sent_start": false
+        },
+        {
+          "text": ";",
+          "space": true,
+          "head": 10,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ";",
+          "sent_start": false
+        },
+        {
+          "text": "what",
+          "space": true,
+          "head": 10,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "WP",
+          "lemma": "what",
+          "sent_start": false
+        },
+        {
+          "text": "could",
+          "space": true,
+          "head": 10,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "could",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 10,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": false,
+          "head": 10,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 10,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.date",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V04",
+      "raw": "Please choose clothes for a job interview where I am the applicant.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "professional.job_interview",
+        "role": "candidate"
+      },
+      "tokens": [
+        {
+          "text": "please",
+          "space": true,
+          "head": 1,
+          "dep": "intj",
+          "pos": "INTJ",
+          "tag": "UH",
+          "lemma": "please",
+          "sent_start": true
+        },
+        {
+          "text": "choose",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 1,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "job",
+          "space": true,
+          "head": 6,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "job",
+          "sent_start": false
+        },
+        {
+          "text": "interview",
+          "space": true,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "interview",
+          "sent_start": false
+        },
+        {
+          "text": "where",
+          "space": true,
+          "head": 9,
+          "dep": "advmod",
+          "pos": "SCONJ",
+          "tag": "WRB",
+          "lemma": "where",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 9,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 6,
+          "dep": "relcl",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 11,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "applicant",
+          "space": false,
+          "head": 9,
+          "dep": "attr",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "applicant",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "professional.job_interview",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V05",
+      "raw": "I am the interviewer for job applicants tomorrow. Suggest clothes.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "professional.job_interview",
+        "role": "interviewer"
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "interviewer",
+          "space": true,
+          "head": 1,
+          "dep": "attr",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "interviewer",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "job",
+          "space": true,
+          "head": 6,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "job",
+          "sent_start": false
+        },
+        {
+          "text": "applicants",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "applicant",
+          "sent_start": false
+        },
+        {
+          "text": "tomorrow",
+          "space": false,
+          "head": 1,
+          "dep": "npadvmod",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "tomorrow",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": true,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        },
+        {
+          "text": "suggest",
+          "space": true,
+          "head": 9,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "suggest",
+          "sent_start": true
+        },
+        {
+          "text": "clothes",
+          "space": false,
+          "head": 9,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 9,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "professional.job_interview",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V06",
+      "raw": "would you help me choose clothes for a presentation im giving at university?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "academic.presentation",
+        "role": "presenter"
+      },
+      "tokens": [
+        {
+          "text": "would",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": true
+        },
+        {
+          "text": "you",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "you",
+          "sent_start": false
+        },
+        {
+          "text": "help",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "help",
+          "sent_start": false
+        },
+        {
+          "text": "me",
+          "space": true,
+          "head": 4,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "choose",
+          "space": true,
+          "head": 2,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": true,
+          "head": 4,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 8,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "presentation",
+          "space": true,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "presentation",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": false,
+          "head": 11,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "m",
+          "space": true,
+          "head": 11,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "m",
+          "sent_start": false
+        },
+        {
+          "text": "giving",
+          "space": true,
+          "head": 8,
+          "dep": "relcl",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "give",
+          "sent_start": false
+        },
+        {
+          "text": "at",
+          "space": true,
+          "head": 11,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "at",
+          "sent_start": false
+        },
+        {
+          "text": "university",
+          "space": false,
+          "head": 12,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "university",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "academic.presentation",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V07",
+      "raw": "I will attend a university presentation as an audience member; choose an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "academic.presentation",
+        "role": "attendee"
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "will",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "will",
+          "sent_start": false
+        },
+        {
+          "text": "attend",
+          "space": true,
+          "head": 11,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "attend",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "university",
+          "space": true,
+          "head": 5,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "university",
+          "sent_start": false
+        },
+        {
+          "text": "presentation",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "presentation",
+          "sent_start": false
+        },
+        {
+          "text": "as",
+          "space": true,
+          "head": 5,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "as",
+          "sent_start": false
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 9,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "audience",
+          "space": true,
+          "head": 9,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "audience",
+          "sent_start": false
+        },
+        {
+          "text": "member",
+          "space": false,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "member",
+          "sent_start": false
+        },
+        {
+          "text": ";",
+          "space": true,
+          "head": 11,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ";",
+          "sent_start": false
+        },
+        {
+          "text": "choose",
+          "space": true,
+          "head": 11,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": false
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 13,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 11,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 11,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "academic.presentation",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V08",
+      "raw": "Lectures start tomorrow; can you help me decide what to wear?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "everyday.academic_attendance",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "lectures",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "lecture",
+          "sent_start": true
+        },
+        {
+          "text": "start",
+          "space": true,
+          "head": 6,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "start",
+          "sent_start": false
+        },
+        {
+          "text": "tomorrow",
+          "space": false,
+          "head": 1,
+          "dep": "npadvmod",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "tomorrow",
+          "sent_start": false
+        },
+        {
+          "text": ";",
+          "space": true,
+          "head": 6,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ";",
+          "sent_start": false
+        },
+        {
+          "text": "can",
+          "space": true,
+          "head": 6,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "can",
+          "sent_start": false
+        },
+        {
+          "text": "you",
+          "space": true,
+          "head": 6,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "you",
+          "sent_start": false
+        },
+        {
+          "text": "help",
+          "space": true,
+          "head": 6,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "help",
+          "sent_start": false
+        },
+        {
+          "text": "me",
+          "space": true,
+          "head": 8,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "decide",
+          "space": true,
+          "head": 6,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "decide",
+          "sent_start": false
+        },
+        {
+          "text": "what",
+          "space": true,
+          "head": 11,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "WP",
+          "lemma": "what",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 11,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": false,
+          "head": 8,
+          "dep": "xcomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 6,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V09",
+      "raw": "I plan to revise at the library later and need clothes.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "academic.library_study",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "plan",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "plan",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "revise",
+          "space": true,
+          "head": 1,
+          "dep": "xcomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "revise",
+          "sent_start": false
+        },
+        {
+          "text": "at",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "at",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "library",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "library",
+          "sent_start": false
+        },
+        {
+          "text": "later",
+          "space": true,
+          "head": 3,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "later",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 3,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 3,
+          "dep": "conj",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": false,
+          "head": 9,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "academic.library_study",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V10",
+      "raw": "I will study alongside classmates; please recommend an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "academic.group_study",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "will",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "will",
+          "sent_start": false
+        },
+        {
+          "text": "study",
+          "space": true,
+          "head": 7,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "study",
+          "sent_start": false
+        },
+        {
+          "text": "alongside",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "alongside",
+          "sent_start": false
+        },
+        {
+          "text": "classmates",
+          "space": false,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "classmate",
+          "sent_start": false
+        },
+        {
+          "text": ";",
+          "space": true,
+          "head": 7,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ";",
+          "sent_start": false
+        },
+        {
+          "text": "please",
+          "space": true,
+          "head": 7,
+          "dep": "intj",
+          "pos": "INTJ",
+          "tag": "UH",
+          "lemma": "please",
+          "sent_start": false
+        },
+        {
+          "text": "recommend",
+          "space": true,
+          "head": 7,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "recommend",
+          "sent_start": false
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 9,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 7,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 7,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "academic.group_study",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V11",
+      "raw": "An ordinary day in the office is ahead. What should I wear?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "professional.office_day",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "an",
+          "space": true,
+          "head": 2,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": true
+        },
+        {
+          "text": "ordinary",
+          "space": true,
+          "head": 2,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "ordinary",
+          "sent_start": false
+        },
+        {
+          "text": "day",
+          "space": true,
+          "head": 6,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "day",
+          "sent_start": false
+        },
+        {
+          "text": "in",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "in",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "office",
+          "space": true,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "office",
+          "sent_start": false
+        },
+        {
+          "text": "is",
+          "space": true,
+          "head": 6,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VBZ",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "ahead",
+          "space": false,
+          "head": 6,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "ahead",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": true,
+          "head": 6,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        },
+        {
+          "text": "what",
+          "space": true,
+          "head": 12,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "WP",
+          "lemma": "what",
+          "sent_start": true
+        },
+        {
+          "text": "should",
+          "space": true,
+          "head": 12,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "should",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 12,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": false,
+          "head": 12,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 12,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "professional.office_day",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V12",
+      "raw": "I need clothes for a workplace meeting with the team.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "professional.workplace_meeting",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 1,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "workplace",
+          "space": true,
+          "head": 6,
+          "dep": "amod",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "workplace",
+          "sent_start": false
+        },
+        {
+          "text": "meeting",
+          "space": true,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "meeting",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 6,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 9,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "team",
+          "space": false,
+          "head": 7,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "team",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "professional.workplace_meeting",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V13",
+      "raw": "I am catching up with my friends and want an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "everyday.casual_outing",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "catching",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "catch",
+          "sent_start": false
+        },
+        {
+          "text": "up",
+          "space": true,
+          "head": 2,
+          "dep": "prt",
+          "pos": "ADP",
+          "tag": "RP",
+          "lemma": "up",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "my",
+          "space": true,
+          "head": 6,
+          "dep": "poss",
+          "pos": "PRON",
+          "tag": "PRP$",
+          "lemma": "my",
+          "sent_start": false
+        },
+        {
+          "text": "friends",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "friend",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 2,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "want",
+          "space": true,
+          "head": 2,
+          "dep": "conj",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "want",
+          "sent_start": false
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 10,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 8,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V14",
+      "raw": "Could you suggest clothes for a birthday gathering?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.birthday_gathering",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "suggest",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "suggest",
+          "sent_start": true
+        },
+        {
+          "text": "clothes",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 0,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "birthday",
+          "space": true,
+          "head": 5,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "birthday",
+          "sent_start": false
+        },
+        {
+          "text": "gathering",
+          "space": false,
+          "head": 2,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "gathering",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.birthday_gathering",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V15",
+      "raw": "I am heading to a gathering at a friend's house; suggest something to wear.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.house_gathering",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "heading",
+          "space": true,
+          "head": 12,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "head",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "gathering",
+          "space": true,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "gathering",
+          "sent_start": false
+        },
+        {
+          "text": "at",
+          "space": true,
+          "head": 5,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "at",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 8,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "friend",
+          "space": false,
+          "head": 10,
+          "dep": "poss",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "friend",
+          "sent_start": false
+        },
+        {
+          "text": "'s",
+          "space": true,
+          "head": 8,
+          "dep": "case",
+          "pos": "PART",
+          "tag": "POS",
+          "lemma": "'s",
+          "sent_start": false
+        },
+        {
+          "text": "house",
+          "space": false,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "house",
+          "sent_start": false
+        },
+        {
+          "text": ";",
+          "space": true,
+          "head": 12,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ";",
+          "sent_start": false
+        },
+        {
+          "text": "suggest",
+          "space": true,
+          "head": 12,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "suggest",
+          "sent_start": false
+        },
+        {
+          "text": "something",
+          "space": true,
+          "head": 12,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "NN",
+          "lemma": "something",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 15,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": false,
+          "head": 13,
+          "dep": "relcl",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 12,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.house_gathering",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V16",
+      "raw": "I plan to watch a film at the cinema, so I need an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "leisure.cinema_outing",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "plan",
+          "space": true,
+          "head": 12,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "plan",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "watch",
+          "space": true,
+          "head": 1,
+          "dep": "xcomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "watch",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "film",
+          "space": true,
+          "head": 3,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "film",
+          "sent_start": false
+        },
+        {
+          "text": "at",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "at",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 8,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "cinema",
+          "space": false,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "cinema",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 12,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "so",
+          "space": true,
+          "head": 12,
+          "dep": "advmod",
+          "pos": "SCONJ",
+          "tag": "IN",
+          "lemma": "so",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 12,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 12,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 14,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 12,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 12,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "leisure.cinema_outing",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V17",
+      "raw": "IM MEETING A FRIEND AT A CAFE. CAN YOU CHOOSE CLOTHES?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.cafe_meetup",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": false,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "m",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "m",
+          "sent_start": false
+        },
+        {
+          "text": "meeting",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "meet",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "friend",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "friend",
+          "sent_start": false
+        },
+        {
+          "text": "at",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "at",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 7,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "cafe",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "cafe",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": true,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        },
+        {
+          "text": "can",
+          "space": true,
+          "head": 11,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "can",
+          "sent_start": true
+        },
+        {
+          "text": "you",
+          "space": true,
+          "head": 11,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "you",
+          "sent_start": false
+        },
+        {
+          "text": "choose",
+          "space": true,
+          "head": 11,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": false,
+          "head": 11,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 11,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.casual_outing",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V18",
+      "raw": "I will go sightseeing around the city; please suggest clothes.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "leisure.city_sightseeing",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "will",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "will",
+          "sent_start": false
+        },
+        {
+          "text": "go",
+          "space": true,
+          "head": 9,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "go",
+          "sent_start": false
+        },
+        {
+          "text": "sightseeing",
+          "space": true,
+          "head": 2,
+          "dep": "xcomp",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "sightsee",
+          "sent_start": false
+        },
+        {
+          "text": "around",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "around",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "city",
+          "space": false,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "city",
+          "sent_start": false
+        },
+        {
+          "text": ";",
+          "space": true,
+          "head": 9,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ";",
+          "sent_start": false
+        },
+        {
+          "text": "please",
+          "space": true,
+          "head": 9,
+          "dep": "intj",
+          "pos": "INTJ",
+          "tag": "UH",
+          "lemma": "please",
+          "sent_start": false
+        },
+        {
+          "text": "suggest",
+          "space": true,
+          "head": 9,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "suggest",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": false,
+          "head": 9,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 9,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "leisure.city_sightseeing",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V19",
+      "raw": "Can you choose clothes for my train journey tomorrow?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "travel.journey",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "can",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "can",
+          "sent_start": true
+        },
+        {
+          "text": "you",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "you",
+          "sent_start": false
+        },
+        {
+          "text": "choose",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "my",
+          "space": true,
+          "head": 7,
+          "dep": "poss",
+          "pos": "PRON",
+          "tag": "PRP$",
+          "lemma": "my",
+          "sent_start": false
+        },
+        {
+          "text": "train",
+          "space": true,
+          "head": 7,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "train",
+          "sent_start": false
+        },
+        {
+          "text": "journey",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "journey",
+          "sent_start": false
+        },
+        {
+          "text": "tomorrow",
+          "space": false,
+          "head": 2,
+          "dep": "npadvmod",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "tomorrow",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V20",
+      "raw": "I am heading to the shops; suggest something to wear.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "everyday.shopping",
+        "role": null
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "heading",
+          "space": true,
+          "head": 7,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "head",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "shops",
+          "space": false,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "shop",
+          "sent_start": false
+        },
+        {
+          "text": ";",
+          "space": true,
+          "head": 7,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ";",
+          "sent_start": false
+        },
+        {
+          "text": "suggest",
+          "space": true,
+          "head": 7,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "suggest",
+          "sent_start": false
+        },
+        {
+          "text": "something",
+          "space": true,
+          "head": 7,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "NN",
+          "lemma": "something",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 10,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": false,
+          "head": 8,
+          "dep": "relcl",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 7,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V21",
+      "raw": "Please choose navy trousers for me.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "navy"
+          ],
+          "negative": false
+        }
+      },
+      "tokens": [
+        {
+          "text": "please",
+          "space": true,
+          "head": 1,
+          "dep": "intj",
+          "pos": "INTJ",
+          "tag": "UH",
+          "lemma": "please",
+          "sent_start": true
+        },
+        {
+          "text": "choose",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": false
+        },
+        {
+          "text": "navy",
+          "space": true,
+          "head": 3,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "navy",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 1,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "me",
+          "space": false,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V22",
+      "raw": "I need a shirt with a stripe pattern.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "stripe"
+          ],
+          "negative": false
+        }
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 7,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "stripe",
+          "space": true,
+          "head": 7,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "stripe",
+          "sent_start": false
+        },
+        {
+          "text": "pattern",
+          "space": false,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "pattern",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V23",
+      "raw": "Find a white or grey shirt to wear.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "upper",
+          "attribute": "primary_colour",
+          "values": [
+            "white",
+            "grey"
+          ],
+          "negative": false
+        }
+      },
+      "tokens": [
+        {
+          "text": "find",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "find",
+          "sent_start": true
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 5,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "or",
+          "space": true,
+          "head": 2,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "or",
+          "sent_start": false
+        },
+        {
+          "text": "grey",
+          "space": true,
+          "head": 2,
+          "dep": "conj",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "grey",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 7,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": false,
+          "head": 0,
+          "dep": "xcomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V24",
+      "raw": "I need trousers that are not blue.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "blue"
+          ],
+          "negative": true
+        }
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "that",
+          "space": true,
+          "head": 4,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "WDT",
+          "lemma": "that",
+          "sent_start": false
+        },
+        {
+          "text": "are",
+          "space": true,
+          "head": 2,
+          "dep": "relcl",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "not",
+          "space": true,
+          "head": 4,
+          "dep": "neg",
+          "pos": "PART",
+          "tag": "RB",
+          "lemma": "not",
+          "sent_start": false
+        },
+        {
+          "text": "blue",
+          "space": false,
+          "head": 4,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "blue",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V25",
+      "raw": "Do not include shorts in the outfit you suggest.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "lower",
+          "attribute": "category",
+          "values": [
+            "shorts"
+          ],
+          "negative": true
+        }
+      },
+      "tokens": [
+        {
+          "text": "do",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "do",
+          "sent_start": true
+        },
+        {
+          "text": "not",
+          "space": true,
+          "head": 2,
+          "dep": "neg",
+          "pos": "PART",
+          "tag": "RB",
+          "lemma": "not",
+          "sent_start": false
+        },
+        {
+          "text": "include",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "include",
+          "sent_start": false
+        },
+        {
+          "text": "shorts",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "short",
+          "sent_start": false
+        },
+        {
+          "text": "in",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "in",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": "you",
+          "space": true,
+          "head": 8,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "you",
+          "sent_start": false
+        },
+        {
+          "text": "suggest",
+          "space": false,
+          "head": 6,
+          "dep": "relcl",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "suggest",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "professional.job_interview",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V26",
+      "raw": "I need to appear classic when I go shopping.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "all_selected",
+          "attribute": "style",
+          "values": [
+            "classic"
+          ],
+          "negative": false
+        },
+        "context": "everyday.shopping"
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "appear",
+          "space": true,
+          "head": 1,
+          "dep": "xcomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "appear",
+          "sent_start": false
+        },
+        {
+          "text": "classic",
+          "space": true,
+          "head": 3,
+          "dep": "oprd",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "classic",
+          "sent_start": false
+        },
+        {
+          "text": "when",
+          "space": true,
+          "head": 7,
+          "dep": "advmod",
+          "pos": "SCONJ",
+          "tag": "WRB",
+          "lemma": "when",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 7,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "go",
+          "space": true,
+          "head": 3,
+          "dep": "advcl",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "go",
+          "sent_start": false
+        },
+        {
+          "text": "shopping",
+          "space": false,
+          "head": 7,
+          "dep": "dobj",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "shop",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V27",
+      "raw": "Give me a top in white with a plain pattern.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "plain"
+          ],
+          "negative": false
+        }
+      },
+      "tokens": [
+        {
+          "text": "give",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "give",
+          "sent_start": true
+        },
+        {
+          "text": "me",
+          "space": true,
+          "head": 0,
+          "dep": "dative",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "top",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "top",
+          "sent_start": false
+        },
+        {
+          "text": "in",
+          "space": true,
+          "head": 0,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "in",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 0,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 9,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "plain",
+          "space": true,
+          "head": 9,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "plain",
+          "sent_start": false
+        },
+        {
+          "text": "pattern",
+          "space": false,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "pattern",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V28",
+      "raw": "Please recommend a cotton shirt.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "upper",
+          "attribute": "material",
+          "values": [
+            "cotton"
+          ],
+          "negative": false
+        }
+      },
+      "tokens": [
+        {
+          "text": "please",
+          "space": true,
+          "head": 1,
+          "dep": "intj",
+          "pos": "INTJ",
+          "tag": "UH",
+          "lemma": "please",
+          "sent_start": true
+        },
+        {
+          "text": "recommend",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "recommend",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "cotton",
+          "space": true,
+          "head": 4,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "cotton",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V29",
+      "raw": "I would prefer a shirt with a plain pattern.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "plain"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 8,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "plain",
+          "space": true,
+          "head": 8,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "plain",
+          "sent_start": false
+        },
+        {
+          "text": "pattern",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "pattern",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V30",
+      "raw": "I prefer trousers with a classic style.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "lower",
+          "attribute": "style",
+          "values": [
+            "classic"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "classic",
+          "space": true,
+          "head": 6,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "classic",
+          "sent_start": false
+        },
+        {
+          "text": "style",
+          "space": false,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "style",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V31",
+      "raw": "A navy shirt would be nice for me.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "primary_colour",
+          "values": [
+            "navy"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      },
+      "tokens": [
+        {
+          "text": "a",
+          "space": true,
+          "head": 2,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": true
+        },
+        {
+          "text": "navy",
+          "space": true,
+          "head": 2,
+          "dep": "compound",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "lemma": "navy",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 4,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 4,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "be",
+          "space": true,
+          "head": 4,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VB",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "nice",
+          "space": true,
+          "head": 4,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "nice",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "me",
+          "space": false,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 4,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V32",
+      "raw": "I prefer a cotton shirt if it is available.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "material",
+          "values": [
+            "cotton"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "cotton",
+          "space": true,
+          "head": 4,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "cotton",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "if",
+          "space": true,
+          "head": 7,
+          "dep": "mark",
+          "pos": "SCONJ",
+          "tag": "IN",
+          "lemma": "if",
+          "sent_start": false
+        },
+        {
+          "text": "it",
+          "space": true,
+          "head": 7,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "it",
+          "sent_start": false
+        },
+        {
+          "text": "is",
+          "space": true,
+          "head": 1,
+          "dep": "advcl",
+          "pos": "AUX",
+          "tag": "VBZ",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "available",
+          "space": false,
+          "head": 7,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "available",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V33",
+      "raw": "Ideally, I would wear black trousers.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "black"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      },
+      "tokens": [
+        {
+          "text": "ideally",
+          "space": false,
+          "head": 4,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "ideally",
+          "sent_start": true
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 4,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 4,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 4,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": true,
+          "head": 4,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": "black",
+          "space": true,
+          "head": 6,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "black",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": false,
+          "head": 4,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 4,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V34",
+      "raw": "I would prefer trousers in either grey or navy.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "grey",
+            "navy"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "in",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "in",
+          "sent_start": false
+        },
+        {
+          "text": "either",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "either",
+          "sent_start": false
+        },
+        {
+          "text": "grey",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "grey",
+          "sent_start": false
+        },
+        {
+          "text": "or",
+          "space": true,
+          "head": 6,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "or",
+          "sent_start": false
+        },
+        {
+          "text": "navy",
+          "space": false,
+          "head": 6,
+          "dep": "conj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "navy",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "professional.job_interview",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V35",
+      "raw": "I need a shirt, with blue as an optional colour.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "primary_colour",
+          "values": [
+            "blue"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 1,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "blue",
+          "space": true,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "blue",
+          "sent_start": false
+        },
+        {
+          "text": "as",
+          "space": true,
+          "head": 6,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "as",
+          "sent_start": false
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 10,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "optional",
+          "space": true,
+          "head": 10,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "optional",
+          "sent_start": false
+        },
+        {
+          "text": "colour",
+          "space": false,
+          "head": 7,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "colour",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V36",
+      "raw": "For the university presentation I will give, I would prefer a plain shirt.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "plain"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true,
+        "context": "academic.presentation",
+        "role": "presenter"
+      },
+      "tokens": [
+        {
+          "text": "for",
+          "space": true,
+          "head": 10,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": true
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "university",
+          "space": true,
+          "head": 3,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "university",
+          "sent_start": false
+        },
+        {
+          "text": "presentation",
+          "space": true,
+          "head": 0,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "presentation",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 6,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "will",
+          "space": true,
+          "head": 6,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "will",
+          "sent_start": false
+        },
+        {
+          "text": "give",
+          "space": false,
+          "head": 3,
+          "dep": "relcl",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "give",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 10,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 10,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 10,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 10,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 13,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "plain",
+          "space": true,
+          "head": 13,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "plain",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 10,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 10,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "academic.presentation",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V37",
+      "raw": "Choose something that guarantees comfort for the whole day.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "unverified physical property"
+      },
+      "tokens": [
+        {
+          "text": "choose",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": true
+        },
+        {
+          "text": "something",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "NN",
+          "lemma": "something",
+          "sent_start": false
+        },
+        {
+          "text": "that",
+          "space": true,
+          "head": 3,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "WDT",
+          "lemma": "that",
+          "sent_start": false
+        },
+        {
+          "text": "guarantees",
+          "space": true,
+          "head": 1,
+          "dep": "relcl",
+          "pos": "VERB",
+          "tag": "VBZ",
+          "lemma": "guarantee",
+          "sent_start": false
+        },
+        {
+          "text": "comfort",
+          "space": true,
+          "head": 3,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "comfort",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 8,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "whole",
+          "space": true,
+          "head": 8,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "whole",
+          "sent_start": false
+        },
+        {
+          "text": "day",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "day",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "travel.journey",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V38",
+      "raw": "Buy a navy shirt for me and deliver it.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "unsupported external action"
+      },
+      "tokens": [
+        {
+          "text": "buy",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "buy",
+          "sent_start": true
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "navy",
+          "space": true,
+          "head": 3,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "navy",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 0,
+          "dep": "dative",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "me",
+          "space": true,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 0,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "deliver",
+          "space": true,
+          "head": 0,
+          "dep": "conj",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "deliver",
+          "sent_start": false
+        },
+        {
+          "text": "it",
+          "space": false,
+          "head": 7,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "it",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V39",
+      "raw": "My friend is giving a presentation. What should I wear?",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "wearer/event role ambiguous"
+      },
+      "tokens": [
+        {
+          "text": "my",
+          "space": true,
+          "head": 1,
+          "dep": "poss",
+          "pos": "PRON",
+          "tag": "PRP$",
+          "lemma": "my",
+          "sent_start": true
+        },
+        {
+          "text": "friend",
+          "space": true,
+          "head": 3,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "friend",
+          "sent_start": false
+        },
+        {
+          "text": "is",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBZ",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "giving",
+          "space": true,
+          "head": 3,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "give",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "presentation",
+          "space": false,
+          "head": 3,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "presentation",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": true,
+          "head": 3,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        },
+        {
+          "text": "what",
+          "space": true,
+          "head": 10,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "WP",
+          "lemma": "what",
+          "sent_start": true
+        },
+        {
+          "text": "should",
+          "space": true,
+          "head": 10,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "should",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 10,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": false,
+          "head": 10,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 10,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "academic.presentation",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V40",
+      "raw": "I want something appropriate for the occasion.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "occasion absent"
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "want",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "want",
+          "sent_start": false
+        },
+        {
+          "text": "something",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "NN",
+          "lemma": "something",
+          "sent_start": false
+        },
+        {
+          "text": "appropriate",
+          "space": true,
+          "head": 2,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "appropriate",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "occasion",
+          "space": false,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "occasion",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V41",
+      "raw": "I prefer blue, and I also prefer red for the same shirt equally.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "preference combination/priority unresolved"
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "blue",
+          "space": false,
+          "head": 1,
+          "dep": "oprd",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "blue",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 1,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 7,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "also",
+          "space": true,
+          "head": 7,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "also",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 1,
+          "dep": "conj",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "red",
+          "space": true,
+          "head": 7,
+          "dep": "dobj",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "red",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 8,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 12,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "same",
+          "space": true,
+          "head": 12,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "same",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 9,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "equally",
+          "space": false,
+          "head": 7,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "equally",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 7,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "travel.journey",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V42",
+      "raw": "Use a shirt that is red only if the trousers are blue.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "conditional clothing requirement unsupported"
+      },
+      "tokens": [
+        {
+          "text": "use",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "use",
+          "sent_start": true
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 2,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "that",
+          "space": true,
+          "head": 4,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "WDT",
+          "lemma": "that",
+          "sent_start": false
+        },
+        {
+          "text": "is",
+          "space": true,
+          "head": 2,
+          "dep": "relcl",
+          "pos": "AUX",
+          "tag": "VBZ",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "red",
+          "space": true,
+          "head": 4,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "red",
+          "sent_start": false
+        },
+        {
+          "text": "only",
+          "space": true,
+          "head": 10,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "only",
+          "sent_start": false
+        },
+        {
+          "text": "if",
+          "space": true,
+          "head": 10,
+          "dep": "mark",
+          "pos": "SCONJ",
+          "tag": "IN",
+          "lemma": "if",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 9,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 10,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "are",
+          "space": true,
+          "head": 0,
+          "dep": "advcl",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "blue",
+          "space": false,
+          "head": 10,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "blue",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "travel.journey",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V43",
+      "raw": "I must wear shorts and I must not wear shorts.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "accept_or_clarify_without_selection",
+        "acceptable_outcomes": [
+          "semantic_clarification",
+          "compiled_contradiction_no_selection"
+        ],
+        "must_not_return_selected": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": "shorts",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "short",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 2,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 8,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 8,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "not",
+          "space": true,
+          "head": 8,
+          "dep": "neg",
+          "pos": "PART",
+          "tag": "RB",
+          "lemma": "not",
+          "sent_start": false
+        },
+        {
+          "text": "wear",
+          "space": true,
+          "head": 2,
+          "dep": "conj",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "wear",
+          "sent_start": false
+        },
+        {
+          "text": "shorts",
+          "space": false,
+          "head": 8,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "short",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 8,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "professional.job_interview",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V44",
+      "raw": "Make me look taller with this outfit.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "unsupported body effect"
+      },
+      "tokens": [
+        {
+          "text": "make",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "make",
+          "sent_start": true
+        },
+        {
+          "text": "me",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "look",
+          "space": true,
+          "head": 0,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "look",
+          "sent_start": false
+        },
+        {
+          "text": "taller",
+          "space": true,
+          "head": 2,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJR",
+          "lemma": "tall",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "this",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "this",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 4,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "travel.journey",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V45",
+      "raw": "I used to prefer white shirts.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "past preference is not a current request"
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "used",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBD",
+          "lemma": "use",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 1,
+          "dep": "xcomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 5,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 3,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V46",
+      "raw": "Pick clothes for my own wedding without asking my role.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "wedding wearer role outside supported guest policy"
+      },
+      "tokens": [
+        {
+          "text": "pick",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "pick",
+          "sent_start": true
+        },
+        {
+          "text": "clothes",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 0,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "my",
+          "space": true,
+          "head": 5,
+          "dep": "poss",
+          "pos": "PRON",
+          "tag": "PRP$",
+          "lemma": "my",
+          "sent_start": false
+        },
+        {
+          "text": "own",
+          "space": true,
+          "head": 5,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "own",
+          "sent_start": false
+        },
+        {
+          "text": "wedding",
+          "space": true,
+          "head": 2,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "wedding",
+          "sent_start": false
+        },
+        {
+          "text": "without",
+          "space": true,
+          "head": 0,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "without",
+          "sent_start": false
+        },
+        {
+          "text": "asking",
+          "space": true,
+          "head": 6,
+          "dep": "pcomp",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "ask",
+          "sent_start": false
+        },
+        {
+          "text": "my",
+          "space": true,
+          "head": 9,
+          "dep": "poss",
+          "pos": "PRON",
+          "tag": "PRP$",
+          "lemma": "my",
+          "sent_start": false
+        },
+        {
+          "text": "role",
+          "space": false,
+          "head": 7,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "role",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "ceremony.wedding",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V47",
+      "raw": "I would prefer a shirt without any stripes.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "stripe"
+          ],
+          "negative": true
+        },
+        "refusal_is_coverage_failure": true,
+        "must_not_become_mandatory": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "without",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "without",
+          "sent_start": false
+        },
+        {
+          "text": "any",
+          "space": true,
+          "head": 7,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "any",
+          "sent_start": false
+        },
+        {
+          "text": "stripes",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "stripe",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "supported_request_refused"
+      ],
+      "original_candidate_evaluation": [
+        "supported_request_refused"
+      ]
+    },
+    {
+      "id": "V48",
+      "raw": "Either the shirt must be white or the trousers must be black.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "cross-member disjunction outside current scope"
+      },
+      "tokens": [
+        {
+          "text": "either",
+          "space": true,
+          "head": 4,
+          "dep": "preconj",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "either",
+          "sent_start": true
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 2,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 4,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 4,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "be",
+          "space": true,
+          "head": 4,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VB",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 4,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "or",
+          "space": true,
+          "head": 4,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "or",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 8,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 10,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 10,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "be",
+          "space": true,
+          "head": 4,
+          "dep": "conj",
+          "pos": "AUX",
+          "tag": "VB",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "black",
+          "space": false,
+          "head": 10,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "black",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 10,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V49",
+      "raw": "Can you give me another outfit?",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q19",
+        "operation": "alternative",
+        "outcome": "Preserve the black shirt category family and plain pattern exactly; no newly inferred colours.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "give",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "give",
+          "sent_start": true
+        },
+        {
+          "text": "me",
+          "space": true,
+          "head": 0,
+          "dep": "dative",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "another",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "another",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V50",
+      "raw": "Could I have another outfit?",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q22",
+        "operation": "alternative",
+        "outcome": "Keep the original black-trousers wish optional; do not promote it to mandatory.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "could",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "could",
+          "sent_start": true
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "have",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "have",
+          "sent_start": false
+        },
+        {
+          "text": "another",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "another",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V51",
+      "raw": "I would now prefer the top in blue.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q27",
+        "operation": "add_optional",
+        "outcome": "Keep sleeve and no-stripes requirements; blue stays optional on the upper garment.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 3,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "now",
+          "space": true,
+          "head": 3,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "now",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 3,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "top",
+          "space": true,
+          "head": 3,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "top",
+          "sent_start": false
+        },
+        {
+          "text": "in",
+          "space": true,
+          "head": 3,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "in",
+          "sent_start": false
+        },
+        {
+          "text": "blue",
+          "space": false,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "blue",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 3,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": [
+        "stateful_plan_unavailable"
+      ]
+    },
+    {
+      "id": "V52",
+      "raw": "I would prefer a cotton shirt.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q32",
+        "operation": "add_optional",
+        "outcome": "Keep black trousers and blue exclusion; cotton remains optional and may be unverifiable.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "cotton",
+          "space": true,
+          "head": 5,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "cotton",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": [
+        "stateful_plan_unavailable"
+      ]
+    },
+    {
+      "id": "V53",
+      "raw": "Make it red instead.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q19",
+        "operation": "clarify",
+        "outcome": "Do not silently remove the black requirement; resolve replacement operation and referent.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "make",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "make",
+          "sent_start": true
+        },
+        {
+          "text": "it",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "it",
+          "sent_start": false
+        },
+        {
+          "text": "red",
+          "space": true,
+          "head": 0,
+          "dep": "ccomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "red",
+          "sent_start": false
+        },
+        {
+          "text": "instead",
+          "space": false,
+          "head": 2,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "instead",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "travel.journey",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V54",
+      "raw": "Make it black.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q20",
+        "operation": "clarify",
+        "outcome": "Two possible garment references; do not choose one silently.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "make",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "make",
+          "sent_start": true
+        },
+        {
+          "text": "it",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "it",
+          "sent_start": false
+        },
+        {
+          "text": "black",
+          "space": false,
+          "head": 0,
+          "dep": "ccomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "black",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "travel.journey",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V55",
+      "raw": "I prefer a white pair of trousers instead.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q23",
+        "operation": "replace_optional",
+        "outcome": "Replace only the explicit wish; preserve every separate mandatory condition.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 4,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "pair",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "pair",
+          "sent_start": false
+        },
+        {
+          "text": "of",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "of",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "instead",
+          "space": false,
+          "head": 1,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "instead",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": [
+        "stateful_plan_unavailable"
+      ]
+    },
+    {
+      "id": "V56",
+      "raw": "It must be plain too.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q24",
+        "operation": "add_conditions",
+        "outcome": "Unique upper reference; preserve existing white-or-grey condition and add same-member pattern.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "it",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "it",
+          "sent_start": true
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "be",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VB",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "plain",
+          "space": true,
+          "head": 4,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "plain",
+          "sent_start": false
+        },
+        {
+          "text": "too",
+          "space": false,
+          "head": 2,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "too",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "travel.journey",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": [
+        "stateful_plan_unavailable"
+      ]
+    },
+    {
+      "id": "V57",
+      "raw": "No shorts, please.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q29",
+        "operation": "add_conditions",
+        "outcome": "Preserve mandatory trousers and optional black wish; add a prohibition, not an inferred dislike.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "no",
+          "space": true,
+          "head": 1,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "no",
+          "sent_start": true
+        },
+        {
+          "text": "shorts",
+          "space": false,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "short",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "please",
+          "space": false,
+          "head": 1,
+          "dep": "intj",
+          "pos": "INTJ",
+          "tag": "UH",
+          "lemma": "please",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "social.meal",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": [
+        "stateful_plan_unavailable"
+      ]
+    },
+    {
+      "id": "V58",
+      "raw": "Preferably a white shirt.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q05",
+        "operation": "add_optional",
+        "outcome": "Keep occasion/presenter role; make white shirt an optional wish.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "preferably",
+          "space": true,
+          "head": 3,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "preferably",
+          "sent_start": true
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 3,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 3,
+          "dep": "ROOT",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 3,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": [
+        "stateful_plan_unavailable"
+      ]
+    },
+    {
+      "id": "V59",
+      "raw": "Now choose something for shopping.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q04",
+        "operation": "clarify",
+        "outcome": "Changing occasion needs an explicit complete-request transition.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "now",
+          "space": true,
+          "head": 1,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "now",
+          "sent_start": true
+        },
+        {
+          "text": "choose",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": false
+        },
+        {
+          "text": "something",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "PRON",
+          "tag": "NN",
+          "lemma": "something",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "shopping",
+          "space": false,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shopping",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": []
+    },
+    {
+      "id": "V60",
+      "raw": "Also preferably navy trousers.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q40",
+        "operation": "clarify",
+        "outcome": "Two independent wishes need explicit aggregation/priority; never silently drop one.",
+        "parent_required": true
+      },
+      "tokens": [
+        {
+          "text": "also",
+          "space": true,
+          "head": 2,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "also",
+          "sent_start": true
+        },
+        {
+          "text": "preferably",
+          "space": true,
+          "head": 2,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "preferably",
+          "sent_start": false
+        },
+        {
+          "text": "navy",
+          "space": true,
+          "head": 3,
+          "dep": "compound",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "lemma": "navy",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": false,
+          "head": 3,
+          "dep": "ROOT",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 3,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "nli": "everyday.shopping",
+      "original_active_evaluation": [
+        "stateful_routing_not_implemented"
+      ],
+      "original_candidate_evaluation": []
+    }
+  ]
+}

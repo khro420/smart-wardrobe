@@ -25,7 +25,7 @@ def resources(*, interview_default=False):
             'preferences': 'p1', 'compatibility': 'c1', 'optional_policy': 'request_local_bounded_preference_v1'}
 
 
-def select(catalog, raw, wearer_id, engine='reference', *, independent=False, seen=(), floor='0', _interpret=None, _fashion=None, _personalization=None):
+def select(catalog, raw, wearer_id, engine='reference', *, independent=False, seen=(), floor='0', _interpret=None, _fashion=None, _personalization=None, _quality=None, _objective=None):
     # Only registered server-owned proof revisions select an interpreter.
     # Existing v2 callers retain the frozen Phase2O interpretation by default.
     data = document(raw) if _interpret is None else _interpret(raw)
@@ -39,12 +39,17 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
     default = bool(data.get('interview_default',{}).get('inferred'))
     spec = EvaluatorSpecification.current('context_18_v1',interview_default=True) if default else EvaluatorSpecification.current('context_18_v1')
     evaluator = spec.construct()
+    if _quality is not None:
+        from app.application.recommendation.quality_context import QualityEvaluatorSpecification
+        evaluator=QualityEvaluatorSpecification(spec,mapper_profile=getattr(_quality,'mapper_profile',None)).construct()
     fashion = _fashion(rows,request,scope,independent,evaluator) if _fashion else None
     settings = resources(interview_default=default)
+    if _quality is not None:
+        from app.application.recommendation.quality_policy import POLICY_HASH
+        settings={**settings,'quality_policy_sha256':POLICY_HASH,'implicit_appearance':'ranking_only_for_qualified_known_styles'}
     groups = data['hard_intent']['conditions']['groups'] if data['hard_intent'] else []
-    supported = {'category','primary_colour','secondary_colour','material','pattern','sleeve_length','silhouette','style'}
-    if any(c['attribute'] not in supported for g in groups for c in g['conditions']):
-        raise core.UnsupportedFixtureRequest('Unsupported contextual attribute.')
+    from app.application.recommendation.attribute_support import validate
+    validate(data,catalog)
     read_preferences=core.preferences_from_catalog
     if _personalization is not None:
         from .personalization import preferences as read_preferences,validate,choose
@@ -53,15 +58,23 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
     normalized = PreferenceNormalizer().normalize(owner, preferences)
     policy = ContextRelevancePolicy.load(bundle_id='context_18_v1')
     resolution = policy.resolve(request)
+    if _objective is not None:resolution=_objective(request,resolution)
     objective = resolution.objective
     public_facts = PublicAlignmentFacts(tuple(r.snapshot for r in rows), objective) if independent else None
     prepared = None if independent else PreparedRelativeFacts(tuple(r.snapshot for r in rows), request, normalized, policy)
+    if _quality is not None:
+        from app.application.recommendation.quality_context import QualityAlignmentFacts
+        public_facts=QualityAlignmentFacts(tuple(r.snapshot for r in rows),objective,independent=independent,mapper=evaluator.mapper)
+        prepared=None
     precomputed = {}
     if independent:
-        stream = core.RequestCandidateSession(core.IndependentStructural(rows), request, spec.construct())
+        stream = core.RequestCandidateSession(core.IndependentStructural(rows), request, evaluator)
     else:
         query = core.FrozenQuery(owner, [r.snapshot for r in rows])
-        if engine == 'compact_exhaustive':
+        # Avoid the obsolete compatibility prepass when Fashion v2 supplies C.
+        # The complete public stream, gate, context admission and independent
+        # verifier below remain authoritative; no candidates are pruned.
+        if engine == 'compact_exhaustive' and fashion is None:
             from app.application.recommendation.compact_exhaustive_scorer import CompactExhaustiveScorer
             from app.infrastructure.persistence.recommendation_repository_adapter import encode
             audit = []
@@ -69,9 +82,12 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
             if not outcome.complete:
                 raise ValueError('Incomplete contextual compact enumeration.')
             precomputed = {tuple(tuple(k) for k in r['key']): core.score_from_json(encode(r['score'])) for r in audit if r['verified']}
-        elif engine != 'reference':
+        elif engine not in ('reference', 'compact_exhaustive'):
             raise ValueError('Unsupported contextual engine.')
-        stream = core.RequestCandidateEngine(query, evaluator_specification=spec).generate_candidates(owner, request)
+        if _quality is not None:
+            from app.application.recommendation.quality_context import QualityEvaluatorSpecification
+            stream=core.RequestCandidateEngine(query,evaluator_factory=evaluator.quality_specification.construct).generate_candidates(owner,request)
+        else:stream = core.RequestCandidateEngine(query, evaluator_specification=spec).generate_candidates(owner, request)
     gate = core.ScoringEligibilityGate(stream, owner, request)
     scorers = core.public_scorers(owner, preferences)
     legacy, points, unknown_bounds, candidates = {}, {}, {}, {}
@@ -89,16 +105,17 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
                 continue
             baseline = precomputed[key] if precomputed else core.public_score(verified, scorers)
             if fashion is not None:baseline=fashion.apply(key,baseline)
-            legacy[key] = baseline
+            legacy[key] = _quality.finalize(key,baseline) if _quality is not None else baseline
             candidates[key] = verified.candidate
             if objective is None:
                 continue
-            if independent:
+            if independent or _quality is not None:
                 r = public_facts.component(verified)
                 values = [public_facts.rows[gid][1] for role, gid in key if role != 'outerwear']
                 low = F(sum(v for v in values if v is not None), len(values))
                 high = low + F(sum(v is None for v in values), len(values))
                 p = PreferenceScorer.independent_component(baseline.preference, normalized, objective)
+                if _quality is not None:p=_quality.preference(key,p)
                 score = RecommendationScore(r, baseline.compatibility, p, F(3,5)*r.contribution + F(1,5)*baseline.compatibility.contribution + F(1,5)*p.contribution, PROFILE, policy.policy_version, policy.weights)
             else:
                 roles = tuple(role for role, _ in key)
@@ -121,9 +138,9 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
     scores = points if relative else legacy
     # Ordinary contextual continuation is point-relative only, as in the
     # existing continuation contract. No baseline/Unknown-R continuation.
-    if seen and not relative:
+    if seen and not relative and _quality is None:
         return {'status': 'RefinementUnavailable', 'intent': data}
-    scores = {k: s for k, s in scores.items() if tuple(x for x in k if x[0] != 'outerwear') not in seen and s.request_match.contribution >= F(floor)}
+    scores = {k: s for k, s in scores.items() if (_quality.seen_key(k) if _quality is not None else tuple(x for x in k if x[0] != 'outerwear')) not in seen and s.request_match.contribution >= F(floor)}
     skipped = (len(points) if relative else len(legacy)) - len(scores)
     counts = asdict(core.CompletedLedger(result.examined, len(scores), result.failed + failed + skipped, result.unknown + unknown + (len(unknown_bounds) if relative else 0), result.complete))
     admission = asdict(core.CompletedLedger(result.examined, len(legacy), result.failed + failed, result.unknown + unknown, result.complete))
@@ -157,6 +174,7 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
             eligible = [x.primary.key for x in ranked.optional_ledger if not x.reasons]
     personal_display=None
     if _personalization is not None:selected,personal_display=choose(_personalization,scores,selected,optional,seen)
+    if _quality is not None:selected,personal_display=_quality.choose(scores,selected,optional,seen)
     def entry(k):
         return {'key': [list(x) for x in k], 'score': json.loads(core.score_to_json(scores[k]))}
     selected_values = (-scores[selected].total, -scores[selected].request_match.contribution, -scores[selected].compatibility.contribution, -scores[selected].preference.contribution, selected)

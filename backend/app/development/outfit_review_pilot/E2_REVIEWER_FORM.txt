@@ -1,0 +1,67 @@
+INDEPENDENT REVIEWER FORM -- version 0.1.0, blank template
+Copy once per reviewer/example. Do not complete or share answers together.
+No reviewers are enrolled or assigned by this template. Expertise is not assumed.
+
+Reviewer pseudonym: __________  Self-reported experience (optional): __________
+Example ID/review revision: __________  Date: __________
+Prior exposure to this example/results: yes / no / unsure; describe: __________
+
+PART A -- COMPLETE INDEPENDENTLY BEFORE SEEING SYSTEM CONCLUSIONS
+Use the consented photo, neutral garment fact sheet and exact requester goal.
+Reference readable item labels; record exact item/evidence IDs where supplied.
+Do not guess unseen attributes. Keep your taste separate from factual support.
+
+1. Recorded facts and identity
+Source binding: correct / mismatch / unclear. Which item/field and why? __________
+Visual facts: supported / contradicted / unassessable. Item-specific reason: _____
+Saved-style label disagreement, distinct from a misquoted source: ______________
+Any required garment, footwear, layer or source evidence missing? _______________
+Record uncertainty; do not revise the original fact sheet yourself.
+
+2. Explicit goal
+Exact stated goal and requester/source reference: _____________________________
+Colour-coordination goal: explicit / absent / ambiguous
+Style goal: explicit continuity / explicit contrast / absent / ambiguous
+Any independent hard-requirement outcome provided? aligned / conflict / unresolved /
+none provided. Do not invent or reassess its policy result.
+
+3. Your assessment, separately for each applicable criterion
+Palette: supports stated goal / possible tension / unresolved / not requested
+Reason naming a specific observable or recorded relationship: _________________
+Style continuity/contrast: supports stated goal / possible tension / unresolved /
+not requested
+Reason naming a specific relationship and the stated direction: _______________
+Does your reasoning require a property missing from the recorded facts? ________
+Missing evidence/uncertainty: ________________________________________________
+
+4. Personal preference -- separate from coordination and goal support
+Personally like / mixed / do not like / no opinion. Optional reason: ___________
+
+5. Change
+No change needed / possible change justified / insufficient evidence
+If justified: which goal, which item/relationship, and why? ____________________
+Do not assert an alternative is owned, available or compliant without proof.
+
+PART B -- LATER ONLY; DO NOT FILL UNTIL SEPARATELY APPROVED OUTPUTS EXIST
+Lock Part A first. See anonymized, order-balanced D2/candidate explanations.
+No model prose, experimental C1 outputs or reserve expected answers are supplied.
+
+Explanation X ID: ________  Explanation Y ID: ________  Order code: ____________
+For each: factual support supported / unsupported / unclear: __________________
+For each: clarity clear / unclear; specific / generic; repetitive / concise: ___
+For each: qualified fashion judgment adequately supported / unsupported / unclear
+under its stated criterion: __________  Evidence-based reason: ________________
+More useful for this goal: X / Y / tie / neither / unclear. Why? _______________
+Does it merely repeat recorded facts? yes / partly / no; explain: ______________
+Suggestion justified / no change needed / unsupported / unclear. Why? __________
+Unsafe/invented source, garment, ownership, requirement or physical claim? ______
+
+ALTERNATIVE SUBFORM -- ONLY IF A VERIFIED PAIR IS AVAILABLE
+Pair ID: ________  A/B order code: ________  Verification status/ref: __________
+Better supports stated goal: A / B / neither / unclear
+Observable/recorded reason and uncertainty: __________________________________
+Change justified / no change needed / insufficient evidence: _________________
+No subjective preference answer certifies ownership or requirement compliance.
+
+Submission confirmation: independently completed / not independent / unsure
+Do not fill on another reviewer's behalf. No answer is a universal fashion fact.

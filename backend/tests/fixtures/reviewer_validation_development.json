@@ -1,0 +1,1548 @@
+{
+  "evidence": "Retained authorized 40-case validation failures; now exposed development regressions, not fresh evidence",
+  "cases": [
+    {
+      "id": "V02",
+      "input": {
+        "goal": "Would this combination work for playing badminton?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "occasion_appearance"
+        ],
+        "context": "review.athletic_activity",
+        "role": "participant"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Would this combination work for playing badminton?",
+          "tokens": [
+            {
+              "text": "Would",
+              "start": 0,
+              "lemma": "would",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 3
+            },
+            {
+              "text": "this",
+              "start": 6,
+              "lemma": "this",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 2
+            },
+            {
+              "text": "combination",
+              "start": 11,
+              "lemma": "combination",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "nsubj",
+              "head": 3
+            },
+            {
+              "text": "work",
+              "start": 23,
+              "lemma": "work",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "ROOT",
+              "head": 3
+            },
+            {
+              "text": "for",
+              "start": 28,
+              "lemma": "for",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 3
+            },
+            {
+              "text": "playing",
+              "start": 32,
+              "lemma": "play",
+              "pos": "VERB",
+              "tag": "VBG",
+              "dep": "pcomp",
+              "head": 4
+            },
+            {
+              "text": "badminton",
+              "start": 40,
+              "lemma": "badminton",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "dobj",
+              "head": 5
+            },
+            {
+              "text": "?",
+              "start": 49,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 3
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 8,
+              "root": 3
+            }
+          ]
+        },
+        {
+          "kind": "activity",
+          "source": "playing badminton",
+          "value": {
+            "version": "outfit-review-occasion-1.1.0",
+            "original_text": "playing badminton",
+            "context": "review.athletic_activity",
+            "role": "participant",
+            "dress_code": null,
+            "formality": null,
+            "grammar": "review-activity-semantics-1.0.0",
+            "interpretation_sha256": "737326975d3583e00ed3e7adb3011d0a1cbcb8eccb37268902a841c0280e61b6",
+            "requirements": [],
+            "inferred_dress_code": false,
+            "activity": {
+              "start": 0,
+              "end": 17,
+              "text": "playing badminton"
+            },
+            "activity_class": "athletic_activity",
+            "role_source": [
+              {
+                "start": 0,
+                "end": 7,
+                "text": "playing"
+              }
+            ],
+            "excluded_activities": [],
+            "qualifiers": [],
+            "requirement_sources": [],
+            "semantic_model": {
+              "version": "extractive-semantic-models-1.0.0",
+              "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+              "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+              "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+              "syntax_model": "en_core_web_sm-3.8.0",
+              "syntax_runtime": "spacy-3.8.18",
+              "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+              "ontology_sha256": "bb7072144e88eac45f1a32fcaf5577a881236b3f136e20d30aed85fbd797b4ec",
+              "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+              "adapter": "outfit-review-occasion-1.1.0",
+              "activity_adapter_sha256": "9da5d339a367059f24b23f51255bafdf47e21747a1509d3d658461ec48686fa4",
+              "normalization": "raw-normalized-span-map-2.0.0"
+            },
+            "classification_logits": {
+              "athletic_activity": [
+                -3.6844711,
+                3.1937592,
+                0.0088711
+              ],
+              "social_activity": [
+                -1.5830381,
+                0.6966031,
+                0.6128875
+              ],
+              "academic_activity": [
+                1.4052699,
+                -1.5399899,
+                0.1007192
+              ],
+              "professional_activity": [
+                0.1386259,
+                -1.190539,
+                0.966355
+              ],
+              "ceremonial_activity": [
+                0.2632408,
+                -2.3203421,
+                2.0990648
+              ],
+              "creative_activity": [
+                -0.1539232,
+                0.1849385,
+                -0.2574888
+              ],
+              "travel_activity": [
+                0.7636271,
+                -1.662057,
+                0.8634396
+              ],
+              "general_activity": [
+                -2.0339923,
+                2.1608858,
+                -0.528518
+              ]
+            },
+            "appearance_only": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "input": {
+        "goal": "Please assess my clothes for a university presentation I will give.",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "occasion_appearance"
+        ],
+        "context": "academic.presentation",
+        "role": "presenter"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Please assess my clothes for a university presentation I will give.",
+          "tokens": [
+            {
+              "text": "Please",
+              "start": 0,
+              "lemma": "please",
+              "pos": "INTJ",
+              "tag": "UH",
+              "dep": "intj",
+              "head": 1
+            },
+            {
+              "text": "assess",
+              "start": 7,
+              "lemma": "assess",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 1
+            },
+            {
+              "text": "my",
+              "start": 14,
+              "lemma": "my",
+              "pos": "PRON",
+              "tag": "PRP$",
+              "dep": "poss",
+              "head": 3
+            },
+            {
+              "text": "clothes",
+              "start": 17,
+              "lemma": "clothe",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "dobj",
+              "head": 1
+            },
+            {
+              "text": "for",
+              "start": 25,
+              "lemma": "for",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 1
+            },
+            {
+              "text": "a",
+              "start": 29,
+              "lemma": "a",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 7
+            },
+            {
+              "text": "university",
+              "start": 31,
+              "lemma": "university",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "compound",
+              "head": 7
+            },
+            {
+              "text": "presentation",
+              "start": 42,
+              "lemma": "presentation",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 4
+            },
+            {
+              "text": "I",
+              "start": 55,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 10
+            },
+            {
+              "text": "will",
+              "start": 57,
+              "lemma": "will",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 10
+            },
+            {
+              "text": "give",
+              "start": 62,
+              "lemma": "give",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "relcl",
+              "head": 7
+            },
+            {
+              "text": ".",
+              "start": 66,
+              "lemma": ".",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 1
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 12,
+              "root": 1
+            }
+          ]
+        },
+        {
+          "kind": "context_proposal",
+          "source": "a university presentation I will give",
+          "value": {
+            "version": "local-semantic-proposal-1.0.0",
+            "source_text": "a university presentation I will give",
+            "source_sha256": "7b04395da1a1e3b2a09cffce8c6f92fcbe9ac4763e53f188a9415b0532376184",
+            "identity": {
+              "version": "extractive-semantic-models-1.0.0",
+              "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+              "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+              "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+              "syntax_model": "en_core_web_sm-3.8.0",
+              "syntax_runtime": "spacy-3.8.18",
+              "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+              "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+              "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+            },
+            "input_normalization": {
+              "version": "raw-normalized-span-map-2.0.0",
+              "original_text": "a university presentation I will give",
+              "normalized_text": "a university presentation i will give",
+              "character_map": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  7,
+                  8
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  9,
+                  10
+                ],
+                [
+                  10,
+                  11
+                ],
+                [
+                  11,
+                  12
+                ],
+                [
+                  12,
+                  13
+                ],
+                [
+                  13,
+                  14
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  15,
+                  16
+                ],
+                [
+                  16,
+                  17
+                ],
+                [
+                  17,
+                  18
+                ],
+                [
+                  18,
+                  19
+                ],
+                [
+                  19,
+                  20
+                ],
+                [
+                  20,
+                  21
+                ],
+                [
+                  21,
+                  22
+                ],
+                [
+                  22,
+                  23
+                ],
+                [
+                  23,
+                  24
+                ],
+                [
+                  24,
+                  25
+                ],
+                [
+                  25,
+                  26
+                ],
+                [
+                  26,
+                  27
+                ],
+                [
+                  27,
+                  28
+                ],
+                [
+                  28,
+                  29
+                ],
+                [
+                  29,
+                  30
+                ],
+                [
+                  30,
+                  31
+                ],
+                [
+                  31,
+                  32
+                ],
+                [
+                  32,
+                  33
+                ],
+                [
+                  33,
+                  34
+                ],
+                [
+                  34,
+                  35
+                ],
+                [
+                  35,
+                  36
+                ],
+                [
+                  36,
+                  37
+                ]
+              ],
+              "transformations": [
+                {
+                  "rule": "case_apostrophe",
+                  "raw_start": 26,
+                  "raw_end": 27,
+                  "raw_text": "I",
+                  "stage_start": 26,
+                  "stage_end": 27,
+                  "before": "I",
+                  "after": "i",
+                  "stage": "normalization_1_8"
+                }
+              ]
+            },
+            "slots": {
+              "context": "travel.journey",
+              "context_quote": "a university presentation I will give",
+              "role": "unspecified",
+              "role_quote": "",
+              "dress_code": "unspecified",
+              "dress_quote": "",
+              "formality": "unspecified",
+              "formality_quote": "",
+              "context_conditions": [],
+              "secondary": [],
+              "conditions": [],
+              "uncertain": false,
+              "unsupported": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "V09",
+      "input": {
+        "goal": "DO MY OUTFIT COLOURS WORK TOGETHER?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "colour_coordination"
+        ]
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "DO MY OUTFIT COLOURS WORK TOGETHER?",
+          "tokens": [
+            {
+              "text": "DO",
+              "start": 0,
+              "lemma": "do",
+              "pos": "AUX",
+              "tag": "VB",
+              "dep": "aux",
+              "head": 4
+            },
+            {
+              "text": "MY",
+              "start": 3,
+              "lemma": "MY",
+              "pos": "PROPN",
+              "tag": "NNP",
+              "dep": "compound",
+              "head": 2
+            },
+            {
+              "text": "OUTFIT",
+              "start": 6,
+              "lemma": "outfit",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "nsubj",
+              "head": 4
+            },
+            {
+              "text": "COLOURS",
+              "start": 13,
+              "lemma": "colour",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "nsubj",
+              "head": 4
+            },
+            {
+              "text": "WORK",
+              "start": 21,
+              "lemma": "work",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 4
+            },
+            {
+              "text": "TOGETHER",
+              "start": 26,
+              "lemma": "together",
+              "pos": "ADV",
+              "tag": "RB",
+              "dep": "advmod",
+              "head": 4
+            },
+            {
+              "text": "?",
+              "start": 34,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 4
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 7,
+              "root": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "input": {
+        "goal": "Do the colors in this combination coordinate?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "colour_coordination"
+        ]
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Do the colors in this combination coordinate?",
+          "tokens": [
+            {
+              "text": "Do",
+              "start": 0,
+              "lemma": "do",
+              "pos": "VERB",
+              "tag": "VBP",
+              "dep": "ROOT",
+              "head": 0
+            },
+            {
+              "text": "the",
+              "start": 3,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 2
+            },
+            {
+              "text": "colors",
+              "start": 7,
+              "lemma": "color",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "dobj",
+              "head": 0
+            },
+            {
+              "text": "in",
+              "start": 14,
+              "lemma": "in",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 2
+            },
+            {
+              "text": "this",
+              "start": 17,
+              "lemma": "this",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 6
+            },
+            {
+              "text": "combination",
+              "start": 22,
+              "lemma": "combination",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "compound",
+              "head": 6
+            },
+            {
+              "text": "coordinate",
+              "start": 34,
+              "lemma": "coordinate",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 3
+            },
+            {
+              "text": "?",
+              "start": 44,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 0
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 8,
+              "root": 0
+            }
+          ]
+        },
+        {
+          "kind": "compiled_clause_refusal",
+          "source": "Do the colors in this combination coordinate?",
+          "error_type": "AttributeRequestError",
+          "reason": "semantic_clarification_required"
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "input": {
+        "goal": "Are the colours in my clothes coordinated?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "colour_coordination"
+        ]
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Are the colours in my clothes coordinated?",
+          "tokens": [
+            {
+              "text": "Are",
+              "start": 0,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VBP",
+              "dep": "ROOT",
+              "head": 0
+            },
+            {
+              "text": "the",
+              "start": 4,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 2
+            },
+            {
+              "text": "colours",
+              "start": 8,
+              "lemma": "colour",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "nsubj",
+              "head": 0
+            },
+            {
+              "text": "in",
+              "start": 16,
+              "lemma": "in",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 2
+            },
+            {
+              "text": "my",
+              "start": 19,
+              "lemma": "my",
+              "pos": "PRON",
+              "tag": "PRP$",
+              "dep": "poss",
+              "head": 5
+            },
+            {
+              "text": "clothes",
+              "start": 22,
+              "lemma": "clothe",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "pobj",
+              "head": 3
+            },
+            {
+              "text": "coordinated",
+              "start": 30,
+              "lemma": "coordinate",
+              "pos": "VERB",
+              "tag": "VBD",
+              "dep": "acomp",
+              "head": 0
+            },
+            {
+              "text": "?",
+              "start": 41,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 0
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 8,
+              "root": 0
+            }
+          ]
+        },
+        {
+          "kind": "compiled_clause_refusal",
+          "source": "Are the colours in my clothes coordinated?",
+          "error_type": "AttributeRequestError",
+          "reason": "semantic_clarification_required"
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "input": {
+        "goal": "Do the styles of these clothes match?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "style_relationship"
+        ],
+        "no_colour_intent": true
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Do the styles of these clothes match?",
+          "tokens": [
+            {
+              "text": "Do",
+              "start": 0,
+              "lemma": "do",
+              "pos": "AUX",
+              "tag": "VBP",
+              "dep": "aux",
+              "head": 6
+            },
+            {
+              "text": "the",
+              "start": 3,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 2
+            },
+            {
+              "text": "styles",
+              "start": 7,
+              "lemma": "style",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "nsubj",
+              "head": 6
+            },
+            {
+              "text": "of",
+              "start": 14,
+              "lemma": "of",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 2
+            },
+            {
+              "text": "these",
+              "start": 17,
+              "lemma": "these",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 5
+            },
+            {
+              "text": "clothes",
+              "start": 23,
+              "lemma": "clothe",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "pobj",
+              "head": 3
+            },
+            {
+              "text": "match",
+              "start": 31,
+              "lemma": "match",
+              "pos": "VERB",
+              "tag": "VBP",
+              "dep": "ROOT",
+              "head": 6
+            },
+            {
+              "text": "?",
+              "start": 36,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 6
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 8,
+              "root": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V15",
+      "input": {
+        "goal": "How could I make these clothes look more sporty?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "style_transformation",
+          "improvement"
+        ],
+        "target": "sporty",
+        "direction": "more",
+        "mandatory": false
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "How could I make these clothes look more sporty?",
+          "tokens": [
+            {
+              "text": "How",
+              "start": 0,
+              "lemma": "how",
+              "pos": "SCONJ",
+              "tag": "WRB",
+              "dep": "advmod",
+              "head": 3
+            },
+            {
+              "text": "could",
+              "start": 4,
+              "lemma": "could",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 3
+            },
+            {
+              "text": "I",
+              "start": 10,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 3
+            },
+            {
+              "text": "make",
+              "start": 12,
+              "lemma": "make",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 3
+            },
+            {
+              "text": "these",
+              "start": 17,
+              "lemma": "these",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 5
+            },
+            {
+              "text": "clothes",
+              "start": 23,
+              "lemma": "clothe",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "nsubj",
+              "head": 6
+            },
+            {
+              "text": "look",
+              "start": 31,
+              "lemma": "look",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ccomp",
+              "head": 3
+            },
+            {
+              "text": "more",
+              "start": 36,
+              "lemma": "more",
+              "pos": "ADV",
+              "tag": "RBR",
+              "dep": "advmod",
+              "head": 8
+            },
+            {
+              "text": "sporty",
+              "start": 41,
+              "lemma": "sporty",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "acomp",
+              "head": 6
+            },
+            {
+              "text": "?",
+              "start": 47,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 3
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 10,
+              "root": 3
+            }
+          ]
+        },
+        {
+          "kind": "compiled_clause_refusal",
+          "source": "How could I make these clothes look more sporty?",
+          "error_type": "AttributeRequestError",
+          "reason": "semantic_clarification_required"
+        }
+      ]
+    },
+    {
+      "id": "V17",
+      "input": {
+        "goal": "How can we make this combination look less formal?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "style_transformation",
+          "improvement"
+        ],
+        "target": "formal",
+        "direction": "less",
+        "mandatory": false
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "How can we make this combination look less formal?",
+          "tokens": [
+            {
+              "text": "How",
+              "start": 0,
+              "lemma": "how",
+              "pos": "SCONJ",
+              "tag": "WRB",
+              "dep": "advmod",
+              "head": 3
+            },
+            {
+              "text": "can",
+              "start": 4,
+              "lemma": "can",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 3
+            },
+            {
+              "text": "we",
+              "start": 8,
+              "lemma": "we",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 3
+            },
+            {
+              "text": "make",
+              "start": 11,
+              "lemma": "make",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 3
+            },
+            {
+              "text": "this",
+              "start": 16,
+              "lemma": "this",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 5
+            },
+            {
+              "text": "combination",
+              "start": 21,
+              "lemma": "combination",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "nsubj",
+              "head": 6
+            },
+            {
+              "text": "look",
+              "start": 33,
+              "lemma": "look",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ccomp",
+              "head": 3
+            },
+            {
+              "text": "less",
+              "start": 38,
+              "lemma": "less",
+              "pos": "ADV",
+              "tag": "RBR",
+              "dep": "advmod",
+              "head": 8
+            },
+            {
+              "text": "formal",
+              "start": 43,
+              "lemma": "formal",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "acomp",
+              "head": 6
+            },
+            {
+              "text": "?",
+              "start": 49,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 3
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 10,
+              "root": 3
+            }
+          ]
+        },
+        {
+          "kind": "compiled_clause_refusal",
+          "source": "How can we make this combination look less formal?",
+          "error_type": "AttributeRequestError",
+          "reason": "semantic_clarification_required"
+        }
+      ]
+    },
+    {
+      "id": "V19",
+      "input": {
+        "goal": "Could you help me improve these clothes?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": true,
+        "required_intents": [
+          "improvement"
+        ]
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Could you help me improve these clothes?",
+          "tokens": [
+            {
+              "text": "Could",
+              "start": 0,
+              "lemma": "could",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 2
+            },
+            {
+              "text": "you",
+              "start": 6,
+              "lemma": "you",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 2
+            },
+            {
+              "text": "help",
+              "start": 10,
+              "lemma": "help",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 2
+            },
+            {
+              "text": "me",
+              "start": 15,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 4
+            },
+            {
+              "text": "improve",
+              "start": 18,
+              "lemma": "improve",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ccomp",
+              "head": 2
+            },
+            {
+              "text": "these",
+              "start": 26,
+              "lemma": "these",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 6
+            },
+            {
+              "text": "clothes",
+              "start": 32,
+              "lemma": "clothe",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "dobj",
+              "head": 4
+            },
+            {
+              "text": "?",
+              "start": 39,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 2
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 8,
+              "root": 2
+            }
+          ]
+        },
+        {
+          "kind": "compiled_clause_refusal",
+          "source": "Could you help me improve these clothes?",
+          "error_type": "AttributeRequestError",
+          "reason": "semantic_clarification_required"
+        }
+      ]
+    },
+    {
+      "id": "V33",
+      "input": {
+        "goal": "I need black trousers, preferably blue.",
+        "occasion": "",
+        "requirements": ""
+      },
+      "expected": {
+        "fully_interpreted": false,
+        "required_intents": [],
+        "contradictory_preference": true
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "I need black trousers, preferably blue.",
+          "tokens": [
+            {
+              "text": "I",
+              "start": 0,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 1
+            },
+            {
+              "text": "need",
+              "start": 2,
+              "lemma": "need",
+              "pos": "VERB",
+              "tag": "VBP",
+              "dep": "ROOT",
+              "head": 1
+            },
+            {
+              "text": "black",
+              "start": 7,
+              "lemma": "black",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 3
+            },
+            {
+              "text": "trousers",
+              "start": 13,
+              "lemma": "trouser",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "nsubj",
+              "head": 6
+            },
+            {
+              "text": ",",
+              "start": 21,
+              "lemma": ",",
+              "pos": "PUNCT",
+              "tag": ",",
+              "dep": "punct",
+              "head": 3
+            },
+            {
+              "text": "preferably",
+              "start": 23,
+              "lemma": "preferably",
+              "pos": "ADV",
+              "tag": "RB",
+              "dep": "advmod",
+              "head": 6
+            },
+            {
+              "text": "blue",
+              "start": 34,
+              "lemma": "blue",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "ccomp",
+              "head": 1
+            },
+            {
+              "text": ".",
+              "start": 38,
+              "lemma": ".",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 1
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 8,
+              "root": 1
+            }
+          ]
+        },
+        {
+          "kind": "compiled_clause",
+          "source": "I need black trousers, preferably blue.",
+          "document": {
+            "grammar_version": "hybrid-semantic-intent-1.4.1",
+            "hard_intent": {
+              "conditions": {
+                "groups": [
+                  {
+                    "conditions": [
+                      {
+                        "attribute": "category",
+                        "id": "c01",
+                        "operator": "in",
+                        "values": [
+                          "trousers"
+                        ]
+                      },
+                      {
+                        "attribute": "primary_colour",
+                        "id": "c02",
+                        "operator": "in",
+                        "values": [
+                          "black"
+                        ]
+                      }
+                    ],
+                    "id": "g01",
+                    "quantifier": "exists",
+                    "role": "lower"
+                  }
+                ],
+                "version": "attribute-conditions-1.0.0"
+              },
+              "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+              "intent_sha256": "2b2b5b18d3a408e5b9931e3a83ec5b582fdf58280712608ad46c3dafed5b4e9e",
+              "original_text": "i need black trousers, preferably blue.",
+              "policy_sha256": "64d1136a148b6ead70c8e038c1ccc082cbb1ad30136a6708dfdab1a4a6db8d6e",
+              "spans": [
+                {
+                  "condition_id": "c01",
+                  "end": 21,
+                  "source": "nlp",
+                  "start": 13,
+                  "text": "trousers"
+                },
+                {
+                  "condition_id": "c02",
+                  "end": 12,
+                  "source": "nlp",
+                  "start": 7,
+                  "text": "black"
+                }
+              ],
+              "typed_input": null,
+              "version": "assistant-attribute-intent-1.0.0"
+            },
+            "optional": {
+              "binding": {
+                "group_id": "g01",
+                "kind": "mandatory_group"
+              },
+              "predicates": [
+                {
+                  "attribute": "primary_colour",
+                  "id": "s01",
+                  "operator": "in",
+                  "values": [
+                    "blue"
+                  ]
+                }
+              ],
+              "quantifier": "exists",
+              "resolution": {
+                "proof": [
+                  {
+                    "hard_id": "c02",
+                    "optional_id": "s01",
+                    "relation": "disjoint"
+                  }
+                ],
+                "state": "ContradictedByHard"
+              },
+              "role": "lower",
+              "spans": [
+                {
+                  "end": 33,
+                  "start": 23,
+                  "target": "marker",
+                  "text": "preferably"
+                },
+                {
+                  "end": 38,
+                  "start": 34,
+                  "target": "s01",
+                  "text": "blue"
+                },
+                {
+                  "end": 38,
+                  "start": 34,
+                  "target": "binding",
+                  "text": "blue"
+                }
+              ]
+            },
+            "original_optional_spans": [
+              {
+                "end": 33,
+                "start": 23,
+                "target": "marker",
+                "text": "preferably"
+              },
+              {
+                "end": 38,
+                "start": 34,
+                "target": "s01",
+                "text": "blue"
+              },
+              {
+                "end": 38,
+                "start": 34,
+                "target": "binding",
+                "text": "blue"
+              }
+            ],
+            "request": {
+              "colours": null,
+              "formality": null,
+              "garment_categories": null,
+              "intent": "outfit_recommendation",
+              "occasion": null,
+              "style": null
+            },
+            "revision": "23017726065f5b989462afac38beee135e078567b06c91d751da1760d9165157"
+          }
+        }
+      ]
+    }
+  ]
+}

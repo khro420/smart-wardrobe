@@ -2,7 +2,7 @@
 import copy
 import json
 import math
-from uuid import uuid4
+from uuid import uuid4, uuid5, NAMESPACE_URL
 
 from app.application.wardrobe.description_normalizer import (
     MISSING, SETS, RESERVED, normalise_field, classify, qualified,
@@ -134,6 +134,66 @@ def _malformed(subject, category, media_id, reason):
     return _document(subject, records)
 
 
+def _reviewed_style(row, account_id, attrs, raw, policy, candidate):
+    """Reference an existing server-owned review, never infer one from acceptance.
+
+    The deterministic UUID identifies the existing audit record; its digest and
+    original timestamp remain the authority. No new confirmation is persisted.
+    """
+    from app.application.wardrobe import owner_style_confirmation as owner_style
+    from app.domain.value_objects.contextual_garment_evidence import KEY as REVIEW_KEY, project_contextual_evidence
+    audit = attrs.get(owner_style.KEY)
+    if policy is None or not isinstance(audit, dict) or row.get('user_id', account_id) != account_id:
+        return None
+    category, media = category_media(row, attrs)
+    if candidate:
+        if row.get('review_status') != 'accepted' or not owner_style.pending_current(audit, row, account_id):
+            return None
+    else:
+        mirror = _json_object(row.get('additional_attributes'))
+        if any(attrs.get(k) != mirror.get(k) or (k in attrs) != (k in mirror)
+               for k in (owner_style.KEY, REVIEW_KEY, 'style')):
+            return None
+        review = project_contextual_evidence(attrs.get(REVIEW_KEY), REVIEW_KEY in attrs)
+        entity = row.get('processing_item_id') if audit.get('event') == 'candidate_accept' else row.get('id')
+        if (set(audit) != {'contract', 'event', 'owner_id', 'entity_id', 'job_id', 'category', 'media_id', 'style', 'confirmed_at', 'review_sha256'}
+                or audit.get('contract') != owner_style.CONTRACT
+                or audit.get('event') not in ('candidate_accept', 'garment_edit')
+                or not entity or audit.get('entity_id') != entity
+                or (audit.get('event') == 'candidate_accept' and not isinstance(audit.get('job_id'), str))
+                or (audit.get('event') == 'garment_edit' and audit.get('job_id') is not None)
+                or audit.get('owner_id') != account_id
+                or audit.get('category') != category or audit.get('media_id') != media
+                or review.state != 'Known' or review.review_state != 'Known'
+                or review.reviewed_category != category
+                or review.reviewed_styles != (audit.get('style'),)
+                or review.reviewed_at != audit.get('confirmed_at')
+                or audit.get('review_sha256') != owner_style.digest(attrs[REVIEW_KEY]['style_review'])):
+            return None
+    if owner_style.canonical_style(raw['style']) != audit.get('style') or owner_style.canonical_style(attrs.get('style')) != audit.get('style'):
+        return None
+    audit_digest = digest(audit)
+    reviewed = normalise_field('style', [audit['style']], policy, origin='owner_selected',
+        category=category, media_id=media, event_id=str(uuid5(NAMESPACE_URL, 'smartwardrobe:owner-style-confirmation:' + audit_digest)),
+        recorded_at=audit['confirmed_at'], source_revision=audit_digest).to_dict()
+    # The already confirmed canonical label can have a legacy spelling. Bind
+    # the original bytes rather than rewriting the saved value or its audit.
+    reviewed['selected']['source_digest'] = _digest_raw(raw['style'])
+    reviewed['source_refs'][0]['digest'] = _digest_raw(raw['style'])
+    return seal_field(reviewed)
+
+
+def _reuse_reviewed_style(records, row, account_id, attrs, raw, policy, candidate):
+    selected = records['style']['selected']
+    # Explicit typed withdrawal/uncertainty and stale or malformed evidence win.
+    if (records['style']['state'] in ('Known', 'Unrecognized') and selected is not None
+            and selected['origin'] == 'legacy_selected_unverified'):
+        reviewed = _reviewed_style(row, account_id, attrs, raw, policy, candidate)
+        if reviewed is not None:
+            reviewed['suggestion'] = records['style']['suggestion']
+            records['style'] = seal_field(reviewed)
+
+
 def project(row, account_id, policy=None, *, candidate=False):
     """Read-only, deterministic; stored version reader needs no active normalizer loader."""
     row = dict(row)
@@ -175,6 +235,7 @@ def project(row, account_id, policy=None, *, candidate=False):
             dependency = binding['dependency_revisions'].get('primary_colour')
             if dependency is not None and dependency != _digest_raw(raw['primary_colour']):
                 records[field] = _changed(record, 'Stale', 'primary_colour_changed')
+        _reuse_reviewed_style(records, row, account_id, attrs, raw, policy, candidate)
         return _document(subject, records)
     if policy is None:
         return None
@@ -207,6 +268,7 @@ def project(row, account_id, policy=None, *, candidate=False):
                 record['uncertainty_reasons'] = ['invalid_model_source'] if oversized_heads or bad_confidence else suggestion['uncertainty_reasons']
             record = seal_field(record)
         records[field] = record
+    _reuse_reviewed_style(records, row, account_id, attrs, raw, policy, candidate)
     try:
         return _document(subject, records)
     except ValueError:
@@ -233,10 +295,34 @@ def view(row, account_id, policy=None, *, candidate=False):
             'source_qualified': {field: qualified(record) for field, record in value['fields'].items()}}
 
 
-def prepare_update(row, account_id, payload, policy, *, candidate=False):
+def prepare_update(row, account_id, payload, policy, *, candidate=False, manual_edits=False):
     """Validate under the caller's lock; return trusted legacy input and typed plan."""
     action = payload.get('description_update')
     if action is None:
+        if manual_edits and not candidate and policy is not None:
+            # The ordinary wardrobe editor sends changed fields. Acceptance of
+            # extraction proposals sends defaults too and must never use this.
+            old = _raw_values(row, attributes(row))
+            supplied = payload.get('attributes') or {}
+            plan = {}
+            for field in FIELDS:
+                key = TOP.get(field) or ATTR[field]
+                source = payload if field in TOP else supplied
+                if key not in source or _digest_raw(source[key]) == _digest_raw(old[field]):
+                    continue
+                value = source[key]
+                try:
+                    state, _, _, _ = classify(field, value, policy)
+                except (ValueError, TypeError):
+                    continue
+                # Unsupported and missing values stay unqualified, never repaired.
+                if state in ('Known', 'KnownEmpty') or value is None:
+                    plan[field] = value
+            if plan:
+                stored = project(row, account_id, policy).to_dict()
+                if any('invalid_stored_description' in r['uncertainty_reasons'] for r in stored['fields'].values()):
+                    raise DescriptionUpdateError('Stored description evidence is invalid; no repair was performed.', 409)
+                return payload, plan
         return payload, None
     if policy is None:
         raise DescriptionUpdateError('DescriptionUnavailable')
@@ -315,6 +401,15 @@ def finish_update(row, account_id, attrs, category, media_id, plan, policy, now,
         return
     before = project(row, account_id, policy, candidate=candidate).to_dict()
     records = before['fields']
+    # A projected legacy review is a live reference, not a second persisted
+    # owner event. Retain the underlying field when writing unrelated edits so
+    # withdrawing that original review also withdraws its qualification.
+    if 'style' not in plan:
+        stored = attributes(row).get(KEY)
+        records['style'] = (project(row, account_id, None, candidate=candidate).to_dict()['fields']['style']
+                            if stored is not None else normalise_field('style', _raw_values(row, attributes(row))['style'],
+                                policy, category=category_media(row, attributes(row))[0],
+                                media_id=category_media(row, attributes(row))[1]).to_dict())
     new_row = {**dict(row), 'attributes_json': json.dumps(attrs), 'category': category,
                'preferred_media_id': media_id}
     for key, value in (('name', name), ('primary_colour', primary_colour), ('pattern', pattern)):

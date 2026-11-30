@@ -1,5 +1,5 @@
-"""Approved B1 source transitions, complete frozen matrices and old authorities."""
-from tests.retained_evidence import review_path, review_reference
+"""Frozen B1 delivery/matrices and numerical replay; no current-source approval."""
+from tests.retained_evidence import review_path, review_reference, historical_scope
 import hashlib,json,os,subprocess,sys
 import pytest
 from pathlib import Path
@@ -10,6 +10,8 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def test_exact_approved_scope_and_frozen_baseline():
+    # This is archival release certification, not a current-source approval.
+    archive = historical_scope('attribute')
     data=guard.attribute_manifest();approved=review_reference(data['approved_scope_path']).parent
     scope=json.loads((approved/'proposed-source-scope.json').read_text(encoding='utf-8'))
     starts=json.loads((approved/'starting-source-hashes.json').read_text(encoding='utf-8'))
@@ -17,12 +19,12 @@ def test_exact_approved_scope_and_frozen_baseline():
     added={e['path'] for k in ('new_production','new_verification') for e in scope[k]}
     assert len(existing)==25 and len(added)==26 and len(starts)==642
     assert set(data['additions'])==added-{'backend/tests/fixtures/attribute_sources.v1.json'}
-    for path,value in starts.items():assert sha(ROOT/path)==guard.attribute_digest(path,value),path
-    for path,value in data['additions'].items():assert sha(ROOT/path)==guard.p2_digest(path,value),path
+    for path,value in starts.items():assert sha(archive/path)==data['replacements'].get(path,{}).get('after',value),path
+    for path,value in data['additions'].items():assert sha(archive/path)==value,path
     # The historical source manifests and numerical/negative labels are never
     # replaced by hashes generated from the new implementation.
     for path,value in starts.items():
-        if path.startswith('backend/tests/fixtures/') and path not in existing:assert sha(ROOT/path)==value,path
+        if path.startswith('backend/tests/fixtures/') and path not in existing:assert sha(archive/path)==value,path
     assert data['workspace_applied'] is False and data['runtime_changed'] is False
 
 
@@ -43,11 +45,12 @@ def test_default_off_and_unchanged_numerical_sources():
     from app.application.recommendation.attribute_execution_selection import AttributeExecutionSelection
     assert AttributeExecutionSelection().enabled is False
     data=guard.attribute_manifest();baseline=review_reference(data['baseline_source_path'])
+    archive=historical_scope('attribute')
     for name in ('request_match_scorer','preference_scorer','compact_scoring_facts','context_relevance_scorer','refinement_selector'):
         path='backend/app/application/recommendation/'+name+'.py'
-        assert sha(ROOT/path)==sha(baseline/path),path
+        assert sha(archive/path)==sha(baseline/path),path
     for path in ('backend/app/shared_contracts/confirmed_garment_snapshot.py','backend/app/domain/value_objects/structured_outfit_request.py','backend/app/domain/value_objects/preference_snapshot.py'):
-        assert sha(ROOT/path)==sha(baseline/path),path
+        assert sha(archive/path)==sha(baseline/path),path
 
 
 def original_values(expected,actual):

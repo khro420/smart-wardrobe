@@ -1,0 +1,2799 @@
+{
+  "evidence": "Eight genuine manual saved interpretations; no new model execution. Photo, owner, authentication and extraction receipt identities excluded.",
+  "cases": [
+    {
+      "id": "C01",
+      "sources": {
+        "goal": "Do the colours of my outfit match?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.2",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "Do the colours of my outfit match?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "colour_coordination",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 34,
+              "text": "Do the colours of my outfit match?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 34,
+              "text": "Do the colours of my outfit match?"
+            },
+            "kinds": [
+              "colour_coordination"
+            ],
+            "kind": "whole_outfit",
+            "selectors": []
+          }
+        ],
+        "restrictions": [],
+        "unresolved": [],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 34,
+              "text": "Do the colours of my outfit match?"
+            },
+            "speech_act": "review_question"
+          }
+        ],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 34,
+              "text": "Do the colours of my outfit match?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Do the colours of my outfit match?",
+              "source_sha256": "de1aea5c375bd3e4ad113958330a8b6b8eb664bb9358adcdd81038a39913e7fc",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -2.191176176071167,
+                  1.8411723375320435,
+                  -0.03174908831715584
+                ],
+                "colour_coordination": [
+                  -3.165372133255005,
+                  3.1075544357299805,
+                  -0.4137744605541229
+                ],
+                "style_relationship": [
+                  -2.9101788997650146,
+                  2.745586633682251,
+                  -0.28426817059516907
+                ],
+                "pattern_relationship": [
+                  -1.8732835054397583,
+                  1.7737563848495483,
+                  -0.2721101641654968
+                ],
+                "layering_relationship": [
+                  -0.6808322072029114,
+                  0.24332734942436218,
+                  0.20811335742473602
+                ],
+                "improvement": [
+                  -2.469856023788452,
+                  1.037834882736206,
+                  1.1319109201431274
+                ],
+                "style_transformation": [
+                  -0.722529411315918,
+                  0.3402986228466034,
+                  0.136735737323761
+                ],
+                "occasion_appearance": [
+                  -2.9810421466827393,
+                  1.1308165788650513,
+                  1.5468108654022217
+                ],
+                "unsupported": [
+                  -1.2590959072113037,
+                  0.11132588237524033,
+                  0.928598940372467
+                ],
+                "purchase": [
+                  -0.47811996936798096,
+                  -1.7152947187423706,
+                  2.1828551292419434
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "colour_coordination",
+                "style_relationship",
+                "pattern_relationship",
+                "layering_relationship",
+                "style_transformation"
+              ]
+            },
+            "source_witness": true
+          }
+        ],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "8bccca0da08a9f8113bf3f9c864ab98f1ae44d9fba8ea95b1b78e87fef5b4572",
+        "parent_interpretation_sha256": "f2c867b0c08fa32d36da2c1d8285b5374c053ea7b8c2c5067dbe82a0d3a15166",
+        "correction_sha256": "9cc6d937bf0b0582f21d2812653e8c969928cdeec70e554424fa2c88a5a3cc32"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "olive",
+              "green"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "long"
+            ]
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "beige"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "C02",
+      "sources": {
+        "goal": "Does my green shirt go well with my beige trousers?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.2",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "Does my green shirt go well with my beige trousers?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "general_appearance",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 51,
+              "text": "Does my green shirt go well with my beige trousers?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 51,
+              "text": "Does my green shirt go well with my beige trousers?"
+            },
+            "kinds": [
+              "general_appearance"
+            ],
+            "kind": "selected_members",
+            "selectors": [
+              {
+                "role": "upper",
+                "category": "shirt",
+                "text": "shirt",
+                "plural": false,
+                "reference_attributes": [
+                  {
+                    "attribute": "primary_colour",
+                    "value": "green",
+                    "text": "green",
+                    "source": {
+                      "field": "goal",
+                      "start": 8,
+                      "end": 13,
+                      "text": "green"
+                    }
+                  }
+                ],
+                "source": {
+                  "field": "goal",
+                  "start": 14,
+                  "end": 19,
+                  "text": "shirt"
+                }
+              },
+              {
+                "role": "lower",
+                "category": "trousers",
+                "text": "trousers",
+                "plural": true,
+                "reference_attributes": [
+                  {
+                    "attribute": "primary_colour",
+                    "value": "beige",
+                    "text": "beige",
+                    "source": {
+                      "field": "goal",
+                      "start": 36,
+                      "end": 41,
+                      "text": "beige"
+                    }
+                  }
+                ],
+                "source": {
+                  "field": "goal",
+                  "start": 42,
+                  "end": 50,
+                  "text": "trousers"
+                }
+              }
+            ]
+          }
+        ],
+        "restrictions": [],
+        "unresolved": [],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 51,
+              "text": "Does my green shirt go well with my beige trousers?"
+            },
+            "speech_act": "review_question"
+          }
+        ],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 51,
+              "text": "Does my green shirt go well with my beige trousers?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Does my green shirt go well with my beige trousers?",
+              "source_sha256": "f5d800b1d4773fb32a88f1048ff7e9b020526db495acf06a614f9cc43f3d0b40",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -2.523740768432617,
+                  1.9461863040924072,
+                  0.18708930909633636
+                ],
+                "colour_coordination": [
+                  -2.526899814605713,
+                  2.393937110900879,
+                  -0.2871766984462738
+                ],
+                "style_relationship": [
+                  -2.9185831546783447,
+                  2.598008155822754,
+                  -0.11763964593410492
+                ],
+                "pattern_relationship": [
+                  -1.4507759809494019,
+                  0.3917214572429657,
+                  0.8161716461181641
+                ],
+                "layering_relationship": [
+                  -1.8020479679107666,
+                  1.1063686609268188,
+                  0.38543257117271423
+                ],
+                "improvement": [
+                  -2.1520004272460938,
+                  0.3921884298324585,
+                  1.5295112133026123
+                ],
+                "style_transformation": [
+                  -1.7355955839157104,
+                  0.8939477801322937,
+                  0.5437729954719543
+                ],
+                "occasion_appearance": [
+                  -3.346543788909912,
+                  1.3562785387039185,
+                  1.6747230291366577
+                ],
+                "unsupported": [
+                  -2.333848237991333,
+                  0.5236306190490723,
+                  1.5686331987380981
+                ],
+                "purchase": [
+                  -0.4315308928489685,
+                  -1.6707966327667236,
+                  2.083392381668091
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "colour_coordination",
+                "style_relationship",
+                "layering_relationship",
+                "style_transformation"
+              ]
+            },
+            "source_witness": true
+          }
+        ],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "653da2f6f7d3afba9152028af90f489d3a541d9e0afe077a187bf5a9eaab5ac0",
+        "parent_interpretation_sha256": "0172f3be5d131fd01d593c7b8e5406f656acb47268eeab385188066426586388",
+        "correction_sha256": "9cc6d937bf0b0582f21d2812653e8c969928cdeec70e554424fa2c88a5a3cc32"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "olive",
+              "green"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "long"
+            ]
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "beige"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "C03",
+      "sources": {
+        "goal": "How can I improve the colour combination of my outfit?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.1",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "How can I improve the colour combination of my outfit?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "colour_coordination",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 54,
+              "text": "How can I improve the colour combination of my outfit?"
+            }
+          },
+          {
+            "kind": "coordination_improvement",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 54,
+              "text": "How can I improve the colour combination of my outfit?"
+            }
+          },
+          {
+            "kind": "improvement",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 54,
+              "text": "How can I improve the colour combination of my outfit?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 54,
+              "text": "How can I improve the colour combination of my outfit?"
+            },
+            "kinds": [
+              "colour_coordination",
+              "coordination_improvement",
+              "improvement"
+            ],
+            "kind": "whole_outfit",
+            "selectors": []
+          }
+        ],
+        "restrictions": [],
+        "unresolved": [],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 54,
+              "text": "How can I improve the colour combination of my outfit?"
+            },
+            "speech_act": "improvement_request"
+          }
+        ],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 54,
+              "text": "How can I improve the colour combination of my outfit?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "How can I improve the colour combination of my outfit?",
+              "source_sha256": "889af8280fa6718d30b222d1cce34a6328e91c0bd752f54fbd80375d5f22b5cb",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -1.455296516418457,
+                  1.1558547019958496,
+                  -0.021511631086468697
+                ],
+                "colour_coordination": [
+                  -2.8472518920898438,
+                  2.8156471252441406,
+                  -0.4191666841506958
+                ],
+                "style_relationship": [
+                  -2.1470396518707275,
+                  2.103881359100342,
+                  -0.35482314229011536
+                ],
+                "pattern_relationship": [
+                  -1.7583808898925781,
+                  1.6501213312149048,
+                  -0.2516492009162903
+                ],
+                "layering_relationship": [
+                  -0.6956038475036621,
+                  0.46726226806640625,
+                  -0.020990882068872452
+                ],
+                "improvement": [
+                  -3.1596508026123047,
+                  2.5897841453552246,
+                  0.12746262550354004
+                ],
+                "style_transformation": [
+                  -3.126584768295288,
+                  2.298424243927002,
+                  0.4087330400943756
+                ],
+                "occasion_appearance": [
+                  -1.4791079759597778,
+                  -0.5928279757499695,
+                  1.9391841888427734
+                ],
+                "unsupported": [
+                  -0.2952360212802887,
+                  -0.9823906421661377,
+                  1.1712632179260254
+                ],
+                "purchase": [
+                  1.141076683998108,
+                  -2.268582344055176,
+                  1.1687690019607544
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "colour_coordination",
+                "style_relationship",
+                "pattern_relationship",
+                "layering_relationship",
+                "improvement",
+                "style_transformation"
+              ]
+            },
+            "source_witness": true
+          }
+        ],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "334c7aca766957549ff65bf2d6c71733aa1892f486e164dd7306b877d7f063b5"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "olive",
+              "green"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "long"
+            ]
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "beige"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "C04",
+      "sources": {
+        "goal": "Are the colours too contrasting?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.1",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "Are the colours too contrasting?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [],
+        "clauses": [],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [],
+        "restrictions": [],
+        "unresolved": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 32,
+              "text": "Are the colours too contrasting?"
+            },
+            "kind": "appearance_scope",
+            "reason": "Which confirmed outfit or appearance relationship would you like assessed? The supported meaning is not yet clear."
+          }
+        ],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 32,
+              "text": "Are the colours too contrasting?"
+            },
+            "speech_act": "review_question"
+          }
+        ],
+        "semantic_evidence": [],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": false,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "24f7cf884055095152c4118bc081da9a84ab4b2fe492dbedc2e97c8533d49fac"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "olive",
+              "green"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "long"
+            ]
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "beige"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "C05",
+      "sources": {
+        "goal": "I would prefer a darker colour for my shirt.",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.2",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "I would prefer a darker colour for my shirt.",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [],
+        "clauses": [],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [],
+        "restrictions": [],
+        "unresolved": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 44,
+              "text": "I would prefer a darker colour for my shirt."
+            },
+            "kind": "requirement",
+            "reason": "A modifier in this clothing condition has no supported exact representation. Clarify it rather than treating it as optional or omitting it."
+          }
+        ],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 44,
+              "text": "I would prefer a darker colour for my shirt."
+            },
+            "speech_act": "preference"
+          }
+        ],
+        "semantic_evidence": [],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": false,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "eee568069d4626f19dc8043a923101de0ed39ecea12e97b3c446f318e3a3306a",
+        "parent_interpretation_sha256": "d7f5206e2194938ae2cb28f8f2f7369c6a2e3c86a9864abaed2b9c2cb1d20972",
+        "correction_sha256": "9cc6d937bf0b0582f21d2812653e8c969928cdeec70e554424fa2c88a5a3cc32"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "olive",
+              "green"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "long"
+            ]
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "beige"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "C06",
+      "sources": {
+        "goal": "I must wear black trousers. Does my outfit meet that requirement?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.2",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "I must wear black trousers. Does my outfit meet that requirement?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "clothing_requirement",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear black trousers."
+            }
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 28,
+              "end": 65,
+              "text": "Does my outfit meet that requirement?"
+            },
+            "kind": "requirement_check",
+            "covered": true
+          }
+        ],
+        "clauses": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear black trousers."
+            },
+            "document": {
+              "request": {},
+              "hard_intent": {
+                "conditions": {
+                  "groups": [
+                    {
+                      "role": "lower",
+                      "quantifier": "exists",
+                      "conditions": [
+                        {
+                          "attribute": "category",
+                          "operator": "in",
+                          "values": [
+                            "trousers"
+                          ]
+                        },
+                        {
+                          "attribute": "palette_colour",
+                          "operator": "contains_any",
+                          "values": [
+                            "black"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": null,
+              "grammar_version": "review-exact-source-conditions-1.0.0",
+              "revision": "9687e54526b770e46c922e6b40b39604361e84486e4dbf873f99804f6697b548"
+            },
+            "original_compilation": {
+              "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+              "grammar_version": "hybrid-semantic-intent-1.4.1",
+              "hard_intent": {
+                "conditions": {
+                  "groups": [
+                    {
+                      "conditions": [
+                        {
+                          "attribute": "category",
+                          "id": "c01",
+                          "operator": "in",
+                          "values": [
+                            "trousers"
+                          ]
+                        },
+                        {
+                          "attribute": "primary_colour",
+                          "id": "c02",
+                          "operator": "in",
+                          "values": [
+                            "black"
+                          ]
+                        }
+                      ],
+                      "id": "g01",
+                      "quantifier": "exists",
+                      "role": "lower"
+                    }
+                  ],
+                  "version": "attribute-conditions-1.0.0"
+                },
+                "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+                "intent_sha256": "37180d32664ec295619d4258bee4c25827a728c3c0d165537d99190807a2fa4a",
+                "original_text": "i must wear black trousers.",
+                "policy_sha256": "64d1136a148b6ead70c8e038c1ccc082cbb1ad30136a6708dfdab1a4a6db8d6e",
+                "spans": [
+                  {
+                    "condition_id": "c01",
+                    "end": 26,
+                    "source": "nlp",
+                    "start": 18,
+                    "text": "trousers"
+                  },
+                  {
+                    "condition_id": "c02",
+                    "end": 17,
+                    "source": "nlp",
+                    "start": 12,
+                    "text": "black"
+                  }
+                ],
+                "typed_input": null,
+                "version": "assistant-attribute-intent-1.0.0"
+              },
+              "normalization": {
+                "character_map": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    7,
+                    8
+                  ],
+                  [
+                    8,
+                    9
+                  ],
+                  [
+                    9,
+                    10
+                  ],
+                  [
+                    10,
+                    11
+                  ],
+                  [
+                    11,
+                    12
+                  ],
+                  [
+                    12,
+                    13
+                  ],
+                  [
+                    13,
+                    14
+                  ],
+                  [
+                    14,
+                    15
+                  ],
+                  [
+                    15,
+                    16
+                  ],
+                  [
+                    16,
+                    17
+                  ],
+                  [
+                    17,
+                    18
+                  ],
+                  [
+                    18,
+                    19
+                  ],
+                  [
+                    19,
+                    20
+                  ],
+                  [
+                    20,
+                    21
+                  ],
+                  [
+                    21,
+                    22
+                  ],
+                  [
+                    22,
+                    23
+                  ],
+                  [
+                    23,
+                    24
+                  ],
+                  [
+                    24,
+                    25
+                  ],
+                  [
+                    25,
+                    26
+                  ],
+                  [
+                    26,
+                    27
+                  ]
+                ],
+                "normalized_text": "i must wear black trousers.",
+                "original_text": "I must wear black trousers.",
+                "transformations": [
+                  {
+                    "after": "i",
+                    "before": "I",
+                    "raw_end": 1,
+                    "raw_start": 0,
+                    "raw_text": "I",
+                    "rule": "case_apostrophe",
+                    "stage": "normalization_1_8",
+                    "stage_end": 1,
+                    "stage_start": 0
+                  }
+                ],
+                "version": "raw-normalized-span-map-2.0.0"
+              },
+              "optional": null,
+              "original_context_spans": [],
+              "original_hard_spans": [
+                {
+                  "condition_id": "c01",
+                  "end": 26,
+                  "source": "nlp",
+                  "start": 18,
+                  "text": "trousers"
+                },
+                {
+                  "condition_id": "c02",
+                  "end": 17,
+                  "source": "nlp",
+                  "start": 12,
+                  "text": "black"
+                }
+              ],
+              "original_optional_spans": [],
+              "request": {
+                "colours": null,
+                "formality": null,
+                "garment_categories": null,
+                "intent": "outfit_recommendation",
+                "occasion": null,
+                "style": null
+              },
+              "semantic_metadata": {
+                "compilation": "unified-typed-context-clothing-style-1.1.0",
+                "context_resource_identity": "shared-context18-schema-and-vocabulary-not-producer",
+                "model_is_not_garment_evidence": true,
+                "primary": "none",
+                "role": "unspecified",
+                "secondary": [],
+                "intent_route": "clothing_only"
+              },
+              "semantic_proposal": {
+                "analysis": {
+                  "appearance": [],
+                  "coarse_categories": [],
+                  "context": "none",
+                  "coverage": [
+                    {
+                      "end": 1,
+                      "reason": "grammatical_link",
+                      "start": 0
+                    },
+                    {
+                      "end": 6,
+                      "reason": "grammatical_link",
+                      "start": 2
+                    },
+                    {
+                      "end": 11,
+                      "reason": "speech_frame",
+                      "start": 7
+                    },
+                    {
+                      "end": 17,
+                      "reason": "attribute",
+                      "start": 12
+                    },
+                    {
+                      "end": 26,
+                      "reason": "attribute",
+                      "start": 18
+                    },
+                    {
+                      "end": 26,
+                      "reason": "garment_role",
+                      "start": 18
+                    },
+                    {
+                      "end": 27,
+                      "reason": "punctuation",
+                      "start": 26
+                    }
+                  ],
+                  "event_spans": [],
+                  "facets": [],
+                  "hard": {
+                    "groups": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "category",
+                            "id": "c01",
+                            "operator": "in",
+                            "values": [
+                              "trousers"
+                            ]
+                          },
+                          {
+                            "attribute": "primary_colour",
+                            "id": "c02",
+                            "operator": "in",
+                            "values": [
+                              "black"
+                            ]
+                          }
+                        ],
+                        "id": "g01",
+                        "quantifier": "exists",
+                        "role": "lower"
+                      }
+                    ],
+                    "version": "attribute-conditions-1.0.0"
+                  },
+                  "hard_spans": [
+                    {
+                      "condition_id": "c01",
+                      "end": 26,
+                      "source": "nlp",
+                      "start": 18,
+                      "text": "trousers"
+                    },
+                    {
+                      "condition_id": "c02",
+                      "end": 17,
+                      "source": "nlp",
+                      "start": 12,
+                      "text": "black"
+                    }
+                  ],
+                  "normalization": {
+                    "character_map": [
+                      [
+                        0,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        4,
+                        5
+                      ],
+                      [
+                        5,
+                        6
+                      ],
+                      [
+                        6,
+                        7
+                      ],
+                      [
+                        7,
+                        8
+                      ],
+                      [
+                        8,
+                        9
+                      ],
+                      [
+                        9,
+                        10
+                      ],
+                      [
+                        10,
+                        11
+                      ],
+                      [
+                        11,
+                        12
+                      ],
+                      [
+                        12,
+                        13
+                      ],
+                      [
+                        13,
+                        14
+                      ],
+                      [
+                        14,
+                        15
+                      ],
+                      [
+                        15,
+                        16
+                      ],
+                      [
+                        16,
+                        17
+                      ],
+                      [
+                        17,
+                        18
+                      ],
+                      [
+                        18,
+                        19
+                      ],
+                      [
+                        19,
+                        20
+                      ],
+                      [
+                        20,
+                        21
+                      ],
+                      [
+                        21,
+                        22
+                      ],
+                      [
+                        22,
+                        23
+                      ],
+                      [
+                        23,
+                        24
+                      ],
+                      [
+                        24,
+                        25
+                      ],
+                      [
+                        25,
+                        26
+                      ],
+                      [
+                        26,
+                        27
+                      ]
+                    ],
+                    "normalized_text": "i must wear black trousers.",
+                    "original_text": "I must wear black trousers.",
+                    "transformations": [
+                      {
+                        "after": "i",
+                        "before": "I",
+                        "raw_end": 1,
+                        "raw_start": 0,
+                        "raw_text": "I",
+                        "rule": "case_apostrophe",
+                        "stage": "normalization_1_8",
+                        "stage_end": 1,
+                        "stage_start": 0
+                      }
+                    ],
+                    "version": "raw-normalized-span-map-2.0.0"
+                  },
+                  "observations": [],
+                  "optional": null,
+                  "requested_actions": {
+                    "actions": [],
+                    "coverage": [],
+                    "mask_spans": [],
+                    "outfit_advice_spans": [],
+                    "shopping_tokens": [],
+                    "version": "source-requested-actions-1.1.1"
+                  },
+                  "role": "unspecified",
+                  "role_span": null,
+                  "secondary": [],
+                  "units": [
+                    {
+                      "end": 26,
+                      "kind": "hard",
+                      "start": 0
+                    }
+                  ]
+                },
+                "identity": {
+                  "compiler_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+                  "models": {
+                    "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                    "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                    "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+                    "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                    "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                    "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                    "syntax_model": "en_core_web_sm-3.8.0",
+                    "syntax_runtime": "spacy-3.8.18",
+                    "version": "extractive-semantic-models-1.0.0"
+                  },
+                  "selection": "unified-outfit-appearance-source-1.0.0"
+                },
+                "selection": {
+                  "grounded_candidates": [],
+                  "prediction": "none",
+                  "unrestricted_prediction": null
+                },
+                "slots": {
+                  "context": "none"
+                },
+                "source_sha256": "2a48c40374303c45abed046759e22669b4139b21efb54ce928538b2e65f5c3e2",
+                "source_text": "I must wear black trousers.",
+                "version": "unified-appearance-goal-proposal-1.0.0"
+              },
+              "version": "hybrid-semantic-intent-1.4.1",
+              "revision": "28120e1dd8dc84a115b6cdc1be9f3d823fae243e4a4e345f3bb24d6fb9264607"
+            },
+            "optional": false
+          }
+        ],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [],
+        "restrictions": [],
+        "unresolved": [],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear black trousers."
+            },
+            "speech_act": "requirement"
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 28,
+              "end": 65,
+              "text": "Does my outfit meet that requirement?"
+            },
+            "speech_act": "review_question"
+          }
+        ],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 28,
+              "end": 65,
+              "text": "Does my outfit meet that requirement?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Does my outfit meet that requirement?",
+              "source_sha256": "32c8969a2ff0b8aa06c251a1963e2a71d9734fcd8482419bb100ddbeff58937d",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -1.8995532989501953,
+                  1.2820392847061157,
+                  0.2864890694618225
+                ],
+                "colour_coordination": [
+                  -1.29714834690094,
+                  -1.128562569618225,
+                  2.3602964878082275
+                ],
+                "style_relationship": [
+                  -1.7589682340621948,
+                  1.1239084005355835,
+                  0.3215971887111664
+                ],
+                "pattern_relationship": [
+                  -0.6556533575057983,
+                  -1.689648151397705,
+                  2.335843086242676
+                ],
+                "layering_relationship": [
+                  -0.995886504650116,
+                  -1.0723283290863037,
+                  1.9928573369979858
+                ],
+                "improvement": [
+                  -1.6277201175689697,
+                  0.13845235109329224,
+                  1.276284098625183
+                ],
+                "style_transformation": [
+                  -0.2198535054922104,
+                  -0.5426482558250427,
+                  0.6077938079833984
+                ],
+                "occasion_appearance": [
+                  -3.2880806922912598,
+                  1.6017576456069946,
+                  1.3378629684448242
+                ],
+                "unsupported": [
+                  -2.5892539024353027,
+                  0.38252824544906616,
+                  1.9908597469329834
+                ],
+                "purchase": [
+                  0.3022678792476654,
+                  -1.6865973472595215,
+                  1.358662724494934
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "style_relationship",
+                "occasion_appearance"
+              ]
+            },
+            "source_witness": true
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 28,
+              "end": 65,
+              "text": "Does my outfit meet that requirement?"
+            },
+            "prediction": null,
+            "source_witness": true,
+            "rule": "bounded_review_speech_frame_v1",
+            "frame": {
+              "kind": "requirement_check"
+            },
+            "inference": "deterministic_source_frame_not_model_prediction"
+          }
+        ],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "4c00bf18575ce78841ffa00f8dbb9de02d45a6ba36126de3ade36a6f3906cae4",
+        "parent_interpretation_sha256": "9b6455a9b308c224d217f67fa2dfa2cbb71aa23c3377273bbfa1e7ae9c3c35d7",
+        "correction_sha256": "9cc6d937bf0b0582f21d2812653e8c969928cdeec70e554424fa2c88a5a3cc32"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "olive",
+              "green"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "long"
+            ]
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "beige"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "C07",
+      "sources": {
+        "goal": "Do these colours work together, and is this outfit suitable for a date?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.2",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "Do these colours work together, and is this outfit suitable for a date?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "colour_coordination",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 30,
+              "text": "Do these colours work together"
+            }
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 36,
+              "end": 71,
+              "text": "is this outfit suitable for a date?"
+            },
+            "kind": "occasion_appearance",
+            "covered": true
+          }
+        ],
+        "clauses": [],
+        "occasions": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 36,
+              "end": 71,
+              "text": "is this outfit suitable for a date?"
+            },
+            "interpretation": {
+              "version": "outfit-review-occasion-1.0.0",
+              "original_text": "is this outfit suitable for a date?",
+              "context": "social.date",
+              "role": "unspecified",
+              "dress_code": null,
+              "formality": null,
+              "grammar": "outfit-review-request-1.2.2",
+              "requirements": [],
+              "inferred_dress_code": false,
+              "interpretation_sha256": "e6219188f6be08d07aa7d943f001b3d2fb860dca71503d771cec2d9ebcae455e"
+            },
+            "source_event_terms": [
+              "date"
+            ]
+          }
+        ],
+        "appearance_targets": [],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 30,
+              "text": "Do these colours work together"
+            },
+            "kinds": [
+              "colour_coordination"
+            ],
+            "kind": "whole_outfit",
+            "selectors": []
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 36,
+              "end": 71,
+              "text": "is this outfit suitable for a date?"
+            },
+            "kind": "whole_outfit",
+            "selectors": [],
+            "kinds": [
+              "occasion_appearance"
+            ]
+          }
+        ],
+        "restrictions": [],
+        "unresolved": [],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 30,
+              "text": "Do these colours work together"
+            },
+            "speech_act": "review_question"
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 36,
+              "end": 71,
+              "text": "is this outfit suitable for a date?"
+            },
+            "speech_act": "review_question"
+          }
+        ],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 30,
+              "text": "Do these colours work together"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Do these colours work together",
+              "source_sha256": "211b0669a89ce4ddeb6f86de297c63b18fa1bd069c041cf211142b62c937db5b",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -1.3760762214660645,
+                  -0.3194580376148224,
+                  1.5298947095870972
+                ],
+                "colour_coordination": [
+                  -1.1773349046707153,
+                  -2.2419469356536865,
+                  3.5031299591064453
+                ],
+                "style_relationship": [
+                  0.005507355090230703,
+                  -1.871787428855896,
+                  1.8612377643585205
+                ],
+                "pattern_relationship": [
+                  -0.47460901737213135,
+                  -2.1731209754943848,
+                  2.6919431686401367
+                ],
+                "layering_relationship": [
+                  1.0619449615478516,
+                  -2.572777032852173,
+                  1.5878980159759521
+                ],
+                "improvement": [
+                  -1.7837257385253906,
+                  -0.8737072944641113,
+                  2.5817792415618896
+                ],
+                "style_transformation": [
+                  -1.5413447618484497,
+                  -0.5251501202583313,
+                  1.93019700050354
+                ],
+                "occasion_appearance": [
+                  0.08238890767097473,
+                  -1.720056176185608,
+                  1.6133373975753784
+                ],
+                "unsupported": [
+                  0.14277590811252594,
+                  -0.9167940020561218,
+                  0.6610583662986755
+                ],
+                "purchase": [
+                  0.818041205406189,
+                  -2.4012293815612793,
+                  1.6394867897033691
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": []
+            },
+            "source_witness": true
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 36,
+              "end": 71,
+              "text": "is this outfit suitable for a date?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "is this outfit suitable for a date?",
+              "source_sha256": "b07adc1217754767268dcc0c9bf6460744b74fa5a12e8ab2dd87ceea1c517945",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -2.607728958129883,
+                  1.5198192596435547,
+                  0.741098940372467
+                ],
+                "colour_coordination": [
+                  -1.600232481956482,
+                  -0.7363451719284058,
+                  2.2307510375976562
+                ],
+                "style_relationship": [
+                  -2.708249092102051,
+                  1.9716674089431763,
+                  0.34969669580459595
+                ],
+                "pattern_relationship": [
+                  -0.6735565662384033,
+                  -1.288095235824585,
+                  1.9016525745391846
+                ],
+                "layering_relationship": [
+                  -1.4922674894332886,
+                  -0.6713902950286865,
+                  2.0526769161224365
+                ],
+                "improvement": [
+                  -1.4543819427490234,
+                  -0.6617710590362549,
+                  1.9993290901184082
+                ],
+                "style_transformation": [
+                  -0.17570798099040985,
+                  -0.8845909833908081,
+                  0.9431885480880737
+                ],
+                "occasion_appearance": [
+                  -3.4576938152313232,
+                  3.215113878250122,
+                  -0.23752276599407196
+                ],
+                "unsupported": [
+                  -1.6048483848571777,
+                  0.0440569743514061,
+                  1.3576292991638184
+                ],
+                "purchase": [
+                  0.22146522998809814,
+                  -2.1625587940216064,
+                  1.9736549854278564
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "style_relationship",
+                "occasion_appearance"
+              ]
+            },
+            "source_witness": true
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 36,
+              "end": 71,
+              "text": "is this outfit suitable for a date?"
+            },
+            "prediction": null,
+            "source_witness": true,
+            "rule": "bounded_review_speech_frame_v1",
+            "frame": {
+              "kind": "event",
+              "context": "social.date",
+              "role": "unspecified"
+            },
+            "inference": "deterministic_source_frame_not_model_prediction"
+          }
+        ],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "04a0c4fa66ba672dfe7436ba14b9925cf72c60c3e87b5093b68a1abc4a3285e7",
+        "parent_interpretation_sha256": "7b50d52ac521be617379b3278961cf007254f961ff01b50047af40142ac6a202",
+        "correction_sha256": "9cc6d937bf0b0582f21d2812653e8c969928cdeec70e554424fa2c88a5a3cc32"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "olive",
+              "green"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "long"
+            ]
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "beige"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "C08",
+      "sources": {
+        "goal": "I must wear black trousers.",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.2",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "I must wear black trousers.",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "clothing_requirement",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear black trousers."
+            }
+          }
+        ],
+        "clauses": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear black trousers."
+            },
+            "document": {
+              "request": {},
+              "hard_intent": {
+                "conditions": {
+                  "groups": [
+                    {
+                      "role": "lower",
+                      "quantifier": "exists",
+                      "conditions": [
+                        {
+                          "attribute": "category",
+                          "operator": "in",
+                          "values": [
+                            "trousers"
+                          ]
+                        },
+                        {
+                          "attribute": "palette_colour",
+                          "operator": "contains_any",
+                          "values": [
+                            "black"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": null,
+              "grammar_version": "review-exact-source-conditions-1.0.0",
+              "revision": "9687e54526b770e46c922e6b40b39604361e84486e4dbf873f99804f6697b548"
+            },
+            "original_compilation": {
+              "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+              "grammar_version": "hybrid-semantic-intent-1.4.1",
+              "hard_intent": {
+                "conditions": {
+                  "groups": [
+                    {
+                      "conditions": [
+                        {
+                          "attribute": "category",
+                          "id": "c01",
+                          "operator": "in",
+                          "values": [
+                            "trousers"
+                          ]
+                        },
+                        {
+                          "attribute": "primary_colour",
+                          "id": "c02",
+                          "operator": "in",
+                          "values": [
+                            "black"
+                          ]
+                        }
+                      ],
+                      "id": "g01",
+                      "quantifier": "exists",
+                      "role": "lower"
+                    }
+                  ],
+                  "version": "attribute-conditions-1.0.0"
+                },
+                "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+                "intent_sha256": "37180d32664ec295619d4258bee4c25827a728c3c0d165537d99190807a2fa4a",
+                "original_text": "i must wear black trousers.",
+                "policy_sha256": "64d1136a148b6ead70c8e038c1ccc082cbb1ad30136a6708dfdab1a4a6db8d6e",
+                "spans": [
+                  {
+                    "condition_id": "c01",
+                    "end": 26,
+                    "source": "nlp",
+                    "start": 18,
+                    "text": "trousers"
+                  },
+                  {
+                    "condition_id": "c02",
+                    "end": 17,
+                    "source": "nlp",
+                    "start": 12,
+                    "text": "black"
+                  }
+                ],
+                "typed_input": null,
+                "version": "assistant-attribute-intent-1.0.0"
+              },
+              "normalization": {
+                "character_map": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    7,
+                    8
+                  ],
+                  [
+                    8,
+                    9
+                  ],
+                  [
+                    9,
+                    10
+                  ],
+                  [
+                    10,
+                    11
+                  ],
+                  [
+                    11,
+                    12
+                  ],
+                  [
+                    12,
+                    13
+                  ],
+                  [
+                    13,
+                    14
+                  ],
+                  [
+                    14,
+                    15
+                  ],
+                  [
+                    15,
+                    16
+                  ],
+                  [
+                    16,
+                    17
+                  ],
+                  [
+                    17,
+                    18
+                  ],
+                  [
+                    18,
+                    19
+                  ],
+                  [
+                    19,
+                    20
+                  ],
+                  [
+                    20,
+                    21
+                  ],
+                  [
+                    21,
+                    22
+                  ],
+                  [
+                    22,
+                    23
+                  ],
+                  [
+                    23,
+                    24
+                  ],
+                  [
+                    24,
+                    25
+                  ],
+                  [
+                    25,
+                    26
+                  ],
+                  [
+                    26,
+                    27
+                  ]
+                ],
+                "normalized_text": "i must wear black trousers.",
+                "original_text": "I must wear black trousers.",
+                "transformations": [
+                  {
+                    "after": "i",
+                    "before": "I",
+                    "raw_end": 1,
+                    "raw_start": 0,
+                    "raw_text": "I",
+                    "rule": "case_apostrophe",
+                    "stage": "normalization_1_8",
+                    "stage_end": 1,
+                    "stage_start": 0
+                  }
+                ],
+                "version": "raw-normalized-span-map-2.0.0"
+              },
+              "optional": null,
+              "original_context_spans": [],
+              "original_hard_spans": [
+                {
+                  "condition_id": "c01",
+                  "end": 26,
+                  "source": "nlp",
+                  "start": 18,
+                  "text": "trousers"
+                },
+                {
+                  "condition_id": "c02",
+                  "end": 17,
+                  "source": "nlp",
+                  "start": 12,
+                  "text": "black"
+                }
+              ],
+              "original_optional_spans": [],
+              "request": {
+                "colours": null,
+                "formality": null,
+                "garment_categories": null,
+                "intent": "outfit_recommendation",
+                "occasion": null,
+                "style": null
+              },
+              "semantic_metadata": {
+                "compilation": "unified-typed-context-clothing-style-1.1.0",
+                "context_resource_identity": "shared-context18-schema-and-vocabulary-not-producer",
+                "model_is_not_garment_evidence": true,
+                "primary": "none",
+                "role": "unspecified",
+                "secondary": [],
+                "intent_route": "clothing_only"
+              },
+              "semantic_proposal": {
+                "analysis": {
+                  "appearance": [],
+                  "coarse_categories": [],
+                  "context": "none",
+                  "coverage": [
+                    {
+                      "end": 1,
+                      "reason": "grammatical_link",
+                      "start": 0
+                    },
+                    {
+                      "end": 6,
+                      "reason": "grammatical_link",
+                      "start": 2
+                    },
+                    {
+                      "end": 11,
+                      "reason": "speech_frame",
+                      "start": 7
+                    },
+                    {
+                      "end": 17,
+                      "reason": "attribute",
+                      "start": 12
+                    },
+                    {
+                      "end": 26,
+                      "reason": "attribute",
+                      "start": 18
+                    },
+                    {
+                      "end": 26,
+                      "reason": "garment_role",
+                      "start": 18
+                    },
+                    {
+                      "end": 27,
+                      "reason": "punctuation",
+                      "start": 26
+                    }
+                  ],
+                  "event_spans": [],
+                  "facets": [],
+                  "hard": {
+                    "groups": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "category",
+                            "id": "c01",
+                            "operator": "in",
+                            "values": [
+                              "trousers"
+                            ]
+                          },
+                          {
+                            "attribute": "primary_colour",
+                            "id": "c02",
+                            "operator": "in",
+                            "values": [
+                              "black"
+                            ]
+                          }
+                        ],
+                        "id": "g01",
+                        "quantifier": "exists",
+                        "role": "lower"
+                      }
+                    ],
+                    "version": "attribute-conditions-1.0.0"
+                  },
+                  "hard_spans": [
+                    {
+                      "condition_id": "c01",
+                      "end": 26,
+                      "source": "nlp",
+                      "start": 18,
+                      "text": "trousers"
+                    },
+                    {
+                      "condition_id": "c02",
+                      "end": 17,
+                      "source": "nlp",
+                      "start": 12,
+                      "text": "black"
+                    }
+                  ],
+                  "normalization": {
+                    "character_map": [
+                      [
+                        0,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        4,
+                        5
+                      ],
+                      [
+                        5,
+                        6
+                      ],
+                      [
+                        6,
+                        7
+                      ],
+                      [
+                        7,
+                        8
+                      ],
+                      [
+                        8,
+                        9
+                      ],
+                      [
+                        9,
+                        10
+                      ],
+                      [
+                        10,
+                        11
+                      ],
+                      [
+                        11,
+                        12
+                      ],
+                      [
+                        12,
+                        13
+                      ],
+                      [
+                        13,
+                        14
+                      ],
+                      [
+                        14,
+                        15
+                      ],
+                      [
+                        15,
+                        16
+                      ],
+                      [
+                        16,
+                        17
+                      ],
+                      [
+                        17,
+                        18
+                      ],
+                      [
+                        18,
+                        19
+                      ],
+                      [
+                        19,
+                        20
+                      ],
+                      [
+                        20,
+                        21
+                      ],
+                      [
+                        21,
+                        22
+                      ],
+                      [
+                        22,
+                        23
+                      ],
+                      [
+                        23,
+                        24
+                      ],
+                      [
+                        24,
+                        25
+                      ],
+                      [
+                        25,
+                        26
+                      ],
+                      [
+                        26,
+                        27
+                      ]
+                    ],
+                    "normalized_text": "i must wear black trousers.",
+                    "original_text": "I must wear black trousers.",
+                    "transformations": [
+                      {
+                        "after": "i",
+                        "before": "I",
+                        "raw_end": 1,
+                        "raw_start": 0,
+                        "raw_text": "I",
+                        "rule": "case_apostrophe",
+                        "stage": "normalization_1_8",
+                        "stage_end": 1,
+                        "stage_start": 0
+                      }
+                    ],
+                    "version": "raw-normalized-span-map-2.0.0"
+                  },
+                  "observations": [],
+                  "optional": null,
+                  "requested_actions": {
+                    "actions": [],
+                    "coverage": [],
+                    "mask_spans": [],
+                    "outfit_advice_spans": [],
+                    "shopping_tokens": [],
+                    "version": "source-requested-actions-1.1.1"
+                  },
+                  "role": "unspecified",
+                  "role_span": null,
+                  "secondary": [],
+                  "units": [
+                    {
+                      "end": 26,
+                      "kind": "hard",
+                      "start": 0
+                    }
+                  ]
+                },
+                "identity": {
+                  "compiler_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+                  "models": {
+                    "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                    "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                    "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+                    "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                    "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                    "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                    "syntax_model": "en_core_web_sm-3.8.0",
+                    "syntax_runtime": "spacy-3.8.18",
+                    "version": "extractive-semantic-models-1.0.0"
+                  },
+                  "selection": "unified-outfit-appearance-source-1.0.0"
+                },
+                "selection": {
+                  "grounded_candidates": [],
+                  "prediction": "none",
+                  "unrestricted_prediction": null
+                },
+                "slots": {
+                  "context": "none"
+                },
+                "source_sha256": "2a48c40374303c45abed046759e22669b4139b21efb54ce928538b2e65f5c3e2",
+                "source_text": "I must wear black trousers.",
+                "version": "unified-appearance-goal-proposal-1.0.0"
+              },
+              "version": "hybrid-semantic-intent-1.4.1",
+              "revision": "28120e1dd8dc84a115b6cdc1be9f3d823fae243e4a4e345f3bb24d6fb9264607"
+            },
+            "optional": false
+          }
+        ],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [],
+        "restrictions": [],
+        "unresolved": [],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear black trousers."
+            },
+            "speech_act": "requirement"
+          }
+        ],
+        "semantic_evidence": [],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "eb1063c132b0318df25c89007270d1bfcefb0614c107b7f88677fb4bbe8a2955",
+        "parent_interpretation_sha256": "5f1ab61cf9d64acc52e7590728d50bd93e7c5e14329eace142e6bb972280c97d",
+        "correction_sha256": "9cc6d937bf0b0582f21d2812653e8c969928cdeec70e554424fa2c88a5a3cc32"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "olive",
+              "green"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "long"
+            ]
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "beige"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "plain"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    }
+  ]
+}

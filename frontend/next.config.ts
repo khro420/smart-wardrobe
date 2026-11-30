@@ -13,6 +13,9 @@ export default function nextConfig(phase: string): NextConfig {
     }
   }
   return {
+    // Consumer previews should not show the development launcher badge.
+    // Compile/runtime errors remain reported by Next.js.
+    devIndicators: false,
     distDir: process.env.SMART_WARDROBE_BUILD_DIR ?? ".next",
     turbopack: { root: __dirname },
     // A bounded transport window for slow, fully verified local workflows.

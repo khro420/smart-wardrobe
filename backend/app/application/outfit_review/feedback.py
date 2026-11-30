@@ -31,6 +31,8 @@ def review_outfit(confirmation, occasion: Occasion) -> dict:
     unknown = [f"{i.id}.{name}" for i in p.items for name in ("colours", "pattern", "sleeve_length", "sleeve_state")
                if getattr(i, name).state != "observed"]
     label = occasion.context.replace(".", " / ").replace("_", " ")
+    if getattr(occasion, 'appearance_only', False):
+        label = occasion.activity.text
     dress = f"You explicitly specified {occasion.dress_code or occasion.formality}." if occasion.dress_code or occasion.formality else "No dress code was supplied; none has been assumed."
     sections = [
         {"dimension": "occasion_suitability", "text": f"Occasion interpreted as {label}; role: {occasion.role}. {dress} Garment construction and venue-specific dress rules are not established by these observations, so suitability is not certified.", "item_ids": refs},

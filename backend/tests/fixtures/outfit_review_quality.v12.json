@@ -1,0 +1,14 @@
+{
+  "version": "outfit-review-quality-controls-1.0.0",
+  "interpretation": "Independently specified grounding/abstention controls, not human fashion scores or model-output accuracy.",
+  "cases": [
+    {"id":"exposed-h2-missing-styles", "styles":false, "patterns":false, "expected_occasion_eligible":false, "required_claim":"neutral_accent", "explicit_code":false},
+    {"id":"coarse-casual-library", "styles":true, "patterns":true, "expected_occasion_eligible":true, "required_claim":"occasion_alignment", "explicit_code":false},
+    {"id":"unknown-material-not-required", "styles":true, "patterns":true, "expected_occasion_eligible":true, "required_claim":"shared_style", "explicit_code":false},
+    {"id":"unknown-pattern-stays-unknown", "styles":true, "patterns":false, "expected_occasion_eligible":true, "required_claim":"neutral_accent", "expected_pattern_eligible":false, "explicit_code":false},
+    {"id":"formal-candidate-casual-evidence", "styles":true, "patterns":true, "expected_occasion_eligible":true, "required_claim":"explicit_style_comparison", "explicit_code":true, "role":"candidate"},
+    {"id":"formal-interviewer-casual-evidence", "styles":true, "patterns":true, "expected_occasion_eligible":true, "required_claim":"explicit_style_comparison", "explicit_code":true, "role":"interviewer"},
+    {"id":"unassessed-cotton-requirement", "styles":true, "patterns":true, "expected_occasion_eligible":false, "required_claim":"occasion_alignment", "explicit_code":false, "extra_requirement":"Required material: cotton"},
+    {"id":"uncertain-foot-view", "styles":true, "patterns":true, "expected_occasion_eligible":false, "required_claim":"shared_style", "explicit_code":false, "feet":"uncertain"}
+  ]
+}

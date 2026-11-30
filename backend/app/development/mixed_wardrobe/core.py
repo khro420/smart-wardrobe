@@ -54,6 +54,9 @@ class OriginalRow:
 
 
 def rows_from_catalog(catalog, gender):
+    if catalog.get('version')=='registered-wardrobe-scope-1.0.0':
+        from app.application.recommendation.registered_recommendations import restore_rows
+        return restore_rows(catalog,gender)
     from app.development.main_fixture.core import rows_from_catalog as fixture_rows
     from app.application.recommendation.request_local_selection_verifier import restore_sources
     from app.application.recommendation.request_local_soft_workflow import resource_identities
@@ -148,7 +151,7 @@ def optional_value(key, optional, rows, scope, independent):
     l=any(lower);u=any(upper)
     return OptionalEvaluation(key,scope,'Satisfied' if l else 'Unsatisfied' if not u else 'Unverifiable',int(l),F(l),F(u),tuple(ledger))
 
-def select(catalog, raw, wearer_id, engine='reference', *, independent=False, seen=(), floor='0', _fashion=None, _personalization=None, _interpret=None):
+def select(catalog, raw, wearer_id, engine='reference', *, independent=False, seen=(), floor='0', _fashion=None, _personalization=None, _interpret=None, _quality=None):
     if identity()!=GRAMMAR_SHA: raise ValueError('Unregistered fixture grammar.')
     data=CompositionalIntent.capture(raw).to_dict() if _interpret is None else _interpret(raw)
     if 'context' in data['request']: raise UnsupportedFixtureRequest('Contextual fixture requests are not supported.')
@@ -161,21 +164,25 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
         validate(_personalization,owner,wearer_id)
     fashion=_fashion(rows,request,scope,independent) if _fashion else None
     groups=data['hard_intent']['conditions']['groups'] if data['hard_intent'] else []
-    supported={'category','primary_colour','secondary_colour','material','pattern','sleeve_length','silhouette','style'}
-    if any(c['attribute'] not in supported for g in groups for c in g['conditions']) or data['optional'] and any(c['attribute'] not in supported for c in data['optional']['predicates']):raise UnsupportedFixtureRequest('Unsupported mixed attribute.')
+    from app.application.recommendation.attribute_support import validate
+    validate(data,catalog)
     scores={};candidates={};failed=unknown=seen_count=0;precomputed={}
     if independent:
         stream=RequestCandidateSession(IndependentStructural(rows),request,RequestConstraintEvaluator())
     else:
         query=FrozenQuery(owner,[r.snapshot for r in rows])
-        if engine=='compact_exhaustive':
+        # Fashion v2 replaces the old compatibility component. Its compact
+        # prepass used to score the entire pool before the public stream below
+        # independently admitted it again. Use the existing public path once;
+        # every candidate still crosses the scoring gate and hard predicates.
+        if engine=='compact_exhaustive' and fashion is None:
             from app.application.recommendation.compact_exhaustive_scorer import CompactExhaustiveScorer
             from app.infrastructure.persistence.recommendation_repository_adapter import encode as score_encode
             audit=[];outcome=CompactExhaustiveScorer(query,SimpleNamespace(get_active_preferences=lambda who:read_preferences(catalog,wearer_id)),audit=audit.append).rank(owner,request)
             if not outcome.complete: raise ValueError('Incomplete compact fixture enumeration.')
             for r in audit:
                 if r['verified']: precomputed[tuple(tuple(k) for k in r['key'])]=score_from_json(score_encode(r['score']))
-        elif engine!='reference': raise ValueError('Unsupported fixture engine.')
+        elif engine not in ('reference','compact_exhaustive'): raise ValueError('Unsupported fixture engine.')
         stream=RequestCandidateEngine(query).generate_candidates(owner,request)
     from app.domain.value_objects.preference_snapshot import PreferenceSnapshot
     preferences=read_preferences(catalog,wearer_id)
@@ -188,7 +195,8 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
             if state=='Unknown': unknown+=1;continue
             score=precomputed[key] if precomputed else public_score(v,scorers)
             if fashion is not None:score=fashion.apply(key,score)
-            base=tuple(x for x in key if x[0]!='outerwear')
+            if _quality is not None:score=_quality.finalize(key,score)
+            base=_quality.seen_key(key) if _quality is not None else tuple(x for x in key if x[0]!='outerwear')
             if base in seen or score.request_match.contribution<F(floor): seen_count+=1;continue
             scores[key]=score;candidates[key]=v.candidate
         result=stream.result
@@ -214,6 +222,7 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
             selected=decision.selected.key;eligible=[x.primary.key for x in decision.optional_ledger if not x.reasons]
     personal_display=None
     if _personalization is not None:selected,personal_display=choose(_personalization,scores,selected,optional,seen)
+    if _quality is not None:selected,personal_display=_quality.choose(scores,selected,optional,seen)
     all_scores=[{'key':k,'score':json.loads(score_to_json(scores[k]))} for k in sorted(scores)]
     def entry(k): return {'key':[list(x) for x in k],'score':json.loads(score_to_json(scores[k]))}
     opt=optionals.get(selected)

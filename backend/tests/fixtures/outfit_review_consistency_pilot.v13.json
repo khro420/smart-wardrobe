@@ -1,0 +1,14 @@
+{
+  "id": "declared-smart-casual-presentation-four-piece",
+  "purpose": "Independent literal fixture declarations, not model output or human fashion-accuracy ground truth. No actual photograph inference.",
+  "occasion": {"text":"I am giving a university presentation with an explicitly smart-casual dress code.", "context":"academic.presentation", "role":"presenter", "dress_code":"smart_casual"},
+  "items": [
+    {"id":"g1","category":"shirt","role":"upper","colour":"white","style":"smart_casual","pattern":"striped","box":[100,100,800,400]},
+    {"id":"g2","category":"trousers","role":"lower","colour":"navy","style":"smart_casual","pattern":"plain","box":[100,410,800,680]},
+    {"id":"g3","category":"footwear","role":"footwear","colour":"tan","style":"smart_casual","pattern":"plain","box":[130,700,840,980]},
+    {"id":"g4","category":"jacket","role":"outerwear","colour":"navy","style":"smart_casual","pattern":"plain","box":[50,50,900,600]}
+  ],
+  "layering": [{"over":"g4","under":"g1","state":"observed"}],
+  "unknown": ["material","physical fit","performance","comfort","venue compliance","body proportions"],
+  "checks_before_model": ["All four declared pieces remain authoritative", "Explicit smart-casual code is not inferred", "Only the confirmed jacket-over-shirt layer may be cited", "Opposing relationships cannot reuse the same evidence basis", "No required score or prescribed positive/negative model judgment"]
+}

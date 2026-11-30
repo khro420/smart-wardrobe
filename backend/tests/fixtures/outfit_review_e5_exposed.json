@@ -1,0 +1,9 @@
+{
+  "provenance": "Exposed E4A development example described and authorized by the wearer in E5. Facts only; no photo, private path, independent judgment or human-validation credit.",
+  "goal": "I want to know whether my black-and-red sports jersey and black shorts look coordinated, and whether the outfit has a consistent sporty style.",
+  "occasion": "Casual volleyball practice or sports activities",
+  "garments": [
+    {"id":"g1","category":"jersey","role":"upper","colours":{"state":"observed","values":["red","black"]},"pattern":{"state":"observed","values":["graphic"]},"style":{"state":"observed","values":["sporty"]}},
+    {"id":"g3","category":"shorts","role":"lower","colours":{"state":"observed","values":["black"]},"pattern":{"state":"observed","values":["plain"]},"style":{"state":"observed","values":["sporty"]}}
+  ]
+}

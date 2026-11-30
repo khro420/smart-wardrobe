@@ -21,9 +21,10 @@ def open_store(*,enabled=False):
     from .semantic_structured_contract import PROFILE as TYPED_PROFILE
     from .semantic_unified_contract import PROFILE as UNIFIED_PROFILE
     from .semantic_appearance_contract import PROFILE as APPEARANCE_PROFILE
+    from .semantic_conversation_contract import PROFILE as CONVERSATION_PROFILE
     semantic_requested=os.getenv(FRAME_ENV,'disabled')
-    cfg['semantic_frame_profile']=semantic_requested if semantic_requested in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE) else 'disabled'
-    if semantic_requested not in ('disabled',FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE) or semantic_requested in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE) and cfg['interview_default_profile']!=DEFAULT_PROFILE:
+    cfg['semantic_frame_profile']=semantic_requested if semantic_requested in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE) else 'disabled'
+    if semantic_requested not in ('disabled',FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE) or semantic_requested in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE) and cfg['interview_default_profile']!=DEFAULT_PROFILE:
         cfg['semantic_error']='SemanticProfileUnavailable'
     from .fashion_contract import ENV as FASHION_ENV,PROFILE as FASHION_PROFILE
     cfg['fashion_profile']=FASHION_PROFILE if cfg['profile']==PROFILE and os.getenv(FASHION_ENV,'disabled')==FASHION_PROFILE else 'disabled'
@@ -59,11 +60,14 @@ def capabilities(owner,host):
         from .semantic_structured_contract import PROFILE as TYPED_PROFILE,VERSION as TYPED_VERSION
         from .semantic_unified_contract import PROFILE as UNIFIED_PROFILE,VERSION as UNIFIED_VERSION
         from .semantic_appearance_contract import PROFILE as APPEARANCE_PROFILE,VERSION as APPEARANCE_VERSION
+        from .semantic_conversation_contract import PROFILE as CONVERSATION_PROFILE,VERSION as CONVERSATION_VERSION
         selected_profile=s.config.get('semantic_frame_profile')
-        semantic_on=selected_profile in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE)
-        result['contextual']['semantic_interpreter']={'enabled':semantic_on,'profile':selected_profile if semantic_on else FRAME_PROFILE,'proof_version':APPEARANCE_VERSION if selected_profile==APPEARANCE_PROFILE else UNIFIED_VERSION if selected_profile==UNIFIED_PROFILE else TYPED_VERSION if selected_profile==TYPED_PROFILE else SCOPED_VERSION if selected_profile==SCOPED_PROFILE else FRAME_VERSION,'implementation':'local_nli_dependency_hybrid_v1','model_required':True,'unavailable_behavior':'explicit_refusal_no_fallback'}
+        semantic_on=selected_profile in (FRAME_PROFILE,SCOPED_PROFILE,TYPED_PROFILE,UNIFIED_PROFILE,APPEARANCE_PROFILE,CONVERSATION_PROFILE)
+        result['contextual']['semantic_interpreter']={'enabled':semantic_on,'profile':selected_profile if semantic_on else FRAME_PROFILE,'proof_version':CONVERSATION_VERSION if selected_profile==CONVERSATION_PROFILE else APPEARANCE_VERSION if selected_profile==APPEARANCE_PROFILE else UNIFIED_VERSION if selected_profile==UNIFIED_PROFILE else TYPED_VERSION if selected_profile==TYPED_PROFILE else SCOPED_VERSION if selected_profile==SCOPED_PROFILE else FRAME_VERSION,'implementation':'local_nli_dependency_hybrid_v1','model_required':True,'unavailable_behavior':'explicit_refusal_no_fallback'}
         if semantic_on and not s.config.get('semantic_error'):
-            if selected_profile==APPEARANCE_PROFILE:
+            if selected_profile==CONVERSATION_PROFILE:
+                from .semantic_conversation_contract import GRAMMAR
+            elif selected_profile==APPEARANCE_PROFILE:
                 from .semantic_appearance_contract import GRAMMAR
             elif selected_profile==UNIFIED_PROFILE:
                 from .semantic_unified_contract import GRAMMAR
@@ -99,13 +103,13 @@ def mirror(c,s,row):
     score=score_from_json(json.dumps(d['selected']['score']))
     c.execute("insert into nlp_chats (id,user_id,profile_id,request_text,interpreted_intent,extracted_entities_json,status,created_at,completed_at) values (?,?,?,?,?,?,'completed',?,?)",
         (rid,owner,pid,p['raw'],'outfit_recommendation',encoded(d['intent']['request']).decode(),now,now))
-    vals=[None if x.summary.value is None else float(x.summary.value) for x in (score.request_match,score.compatibility,score.preference)]+[float(score.total)]
+    vals=[float(x.contribution) if getattr(s,'metadata_key',KEY)!=KEY else None if x.summary.value is None else float(x.summary.value) for x in (score.request_match,score.compatibility,score.preference)]+[float(score.total)]
     c.execute("insert into recommendations (id,user_id,profile_id,chat_id,recommendation_type,status,created_at,expires_at,request_match_score,compatibility_score,preference_score,total_score) values (?,?,?,?,'assistant','available',?,NULL,?,?,?,?)",(rid,owner,pid,rid,now,*vals))
     for i,item in enumerate(d['items'],1):
         c.execute('insert into recommendation_items values (?,?,?,?,?)',(rid,item['garment_id'],item['role'],i,now))
         display={'name':item['name'],'category':item['attributes']['category'],'preferred_media_id':item['media_id']}
         c.execute('insert into recommendation_item_snapshots values (?,?,?)',(rid,item['garment_id'],encoded(display).decode()))
-    c.execute('insert into recommendation_metadata values (?,?,?)',(rid,encoded({KEY:p}).decode(),encoded(d['selected']['score']).decode()))
+    c.execute('insert into recommendation_metadata values (?,?,?)',(rid,encoded({getattr(s,'metadata_key',KEY):p}).decode(),encoded(d['selected']['score']).decode()))
     c.execute('insert into recommendation_submissions values (?,?,?,?,?)',(owner,'assistant',row['receipt'],row['fingerprint'],rid))
 
 def record_from_conn(c,owner,identifier):
@@ -124,10 +128,10 @@ def _record_from_verified(c,s,owner,row,p):
     if not record or not meta or not chat or not receipt:raise ValueError('Incomplete synthetic atomic record.')
     if record['chat_id']!=identifier or record['profile_id']!=p['wearer_id'] or chat['profile_id']!=p['wearer_id'] or chat['request_text']!=p['raw'] or chat['status']!='completed':raise ValueError('Changed synthetic history association.')
     if json.loads(chat['extracted_entities_json'])!=d['intent']['request'] or receipt['recommendation_id']!=identifier or receipt['fingerprint']!=p['fingerprint']:raise ValueError('Changed synthetic receipt/interpretation.')
-    if json.loads(meta['provenance_json'])!={KEY:p} or json.loads(meta['score_json'])!=d['selected']['score']:raise ValueError('Changed synthetic metadata.')
+    if json.loads(meta['provenance_json'])!={getattr(s,'metadata_key',KEY):p} or json.loads(meta['score_json'])!=d['selected']['score']:raise ValueError('Changed synthetic metadata.')
     from app.application.recommendation.decision_score_codec import score_from_json
     score=score_from_json(meta['score_json'])
-    expected=[None if x.summary.value is None else float(x.summary.value) for x in (score.request_match,score.compatibility,score.preference)]+[float(score.total)]
+    expected=[float(x.contribution) if getattr(s,'metadata_key',KEY)!=KEY else None if x.summary.value is None else float(x.summary.value) for x in (score.request_match,score.compatibility,score.preference)]+[float(score.total)]
     if [record[k] for k in ('request_match_score','compatibility_score','preference_score','total_score')]!=expected:raise ValueError('Changed synthetic numeric mirrors.')
     current_scope_valid=False
     try:s.profile_on();current_scope_valid=s.capture(c,owner,p['wearer_id'])==p['catalog']
@@ -146,6 +150,9 @@ def _record_from_verified(c,s,owner,row,p):
         development_continuation=continuation(s,row,p),
         input_normalization={'version':'compositional-input-display-1.0.0','grammar_version':d['intent']['grammar_version'],'normalized_text':d['intent']['normalization']['normalized_text'],
             'hard_conditions':d['intent']['hard_intent']['conditions'] if d['intent']['hard_intent'] else None,'original_hard_spans':d['intent']['original_hard_spans'],'original_optional_spans':d['intent']['original_optional_spans']})
+    if getattr(s,'metadata_key',KEY)!=KEY:
+        from app.application.recommendation.registered_recommendations import present_record
+        r=present_record(c,s,owner,row,p,r)
     return r
 
 def owns_parent(owner,parent):

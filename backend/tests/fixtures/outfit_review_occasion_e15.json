@@ -1,0 +1,51 @@
+{
+  "version": "occasion-e15-development-controls-0.1.0",
+  "source_class": "synthetic_development_control",
+  "synthetic": true,
+  "genuine_wearer_submission": false,
+  "independent_human_validation": false,
+  "images": [],
+  "note": "Declared CPU test facts only. No photographs, actual wearer goals, model predictions or human judgments. Hypotheses test existing policy behavior, not universal fashion truth. Jeans is retained as a raw fixture description under canonical trousers; no denim/material evidence is inferred.",
+  "outfits": {
+    "casual": [
+      {"id":"top1","category":"t_shirt","role":"upper","primary_colour":"black","pattern":"graphic","style":"casual"},
+      {"id":"lower2","category":"cargo_pants","role":"lower","primary_colour":"beige","pattern":"plain","style":"casual"},
+      {"id":"shoes3","category":"sneakers","role":"footwear","primary_colour":"white","pattern":"plain","style":"casual"}
+    ],
+    "interview": [
+      {"id":"top1","category":"t_shirt","role":"upper","primary_colour":"black","pattern":"graphic","style":"casual"},
+      {"id":"lower2","category":"trousers","role":"lower","primary_colour":"blue","pattern":"plain","style":"casual","development_description":"casual jeans"},
+      {"id":"shoes3","category":"sneakers","role":"footwear","primary_colour":"white","pattern":"plain","style":"casual"}
+    ],
+    "formal": [
+      {"id":"top1","category":"shirt","role":"upper","primary_colour":"white","pattern":"plain","style":"formal"},
+      {"id":"lower2","category":"trousers","role":"lower","primary_colour":"black","pattern":"plain","style":"formal"},
+      {"id":"shoes3","category":"footwear","role":"footwear","primary_colour":"black","pattern":"plain","style":"formal"}
+    ],
+    "mixed": [
+      {"id":"top1","category":"shirt","role":"upper","primary_colour":"white","pattern":"plain","style":"smart_casual"},
+      {"id":"lower2","category":"trousers","role":"lower","primary_colour":"blue","pattern":"plain","style":"casual","development_description":"casual jeans"},
+      {"id":"shoes3","category":"sneakers","role":"footwear","primary_colour":"white","pattern":"plain","style":"casual"}
+    ],
+    "partial": [
+      {"id":"top1","category":"shirt","role":"upper","primary_colour":"white","pattern":"plain","style":"smart_casual"},
+      {"id":"lower2","category":"cargo_pants","role":"lower","primary_colour":"beige","pattern":"plain","style":"casual"},
+      {"id":"shoes3","category":"sneakers","role":"footwear","primary_colour":"white","pattern":"plain","style":"casual"}
+    ],
+    "unknown": [
+      {"id":"top1","category":"shirt","role":"upper","primary_colour":"white","pattern":"plain","style":"unknown"},
+      {"id":"lower2","category":"trousers","role":"lower","primary_colour":"black","pattern":"plain","style":"unknown"},
+      {"id":"shoes3","category":"footwear","role":"footwear","primary_colour":"black","pattern":"plain","style":"unknown"}
+    ]
+  },
+  "cases": [
+    {"id":"A","outfit":"casual","goal":"Development goal: does this outfit suit a casual appearance for a café meetup?","occasion":"Casual café meetup","known_requirements":"No known dress code. Explicitly requested casual appearance.","setting_style":"casual","dress_code":null,"unresolved_requirements":[],"hypothesis":{"status":"plausible_declared_context_style","truth":true,"suggestion_garments":[]}},
+    {"id":"B","outfit":"casual","goal":"Development goal: does this outfit meet my smart casual appearance request?","occasion":"Company networking dinner","known_requirements":"Smart casual","setting_style":null,"dress_code":"smart_casual","unresolved_requirements":[],"hypothesis":{"status":"recorded_requirement_mismatch","truth":false,"suggestion_garments":["top1"]}},
+    {"id":"C","outfit":"interview","goal":"Development goal: does this outfit suit a job interview?","occasion":"Job interview","known_requirements":"Unknown","setting_style":null,"dress_code":null,"unresolved_requirements":[],"hypothesis":{"status":"unresolved","truth":null,"suggestion_garments":[]}},
+    {"id":"D","outfit":"formal","goal":"Development goal: compare this outfit with the stated formal appearance requirement.","occasion":"Formal dinner","known_requirements":"Formal","setting_style":null,"dress_code":"formal","unresolved_requirements":[],"hypothesis":{"status":"recorded_style_alignment_not_compliance","truth":true,"suggestion_garments":[]}},
+    {"id":"E","outfit":"mixed","goal":"Development goal: does this mixed-style outfit suit dinner with friends?","occasion":"Dinner with friends","known_requirements":"Unknown","setting_style":null,"dress_code":null,"unresolved_requirements":[],"hypothesis":{"status":"unresolved","truth":null,"suggestion_garments":[]}},
+    {"id":"F","outfit":"partial","goal":"Development goal: compare the complete outfit with the smart casual requirement.","occasion":"Networking dinner","known_requirements":"Smart casual","setting_style":null,"dress_code":"smart_casual","unresolved_requirements":[],"hypothesis":{"status":"recorded_requirement_mismatch","truth":false,"suggestion_garments":["lower2"]}},
+    {"id":"G","outfit":"unknown","goal":"Development goal: check smart casual appearance where garment styles are unknown.","occasion":"Networking dinner","known_requirements":"Smart casual","setting_style":null,"dress_code":"smart_casual","unresolved_requirements":[],"hypothesis":{"status":"unresolved","truth":null,"suggestion_garments":[]}},
+    {"id":"H","outfit":"casual","goal":"Development goal: review this outfit only after the conflicting appearance instructions are clarified.","occasion":"Event with conflicting appearance requirements","known_requirements":"Casual only, but formal only; instructions unclear","setting_style":null,"dress_code":null,"unresolved_requirements":["Casual only, but formal only; instructions unclear"],"hypothesis":{"status":"unresolved_stated_requirements","truth":null,"suggestion_garments":[]}}
+  ]
+}

@@ -25,7 +25,8 @@ class ScoringEligibilityGate:
         if session.result.examined or session.result.status == "Running" or session.result.status == "MatchingCandidates":
             raise InvalidScoringInput("Scoring requires a fresh unconsumed session.")
         evaluator_type = type(session.evaluator)
-        if evaluator_type not in (RequestConstraintEvaluator,SuitabilityRequestEvaluator,ContextualSuitabilityEvaluator,GeneralContextEvaluator):
+        from .quality_context import QualityContextEvaluator
+        if evaluator_type not in (RequestConstraintEvaluator,SuitabilityRequestEvaluator,ContextualSuitabilityEvaluator,GeneralContextEvaluator,QualityContextEvaluator):
             raise InvalidScoringInput("Unapproved evaluator policy.")
         # Fresh approved verifier prevents injected evidence from enabling hex
         # approximations or supplying an empty evaluation for a different request.

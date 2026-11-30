@@ -31,6 +31,28 @@ REVIEWED={'construction_collared':'collared_neckline','construction_structured':
 VISUAL=frozenset(('style','pattern','silhouette','neckline','sleeve_length','primary_colour','secondary_colour','palette_colour','palette_coverage','colour_temperature','colour_dominance'))
 
 
+def mapped_colour_family(value,rules):
+    """Shared pinned HLS boundaries only; does NOT qualify an evidence source.
+
+    The primary mapper retains all its palette/binding/coverage checks. Review
+    swatches reuse only this pure naming step and remain editable suggestions.
+    """
+    if type(value) is not str or re.fullmatch(r'#[0-9a-fA-F]{6}',value) is None:return None
+    red,green,blue=(int(value[index:index+2],16)/255 for index in (1,3,5))
+    hue,lightness,saturation=colorsys.rgb_to_hls(red,green,blue);hue*=360
+    def within(name):
+        boundary=rules['families'][name]
+        return boundary['lightness'][0]<=lightness<=boundary['lightness'][1] and boundary['saturation'][0]<=saturation<=boundary['saturation'][1]
+    if within('navy') and rules['families']['navy']['hue'][0]<=hue<=rules['families']['navy']['hue'][1]:return 'navy'
+    if within('black'):return 'black'
+    if within('white'):return 'white'
+    if within('grey'):return 'grey'
+    for name in ('red','orange','yellow','green','blue','purple','pink'):
+        boundary=rules['families'][name]
+        if within(name) and boundary['hue'][0]<=hue<=boundary['hue'][1]:return name
+    return None
+
+
 @dataclass(frozen=True)
 class AttributeFact:
     state: str
@@ -109,24 +131,7 @@ class AttributeEvidencePolicy:
         total=sum(float(entry.coverage) for entry in palette)
         if not rules['minimum_total_coverage']<=total<=1.000001:
             return AttributeFact('Unrecognized')
-        red,green,blue=(int(primary[index:index+2],16)/255 for index in (1,3,5))
-        hue,lightness,saturation=colorsys.rgb_to_hls(red,green,blue)
-        hue*=360
-        def within(name):
-            boundary=rules['families'][name]
-            return boundary['lightness'][0]<=lightness<=boundary['lightness'][1] and boundary['saturation'][0]<=saturation<=boundary['saturation'][1]
-        # Dark blue is tested before black; the deliberately uncovered gap
-        # between navy and black is ambiguous rather than silently black.
-        if within('navy') and rules['families']['navy']['hue'][0]<=hue<=rules['families']['navy']['hue'][1]:family='navy'
-        elif within('black'):family='black'
-        elif within('white'):family='white'
-        elif within('grey'):family='grey'
-        else:
-            family=None
-            for name in ('red','orange','yellow','green','blue','purple','pink'):
-                boundary=rules['families'][name]
-                if within(name) and boundary['hue'][0]<=hue<=boundary['hue'][1]:
-                    family=name;break
+        family=mapped_colour_family(primary,rules)
         if family is None:return AttributeFact('Unrecognized')
         revision=hashlib.sha256(encode({'method':rules['method'],'mapping_version':rules['version'],'primary_hex':primary,
             'palette':[(entry.hex_value.lower(),str(entry.coverage)) for entry in palette],

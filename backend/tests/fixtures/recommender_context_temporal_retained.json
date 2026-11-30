@@ -1,0 +1,253 @@
+{
+  "kind": "Genuine single fresh observation retained after writer failure; no re-execution",
+  "source_freeze_sha256": "17f22aa4bb6193f89f331e5bfcb204f35061fd90653ec9028a0be235da538ba2",
+  "raw": "Pick clothes for a working day at headquarters; include navy trousers.",
+  "tokens": [
+    {
+      "text": "pick",
+      "space": true,
+      "head": 9,
+      "dep": "advcl",
+      "pos": "VERB",
+      "tag": "VB",
+      "lemma": "pick",
+      "sent_start": true
+    },
+    {
+      "text": "clothes",
+      "space": true,
+      "head": 0,
+      "dep": "dobj",
+      "pos": "NOUN",
+      "tag": "NNS",
+      "lemma": "clothe",
+      "sent_start": false
+    },
+    {
+      "text": "for",
+      "space": true,
+      "head": 0,
+      "dep": "prep",
+      "pos": "ADP",
+      "tag": "IN",
+      "lemma": "for",
+      "sent_start": false
+    },
+    {
+      "text": "a",
+      "space": true,
+      "head": 5,
+      "dep": "det",
+      "pos": "DET",
+      "tag": "DT",
+      "lemma": "a",
+      "sent_start": false
+    },
+    {
+      "text": "working",
+      "space": true,
+      "head": 5,
+      "dep": "amod",
+      "pos": "VERB",
+      "tag": "VBG",
+      "lemma": "work",
+      "sent_start": false
+    },
+    {
+      "text": "day",
+      "space": true,
+      "head": 2,
+      "dep": "pobj",
+      "pos": "NOUN",
+      "tag": "NN",
+      "lemma": "day",
+      "sent_start": false
+    },
+    {
+      "text": "at",
+      "space": true,
+      "head": 5,
+      "dep": "prep",
+      "pos": "ADP",
+      "tag": "IN",
+      "lemma": "at",
+      "sent_start": false
+    },
+    {
+      "text": "headquarters",
+      "space": false,
+      "head": 6,
+      "dep": "pobj",
+      "pos": "NOUN",
+      "tag": "NN",
+      "lemma": "headquarters",
+      "sent_start": false
+    },
+    {
+      "text": ";",
+      "space": true,
+      "head": 9,
+      "dep": "punct",
+      "pos": "PUNCT",
+      "tag": ":",
+      "lemma": ";",
+      "sent_start": false
+    },
+    {
+      "text": "include",
+      "space": true,
+      "head": 9,
+      "dep": "ROOT",
+      "pos": "VERB",
+      "tag": "VBP",
+      "lemma": "include",
+      "sent_start": false
+    },
+    {
+      "text": "navy",
+      "space": true,
+      "head": 11,
+      "dep": "compound",
+      "pos": "NOUN",
+      "tag": "NN",
+      "lemma": "navy",
+      "sent_start": false
+    },
+    {
+      "text": "trousers",
+      "space": false,
+      "head": 9,
+      "dep": "dobj",
+      "pos": "NOUN",
+      "tag": "NNS",
+      "lemma": "trouser",
+      "sent_start": false
+    },
+    {
+      "text": ".",
+      "space": false,
+      "head": 9,
+      "dep": "punct",
+      "pos": "PUNCT",
+      "tag": ".",
+      "lemma": ".",
+      "sent_start": false
+    }
+  ],
+  "evidence": {
+    "source_sha256": "97e6b725bb36d55226d0866628876af136ab2de62529bbddcf4154f8ebcbaec4",
+    "normalized_sha256": "2e69b442aff3e69dec563be05c1d504b314033af938860f8e1c08a73b63a17c8",
+    "premise": "pick clothes for a working day at headquarters; include navy trousers.",
+    "model_identity": {
+      "version": "extractive-semantic-models-1.0.0",
+      "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+      "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+      "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+      "syntax_model": "en_core_web_sm-3.8.0",
+      "syntax_runtime": "spacy-3.8.18",
+      "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+      "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+      "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+    },
+    "context_probabilities": {
+      "ceremony.wedding": [
+        0.9893491268157959,
+        0.0007913041044957936,
+        0.009859666228294373
+      ],
+      "social.meal": [
+        0.9952576756477356,
+        0.002403614344075322,
+        0.002338728401809931
+      ],
+      "social.date": [
+        0.9877651929855347,
+        0.0003176670870743692,
+        0.011917118914425373
+      ],
+      "professional.job_interview": [
+        0.3834173381328583,
+        0.016644272953271866,
+        0.5999383330345154
+      ],
+      "academic.presentation": [
+        0.981709897518158,
+        0.00326406117528677,
+        0.01502606924623251
+      ],
+      "everyday.academic_attendance": [
+        0.8734501004219055,
+        0.005147476214915514,
+        0.12140237540006638
+      ],
+      "academic.library_study": [
+        0.9962653517723083,
+        0.00038825051160529256,
+        0.003346373327076435
+      ],
+      "academic.group_study": [
+        0.9926046133041382,
+        0.0002810501027852297,
+        0.007114342879503965
+      ],
+      "everyday.shopping": [
+        0.07994531840085983,
+        0.3351103365421295,
+        0.5849443674087524
+      ],
+      "professional.office_day": [
+        0.0340895876288414,
+        0.6157596111297607,
+        0.35015082359313965
+      ],
+      "professional.workplace_meeting": [
+        0.7047170996665955,
+        0.002382979029789567,
+        0.2928999066352844
+      ],
+      "everyday.casual_outing": [
+        0.9910536408424377,
+        0.0004188661987427622,
+        0.008527525700628757
+      ],
+      "social.birthday_gathering": [
+        0.9933335185050964,
+        0.00027381678228266537,
+        0.0063927448354661465
+      ],
+      "social.house_gathering": [
+        0.9851117730140686,
+        0.000598524697124958,
+        0.014289656654000282
+      ],
+      "leisure.cinema_outing": [
+        0.9953948855400085,
+        0.00019616688950918615,
+        0.004408961161971092
+      ],
+      "social.cafe_meetup": [
+        0.998058021068573,
+        0.00021018249390181154,
+        0.0017317128367722034
+      ],
+      "leisure.city_sightseeing": [
+        0.9955354928970337,
+        0.0003018817224074155,
+        0.0041625406593084335
+      ],
+      "travel.journey": [
+        0.9819164872169495,
+        0.005306835751980543,
+        0.012776673771440983
+      ]
+    },
+    "origin": {
+      "kind": "fresh_cpu_observation",
+      "raw_prediction": "professional.office_day",
+      "freeze_sha256": "17f22aa4bb6193f89f331e5bfcb204f35061fd90653ec9028a0be235da538ba2",
+      "model_device": "cpu",
+      "genuine_model_execution": true
+    },
+    "identity_sha256": "8e85777c7e6f93db511a645b6b5725a1839ec1f1e8fd09f03345e59bcb54ac98"
+  }
+}

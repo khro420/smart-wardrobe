@@ -52,13 +52,18 @@ def client(service, monkeypatch):
         yield c
 
 
-def test_authenticated_end_to_end_upload_confirm_occasion_and_abstention(client, service):
+def test_authenticated_legacy_upload_confirm_occasion_and_abstention(client, service):
     response = client.post("/api/v1/outfit-reviews", files={"file": ("photo.png", image_bytes(), "image/png")})
     assert response.status_code == 201, response.text
     id = response.json()["id"]
     assert client.get(f"/api/v1/outfit-reviews/{id}/photo").headers["cache-control"] == "no-store"
     assert client.post(f"/api/v1/outfit-reviews/{id}/analyze", json={"gpu_available": False}).status_code == 409
-    assert client.post(f"/api/v1/outfit-reviews/{id}/analyze", json={"gpu_available": True}).status_code == 202
+    refused = client.post(f"/api/v1/outfit-reviews/{id}/analyze", json={"gpu_available": True})
+    assert refused.status_code == 409 and refused.json()["detail"]["code"] == "RecognitionSourceChanged"
+    assert service.view(id,"alice")["state"] == "uploaded"
+    # Server-authorized CPU observation double represents an existing legacy session;
+    # the public endpoint above must never start Qwen recognition.
+    service.analyze(id,"alice",True).result(timeout=3)
     service.executor.submit(lambda: None).result(timeout=3)
     view = client.get(f"/api/v1/outfit-reviews/{id}").json()
     assert view["state"] == "needs_review"
@@ -321,6 +326,7 @@ def test_runtime_transport_and_owned_cleanup_with_explicit_test_doubles(monkeypa
         def __enter__(self):return self
         def __exit__(self,*args):self.closed=True
         def attach(self,pid):attached.append(pid)
+        def resume(self,pid):assert attached==[pid]
     job=Job()
     class Monitor:
         lock=threading.RLock()
@@ -335,7 +341,9 @@ def test_runtime_transport_and_owned_cleanup_with_explicit_test_doubles(monkeypa
         def __enter__(self):return self
         def __exit__(self,*args):pass
         def read(self,size):return json.dumps(self.value).encode()
-    def popen(command,**kwargs):commands.append(command);return process
+    def popen(command,**kwargs):
+        assert kwargs['creationflags']==0x0000000C
+        commands.append(command);return process
     def urlopen(request,timeout):
         assert request.full_url.startswith('http://127.0.0.1:')
         return HTTP({'status':'ok'} if request.full_url.endswith('/health') else {'choices':[{'finish_reason':finish_reason,'message':{'content':json.dumps(prediction())}}]})

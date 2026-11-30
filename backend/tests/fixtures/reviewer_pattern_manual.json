@@ -1,0 +1,521 @@
+{
+  "evidence": "Two genuine saved pattern assessments only. The other three owner-reported questions have no retained request bodies or NLP results.",
+  "cases": [
+    {
+      "id": "P01",
+      "sources": {
+        "goal": "Do the patterns of my outfit work well together?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.3",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "Do the patterns of my outfit work well together?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "pattern_relationship",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 48,
+              "text": "Do the patterns of my outfit work well together?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 48,
+              "text": "Do the patterns of my outfit work well together?"
+            },
+            "kinds": [
+              "pattern_relationship"
+            ],
+            "kind": "whole_outfit",
+            "selectors": []
+          }
+        ],
+        "restrictions": [],
+        "unresolved": [],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 48,
+              "text": "Do the patterns of my outfit work well together?"
+            },
+            "speech_act": "review_question"
+          }
+        ],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 48,
+              "text": "Do the patterns of my outfit work well together?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Do the patterns of my outfit work well together?",
+              "source_sha256": "b3651cf066c39095655b1b98e0995129edb92c7e615ebdc1e4d248be2b2c0e81",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -1.9330335855484009,
+                  1.6730823516845703,
+                  -0.10556625574827194
+                ],
+                "colour_coordination": [
+                  -1.7817796468734741,
+                  1.4130655527114868,
+                  0.025550885125994682
+                ],
+                "style_relationship": [
+                  -2.883300304412842,
+                  2.9207589626312256,
+                  -0.4949873387813568
+                ],
+                "pattern_relationship": [
+                  -3.096916913986206,
+                  3.086791515350342,
+                  -0.45882707834243774
+                ],
+                "layering_relationship": [
+                  -1.7204930782318115,
+                  1.4788249731063843,
+                  -0.10266240686178207
+                ],
+                "improvement": [
+                  -2.318345069885254,
+                  0.8480789661407471,
+                  1.1875762939453125
+                ],
+                "style_transformation": [
+                  -0.13790832459926605,
+                  -0.531169593334198,
+                  0.5130892992019653
+                ],
+                "occasion_appearance": [
+                  -2.8533284664154053,
+                  0.7752140760421753,
+                  1.8167288303375244
+                ],
+                "unsupported": [
+                  -1.749669075012207,
+                  0.12157375365495682,
+                  1.4151684045791626
+                ],
+                "purchase": [
+                  0.29921281337738037,
+                  -2.086343288421631,
+                  1.8063489198684692
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "colour_coordination",
+                "style_relationship",
+                "pattern_relationship",
+                "layering_relationship"
+              ]
+            },
+            "source_witness": true
+          }
+        ],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "8d8423b40526ade78c58dbc56bd82c1f4766f5df9a1502861e22510639df5aa2",
+        "parent_interpretation_sha256": "194337709c701b65a18365166fb8ca79d2e15e2cd474e683c5aad6b3aef72ea9",
+        "correction_sha256": "9cc6d937bf0b0582f21d2812653e8c969928cdeec70e554424fa2c88a5a3cc32",
+        "parent_colour_interpretation_sha256": "10f97d06c242b530354087148e8d660155af0adf13f370ecb4d165b5242c9eb8",
+        "colour_source_correction_sha256": "0e735e7fdab3890f3700227acc03ff1c561a3942f6b76268886fa85f5910306c"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "orange",
+              "white",
+              "navy"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "striped"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "short"
+            ]
+          },
+          "sleeve_state": {
+            "state": "observed",
+            "values": [
+              "not_rolled"
+            ]
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "blue",
+              "grey"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "checked"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "smart_casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "P02",
+      "sources": {
+        "goal": "Does my striped shirt go well with my checked trousers?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "request": {
+        "version": "outfit-review-request-1.2.3",
+        "assembly": "source-bound-review-assembler-1.0.0",
+        "sources": {
+          "goal": "Does my striped shirt go well with my checked trousers?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "general_appearance",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 55,
+              "text": "Does my striped shirt go well with my checked trousers?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "appearance_targets": [],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 55,
+              "text": "Does my striped shirt go well with my checked trousers?"
+            },
+            "kinds": [
+              "general_appearance"
+            ],
+            "kind": "selected_members",
+            "selectors": [
+              {
+                "role": "upper",
+                "category": "shirt",
+                "text": "shirt",
+                "plural": false,
+                "reference_attributes": [
+                  {
+                    "attribute": "pattern",
+                    "value": "stripe",
+                    "text": "striped",
+                    "source": {
+                      "field": "goal",
+                      "start": 8,
+                      "end": 15,
+                      "text": "striped"
+                    }
+                  }
+                ],
+                "source": {
+                  "field": "goal",
+                  "start": 16,
+                  "end": 21,
+                  "text": "shirt"
+                }
+              },
+              {
+                "role": "lower",
+                "category": "trousers",
+                "text": "trousers",
+                "plural": true,
+                "reference_attributes": [
+                  {
+                    "attribute": "pattern",
+                    "value": "check",
+                    "text": "checked",
+                    "source": {
+                      "field": "goal",
+                      "start": 38,
+                      "end": 45,
+                      "text": "checked"
+                    }
+                  }
+                ],
+                "source": {
+                  "field": "goal",
+                  "start": 46,
+                  "end": 54,
+                  "text": "trousers"
+                }
+              }
+            ]
+          }
+        ],
+        "restrictions": [],
+        "unresolved": [],
+        "components": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 55,
+              "text": "Does my striped shirt go well with my checked trousers?"
+            },
+            "speech_act": "review_question"
+          }
+        ],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 55,
+              "text": "Does my striped shirt go well with my checked trousers?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Does my striped shirt go well with my checked trousers?",
+              "source_sha256": "30878a520e610df5381c617989b7ce92e8959333e4897a22b75d3baf701d7c59",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -2.4974799156188965,
+                  2.0342514514923096,
+                  0.06579470634460449
+                ],
+                "colour_coordination": [
+                  -2.2720115184783936,
+                  2.2290232181549072,
+                  -0.3633064329624176
+                ],
+                "style_relationship": [
+                  -2.89947247505188,
+                  2.624847173690796,
+                  -0.16547876596450806
+                ],
+                "pattern_relationship": [
+                  -1.6498081684112549,
+                  1.3449031114578247,
+                  -0.02884746342897415
+                ],
+                "layering_relationship": [
+                  -1.381813883781433,
+                  1.2152552604675293,
+                  -0.15230296552181244
+                ],
+                "improvement": [
+                  -2.4100565910339355,
+                  0.7088149785995483,
+                  1.4387849569320679
+                ],
+                "style_transformation": [
+                  -2.045954465866089,
+                  1.301377296447754,
+                  0.40880292654037476
+                ],
+                "occasion_appearance": [
+                  -3.2589030265808105,
+                  1.4518179893493652,
+                  1.4774223566055298
+                ],
+                "unsupported": [
+                  -2.228895664215088,
+                  0.8264064192771912,
+                  1.1217906475067139
+                ],
+                "purchase": [
+                  -0.5342288017272949,
+                  -1.6814531087875366,
+                  2.2003352642059326
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "colour_coordination",
+                "style_relationship",
+                "pattern_relationship",
+                "layering_relationship",
+                "style_transformation"
+              ]
+            },
+            "source_witness": true
+          }
+        ],
+        "retained_evidence_gaps": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "cd5f141c838a8dada192be7cd16fc8d0387d874d0fcadccff699b4b236d3293d",
+        "identity_sha256": "26114b6578b4138d11b89b1d8022f48adb8de8eb969e436ed36ed56ffdc3e4df",
+        "parent_interpretation_sha256": "4e49c3e5719f52de8f49b96bb693015f756af354ce168caed6bdb018a621dd72",
+        "correction_sha256": "9cc6d937bf0b0582f21d2812653e8c969928cdeec70e554424fa2c88a5a3cc32",
+        "parent_colour_interpretation_sha256": "6df08919734d151ba381fb7095f47912e1b0a4eec4605f90bb6ea6206964bdd7",
+        "colour_source_correction_sha256": "0e735e7fdab3890f3700227acc03ff1c561a3942f6b76268886fa85f5910306c"
+      },
+      "garments": [
+        {
+          "id": "student1-1",
+          "category": "shirt",
+          "role": "upper",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "orange",
+              "white",
+              "navy"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "striped"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "observed",
+            "values": [
+              "short"
+            ]
+          },
+          "sleeve_state": {
+            "state": "observed",
+            "values": [
+              "not_rolled"
+            ]
+          }
+        },
+        {
+          "id": "student1-2",
+          "category": "trousers",
+          "role": "lower",
+          "colours": {
+            "state": "observed",
+            "values": [
+              "blue",
+              "grey"
+            ]
+          },
+          "pattern": {
+            "state": "observed",
+            "values": [
+              "checked"
+            ]
+          },
+          "style": {
+            "state": "observed",
+            "values": [
+              "smart_casual"
+            ]
+          },
+          "sleeve_length": {
+            "state": "unknown",
+            "values": []
+          },
+          "sleeve_state": {
+            "state": "unknown",
+            "values": []
+          }
+        }
+      ],
+      "layers": []
+    }
+  ]
+}

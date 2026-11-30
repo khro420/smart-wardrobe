@@ -1,0 +1,447 @@
+{
+  "purpose": "Exposed synthetic regression evidence, not held-out or human fashion accuracy. Original1.3.2 proposals MUST remain rejected. Any compact variant in tests is a separate scripted control, not a model rerun or repaired historical review.",
+  "cases": [
+    {
+      "id": "R01",
+      "original_version": "outfit-review-judgments-1.3.2",
+      "original_accepted": false,
+      "original_error": "No unresolved mandatory requirement supports this abstention",
+      "raw_judgments": "{\"version\": \"outfit-review-judgments-1.3.2\", \"coverage_sha256\": \"c7a52abefa9aae8ad032f2f106798d0ec10dac645a9e89d303be15d4ffd18463\", \"assessment\": {\"version\": \"outfit-review-judgments-1.3.0\", \"catalog_sha256\": \"eb530cc38282973d780e342568937caef1fad1bf2fb1ce51d1b4f2bcdbafdb6a\", \"dimensions\": [{\"dimension\": \"occasion_suitability\", \"anchor\": \"not_assessable\", \"evidence_refs\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"],\"relationships\": [{\"effect\": \"purpose_tension\", \"mechanism\": \"purpose\", \"goal\": \"explicit_dress_code\", \"significance\": \"defining\", \"basis\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"]}]},{\"dimension\": \"colour_coordination\", \"anchor\": \"not_assessable\", \"evidence_refs\": [\"item1.colours\",\"item2.colours\",\"item3.colours\"],\"relationships\": [{\"effect\": \"cohesion\", \"mechanism\": \"contrast\", \"goal\": \"visual_continuity\", \"significance\": \"supporting\", \"basis\": [\"item1.colours\",\"item2.colours\",\"item3.colours\"]}]}, {\"dimension\": \"style_consistency\", \"anchor\": \"strong\", \"evidence_refs\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"],\"relationships\": [{\"effect\": \"cohesion\", \"mechanism\": \"repetition\", \"goal\": \"visual_continuity\", \"significance\": \"defining\", \"basis\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"]}]}, {\"dimension\": \"pattern_layering\", \"anchor\": \"not_assessable\", \"evidence_refs\": [\"item1.pattern\",\"item2.pattern\",\"item3.pattern\"],\"relationships\": [{\"effect\": \"cohesion\", \"mechanism\": \"repetition\", \"goal\": \"visual_continuity\", \"significance\": \"supporting\", \"basis\": [\"item2.pattern\",\"item3.pattern\"]}]}],\"advice\": []}, \"requirement_decisions\": [{\"requirement_id\": \"req1\", \"disposition\": \"supported_conflict\", \"reason\": \"recorded_appearance_comparison\", \"evidence_refs\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"]}],\"abstentions\": [{\"dimension\": \"occasion_suitability\", \"reason\": \"unresolved_requirement\"}, {\"dimension\": \"colour_coordination\", \"reason\": \"unknown_attributes\"}, {\"dimension\": \"style_consistency\", \"reason\": \"unknown_attributes\"}, {\"dimension\": \"pattern_layering\", \"reason\": \"unknown_attributes\"}]}",
+      "raw_sha256": "d1b25ce33b146ab0b4bfd8852e687ec42812851d90b49c9536751a1561a8c4d0",
+      "confirmed": {
+        "version": "outfit-review-confirmation-1.1.0",
+        "review": {
+          "version": "outfit-review-confirmation-1.1.0",
+          "owner_id": "phase3ke-disposable-only",
+          "original": {
+            "version": "outfit-review-observation-1.1.0",
+            "image": {
+              "original_sha256": "040deeeac9f39b4aaeb53f96541b724c46780bf59de07fd6a77605245dc61ecd",
+              "oriented_pixels_sha256": "a84cccdc7a4171f5e15788d0d70d6f9cf051ea920fca4e41423fc193205c804e",
+              "width": 128,
+              "height": 192,
+              "coordinates": "exif-oriented-full-image-1000-v1"
+            },
+            "run": {
+              "model": "declared-disposable-fixture-no-inference",
+              "revision": "R01",
+              "weights_sha256": "9b96f6d353135af17e5d6575ea0ea8881c6d7b1fef9753585df93276f93b5e6d",
+              "projector_sha256": "9b96f6d353135af17e5d6575ea0ea8881c6d7b1fef9753585df93276f93b5e6d",
+              "runtime": "CPU-declared-fixture-not-a-model",
+              "runtime_build": "fixture-1",
+              "runtime_executable_sha256": "ae7d107960dc235fd41d3c304071ac0587e8cd1d22df7a719cd272ba0b796acc",
+              "settings_sha256": "9b96f6d353135af17e5d6575ea0ea8881c6d7b1fef9753585df93276f93b5e6d",
+              "prompt_sha256": "9b96f6d353135af17e5d6575ea0ea8881c6d7b1fef9753585df93276f93b5e6d",
+              "run_id": "R01-no-vision-inference",
+              "generated_at": "2026-11-21T13:15:07.816197+00:00"
+            },
+            "raw_response": "{\"version\": \"outfit-review-observation-1.1.0\", \"scene\": \"single_person\", \"people\": [{\"id\": \"p1\", \"region\": {\"xyxy\": [0, 0, 1000, 1000]}}], \"target_person_id\": \"p1\", \"footwear_visibility\": \"visible\", \"feet_observation\": \"shoes_visible\", \"items\": [{\"id\": \"R01-g1\", \"person_id\": \"p1\", \"category\": \"t_shirt\", \"category_alternatives\": [], \"role\": \"upper\", \"region\": {\"xyxy\": [80, 80, 900, 390]}, \"visibility\": \"visible\", \"unit\": \"single\", \"colours\": {\"state\": \"observed\", \"values\": [\"green\"]}, \"style\": {\"state\": \"observed\", \"values\": [\"sporty\"]}, \"pattern\": {\"state\": \"observed\", \"values\": [\"graphic\"]}, \"sleeve_length\": {\"state\": \"unknown\", \"values\": []}, \"sleeve_state\": {\"state\": \"unknown\", \"values\": []}}, {\"id\": \"R01-g2\", \"person_id\": \"p1\", \"category\": \"shorts\", \"category_alternatives\": [], \"role\": \"lower\", \"region\": {\"xyxy\": [100, 400, 850, 680]}, \"visibility\": \"visible\", \"unit\": \"single\", \"colours\": {\"state\": \"observed\", \"values\": [\"black\"]}, \"style\": {\"state\": \"observed\", \"values\": [\"sporty\"]}, \"pattern\": {\"state\": \"observed\", \"values\": [\"plain\"]}, \"sleeve_length\": {\"state\": \"unknown\", \"values\": []}, \"sleeve_state\": {\"state\": \"unknown\", \"values\": []}}, {\"id\": \"R01-g3\", \"person_id\": \"p1\", \"category\": \"footwear\", \"category_alternatives\": [], \"role\": \"footwear\", \"region\": {\"xyxy\": [130, 700, 840, 980]}, \"visibility\": \"visible\", \"unit\": \"footwear_pair\", \"colours\": {\"state\": \"observed\", \"values\": [\"white\"]}, \"style\": {\"state\": \"observed\", \"values\": [\"sporty\"]}, \"pattern\": {\"state\": \"observed\", \"values\": [\"plain\"]}, \"sleeve_length\": {\"state\": \"unknown\", \"values\": []}, \"sleeve_state\": {\"state\": \"unknown\", \"values\": []}}], \"layering\": [], \"identity_questions\": []}",
+            "prediction": {
+              "version": "outfit-review-observation-1.1.0",
+              "scene": "single_person",
+              "people": [
+                {
+                  "id": "p1",
+                  "region": {
+                    "xyxy": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                }
+              ],
+              "target_person_id": "p1",
+              "footwear_visibility": "visible",
+              "items": [
+                {
+                  "id": "R01-g1",
+                  "person_id": "p1",
+                  "region": {
+                    "xyxy": [
+                      80,
+                      80,
+                      900,
+                      390
+                    ]
+                  },
+                  "category": "t_shirt",
+                  "category_alternatives": [],
+                  "role": "upper",
+                  "visibility": "visible",
+                  "unit": "single",
+                  "colours": {
+                    "state": "observed",
+                    "values": [
+                      "green"
+                    ]
+                  },
+                  "pattern": {
+                    "state": "observed",
+                    "values": [
+                      "graphic"
+                    ]
+                  },
+                  "sleeve_length": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "sleeve_state": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "style": {
+                    "state": "observed",
+                    "values": [
+                      "sporty"
+                    ]
+                  }
+                },
+                {
+                  "id": "R01-g2",
+                  "person_id": "p1",
+                  "region": {
+                    "xyxy": [
+                      100,
+                      400,
+                      850,
+                      680
+                    ]
+                  },
+                  "category": "shorts",
+                  "category_alternatives": [],
+                  "role": "lower",
+                  "visibility": "visible",
+                  "unit": "single",
+                  "colours": {
+                    "state": "observed",
+                    "values": [
+                      "black"
+                    ]
+                  },
+                  "pattern": {
+                    "state": "observed",
+                    "values": [
+                      "plain"
+                    ]
+                  },
+                  "sleeve_length": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "sleeve_state": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "style": {
+                    "state": "observed",
+                    "values": [
+                      "sporty"
+                    ]
+                  }
+                },
+                {
+                  "id": "R01-g3",
+                  "person_id": "p1",
+                  "region": {
+                    "xyxy": [
+                      130,
+                      700,
+                      840,
+                      980
+                    ]
+                  },
+                  "category": "footwear",
+                  "category_alternatives": [],
+                  "role": "footwear",
+                  "visibility": "visible",
+                  "unit": "footwear_pair",
+                  "colours": {
+                    "state": "observed",
+                    "values": [
+                      "white"
+                    ]
+                  },
+                  "pattern": {
+                    "state": "observed",
+                    "values": [
+                      "plain"
+                    ]
+                  },
+                  "sleeve_length": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "sleeve_state": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "style": {
+                    "state": "observed",
+                    "values": [
+                      "sporty"
+                    ]
+                  }
+                }
+              ],
+              "layering": [],
+              "identity_questions": [],
+              "feet_observation": "shoes_visible"
+            }
+          },
+          "revisions": []
+        },
+        "review_sha256": "4192b1b4a4d57d75b5cdab987c39cd96dca7eefebea60efa271ffe5759dc5c9a",
+        "confirmed_by": "phase3ke-disposable-only",
+        "basis": "user_reviewed_visual_inventory_not_model_accuracy"
+      },
+      "occasion": {
+        "version": "outfit-review-occasion-1.0.0",
+        "original_text": "I am attending a work meeting, and my invitation explicitly specifies smart casual attire.",
+        "context": "professional.workplace_meeting",
+        "role": "attendee",
+        "dress_code": "smart_casual",
+        "formality": "smart_casual",
+        "grammar": "declared-disposable-occasion-not-NLP-inference",
+        "interpretation_sha256": "8abde1369f8a6f422a5f98848de425aa319f153022de85d74ffad4ed27714eae",
+        "requirements": [],
+        "inferred_dress_code": false
+      },
+      "model_run": {
+        "model": "Qwen3-VL-4B-Instruct-Q4_K_M",
+        "revision": "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+        "weights_sha256": "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
+        "projector_sha256": "256f3a43bd4205ffef48d6b92715e1e70b5b0e9aef06522584967513a9985331",
+        "runtime": "llama.cpp",
+        "runtime_build": "b12359-b1b770d90",
+        "runtime_executable_sha256": "38c5affb81c9a8f88f5538c7d11bc445e13bc46a2c6eda05694b8b31a8d45995",
+        "settings_sha256": "70c7d712586aabeef478d8277d3b1ff50eae10ce7e3348786f5a7929e9fe0879",
+        "prompt_sha256": "fb78224d18a0461ddf2dd13f6188772161ad923ba9a537a473692aede88cb3a7",
+        "run_id": "ed27026e299f059fd41e3fbd6440d537",
+        "generated_at": "2026-11-21T14:57:21.204043+00:00"
+      }
+    },
+    {
+      "id": "R02",
+      "original_version": "outfit-review-judgments-1.3.2",
+      "original_accepted": false,
+      "original_error": "Abstention explanation contradicts the score",
+      "raw_judgments": "{\"version\": \"outfit-review-judgments-1.3.2\", \"coverage_sha256\": \"a7e8f1cd88adce39856140a89a3fee53a952f339f198e510e129d0792d0bdd81\", \"assessment\": {\"version\": \"outfit-review-judgments-1.3.0\", \"catalog_sha256\": \"ef2acea126cd2b1f6fd85b34e1a454cb46c8ac80f569697d7e6175f4f7cd6a0f\", \"dimensions\": [{\"dimension\": \"occasion_suitability\", \"anchor\": \"strong\", \"evidence_refs\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"], \"relationships\": [{\"effect\": \"cohesion\", \"mechanism\": \"purpose\", \"goal\": \"explicit_dress_code\", \"significance\": \"defining\", \"basis\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"]}]}, {\"dimension\": \"colour_coordination\", \"anchor\": \"not_assessable\", \"evidence_refs\": [\"item1.colours\",\"item2.colours\",\"item3.colours\"], \"relationships\": [{\"effect\": \"intentional_contrast\", \"mechanism\": \"contrast\", \"goal\": \"focal_balance\", \"significance\": \"supporting\", \"basis\": [\"item1.colours\",\"item2.colours\",\"item3.colours\"]}]}, {\"dimension\": \"style_consistency\", \"anchor\": \"strong\", \"evidence_refs\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"], \"relationships\": [{\"effect\": \"cohesion\", \"mechanism\": \"repetition\", \"goal\": \"visual_continuity\", \"significance\": \"defining\", \"basis\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"]}]}, {\"dimension\": \"pattern_layering\", \"anchor\": \"not_assessable\", \"evidence_refs\": [\"item1.pattern\",\"item2.pattern\",\"item3.pattern\"], \"relationships\": [{\"effect\": \"cohesion\", \"mechanism\": \"repetition\", \"goal\": \"visual_continuity\", \"significance\": \"supporting\", \"basis\": [\"item1.pattern\",\"item2.pattern\",\"item3.pattern\"]}] }],\"advice\": []},\"requirement_decisions\": [{\"requirement_id\": \"req1\", \"disposition\": \"supported_alignment\", \"reason\": \"recorded_appearance_comparison\", \"evidence_refs\": [\"item1.role\",\"item1.style\",\"item2.role\",\"item2.style\",\"item3.role\",\"item3.style\"]}],\"abstentions\": [{\"dimension\": \"occasion_suitability\", \"reason\": \"unresolved_requirement\"}, {\"dimension\": \"colour_coordination\", \"reason\": \"unresolved_requirement\"}, {\"dimension\": \"style_consistency\", \"reason\": \"unresolved_requirement\"}, {\"dimension\": \"pattern_layering\", \"reason\": \"unresolved_requirement\"}] }",
+      "raw_sha256": "0fe6978511ddf86710179f87a453aef449550c0c1c22e77797a7b52502037925",
+      "confirmed": {
+        "version": "outfit-review-confirmation-1.1.0",
+        "review": {
+          "version": "outfit-review-confirmation-1.1.0",
+          "owner_id": "phase3ke-disposable-only",
+          "original": {
+            "version": "outfit-review-observation-1.1.0",
+            "image": {
+              "original_sha256": "040deeeac9f39b4aaeb53f96541b724c46780bf59de07fd6a77605245dc61ecd",
+              "oriented_pixels_sha256": "a84cccdc7a4171f5e15788d0d70d6f9cf051ea920fca4e41423fc193205c804e",
+              "width": 128,
+              "height": 192,
+              "coordinates": "exif-oriented-full-image-1000-v1"
+            },
+            "run": {
+              "model": "declared-disposable-fixture-no-inference",
+              "revision": "R02",
+              "weights_sha256": "68ac181eef951a2b34214e1e53b3a2404586b8a0614d0495e7705e307f4f3ad1",
+              "projector_sha256": "68ac181eef951a2b34214e1e53b3a2404586b8a0614d0495e7705e307f4f3ad1",
+              "runtime": "CPU-declared-fixture-not-a-model",
+              "runtime_build": "fixture-1",
+              "runtime_executable_sha256": "ae7d107960dc235fd41d3c304071ac0587e8cd1d22df7a719cd272ba0b796acc",
+              "settings_sha256": "68ac181eef951a2b34214e1e53b3a2404586b8a0614d0495e7705e307f4f3ad1",
+              "prompt_sha256": "68ac181eef951a2b34214e1e53b3a2404586b8a0614d0495e7705e307f4f3ad1",
+              "run_id": "R02-no-vision-inference",
+              "generated_at": "2026-11-21T13:15:07.870559+00:00"
+            },
+            "raw_response": "{\"version\": \"outfit-review-observation-1.1.0\", \"scene\": \"single_person\", \"people\": [{\"id\": \"p1\", \"region\": {\"xyxy\": [0, 0, 1000, 1000]}}], \"target_person_id\": \"p1\", \"footwear_visibility\": \"visible\", \"feet_observation\": \"shoes_visible\", \"items\": [{\"id\": \"R02-g1\", \"person_id\": \"p1\", \"category\": \"shirt\", \"category_alternatives\": [], \"role\": \"upper\", \"region\": {\"xyxy\": [80, 80, 900, 390]}, \"visibility\": \"visible\", \"unit\": \"single\", \"colours\": {\"state\": \"observed\", \"values\": [\"white\"]}, \"style\": {\"state\": \"observed\", \"values\": [\"formal\"]}, \"pattern\": {\"state\": \"observed\", \"values\": [\"plain\"]}, \"sleeve_length\": {\"state\": \"unknown\", \"values\": []}, \"sleeve_state\": {\"state\": \"unknown\", \"values\": []}}, {\"id\": \"R02-g2\", \"person_id\": \"p1\", \"category\": \"trousers\", \"category_alternatives\": [], \"role\": \"lower\", \"region\": {\"xyxy\": [100, 400, 850, 680]}, \"visibility\": \"visible\", \"unit\": \"single\", \"colours\": {\"state\": \"observed\", \"values\": [\"grey\"]}, \"style\": {\"state\": \"observed\", \"values\": [\"formal\"]}, \"pattern\": {\"state\": \"observed\", \"values\": [\"plain\"]}, \"sleeve_length\": {\"state\": \"unknown\", \"values\": []}, \"sleeve_state\": {\"state\": \"unknown\", \"values\": []}}, {\"id\": \"R02-g3\", \"person_id\": \"p1\", \"category\": \"footwear\", \"category_alternatives\": [], \"role\": \"footwear\", \"region\": {\"xyxy\": [130, 700, 840, 980]}, \"visibility\": \"visible\", \"unit\": \"footwear_pair\", \"colours\": {\"state\": \"observed\", \"values\": [\"black\"]}, \"style\": {\"state\": \"observed\", \"values\": [\"formal\"]}, \"pattern\": {\"state\": \"observed\", \"values\": [\"plain\"]}, \"sleeve_length\": {\"state\": \"unknown\", \"values\": []}, \"sleeve_state\": {\"state\": \"unknown\", \"values\": []}}], \"layering\": [], \"identity_questions\": []}",
+            "prediction": {
+              "version": "outfit-review-observation-1.1.0",
+              "scene": "single_person",
+              "people": [
+                {
+                  "id": "p1",
+                  "region": {
+                    "xyxy": [
+                      0,
+                      0,
+                      1000,
+                      1000
+                    ]
+                  }
+                }
+              ],
+              "target_person_id": "p1",
+              "footwear_visibility": "visible",
+              "items": [
+                {
+                  "id": "R02-g1",
+                  "person_id": "p1",
+                  "region": {
+                    "xyxy": [
+                      80,
+                      80,
+                      900,
+                      390
+                    ]
+                  },
+                  "category": "shirt",
+                  "category_alternatives": [],
+                  "role": "upper",
+                  "visibility": "visible",
+                  "unit": "single",
+                  "colours": {
+                    "state": "observed",
+                    "values": [
+                      "white"
+                    ]
+                  },
+                  "pattern": {
+                    "state": "observed",
+                    "values": [
+                      "plain"
+                    ]
+                  },
+                  "sleeve_length": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "sleeve_state": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "style": {
+                    "state": "observed",
+                    "values": [
+                      "formal"
+                    ]
+                  }
+                },
+                {
+                  "id": "R02-g2",
+                  "person_id": "p1",
+                  "region": {
+                    "xyxy": [
+                      100,
+                      400,
+                      850,
+                      680
+                    ]
+                  },
+                  "category": "trousers",
+                  "category_alternatives": [],
+                  "role": "lower",
+                  "visibility": "visible",
+                  "unit": "single",
+                  "colours": {
+                    "state": "observed",
+                    "values": [
+                      "grey"
+                    ]
+                  },
+                  "pattern": {
+                    "state": "observed",
+                    "values": [
+                      "plain"
+                    ]
+                  },
+                  "sleeve_length": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "sleeve_state": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "style": {
+                    "state": "observed",
+                    "values": [
+                      "formal"
+                    ]
+                  }
+                },
+                {
+                  "id": "R02-g3",
+                  "person_id": "p1",
+                  "region": {
+                    "xyxy": [
+                      130,
+                      700,
+                      840,
+                      980
+                    ]
+                  },
+                  "category": "footwear",
+                  "category_alternatives": [],
+                  "role": "footwear",
+                  "visibility": "visible",
+                  "unit": "footwear_pair",
+                  "colours": {
+                    "state": "observed",
+                    "values": [
+                      "black"
+                    ]
+                  },
+                  "pattern": {
+                    "state": "observed",
+                    "values": [
+                      "plain"
+                    ]
+                  },
+                  "sleeve_length": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "sleeve_state": {
+                    "state": "unknown",
+                    "values": []
+                  },
+                  "style": {
+                    "state": "observed",
+                    "values": [
+                      "formal"
+                    ]
+                  }
+                }
+              ],
+              "layering": [],
+              "identity_questions": [],
+              "feet_observation": "shoes_visible"
+            }
+          },
+          "revisions": []
+        },
+        "review_sha256": "aeb55f46a4c8c388cc6843b818119f9a7d8037877bb0e1b7852dee2e2f45f79a",
+        "confirmed_by": "phase3ke-disposable-only",
+        "basis": "user_reviewed_visual_inventory_not_model_accuracy"
+      },
+      "occasion": {
+        "version": "outfit-review-occasion-1.0.0",
+        "original_text": "I am giving a university presentation, and the invitation explicitly requires formal attire.",
+        "context": "academic.presentation",
+        "role": "presenter",
+        "dress_code": "formal",
+        "formality": "formal",
+        "grammar": "declared-disposable-occasion-not-NLP-inference",
+        "interpretation_sha256": "5182be5449c9d652e73ac13b502915a0e2f00b91738bffc9a7b65ab31014b081",
+        "requirements": [],
+        "inferred_dress_code": false
+      },
+      "model_run": {
+        "model": "Qwen3-VL-4B-Instruct-Q4_K_M",
+        "revision": "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+        "weights_sha256": "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
+        "projector_sha256": "256f3a43bd4205ffef48d6b92715e1e70b5b0e9aef06522584967513a9985331",
+        "runtime": "llama.cpp",
+        "runtime_build": "b12359-b1b770d90",
+        "runtime_executable_sha256": "38c5affb81c9a8f88f5538c7d11bc445e13bc46a2c6eda05694b8b31a8d45995",
+        "settings_sha256": "aa3a7832c6184df2bbb28c147b047408bee6688aa1790e0e849c752c494e5340",
+        "prompt_sha256": "21b458943fe8c295207dc630e56c8d7669c7523a8d540bce2465a9193fda21c1",
+        "run_id": "a15f2ad076af2c1bd680a4ba3f9313bc",
+        "generated_at": "2026-11-21T15:00:35.728091+00:00"
+      }
+    }
+  ]
+}

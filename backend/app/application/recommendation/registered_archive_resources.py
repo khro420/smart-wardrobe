@@ -1,0 +1,15 @@
+"""Exact prior live identity, separate from the unchanged shared attribute ABI."""
+from pathlib import Path
+import hashlib,json
+from .attribute_support import accepts_resources as current_or_legacy
+
+def accepts_resources(value,current,version):
+ if current_or_legacy(value,current,version):return True
+ new=Path(__file__).with_name('config').joinpath('registered_general_historical_resources.v1.json').read_bytes()
+ if hashlib.sha256(new).hexdigest()!='d066b6d628803765b15946e49f849e2f515b21124e114ac527320185c10c1dd5':raise ValueError('Changed general-request archive identity')
+ prior=json.loads(new)['resources']
+ if version in prior and prior[version]==value:return True
+ raw=Path(__file__).with_name('config').joinpath('registered_practical_historical_resources.v1.json').read_bytes()
+ if hashlib.sha256(raw).hexdigest()!='ea9ebdbd89f805fb256a99fbe703201da8803f1b5cd3ef959bcdd8cb19280855':raise ValueError('Changed registered archive identity')
+ pinned=json.loads(raw)['resources']
+ return version in pinned and value==pinned[version]

@@ -4,9 +4,13 @@
 /backend/vendor/** -text
 /backend/models/** -text
 /backend/requirements*.txt -text
+/backend/scripts/** -text
+/scripts/** -text
 /frontend/**/*.ts -text
 /frontend/**/*.tsx -text
 /frontend/**/*.json -text
+/frontend/** -text
+/docs/** -text
 *.zip binary
 *.png binary
 *.jpg binary

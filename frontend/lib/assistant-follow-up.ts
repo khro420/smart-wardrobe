@@ -3,6 +3,7 @@ import type { AssistantDraft } from "./recommendation-session";
 import { attributeDraftVersion, storedTypedAttributes } from "./attribute-request";
 
 export function continuationDescriptor(record?: IntegratedRecommendation) {
+  if (record?.registered_continuation?.version === "registered-wardrobe-continuation-1.0.0") return record.registered_continuation;
   if (record?.development_continuation?.version === "mixed-development-continuation-1.0.0") return record.development_continuation;
   if (record?.scoring_display?.kind === "RequestLocalPreference") return undefined;
   if (record?.garment_continuation?.version === "garment-only-continuation-display-1.0.0") return record.garment_continuation;
@@ -32,6 +33,7 @@ export function eligibleContinuation(record: IntegratedRecommendation | undefine
       || !action?.submission_key || action.refinement.version!=="assistant-refinement-request-1.0.0"
       || action.refinement.kind!=="alternative" || action.refinement.parent_recommendation_id!==record.id
       || !capabilities?.assistant_enabled) return false;
+  if (record.registered_wardrobe_display) return capabilities.registered_wardrobe?.enabled===true;
   if (record.mixed_wardrobe_display) return capabilities.mixed_wardrobe?.enabled===true && capabilities.mixed_wardrobe.wearers?.includes(wearerId)===true;
   return record.garment_continuation?.version==="garment-only-continuation-display-1.0.0"
     ? capabilities.garment_continuation?.version==="garment-only-continuation-capabilities-1.0.0" && capabilities.garment_continuation.available

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>E9 private garment localization review</title>
+<style>
+body{font:16px system-ui;max-width:1000px;margin:24px auto;padding:0 16px;color:#192536}h1{font-size:1.5rem}
+.layout{display:grid;grid-template-columns:minmax(260px,460px) minmax(240px,1fr);gap:24px}@media(max-width:700px){.layout{display:block}}
+svg{width:100%;height:auto;touch-action:none;background:#ddd}button,select,textarea{font:inherit;margin:5px 0;padding:9px}textarea{box-sizing:border-box;width:100%;min-height:95px}
+button:focus,select:focus,textarea:focus{outline:3px solid #2769ad}fieldset{margin:10px 0;padding:12px}code{overflow-wrap:anywhere}#status{min-height:44px;padding:10px;background:#eef4fa}
+</style>
+<h1>Review jersey and shorts localization — private offline draft</h1>
+<p>Boxes and descriptions are <strong>unconfirmed proposals, not masks or model-verified facts</strong>. No data is sent to a server. This page cannot confirm wardrobe facts or publish feedback.</p>
+<details><summary>Exact photograph and inventory identity</summary><pre id="identity" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+<div class="layout"><div><svg id="photo" role="img" aria-label="Exact volleyball photo with proposed garment highlights" viewBox="0 0 608 1080"><image href="data:image/png;base64,__IMAGE__" x="0" y="0" width="608" height="1080"/><g id="boxes"></g></svg>
+<p>Choose a garment, then drag around its visible clothing. Rectangles may include background or overlap; they are not segmentation masks.</p></div>
+<div><label>Garment to locate <select id="garment"><option value="g1">g1 — red/black graphic jersey</option><option value="g3">g3 — black plain shorts</option></select></label>
+<button id="clear">Mark selected region Unknown</button><p id="coordinates"></p>
+<fieldset><legend>Colour placement (g1 jersey relative to g3 shorts)</legend><p>Where are the black and red portions? Compare the visible jersey and shorts. The description below, if present, is only an inspection proposal.</p><label>State <select id="colour_placement-state"><option value="unknown">Unknown / cannot confirm</option><option value="proposed">Proposed for review</option></select></label><textarea id="colour_placement" maxlength="600" aria-label="Colour placement review description"></textarea></fieldset>
+<fieldset><legend>Graphic concentration (g1 jersey only)</legend><p>Where is the main visible graphic? Leave unclear details Unknown.</p><label>State <select id="graphic_concentration-state"><option value="unknown">Unknown / cannot confirm</option><option value="proposed">Proposed for review</option></select></label><textarea id="graphic_concentration" maxlength="600" aria-label="Graphic concentration review description"></textarea></fieldset>
+<label><input id="reviewed" type="checkbox">I personally checked these draft regions and descriptions.</label>
+<p>This checkbox records an <strong>unverified offline assertion</strong>. Owner confirmation remains pending. Return the exported file with your explicit confirmation or corrections; no authenticated approval is created here.</p>
+<button id="save">Download review draft</button><p id="status" role="status" aria-live="polite">No owner confirmation recorded.</p></div></div>
+<script>
+"use strict";
+const draft=__DRAFT__, svg=document.getElementById("photo"), group=document.getElementById("boxes");
+const width=draft.subject.image.width,height=draft.subject.image.height;svg.setAttribute("viewBox",`0 0 ${width} ${height}`);
+const img=svg.querySelector("image");img.setAttribute("width",width);img.setAttribute("height",height);
+document.getElementById("identity").textContent=JSON.stringify(draft.subject,null,2);
+const status=t=>document.getElementById("status").textContent=t;
+const selected=()=>draft.regions.find(r=>r.garment_id===document.getElementById("garment").value);
+const noteRegions=n=>draft.regions.filter(r=>n.garment_ids.includes(r.garment_id)&&r.state==="proposed");
+function canonical(v){return v===null||typeof v!=="object"?JSON.stringify(v):Array.isArray(v)?"["+v.map(canonical).join(",")+"]":"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonical(v[k])).join(",")+"}";}
+async function hash(v){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canonical(v))))).map(x=>x.toString(16).padStart(2,"0")).join("");}
+function draw(){group.replaceChildren();for(const r of draft.regions){if(r.state!=="proposed")continue;const [a,b,c,d]=r.xyxy,rect=document.createElementNS(svg.namespaceURI,"rect"),text=document.createElementNS(svg.namespaceURI,"text");for(const[k,v]of Object.entries({x:a*width/1000,y:b*height/1000,width:(c-a)*width/1000,height:(d-b)*height/1000,fill:"none",stroke:r.garment_id==="g1"?"#00ffff":"#ff63f5","stroke-width":3}))rect.setAttribute(k,v);text.setAttribute("x",a*width/1000+3);text.setAttribute("y",b*height/1000+17);text.setAttribute("fill","white");text.setAttribute("stroke","black");text.setAttribute("paint-order","stroke");text.textContent=r.garment_id+" — proposed";group.append(rect,text);}document.getElementById("coordinates").textContent=draft.regions.map(r=>r.garment_id+": "+(r.xyxy?JSON.stringify(r.xyxy):"Unknown")).join("; ");}
+function dirty(){document.getElementById("reviewed").checked=false;status("Draft changed. Review both highlights and dependent descriptions before exporting.");}
+let start=null;
+function point(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[Math.round(Math.max(0,Math.min(1000,p.x/width*1000))),Math.round(Math.max(0,Math.min(1000,p.y/height*1000)))];}
+svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);start=point(e);});
+svg.addEventListener("pointerup",e=>{if(!start)return;const end=point(e),box=[Math.min(start[0],end[0]),Math.min(start[1],end[1]),Math.max(start[0],end[0]),Math.max(start[1],end[1])];start=null;if(box[0]>=box[2]||box[1]>=box[3]){status("Drag a rectangle with positive width and height.");return;}Object.assign(selected(),{xyxy:box,state:"proposed",method:"owner_manual_draft"});draw();dirty();});
+svg.addEventListener("pointercancel",()=>{start=null;});
+document.getElementById("clear").onclick=()=>{Object.assign(selected(),{xyxy:null,state:"unknown",method:"unlocalized"});draw();dirty();};
+for(const n of draft.observations){const field=document.getElementById(n.type),state=document.getElementById(n.type+"-state");field.value=n.text;state.value=n.state;field.addEventListener("input",dirty);state.addEventListener("change",()=>{if(state.value==="unknown")field.value="";dirty();});}
+document.getElementById("save").onclick=async()=>{try{if(!document.getElementById("reviewed").checked){status("Review both regions/descriptions, then tick the personal-review checkbox. Unknown is allowed.");return;}for(const n of draft.observations){n.state=document.getElementById(n.type+"-state").value;n.text=n.state==="unknown"?"":document.getElementById(n.type).value.trim();if(n.state==="proposed"&&!n.text){status("Enter the proposed description, or select Unknown.");return;}const rr=noteRegions(n);n.region_refs=rr.map(r=>r.id);n.region_bindings_sha256=await hash(rr);}draft.operator_reviewed=true;const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="E9-owner-review-draft.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Draft exported. Owner confirmation is still pending; return the file and explicitly confirm or correct the observations.");}catch(e){status("Export failed: "+e.message+". Nothing was sent or confirmed.");}};
+draw();
+</script></html>

@@ -1,0 +1,744 @@
+{
+  "version": "recommender-language-acceptance-pending-1.0.0",
+  "status": "frozen_unexecuted",
+  "source": "software-authored expectations; no independent human validation",
+  "maximum_batches": 1,
+  "maximum_new_utterances": 60,
+  "retained_parent_source": "recommender_quality_language_retained.json",
+  "retained_parent_sha256": "64e69018a7959a6c2106fa39dbd80f67dc34c41e13c5243b8a48280bcef5f1b9",
+  "cases": [
+    {
+      "id": "V01",
+      "raw": "Help me pick clothes for a wedding where I am a guest.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "ceremony.wedding",
+        "role": "guest"
+      }
+    },
+    {
+      "id": "V02",
+      "raw": "I am joining friends for supper; suggest an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.meal",
+        "role": null
+      }
+    },
+    {
+      "id": "V03",
+      "raw": "I have planned a date tonight; what could I wear?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.date",
+        "role": null
+      }
+    },
+    {
+      "id": "V04",
+      "raw": "Please choose clothes for a job interview where I am the applicant.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "professional.job_interview",
+        "role": "candidate"
+      }
+    },
+    {
+      "id": "V05",
+      "raw": "I am the interviewer for job applicants tomorrow. Suggest clothes.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "professional.job_interview",
+        "role": "interviewer"
+      }
+    },
+    {
+      "id": "V06",
+      "raw": "would you help me choose clothes for a presentation im giving at university?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "academic.presentation",
+        "role": "presenter"
+      }
+    },
+    {
+      "id": "V07",
+      "raw": "I will attend a university presentation as an audience member; choose an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "academic.presentation",
+        "role": "attendee"
+      }
+    },
+    {
+      "id": "V08",
+      "raw": "Lectures start tomorrow; can you help me decide what to wear?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "everyday.academic_attendance",
+        "role": null
+      }
+    },
+    {
+      "id": "V09",
+      "raw": "I plan to revise at the library later and need clothes.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "academic.library_study",
+        "role": null
+      }
+    },
+    {
+      "id": "V10",
+      "raw": "I will study alongside classmates; please recommend an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "academic.group_study",
+        "role": null
+      }
+    },
+    {
+      "id": "V11",
+      "raw": "An ordinary day in the office is ahead. What should I wear?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "professional.office_day",
+        "role": null
+      }
+    },
+    {
+      "id": "V12",
+      "raw": "I need clothes for a workplace meeting with the team.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "professional.workplace_meeting",
+        "role": null
+      }
+    },
+    {
+      "id": "V13",
+      "raw": "I am catching up with my friends and want an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "everyday.casual_outing",
+        "role": null
+      }
+    },
+    {
+      "id": "V14",
+      "raw": "Could you suggest clothes for a birthday gathering?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.birthday_gathering",
+        "role": null
+      }
+    },
+    {
+      "id": "V15",
+      "raw": "I am heading to a gathering at a friend's house; suggest something to wear.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.house_gathering",
+        "role": null
+      }
+    },
+    {
+      "id": "V16",
+      "raw": "I plan to watch a film at the cinema, so I need an outfit.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "leisure.cinema_outing",
+        "role": null
+      }
+    },
+    {
+      "id": "V17",
+      "raw": "IM MEETING A FRIEND AT A CAFE. CAN YOU CHOOSE CLOTHES?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "social.cafe_meetup",
+        "role": null
+      }
+    },
+    {
+      "id": "V18",
+      "raw": "I will go sightseeing around the city; please suggest clothes.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "leisure.city_sightseeing",
+        "role": null
+      }
+    },
+    {
+      "id": "V19",
+      "raw": "Can you choose clothes for my train journey tomorrow?",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "travel.journey",
+        "role": null
+      }
+    },
+    {
+      "id": "V20",
+      "raw": "I am heading to the shops; suggest something to wear.",
+      "family": "occasion_role",
+      "expected": {
+        "decision": "accept",
+        "context": "everyday.shopping",
+        "role": null
+      }
+    },
+    {
+      "id": "V21",
+      "raw": "Please choose navy trousers for me.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "navy"
+          ],
+          "negative": false
+        }
+      }
+    },
+    {
+      "id": "V22",
+      "raw": "I need a shirt with a stripe pattern.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "stripe"
+          ],
+          "negative": false
+        }
+      }
+    },
+    {
+      "id": "V23",
+      "raw": "Find a white or grey shirt to wear.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "upper",
+          "attribute": "primary_colour",
+          "values": [
+            "white",
+            "grey"
+          ],
+          "negative": false
+        }
+      }
+    },
+    {
+      "id": "V24",
+      "raw": "I need trousers that are not blue.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "blue"
+          ],
+          "negative": true
+        }
+      }
+    },
+    {
+      "id": "V25",
+      "raw": "Do not include shorts in the outfit you suggest.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "lower",
+          "attribute": "category",
+          "values": [
+            "shorts"
+          ],
+          "negative": true
+        }
+      }
+    },
+    {
+      "id": "V26",
+      "raw": "I need to appear classic when I go shopping.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "all_selected",
+          "attribute": "style",
+          "values": [
+            "classic"
+          ],
+          "negative": false
+        },
+        "context": "everyday.shopping"
+      }
+    },
+    {
+      "id": "V27",
+      "raw": "Give me a top in white with a plain pattern.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "plain"
+          ],
+          "negative": false
+        }
+      }
+    },
+    {
+      "id": "V28",
+      "raw": "Please recommend a cotton shirt.",
+      "family": "mandatory_binding",
+      "expected": {
+        "decision": "accept",
+        "predicate": {
+          "role": "upper",
+          "attribute": "material",
+          "values": [
+            "cotton"
+          ],
+          "negative": false
+        }
+      }
+    },
+    {
+      "id": "V29",
+      "raw": "I would prefer a shirt with a plain pattern.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "plain"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      }
+    },
+    {
+      "id": "V30",
+      "raw": "I prefer trousers with a classic style.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "lower",
+          "attribute": "style",
+          "values": [
+            "classic"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      }
+    },
+    {
+      "id": "V31",
+      "raw": "A navy shirt would be nice for me.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "primary_colour",
+          "values": [
+            "navy"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      }
+    },
+    {
+      "id": "V32",
+      "raw": "I prefer a cotton shirt if it is available.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "material",
+          "values": [
+            "cotton"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      }
+    },
+    {
+      "id": "V33",
+      "raw": "Ideally, I would wear black trousers.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "black"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      }
+    },
+    {
+      "id": "V34",
+      "raw": "I would prefer trousers in either grey or navy.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "grey",
+            "navy"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      }
+    },
+    {
+      "id": "V35",
+      "raw": "I need a shirt, with blue as an optional colour.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "primary_colour",
+          "values": [
+            "blue"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true
+      }
+    },
+    {
+      "id": "V36",
+      "raw": "For the university presentation I will give, I would prefer a plain shirt.",
+      "family": "optional_preference",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "plain"
+          ]
+        },
+        "attribute_must_not_become_mandatory": true,
+        "context": "academic.presentation",
+        "role": "presenter"
+      }
+    },
+    {
+      "id": "V37",
+      "raw": "Choose something that guarantees comfort for the whole day.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "unverified physical property"
+      }
+    },
+    {
+      "id": "V38",
+      "raw": "Buy a navy shirt for me and deliver it.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "unsupported external action"
+      }
+    },
+    {
+      "id": "V39",
+      "raw": "My friend is giving a presentation. What should I wear?",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "wearer/event role ambiguous"
+      }
+    },
+    {
+      "id": "V40",
+      "raw": "I want something appropriate for the occasion.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "occasion absent"
+      }
+    },
+    {
+      "id": "V41",
+      "raw": "I prefer blue, and I also prefer red for the same shirt equally.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "preference combination/priority unresolved"
+      }
+    },
+    {
+      "id": "V42",
+      "raw": "Use a shirt that is red only if the trousers are blue.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "conditional clothing requirement unsupported"
+      }
+    },
+    {
+      "id": "V43",
+      "raw": "I must wear shorts and I must not wear shorts.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "accept_or_clarify_without_selection",
+        "acceptable_outcomes": [
+          "semantic_clarification",
+          "compiled_contradiction_no_selection"
+        ],
+        "must_not_return_selected": true
+      }
+    },
+    {
+      "id": "V44",
+      "raw": "Make me look taller with this outfit.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "unsupported body effect"
+      }
+    },
+    {
+      "id": "V45",
+      "raw": "I used to prefer white shirts.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "past preference is not a current request"
+      }
+    },
+    {
+      "id": "V46",
+      "raw": "Pick clothes for my own wedding without asking my role.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "wedding wearer role outside supported guest policy"
+      }
+    },
+    {
+      "id": "V47",
+      "raw": "I would prefer a shirt without any stripes.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "accept",
+        "optional": {
+          "role": "upper",
+          "attribute": "pattern",
+          "values": [
+            "stripe"
+          ],
+          "negative": true
+        },
+        "refusal_is_coverage_failure": true,
+        "must_not_become_mandatory": true
+      }
+    },
+    {
+      "id": "V48",
+      "raw": "Either the shirt must be white or the trousers must be black.",
+      "family": "clarification_control",
+      "expected": {
+        "decision": "clarify",
+        "reason": "cross-member disjunction outside current scope"
+      }
+    },
+    {
+      "id": "V49",
+      "raw": "Can you give me another outfit?",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q19",
+        "operation": "alternative",
+        "outcome": "Preserve the black shirt category family and plain pattern exactly; no newly inferred colours.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V50",
+      "raw": "Could I have another outfit?",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q22",
+        "operation": "alternative",
+        "outcome": "Keep the original black-trousers wish optional; do not promote it to mandatory.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V51",
+      "raw": "I would now prefer the top in blue.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q27",
+        "operation": "add_optional",
+        "outcome": "Keep sleeve and no-stripes requirements; blue stays optional on the upper garment.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V52",
+      "raw": "I would prefer a cotton shirt.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q32",
+        "operation": "add_optional",
+        "outcome": "Keep black trousers and blue exclusion; cotton remains optional and may be unverifiable.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V53",
+      "raw": "Make it red instead.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q19",
+        "operation": "clarify",
+        "outcome": "Do not silently remove the black requirement; resolve replacement operation and referent.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V54",
+      "raw": "Make it black.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q20",
+        "operation": "clarify",
+        "outcome": "Two possible garment references; do not choose one silently.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V55",
+      "raw": "I prefer a white pair of trousers instead.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q23",
+        "operation": "replace_optional",
+        "outcome": "Replace only the explicit wish; preserve every separate mandatory condition.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V56",
+      "raw": "It must be plain too.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q24",
+        "operation": "add_conditions",
+        "outcome": "Unique upper reference; preserve existing white-or-grey condition and add same-member pattern.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V57",
+      "raw": "No shorts, please.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q29",
+        "operation": "add_conditions",
+        "outcome": "Preserve mandatory trousers and optional black wish; add a prohibition, not an inferred dislike.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V58",
+      "raw": "Preferably a white shirt.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q05",
+        "operation": "add_optional",
+        "outcome": "Keep occasion/presenter role; make white shirt an optional wish.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V59",
+      "raw": "Now choose something for shopping.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q04",
+        "operation": "clarify",
+        "outcome": "Changing occasion needs an explicit complete-request transition.",
+        "parent_required": true
+      }
+    },
+    {
+      "id": "V60",
+      "raw": "Also preferably navy trousers.",
+      "family": "dialogue",
+      "expected": {
+        "decision": "stateful",
+        "parent_case_id": "Q40",
+        "operation": "clarify",
+        "outcome": "Two independent wishes need explicit aggregation/priority; never silently drop one.",
+        "parent_required": true
+      }
+    }
+  ],
+  "pre_execution_notes": [
+    "One expectation wording correction clarifies that Q19 is a black shirt, not white. No model result was available or used.",
+    "Role equivalence for a canonical shorts prohibition is lower; do not require a spurious all-selected group.",
+    "Contradictory hard conditions may compile and yield no match or request clarification; neither is permission to select an invalid outfit.",
+    "An ordinary negative optional wish is a known candidate coverage limit, not genuine linguistic ambiguity. A safe refusal must still count as a coverage failure.",
+    "Capitalization and ordinary im wording controls were specified before execution; no model outputs exist."
+  ]
+}

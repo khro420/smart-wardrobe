@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import shutil
 import requests
 
 # Avoid Xet-specific transfer behaviour on Windows; ordinary HTTPS supports the
@@ -33,6 +34,10 @@ CHECKPOINT_SIZE = 3_438_732_841
 CHECKPOINT_SHA256 = "d170fbc3a1b1802cdf23eeef162d102e2e71fb0e1d3d994cd46b5916f88db442"
 SIGLIP_WEIGHT_SIZE = 815_215_944
 SIGLIP_WEIGHT_SHA256 = "4ef724068f6b603c8f15937d9b93b36bbda92677e747b599dd950b6b74721ca7"
+SIGLIP_METADATA = {
+    "config.json": (322, "c2b09e8c0a60f3405d3e53897358a8a373bc4286234f30fcc9324d065fc13728"),
+    "preprocessor_config.json": (368, "5a0e5062d04603dc0e5eff01440f6bebfc66d396f9ca16e0128b31c5730cafc5"),
+}
 VAE_WEIGHT_SIZE = 334_643_276
 VAE_WEIGHT_SHA256 = "a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815"
 
@@ -66,12 +71,43 @@ def download_weight(target: Path, url: str, expected_size: int, expected_sha256:
     return target
 
 
+def install_siglip(model_dir: Path) -> list[Path]:
+    """Restore only the existing pinned encoder; never load it or touch other models."""
+    target = model_dir / "siglip-base-patch16-512"
+    target.mkdir(parents=True, exist_ok=True)
+    weights = target / "model.safetensors"
+    remaining = max(0, SIGLIP_WEIGHT_SIZE - (weights.stat().st_size if weights.exists() else 0))
+    if shutil.disk_usage(target).free < remaining + 16 * 1024**2:
+        raise RuntimeError("Insufficient disk space for the pinned SigLIP component")
+    files = []
+    for filename, (size, digest) in SIGLIP_METADATA.items():
+        path = target / filename
+        if not path.exists():
+            hf_hub_download(repo_id=SIGLIP_REPO, filename=filename, revision=SIGLIP_REVISION, local_dir=target)
+        if path.stat().st_size != size or sha256(path) != digest:
+            raise RuntimeError(f"Pinned SigLIP metadata differs: {filename}")
+        files.append(path)
+    files.append(download_weight(weights,
+        f"https://huggingface.co/{SIGLIP_REPO}/resolve/{SIGLIP_REVISION}/model.safetensors?download=true",
+        SIGLIP_WEIGHT_SIZE, SIGLIP_WEIGHT_SHA256))
+    return files
+
+
 def main() -> None:
     parser = ArgumentParser(description="Install pinned official TryOffDiff v2 model assets.")
     parser.add_argument("--model-dir", type=Path, default=BACKEND / "models" / "vtoff")
+    parser.add_argument("--siglip-only", action="store_true", help="Restore only pinned SigLIP; no VTOFF/VAE/VTON downloads")
     args = parser.parse_args()
     model_dir = args.model_dir.resolve()
     model_dir.mkdir(parents=True, exist_ok=True)
+    if args.siglip_only:
+        files = install_siglip(model_dir)
+        manifest = dict(component="siglip", repository=SIGLIP_REPO, revision=SIGLIP_REVISION,
+            created_at=datetime.now(timezone.utc).isoformat(), model_loaded=False,
+            files=[dict(path=path.name, size_bytes=path.stat().st_size, sha256=sha256(path)) for path in files])
+        (model_dir / "siglip-base-patch16-512" / "verified-installation.json").write_text(json.dumps(manifest, indent=2))
+        print(json.dumps(manifest, indent=2))
+        return
 
     checkpoint = model_dir / "tryoffdiffv2_multi.pth"
     checkpoint = download_weight(
@@ -86,14 +122,8 @@ def main() -> None:
     scheduler = model_dir / "scheduler_config_v2.json"
     scheduler.write_bytes(scheduler_download.read_bytes())
 
+    install_siglip(model_dir)
     siglip_dir = model_dir / "siglip-base-patch16-512"
-    for filename in ("config.json", "preprocessor_config.json"):
-        hf_hub_download(repo_id=SIGLIP_REPO, filename=filename, revision=SIGLIP_REVISION, local_dir=siglip_dir)
-    download_weight(
-        siglip_dir / "model.safetensors",
-        f"https://huggingface.co/{SIGLIP_REPO}/resolve/{SIGLIP_REVISION}/model.safetensors?download=true",
-        SIGLIP_WEIGHT_SIZE, SIGLIP_WEIGHT_SHA256,
-    )
     vae_dir = model_dir / "sd-vae-ft-mse"
     hf_hub_download(repo_id=VAE_REPO, filename="config.json", revision=VAE_REVISION, local_dir=vae_dir)
     download_weight(

@@ -1,0 +1,272 @@
+{
+  "kind": "Previously exposed genuine full-source NLI evidence; no fresh validation claim",
+  "raw": "I am going to a friend's home to visit. Please choose clothes.",
+  "evidence": {
+    "source_sha256": "4ecf50179aeca77de59fd8dd3cb10cccc2d30e14bdfb8d6492692be19ce24ca5",
+    "normalized_sha256": "c527db50f583458270a25e28774ab49f415fd4f47cbb8a20f2c0dfce724a47f7",
+    "premise": "i am going to a friend's home to visit. please choose clothes.",
+    "model_identity": {
+      "version": "extractive-semantic-models-1.0.0",
+      "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+      "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+      "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+      "syntax_model": "en_core_web_sm-3.8.0",
+      "syntax_runtime": "spacy-3.8.18",
+      "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+      "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+      "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+    },
+    "context_probabilities": {
+      "ceremony.wedding": [
+        0.2107683325911649,
+        0.009735717850664878,
+        0.7794959495581701
+      ],
+      "social.meal": [
+        0.9207506563128112,
+        0.01895808968514071,
+        0.06029125400204812
+      ],
+      "social.date": [
+        0.20307878818951303,
+        0.00687239105710493,
+        0.790048820753382
+      ],
+      "professional.job_interview": [
+        0.9650989567278025,
+        0.0009833733383968722,
+        0.03391766993380067
+      ],
+      "academic.presentation": [
+        0.9893933908434666,
+        0.001314484805305377,
+        0.009292124351228165
+      ],
+      "everyday.academic_attendance": [
+        0.8165101043340125,
+        0.005293832982211092,
+        0.17819606268377639
+      ],
+      "academic.library_study": [
+        0.9977351395065729,
+        0.0003444032826340911,
+        0.001920457210792982
+      ],
+      "academic.group_study": [
+        0.996474686194468,
+        0.0002931763110020958,
+        0.0032321374945299456
+      ],
+      "everyday.shopping": [
+        0.004016725112587516,
+        0.7226719277377917,
+        0.27331134714962085
+      ],
+      "professional.office_day": [
+        0.9968626032530319,
+        0.0007143062464723178,
+        0.0024230905004957873
+      ],
+      "professional.workplace_meeting": [
+        0.9982421464893642,
+        0.00023503319215154578,
+        0.0015228203184842937
+      ],
+      "everyday.casual_outing": [
+        0.5004657368038986,
+        0.0867332450839195,
+        0.41280101811218195
+      ],
+      "social.birthday_gathering": [
+        0.19050521771308052,
+        0.0023539608689254385,
+        0.8071408214179941
+      ],
+      "social.house_gathering": [
+        0.0012383402453377621,
+        0.95534531101435,
+        0.04341634874031232
+      ],
+      "leisure.cinema_outing": [
+        0.992874072113076,
+        0.0002487220324794116,
+        0.006877205854444583
+      ],
+      "social.cafe_meetup": [
+        0.9953737347582443,
+        0.00018611995132378917,
+        0.004440145290431796
+      ],
+      "leisure.city_sightseeing": [
+        0.5661337159134647,
+        0.007354834239811754,
+        0.42651144984672357
+      ],
+      "travel.journey": [
+        0.4292902454928191,
+        0.10791242430116037,
+        0.46279733020602054
+      ]
+    },
+    "origin": {
+      "kind": "retained_observation",
+      "model_capture_sha256": "43c8a559aa837497fa722d458a1f5704765fe14e45a8165aa7f29528f685ccc2",
+      "capture_runner_sha256": "a245fc63b7468c091909519417330c1d63ab1ad83da9595c03d7199ff13fb0d9",
+      "actual_inference_premise": "i am going to a friend's home to visit. please choose clothes.",
+      "new_model_execution": false
+    },
+    "identity_sha256": "84d4fb310e1b155a6ff503351e1dc497e6542d0bd6df1ac6877950208f90e021"
+  },
+  "tokens": [
+    {
+      "text": "i",
+      "space": true,
+      "head": 2,
+      "dep": "nsubj",
+      "pos": "PRON",
+      "tag": "PRP",
+      "lemma": "I",
+      "sent_start": true
+    },
+    {
+      "text": "am",
+      "space": true,
+      "head": 2,
+      "dep": "aux",
+      "pos": "AUX",
+      "tag": "VBP",
+      "lemma": "be",
+      "sent_start": false
+    },
+    {
+      "text": "going",
+      "space": true,
+      "head": 2,
+      "dep": "ROOT",
+      "pos": "VERB",
+      "tag": "VBG",
+      "lemma": "go",
+      "sent_start": false
+    },
+    {
+      "text": "to",
+      "space": true,
+      "head": 2,
+      "dep": "prep",
+      "pos": "ADP",
+      "tag": "IN",
+      "lemma": "to",
+      "sent_start": false
+    },
+    {
+      "text": "a",
+      "space": true,
+      "head": 5,
+      "dep": "det",
+      "pos": "DET",
+      "tag": "DT",
+      "lemma": "a",
+      "sent_start": false
+    },
+    {
+      "text": "friend",
+      "space": false,
+      "head": 7,
+      "dep": "poss",
+      "pos": "NOUN",
+      "tag": "NN",
+      "lemma": "friend",
+      "sent_start": false
+    },
+    {
+      "text": "'s",
+      "space": true,
+      "head": 5,
+      "dep": "case",
+      "pos": "PART",
+      "tag": "POS",
+      "lemma": "'s",
+      "sent_start": false
+    },
+    {
+      "text": "home",
+      "space": true,
+      "head": 3,
+      "dep": "pobj",
+      "pos": "NOUN",
+      "tag": "NN",
+      "lemma": "home",
+      "sent_start": false
+    },
+    {
+      "text": "to",
+      "space": true,
+      "head": 9,
+      "dep": "aux",
+      "pos": "PART",
+      "tag": "TO",
+      "lemma": "to",
+      "sent_start": false
+    },
+    {
+      "text": "visit",
+      "space": false,
+      "head": 2,
+      "dep": "xcomp",
+      "pos": "VERB",
+      "tag": "VB",
+      "lemma": "visit",
+      "sent_start": false
+    },
+    {
+      "text": ".",
+      "space": true,
+      "head": 2,
+      "dep": "punct",
+      "pos": "PUNCT",
+      "tag": ".",
+      "lemma": ".",
+      "sent_start": false
+    },
+    {
+      "text": "please",
+      "space": true,
+      "head": 12,
+      "dep": "intj",
+      "pos": "INTJ",
+      "tag": "UH",
+      "lemma": "please",
+      "sent_start": true
+    },
+    {
+      "text": "choose",
+      "space": true,
+      "head": 12,
+      "dep": "ROOT",
+      "pos": "VERB",
+      "tag": "VB",
+      "lemma": "choose",
+      "sent_start": false
+    },
+    {
+      "text": "clothes",
+      "space": false,
+      "head": 12,
+      "dep": "dobj",
+      "pos": "NOUN",
+      "tag": "NNS",
+      "lemma": "clothe",
+      "sent_start": false
+    },
+    {
+      "text": ".",
+      "space": false,
+      "head": 12,
+      "dep": "punct",
+      "pos": "PUNCT",
+      "tag": ".",
+      "lemma": ".",
+      "sent_start": false
+    }
+  ]
+}

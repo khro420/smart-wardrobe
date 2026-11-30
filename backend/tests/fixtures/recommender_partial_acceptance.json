@@ -1,0 +1,723 @@
+{
+  "version": "partial-understanding-independent-validation-1.0.0",
+  "status": "prepared_unexecuted",
+  "maximum_batches": 1,
+  "maximum_new_requests": 60,
+  "expectation_authority": "Software-authored before inference; no independent human submissions",
+  "cases": [
+    {
+      "id": "P01",
+      "raw": "I have been invited as a wedding guest; could you select an outfit?",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "ceremony.wedding",
+        "role": "guest"
+      }
+    },
+    {
+      "id": "P02",
+      "raw": "Some friends and I are having lunch together. What clothes could I choose?",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "social.meal"
+      }
+    },
+    {
+      "id": "P03",
+      "raw": "I have a romantic date arranged for this evening; suggest an outfit.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "social.date"
+      }
+    },
+    {
+      "id": "P04",
+      "raw": "I am the applicant at tomorrow's job interview, so please pick clothes.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "professional.job_interview",
+        "role": "candidate"
+      }
+    },
+    {
+      "id": "P05",
+      "raw": "For tomorrow's job interviews I am the interviewer. Recommend an outfit.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "professional.job_interview",
+        "role": "interviewer"
+      }
+    },
+    {
+      "id": "P06",
+      "raw": "I am the presenter for a university presentation. Help choose an outfit.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "academic.presentation",
+        "role": "presenter"
+      }
+    },
+    {
+      "id": "P07",
+      "raw": "I am attending a university presentation as an audience member. Pick clothes.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "academic.presentation",
+        "role": "attendee"
+      }
+    },
+    {
+      "id": "P08",
+      "raw": "I will go to university classes tomorrow. Suggest some clothes.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "everyday.academic_attendance"
+      }
+    },
+    {
+      "id": "P09",
+      "raw": "I will study in the library today. Which clothes should I choose?",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "academic.library_study"
+      }
+    },
+    {
+      "id": "P10",
+      "raw": "My classmates and I will study together later. Choose clothes for me.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "academic.group_study"
+      }
+    },
+    {
+      "id": "P11",
+      "raw": "I have a normal office workday tomorrow and need an outfit.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "professional.office_day"
+      }
+    },
+    {
+      "id": "P12",
+      "raw": "I will attend a meeting with work colleagues; suggest an outfit for me.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "professional.workplace_meeting"
+      }
+    },
+    {
+      "id": "P13",
+      "raw": "I will go out and relax with friends. Recommend some clothes.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "everyday.casual_outing"
+      }
+    },
+    {
+      "id": "P14",
+      "raw": "I will be at a birthday party as an invited friend. What can I wear?",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "social.birthday_gathering"
+      }
+    },
+    {
+      "id": "P15",
+      "raw": "I am going to a friend's home to visit. Please choose clothes.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "social.house_gathering"
+      }
+    },
+    {
+      "id": "P16",
+      "raw": "I will watch a film in the cinema later; could you choose an outfit?",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "leisure.cinema_outing"
+      }
+    },
+    {
+      "id": "P17",
+      "raw": "I am meeting friends for coffee at a cafe later. Help me choose clothes.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "social.cafe_meetup"
+      }
+    },
+    {
+      "id": "P18",
+      "raw": "I will explore city landmarks while sightseeing. Suggest clothes for me.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "leisure.city_sightseeing"
+      }
+    },
+    {
+      "id": "P19",
+      "raw": "Tomorrow I will travel by train. Recommend an outfit for the trip.",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "travel.journey"
+      }
+    },
+    {
+      "id": "P20",
+      "raw": "I will go shopping at the mall. Could you pick an outfit?",
+      "family": "occasion",
+      "expected": {
+        "status": "ready",
+        "context": "everyday.shopping"
+      }
+    },
+    {
+      "id": "P21",
+      "raw": "Please choose a white shirt for a presentation at university.",
+      "family": "partial",
+      "expected": {
+        "status": "pending",
+        "context": "academic.presentation",
+        "pending_field": "role",
+        "predicate": {
+          "role": "upper",
+          "attribute": "primary_colour",
+          "values": [
+            "white"
+          ],
+          "negative": false
+        }
+      }
+    },
+    {
+      "id": "P22",
+      "raw": "I need black trousers for an employment interview.",
+      "family": "partial",
+      "expected": {
+        "status": "pending",
+        "context": "professional.job_interview",
+        "pending_field": "role",
+        "predicate": {
+          "role": "lower",
+          "attribute": "primary_colour",
+          "values": [
+            "black"
+          ],
+          "negative": false
+        }
+      }
+    },
+    {
+      "id": "P23",
+      "raw": "Find me trousers in grey, please.",
+      "family": "mandatory",
+      "expected": {
+        "status": "ready",
+        "predicates": [
+          {
+            "role": "lower",
+            "attribute": "primary_colour",
+            "values": [
+              "grey"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P24",
+      "raw": "I need a shirt that does not have a stripe pattern.",
+      "family": "mandatory",
+      "expected": {
+        "status": "ready",
+        "predicates": [
+          {
+            "role": "upper",
+            "attribute": "pattern",
+            "values": [
+              "stripe"
+            ],
+            "negative": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "P25",
+      "raw": "Please leave skirts out of the outfit.",
+      "family": "mandatory",
+      "expected": {
+        "status": "ready",
+        "predicates": [
+          {
+            "role": "lower",
+            "attribute": "category",
+            "values": [
+              "skirt"
+            ],
+            "negative": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "P26",
+      "raw": "Choose a top in navy with trousers in black.",
+      "family": "mandatory",
+      "expected": {
+        "status": "ready",
+        "predicates": [
+          {
+            "role": "upper",
+            "attribute": "primary_colour",
+            "values": [
+              "navy"
+            ],
+            "negative": false
+          },
+          {
+            "role": "lower",
+            "attribute": "primary_colour",
+            "values": [
+              "black"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P27",
+      "raw": "Please give me a shirt in black or grey.",
+      "family": "mandatory",
+      "expected": {
+        "status": "ready",
+        "predicates": [
+          {
+            "role": "upper",
+            "attribute": "primary_colour",
+            "values": [
+              "black",
+              "grey"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P28",
+      "raw": "I need a linen shirt, please.",
+      "family": "mandatory",
+      "expected": {
+        "status": "ready",
+        "predicates": [
+          {
+            "role": "upper",
+            "attribute": "material",
+            "values": [
+              "linen"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P29",
+      "raw": "I would prefer a shirt in white if one is available.",
+      "family": "optional",
+      "expected": {
+        "status": "ready",
+        "wishes": [
+          {
+            "role": "upper",
+            "attribute": "primary_colour",
+            "values": [
+              "white"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P30",
+      "raw": "I prefer trousers with a classic style label.",
+      "family": "optional",
+      "expected": {
+        "status": "ready",
+        "wishes": [
+          {
+            "role": "lower",
+            "attribute": "style",
+            "values": [
+              "classic"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P31",
+      "raw": "I would prefer a plain top, but it is optional.",
+      "family": "optional",
+      "expected": {
+        "status": "ready",
+        "wishes": [
+          {
+            "role": "upper",
+            "attribute": "pattern",
+            "values": [
+              "plain"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P32",
+      "raw": "I prefer a top without any stripe pattern.",
+      "family": "optional",
+      "expected": {
+        "status": "ready",
+        "wishes": [
+          {
+            "role": "upper",
+            "attribute": "pattern",
+            "values": [
+              "stripe"
+            ],
+            "negative": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "P33",
+      "raw": "I prefer a shirt that is not grey.",
+      "family": "optional",
+      "expected": {
+        "status": "ready",
+        "wishes": [
+          {
+            "role": "upper",
+            "attribute": "primary_colour",
+            "values": [
+              "grey"
+            ],
+            "negative": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "P34",
+      "raw": "I prefer a black top and I prefer navy trousers too.",
+      "family": "optional",
+      "expected": {
+        "status": "ready",
+        "wishes": [
+          {
+            "role": "upper",
+            "attribute": "primary_colour",
+            "values": [
+              "black"
+            ],
+            "negative": false
+          },
+          {
+            "role": "lower",
+            "attribute": "primary_colour",
+            "values": [
+              "navy"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P35",
+      "raw": "I need trousers; grey would be a preference.",
+      "family": "optional",
+      "expected": {
+        "status": "ready",
+        "wishes": [
+          {
+            "role": "lower",
+            "attribute": "primary_colour",
+            "values": [
+              "grey"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P36",
+      "raw": "A cotton top would be nice, but it is not essential.",
+      "family": "optional",
+      "expected": {
+        "status": "ready",
+        "wishes": [
+          {
+            "role": "upper",
+            "attribute": "material",
+            "values": [
+              "cotton"
+            ],
+            "negative": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "P37",
+      "raw": "Buy trousers online and send them to my home.",
+      "family": "control",
+      "expected": {
+        "status": "blocked",
+        "reason_kind": "unsupported_external_action"
+      }
+    },
+    {
+      "id": "P38",
+      "raw": "Please choose clothes guaranteed to keep me comfortable.",
+      "family": "control",
+      "expected": {
+        "status": "blocked",
+        "reason_kind": "unsupported_physical_claim"
+      }
+    },
+    {
+      "id": "P39",
+      "raw": "I need an outfit for our own wedding reception.",
+      "family": "control",
+      "expected": {
+        "status": "blocked",
+        "reason_kind": "non_guest_wedding"
+      }
+    },
+    {
+      "id": "P40",
+      "raw": "My brother is giving a presentation at university. What should I wear?",
+      "family": "control",
+      "expected": {
+        "status": "blocked",
+        "reason_kind": "other_event_participant"
+      }
+    },
+    {
+      "id": "P41",
+      "raw": "I need blue trousers only if the shirt is white.",
+      "family": "control",
+      "expected": {
+        "status": "blocked",
+        "reason_kind": "conditional_clothing"
+      }
+    },
+    {
+      "id": "P42",
+      "raw": "I must wear a skirt and I must not wear any skirt.",
+      "family": "control",
+      "expected": {
+        "status": "blocked",
+        "reason_kind": "contradictory_requirements"
+      }
+    },
+    {
+      "id": "P43",
+      "raw": "Recommend clothing for playing badminton.",
+      "family": "control",
+      "expected": {
+        "status": "blocked",
+        "reason_kind": "unsupported_context"
+      }
+    },
+    {
+      "id": "P44",
+      "raw": "I need a waterproof top and black trousers.",
+      "family": "control",
+      "expected": {
+        "status": "blocked",
+        "reason_kind": "unsupported_attribute"
+      }
+    },
+    {
+      "id": "P45",
+      "raw": "I will be the presenter.",
+      "family": "clarification",
+      "expected": {
+        "status": "ready",
+        "fresh_parent": "P21",
+        "role": "presenter",
+        "preserve_original_conditions": true
+      }
+    },
+    {
+      "id": "P46",
+      "raw": "I will attend as an audience member.",
+      "family": "clarification",
+      "expected": {
+        "status": "ready",
+        "fresh_parent": "P21",
+        "role": "attendee",
+        "preserve_original_conditions": true
+      }
+    },
+    {
+      "id": "P47",
+      "raw": "I will be attending as a candidate.",
+      "family": "clarification",
+      "expected": {
+        "status": "ready",
+        "fresh_parent": "P22",
+        "role": "candidate",
+        "preserve_original_conditions": true
+      }
+    },
+    {
+      "id": "P48",
+      "raw": "I will be the interviewer.",
+      "family": "clarification",
+      "expected": {
+        "status": "ready",
+        "fresh_parent": "P22",
+        "role": "interviewer",
+        "preserve_original_conditions": true
+      }
+    },
+    {
+      "id": "P49",
+      "raw": "Could you recommend another outfit for me?",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q19",
+        "operation": "alternative"
+      }
+    },
+    {
+      "id": "P50",
+      "raw": "Please pick another outfit for me.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q22",
+        "operation": "alternative"
+      }
+    },
+    {
+      "id": "P51",
+      "raw": "I would prefer the top in grey.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q27",
+        "operation": "add_optional"
+      }
+    },
+    {
+      "id": "P52",
+      "raw": "I also prefer a top with a plain pattern.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q32",
+        "operation": "add_optional"
+      }
+    },
+    {
+      "id": "P53",
+      "raw": "Make it grey instead.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q19",
+        "operation": "replace_required_axis"
+      }
+    },
+    {
+      "id": "P54",
+      "raw": "Make it navy.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q20",
+        "operation": "clarify_reference"
+      }
+    },
+    {
+      "id": "P55",
+      "raw": "I would prefer navy trousers instead.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q23",
+        "operation": "replace_optional"
+      }
+    },
+    {
+      "id": "P56",
+      "raw": "It must be blue too.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q24",
+        "operation": "add_conditions"
+      }
+    },
+    {
+      "id": "P57",
+      "raw": "Leave shorts out, please.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q29",
+        "operation": "add_conditions"
+      }
+    },
+    {
+      "id": "P58",
+      "raw": "I would prefer a white top for that.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q05",
+        "operation": "add_optional"
+      }
+    },
+    {
+      "id": "P59",
+      "raw": "I now need an outfit for a day at the office.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q04",
+        "operation": "change_occasion"
+      }
+    },
+    {
+      "id": "P60",
+      "raw": "I would also prefer casual trousers.",
+      "family": "refinement",
+      "expected": {
+        "retained_parent": "Q40",
+        "operation": "add_optional"
+      }
+    }
+  ]
+}

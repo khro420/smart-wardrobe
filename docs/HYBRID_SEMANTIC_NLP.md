@@ -41,7 +41,27 @@ proposal, source spans and dependency bindings without classifying the context
 again. Existing Fashion Compatibility v2, exact 3/5–1/5–1/5 weights, feedback,
 diversity, eligibility, proof readers, receipts and continuation limits remain.
 
-## Already configured Windows: update to Grammar 1.4.1
+## Grammar 1.4.2: bounded conversational relations
+
+`local_semantic_nlp_conversation_v1` selects `hybrid-semantic-intent-1.4.2`.
+It retains the same pinned CPU MiniLM/spaCy models, ontology, 18 contexts,
+qualification rules and scoring. Distinct attributes coordinated on the same
+garment stay in one mandatory group. An explicit exclusion/replacement can
+consume its grammatical “instead” marker. An `if` clause attached to an outfit
+request may identify the first-person occasion, with conditional provenance;
+conditional clothing requirements, uncertain actors and uncovered modifiers
+remain refusals. Grammar 1.4.1 and earlier readers remain registered unchanged.
+
+On an already configured installation, change only
+`SMART_WARDROBE_DEVELOPMENT_SEMANTIC_PROFILE=local_semantic_nlp_conversation_v1`
+in the private backend environment, preserving its existing dependency bundle.
+Restart only the owned backend. Authenticated recommendation capabilities must
+advertise Grammar 1.4.2 and `ready=true`. Use the previous appearance profile to
+roll back interpretation selection; do not replace any database or model assets.
+See [the comprehensive investigation](RECOMMENDER_COMPREHENSIVE_REVIEW.md) for
+measured results, validation limits and the unresolved 200-garment NFR gap.
+
+## Historical configured Windows instructions: Grammar 1.4.1
 
 Run these commands from your existing checkout root on `main`. Review any local
 changes first; if Git reports a conflict or refuses the fast-forward, preserve

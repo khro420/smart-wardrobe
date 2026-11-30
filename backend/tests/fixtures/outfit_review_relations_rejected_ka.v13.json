@@ -1,0 +1,81 @@
+{
+  "version": "outfit-review-judgments-1.3.0",
+  "catalog_sha256": "df42f492ba3b99a8e6647c1db48a35b19c87e64ca23779c9480b0edb61e5c851",
+  "dimensions": [
+    {
+      "dimension": "occasion_suitability",
+      "anchor": "coherent",
+      "evidence_refs": ["item1.role","item1.style","item2.role","item2.style","item3.role","item3.style"],
+      "relationships": [
+        {
+          "effect": "cohesion",
+          "mechanism": "purpose",
+          "goal": "stated_purpose",
+          "significance": "supporting",
+          "basis": ["item1.role", "item1.style", "item2.role", "item2.style", "item3.role", "item3.style"]
+        }
+      ]
+    },
+    {
+      "dimension": "colour_coordination",
+      "anchor": "mixed",
+      "evidence_refs": ["item1.colours","item2.colours","item3.colours"],
+      "relationships": [
+        {
+          "effect": "competition",
+          "mechanism": "contrast",
+          "goal": "focal_balance",
+          "significance": "supporting",
+          "basis": ["item1.colours", "item2.colours", "item3.colours"]
+        },
+        {
+          "effect": "intentional_contrast",
+          "mechanism": "contrast",
+          "goal": "visual_continuity",
+          "significance": "defining",
+          "basis": ["item1.colours", "item2.colours", "item3.colours"]
+        }
+      ]
+    },
+    {
+      "dimension": "style_consistency",
+      "anchor": "strong",
+      "evidence_refs": ["item1.role","item1.style","item2.role","item2.style","item3.role","item3.style"],
+      "relationships": [
+        {
+          "effect": "cohesion",
+          "mechanism": "repetition",
+          "goal": "visual_continuity",
+          "significance": "defining",
+          "basis": ["item1.role", "item1.style", "item2.role", "item2.style", "item3.role", "item3.style"]
+        }
+      ]
+    },
+    {
+      "dimension": "pattern_layering",
+      "anchor": "coherent",
+      "evidence_refs": ["item1.pattern","item2.pattern","item3.pattern"],
+      "relationships": [
+        {
+          "effect": "cohesion",
+          "mechanism": "repetition",
+          "goal": "visual_continuity",
+          "significance": "supporting",
+          "basis": ["item1.pattern", "item2.pattern", "item3.pattern"]
+        }
+      ]
+    }
+  ],
+  "advice": [
+    {
+      "dimension": "colour_coordination",
+      "relationship": 0,
+      "action": "repeat_palette"
+    },
+    {
+      "dimension": "style_consistency",
+      "relationship": 0,
+      "action": "preserve"
+    }
+  ]
+}

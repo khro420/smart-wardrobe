@@ -50,6 +50,9 @@ def configure_local_workflow():
     # Reject invalid server settings at startup, including disabled integration.
     execution = AssistantExecutionSelection(os.getenv(EXECUTION_KEY,DEFAULT_ENGINE))
     scoring = AssistantScoringSelection(os.getenv(SCORING_KEY,DEFERRED))
+    from app.application.recommendation.registered_recommendations import enabled as registered_enabled
+    if registered_enabled() and not (os.getenv('SMART_WARDROBE_ASSISTANT_ENABLED','false').lower()=='true' and attributes.enabled and description_policy is not None and category_policy is not None and os.getenv('SMART_WARDROBE_ASSISTANT_CONTEXT_BUNDLE')=='context_18_v1'):
+        raise ValueError('Registered wardrobe ranking requires Assistant, qualified descriptions, wearer policy, attributes and context18.')
     from app.application.recommendation.local_preference_assistant import ENVIRONMENT_KEY as LOCAL_KEY,PROFILE as LOCAL_PROFILE
     local_profile=os.getenv(LOCAL_KEY,'disabled')
     if local_profile not in ('disabled',LOCAL_PROFILE):raise ValueError('Unknown local preference profile.')

@@ -1,5 +1,9 @@
 # Outfit Review 1.1 — guided editing and experimental AI assessment
 
+The additive [reasoned assessment1.2](AI_OUTFIT_REVIEW_REASONING.md) improves
+strength/tradeoff explanations and explicitly reviewed coarse-position support.
+The1.1 contract described below remains preserved for older results.
+
 The main application's `/outfit-review` page now offers highlighted garment cards,
 plain-language corrections, explicit confirmation and model-backed assessments.
 It remains independent of saved wardrobe/recommendation records.

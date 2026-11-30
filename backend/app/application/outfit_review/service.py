@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from threading import RLock, Lock, Timer
 import secrets
 import time
+import logging
 from typing import Callable
 
 from .contract import Observation, Prediction, ImageIdentity, digest
@@ -11,8 +12,11 @@ from .confirmation import Authority, Correction
 from .confirmation_v11 import Confirmation,Review,begin,revise,confirm,current,confirmation_issues
 from .observation_v11 import parse_observation
 from .images import prepare_image
-from .occasion import interpret, OccasionUnavailable
+from .occasion import OccasionUnavailable
+from .activity_occasion import interpret_for_review as interpret
 from .feedback import review_outfit
+
+log = logging.getLogger("uvicorn.error.outfit_review.service")
 
 
 class ReviewError(Exception):
@@ -56,7 +60,15 @@ class ReviewService:
 
     def prune(self):
         with self.lock:
-            self.entries = {k: e for k, e in self.entries.items() if e.expires > self.clock()}
+            expired = [k for k, e in self.entries.items() if e.expires <= self.clock()]
+            for k in expired:
+                log.info("Outfit review expired: id=%s state=%s", k, self.entries[k].state)
+                del self.entries[k]
+
+    def _touch(self, e):
+        # Explicit accepted actions and their completion renew the same photo/
+        # review lease. Polling and photo reads cannot keep private data alive.
+        e.expires = self.clock() + self.TTL
 
     def _tick(self):
         self.prune()
@@ -125,7 +137,7 @@ class ReviewService:
                     "issues": list(confirmation_issues(e.review)) if e.review else [],
                     "confirmed": e.confirmation is not None, "result": e.result, "error": e.error, "raw_failed_proposal": e.raw_failure,
                     "failed_model_run": e.failed_model_run,
-                    "privacy": "Temporary memory only; expires after 15 minutes or backend restart. Not saved to wardrobe/history."}
+                    "privacy": "Temporary memory only; expires after 15 minutes without an accepted action, or backend restart. Not saved to wardrobe/history."}
 
     def photo(self, id: str, owner: str) -> bytes:
         with self.lock:
@@ -148,6 +160,7 @@ class ReviewService:
             if self.busy or e.state not in ("uploaded", "failed"):
                 raise ReviewError("Busy", "Another operation is active or this photo was already analyzed.")
             self.busy = True
+            self._touch(e)
             e.state, e.error = "analyzing", None
             e.generation += 1
             generation = e.generation
@@ -166,6 +179,7 @@ class ReviewService:
                     raise ValueError("Stale analysis")
                 authority = Authority(authenticated_user_id=owner, image_owner_id=e.owner, image_sha256=e.image.original_sha256)
                 e.review, e.state = begin(obs, authority), "needs_review"
+                self._touch(e)
         except Exception as exc:
             self._failure(id, owner, exc)
         finally:
@@ -176,11 +190,17 @@ class ReviewService:
         with self.lock:
             e = self.entries.get(id)
             if e is not None and e.owner == owner:
+                if e.expires <= self.clock():
+                    self.prune()
+                    return
                 e.state = "failed"
                 e.raw_failure = getattr(exc, "raw_response", None)
                 e.failed_model_run = getattr(exc, "model_run", None)
                 e.error = {"code": exc.code, "message": exc.message} if isinstance(exc, ReviewError) else {
-                    "code": "AnalysisFailed", "message": "The observation could not be validated. No review was confirmed. Try a clearer photograph; do not assume an outfit was recognized."}
+                    "code": "AssessmentFailed" if e.confirmation else "AnalysisFailed",
+                    "message": "Feedback could not be validated. Your confirmed clothing is retained; clarify the occasion or use the basic summary." if e.confirmation else "The observation could not be validated. No review was confirmed. Try a clearer photograph; do not assume an outfit was recognized."}
+                self._touch(e)
+                log.warning("Outfit review operation failed: id=%s code=%s confirmed=%s", id, e.error["code"], e.confirmation is not None)
 
     def correct(self, id, owner, revision, prediction: Prediction, changes: tuple[Correction, ...], selected_target=None):
         with self.lock:
@@ -191,6 +211,7 @@ class ReviewService:
             authority = Authority(authenticated_user_id=owner, image_owner_id=e.owner, image_sha256=e.image.original_sha256)
             e.review = revise(e.review, authority, revision, prediction, changes, selected_target=selected_target)
             e.confirmation, e.result, e.error, e.state = None, None, None, "needs_review"
+            self._touch(e)
             return self.view(id, owner)
 
     def confirm(self, id, owner, revision, inventory_reviewed: bool):
@@ -202,6 +223,7 @@ class ReviewService:
             e.confirmation = confirm(e.review, Authority(authenticated_user_id=owner, image_owner_id=e.owner,
                                      image_sha256=e.image.original_sha256), revision, inventory_reviewed=inventory_reviewed)
             e.result, e.error, e.state = None, None, "confirmed"
+            self._touch(e)
             return self.view(id, owner)
 
     def evaluate(self, id, owner, revision, occasion_text, use_ai=False, gpu_available=False):
@@ -215,6 +237,7 @@ class ReviewService:
             if use_ai and (gpu_available is not True or self.judge is None):
                 raise ReviewError('GpuConfirmationRequired','Confirm GPU availability before generating AI feedback, or choose the CPU-only basic summary.')
             self.busy = True
+            self._touch(e)
             e.state, e.error, e.result = "reviewing", None, None
             return self.executor.submit(self._evaluate, id, owner, revision, e.confirmation, occasion_text,use_ai)
 
@@ -226,6 +249,7 @@ class ReviewService:
                 e = self._get(id, owner)
                 self._expected(e, revision)
                 e.result, e.state = result, "completed"
+                self._touch(e)
         except OccasionUnavailable:
             self._failure(id, owner, ReviewError("SemanticUnavailable", "The local MiniLM/spaCy assets are unavailable. Complete the existing semantic NLP setup before retrying.", 503))
         except ValueError:

@@ -1,0 +1,82 @@
+{
+  "legacy_fields": [
+    "category",
+    "primary_colour",
+    "secondary_colour",
+    "material",
+    "pattern",
+    "sleeve_length",
+    "silhouette",
+    "style"
+  ],
+  "provenance": "Exact pre-alignment metadata snapshots; no model execution or garment data; only signed historical proofs retain these identities.",
+  "resources": {
+    "registered-wardrobe-quality-1.0.0": {
+      "grammar_sha256": "094b815a5b8bbe03ba48819343948d077fbbe803c7af479601ee12fdc3d8906f",
+      "model_identity": {
+        "compiler_sha256": "094b815a5b8bbe03ba48819343948d077fbbe803c7af479601ee12fdc3d8906f",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "selection": "conversation-source-relations-1.0.0"
+      },
+      "quality_implementation_sha256": "6db2e0b5e0eb20e94aaa7f2b989a1a8ca6926d555ea16234a7457a90092f6379",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.1.0": {
+      "grammar_sha256": "4d836bd120ea6d02d09349d88add7df627eaabf591ba75afc39a654e43101e22",
+      "model_identity": {
+        "compiler_sha256": "4d836bd120ea6d02d09349d88add7df627eaabf591ba75afc39a654e43101e22",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "selection": "dialogue-dependency-bindings-1.0.0"
+      },
+      "quality_implementation_sha256": "10933a659dcf242de66ac310b5b69efe688e240d187740f37cd6ab7121d86314",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    }
+  },
+  "version": "registered-attribute-legacy-resources-1.0.0"
+}

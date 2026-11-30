@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H31",
+    "attribute": "sleeve_length",
+    "from": "long",
+    "to": "wrist-length",
+    "basis": "Existing conversational_language.v1.json and CANONICAL_ENUMS sleeve_length; source says long sleeves."
+  },
+  {
+    "id": "H55",
+    "attribute": "sleeve_length",
+    "from": "long",
+    "to": "wrist-length",
+    "basis": "Inherited H31 semantic requirement; same canonical namespace correction."
+  },
+  {
+    "id": "H54",
+    "attribute": "pattern",
+    "from": "checked",
+    "to": "check",
+    "basis": "Existing noun descriptor checked maps to CANONICAL_ENUMS pattern check."
+  }
+]

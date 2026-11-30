@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Home, Shirt, PlusCircle, User, ShieldCheck, LogOut, History, WandSparkles, ListTodo } from "lucide-react";
+import { Menu, X, Home, Shirt, PlusCircle, User, ShieldCheck, LogOut, History, WandSparkles, ScanSearch, ListTodo } from "lucide-react";
 import Image from "next/image";
 import { ApiError, clearAccessToken, getAccessToken, getActivity, getWardrobeProfiles, logout, type WardrobeProfile } from "@/lib/api";
 import { selectedWearer, rememberWearer } from "@/lib/wearer-selection";
@@ -12,7 +12,7 @@ import { leaveHomepageFlow } from "@/lib/recommendation-session";
 const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/assistant", label: "Outfit Assistant", icon: Shirt },
-  { href: "/outfit-review", label: "AI Outfit Review", icon: WandSparkles },
+  { href: "/outfit-review", label: "AI Outfit Review", icon: ScanSearch },
   { href: "/wardrobe", label: "My wardrobe", icon: Shirt },
   { href: "/try-on/group", label: "Virtual try-on", icon: WandSparkles },
   { href: "/activity", label: "Current processes", icon: ListTodo },

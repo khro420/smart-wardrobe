@@ -355,10 +355,10 @@ def update_garment(garment_id: str, user_id: str, profile_id: str, payload: dict
             prior=subtype.source(conn,user_id,row)
             if any(e['subtype']=='blouse' or e['unresolved_restriction']=='blouse' for e in prior['events']):require_categories(conn,user_id,profile_id,[row])
         try:
-            payload, description_plan = description.prepare_update(row, user_id, payload, runtime().description_policy)
+            payload, description_plan = description.prepare_update(row, user_id, payload, runtime().description_policy, manual_edits=True)
         except description.DescriptionUpdateError as exc:
             raise HTTPException(exc.status, str(exc)) from exc
-        if description_plan is not None and 'descriptive_tags' in description_plan:
+        if payload.get('description_update') is not None and description_plan is not None and 'descriptive_tags' in description_plan:
             expected_tag_revision = tag_revision(row)
         if "custom_tags" in (payload.get("attributes") or {}):
             if expected_tag_revision is None:

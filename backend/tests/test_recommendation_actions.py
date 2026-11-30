@@ -24,10 +24,16 @@ def ready(store, monkeypatch):
     configure_local_workflow()
     path, repo, command = store
     from dataclasses import replace
-    command=replace(command,wearer=wearer("owner"))
+    from app.application.wardrobe import profile_details_service as details
+    profile=wearer_id('owner');current=details.get('owner',profile)
+    details.update('owner',profile,dict(version=details.VERSION,expected_revision=current['revision'],gender_identity='female'))
+    from app.application.wardrobe import wearer_category_service as categories
+    eligibility=categories.capture('owner',profile)
+    command=replace(command,wearer=wearer("owner"),eligibility=None if eligibility is None else eligibility.eligibility)
     record = repo.persist(assistant(command))
     monkeypatch.setattr(visual, "runtime", lambda: SimpleNamespace(media=SimpleNamespace(path_for_owner=lambda *_: None), configuration=VTONConfiguration))
-    return path, record
+    from app.application.wardrobe.profile_service import profile_scope
+    with profile_scope(profile):yield path, record
 
 
 @pytest.mark.parametrize("mutation", [
@@ -64,7 +70,11 @@ def test_save_is_atomic_idempotent_and_history_immutable(ready):
     path, record = ready
     with connect(path) as conn: before = history(conn)
     with ThreadPoolExecutor(4) as pool:
-        saved = list(pool.map(lambda _: service.save_as_outfit(record["id"], "owner", "Once",profile_id=wearer_id("owner")), range(8)))
+        def save(_):
+            from app.application.wardrobe.profile_service import profile_scope
+            with profile_scope(wearer_id('owner')):
+                return service.save_as_outfit(record["id"], "owner", "Once",profile_id=wearer_id("owner"))
+        saved = list(pool.map(save,range(8)))
     assert all(x == saved[0] for x in saved)
     assert service.saved_outfit_state(record["id"],"owner",profile_id=wearer_id("owner"))["outfit_id"] == saved[0]["id"]
     with connect(path) as conn:
@@ -202,6 +212,9 @@ def test_actual_upload_review_confirm_strict_query_with_synthetic_detector(monke
     monkeypatch.setattr(processing,"get_standardisation_adapter",lambda:GeneratedVtoffStub())
     owner = "review-"+str(uuid.uuid4())
     with TestClient(app,headers={"X-User-Id":owner}) as client:
+        from tests.test_wearer_category_policy import set_gender
+        profiles=client.get('/api/v1/account/wardrobe-profiles').json()
+        set_gender(client,next(p['id'] for p in profiles if p['is_default']),'female')
         uploaded = client.post("/api/v1/processing/jobs",files={"file":("wardrobe.jpg",jpeg(),"image/jpeg")})
         assert uploaded.status_code == 202
         job = client.get("/api/v1/processing/jobs/"+uploaded.json()["id"]).json()

@@ -3,6 +3,7 @@ import base64
 from datetime import datetime, timezone
 from hashlib import file_digest, sha256
 import json
+import logging
 import os
 from pathlib import Path
 import socket
@@ -11,6 +12,7 @@ from tempfile import TemporaryDirectory
 from threading import Lock
 import time
 import urllib.request
+import urllib.error
 
 from .contract import ModelRun, Prediction
 from .model import SYSTEM_PROMPT, USER_PROMPT, observe
@@ -22,6 +24,7 @@ ASSETS = {
 }
 RUNTIME_SHA256 = "38c5affb81c9a8f88f5538c7d11bc445e13bc46a2c6eda05694b8b31a8d45995"
 LOCAL_LOCK = Lock()
+log = logging.getLogger("uvicorn.error.outfit_review.runtime")
 
 
 def enabled():
@@ -38,6 +41,20 @@ def paths():
 class QwenObserver:
     def __init__(self):
         self.verified = {}
+        self.last_metrics = None
+
+    def _command(self, folder, executable, port, *, text_only=False):
+        command = [str(executable), "-m", str(folder/next(iter(ASSETS))),
+            "--host", "127.0.0.1", "--port", str(port), "--no-webui", "--ctx-size", "6144",
+            "--parallel", "1", "--threads", "4", "--batch-size", "128", "--ubatch-size", "128",
+            "--flash-attn", "on", "--fit", "off", "--gpu-layers", "16", "--cache-ram", "0", "--verbosity", "0"]
+        # Feedback 1.2 consumes confirmed structured facts, never image pixels.
+        # Keep the pinned asset identity in ModelRun; settings hash records that
+        # this invocation did not load the projector. Historical readers stay exact.
+        if not text_only:
+            command += ["--mmproj", str(folder/"mmproj-Qwen3VL-4B-Instruct-F16.gguf"),
+                "--no-mmproj-offload", "--image-min-tokens", "1024", "--image-max-tokens", "1024"]
+        return command
 
     def assets_available(self):
         folder, executable = paths()
@@ -87,19 +104,23 @@ class QwenObserver:
         from .guard import Guard, discover_backend
         from .windows_job import OwnedJob
         proc = None
+        beginning = time.perf_counter()
+        metrics = {"version": "outfit-review-runtime-metrics-1.0.0", "stage": "preflight"}
+        self.last_metrics = metrics
         # No photo is written here. Monitoring/native logs are deleted with this
         # private temporary directory, even on failed/terminated inference.
         with TemporaryDirectory(prefix="aura-review-worker-") as temporary:
             try:
                 with OwnedJob() as lifetime, Guard(Path(temporary), discover_backend(), monitor_job=lifetime) as guard:
-                    guard.preflight()
+                    metrics['preflight'] = guard.preflight()
                     with socket.socket() as reserve:
                         reserve.bind(("127.0.0.1", 0))
                         port = reserve.getsockname()[1]
-                    command = [str(executable), "-m", str(folder/next(iter(ASSETS))), "--mmproj", str(folder/"mmproj-Qwen3VL-4B-Instruct-F16.gguf"),
-                        "--host", "127.0.0.1", "--port", str(port), "--no-webui", "--ctx-size", "6144", "--parallel", "1", "--threads", "4",
-                        "--batch-size", "128", "--ubatch-size", "128", "--flash-attn", "on", "--image-min-tokens", "1024", "--image-max-tokens", "1024",
-                        "--fit", "off", "--gpu-layers", "16", "--cache-ram", "0", "--no-mmproj-offload", "--verbosity", "0"]
+                    text_only = bool(task and task.get('text_only'))
+                    if text_only and (png or any(not isinstance(m['content'], str) for m in task['messages'])):
+                        raise ValueError('Text-only feedback must contain only confirmed text facts')
+                    command = self._command(folder, executable, port, text_only=text_only)
+                    metrics.update(stage='loading', projector_loaded=not text_only)
                     def request(endpoint, body=None, timeout=5):
                         guard.safe()
                         import psutil
@@ -116,10 +137,12 @@ class QwenObserver:
                             return json.loads(raw)
                     with (Path(temporary)/"native.log").open("w") as native:
                         try:
+                            loading = time.perf_counter()
                             with guard.lock:
-                                proc = subprocess.Popen(command, cwd=executable.parent, stdout=native, stderr=subprocess.STDOUT, creationflags=0x08000000)
+                                proc = subprocess.Popen(command, cwd=executable.parent, stdout=native, stderr=subprocess.STDOUT, creationflags=0x0000000C)  # Suspended + detached; attach before execution.
                                 guard.attach(proc)
                                 lifetime.attach(proc.pid)
+                                lifetime.resume(proc.pid)
                             deadline = time.monotonic()+180
                             while True:
                                 guard.safe()
@@ -133,6 +156,7 @@ class QwenObserver:
                                 if time.monotonic() > deadline:
                                     raise TimeoutError("Model startup deadline")
                                 time.sleep(.5)
+                            metrics.update(load_seconds=time.perf_counter()-loading, stage='inference')
                             settings = {"temperature": .7, "top_p": .8, "top_k": 20, "presence_penalty": 1.5,
                                 "repeat_penalty": 1, "min_p": 0, "seed": 42, "max_tokens": 2000, "cache_prompt": False,
                                 "response_format": {"type": "json_schema", "json_schema": {"name": "outfit_review_v1", "strict": True, "schema": Prediction.model_json_schema()}},
@@ -145,6 +169,7 @@ class QwenObserver:
                             prompt_text=SYSTEM_PROMPT+'\n'+USER_PROMPT if task is None else json.dumps(task['messages'],sort_keys=True)
                             started = time.perf_counter()
                             response = request("/v1/chat/completions", settings, 300)
+                            metrics.update(inference_seconds=time.perf_counter()-started, stage='validation')
                             guard.safe()
                             raw = response["choices"][0]["message"]["content"]
                             run = ModelRun(model="Qwen3-VL-4B-Instruct-Q4_K_M", revision="1cd86afb9a95c410a6038ab3b40d8b578c892266",
@@ -156,7 +181,9 @@ class QwenObserver:
                             try:
                                 if response["choices"][0]["finish_reason"] != "stop":
                                     raise ValueError("Incomplete model output")
-                                return observe(image, run, raw) if task is None else task['parse'](raw,run)
+                                result = observe(image, run, raw) if task is None else task['parse'](raw,run)
+                                metrics['stage'] = 'completed'
+                                return result
                             except ValueError:
                                 error = ReviewError(task.get('error_code','InvalidObservation') if task else 'InvalidObservation',
                                     task.get('error_message','The model proposal could not be validated. Its raw proposal is retained temporarily, but cannot be confirmed.') if task else 'The model proposal could not be validated. Its raw proposal is retained temporarily, but cannot be confirmed.',422)
@@ -172,13 +199,31 @@ class QwenObserver:
                                 except subprocess.TimeoutExpired:
                                     proc.kill()
                                     proc.wait(timeout=10)
-            except ReviewError:
+                            metrics['wall_seconds'] = time.perf_counter()-beginning
+                            log.info('Outfit review runtime: stage=%s load_s=%s inference_s=%s wall_s=%.3f projector=%s', metrics['stage'], metrics.get('load_seconds'), metrics.get('inference_seconds'), metrics['wall_seconds'], metrics.get('projector_loaded'))
+            except ReviewError as exc:
+                metrics['error_code'] = exc.code
                 raise
-            except Exception:
+            except Exception as exc:
+                metrics['exception_type'] = type(exc).__name__
+                if isinstance(exc, urllib.error.HTTPError):
+                    metrics['http_status'] = exc.code
+                if 'guard' in locals() and guard.unsafe:
+                    metrics['safety_stop'] = guard.unsafe['reason']
+                # Expose measured preload refusal without hiding it as expiry.
+                import psutil
+                available = psutil.virtual_memory().available / 2**30
+                if metrics['stage'] == 'preflight' and available < 8 and not metrics.get('safety_stop'):
+                    raise ReviewError('PreloadRamUnavailable', f'AI did not start: {available:.2f} GiB RAM available; at least 8 GiB is required. Close optional apps/tabs and retry. Confirmed clothing is retained.', 503) from None
+                if metrics.get('safety_stop'):
+                    raise ReviewError('ResourceSafetyStop', 'AI stopped safely: '+metrics['safety_stop']+'. Wait for resources/wardrobe processing to become available. Confirmed clothing is retained.', 503) from None
                 message="Vision stopped or could not start safely. Close games, wait for processing/try-on to finish, and ensure sufficient RAM/VRAM. No review was confirmed."
                 if task and task.get('error_code')=='InvalidAssessment':
                     message="AI feedback stopped or could not start safely. Wait for GPU availability and sufficient RAM/VRAM. Your confirmed outfit details are retained; no assessment score was accepted. You can choose the CPU-only summary."
                 raise ReviewError("ResourceOrRuntimeUnavailable", message, 503) from None
+            finally:
+                metrics['wall_seconds'] = time.perf_counter()-beginning
+                log.info('Outfit review runtime outcome: stage=%s exception=%s http_status=%s safety_stop=%s wall_s=%.3f', metrics['stage'], metrics.get('exception_type'), metrics.get('http_status'), metrics.get('safety_stop'), metrics['wall_seconds'])
 
 
 class QwenObserverV11(QwenObserver):
@@ -193,6 +238,14 @@ class QwenObserverV11(QwenObserver):
 
 
 class QwenObserverNormalized(QwenObserverV11):
+    def _command(self, folder, executable, port, *, text_only=False):
+        command = super()._command(folder, executable, port, text_only=text_only)
+        # Phase3J measured this vision-only configuration with the same image,
+        # prompt/schema/tokens and unchanged guard. Keep legacy/text runners at16.
+        if not text_only:
+            command[command.index('--gpu-layers')+1] = '32'
+        return command
+
     def _run(self,image,png,folder,executable):
         from . import observation_v11 as visual,output_handling
         task={'name':'outfit_review_observation_v111','schema':output_handling.decoding_schema(),
@@ -212,3 +265,53 @@ class QwenAssessor(QwenObserver):
               'parse':lambda raw,run:assessment.assess(confirmation,occasion,raw,run),
               'error_code':'InvalidAssessment','error_message':'The AI feedback could not be grounded in your confirmed details. No score was accepted. You can retry later or use the basic summary.'}
         return self.guarded(lambda folder,executable:super(QwenAssessor,self)._run(confirmation.review.original.image,b'',folder,executable,task=task))
+
+
+class QwenReasonedAssessor(QwenObserver):
+    assessment_module = 'assessment_v12'
+    task_name = 'outfit_review_reasoned_judgments_v12'
+
+    def generate(self,confirmation,occasion):
+        from importlib import import_module
+        assessment = import_module('.'+self.assessment_module, package=__package__)
+        try:
+            payload=assessment.request_payload(confirmation,occasion)
+            schema=assessment.decoding_schema(confirmation,occasion)
+        except ValueError:
+            raise ReviewError('AssessmentInputUnavailable','The confirmed review cannot form a bounded, independently grounded assessment. Keep unsupported details Unknown or use the basic summary.',422) from None
+        task={'name':self.task_name,'schema':schema,
+              'text_only':True,
+              'messages':[{'role':'system','content':assessment.SYSTEM_PROMPT},{'role':'user','content':json.dumps(payload,sort_keys=True)}],
+              'parse':lambda raw,run:assessment.assess(confirmation,occasion,raw,run),
+              'error_code':'InvalidAssessment','error_message':'The AI rationale or score anchor did not match the confirmed evidence. No assessment was accepted; your confirmed details are retained.'}
+        return self.guarded(lambda folder,executable:super(QwenReasonedAssessor,self)._run(confirmation.review.original.image,b'',folder,executable,task=task))
+
+
+class QwenRelationalAssessor(QwenReasonedAssessor):
+    """Same text-only worker, parameters and safety floors; additive judgment reader."""
+    assessment_module = 'assessment_v13'
+    task_name = 'outfit_review_relational_judgments_v13'
+
+
+class QwenExplainedAssessor(QwenRelationalAssessor):
+    """Inactive1.3 patch candidate; same worker, safety guard and score reader."""
+    assessment_module = 'assessment_v131'
+    task_name = 'outfit_review_explained_judgments_v131'
+
+
+class QwenRequirementAssessor(QwenExplainedAssessor):
+    """Inactive1.3.2 candidate; identical worker, guard and runtime parameters."""
+    assessment_module = 'assessment_v132'
+    task_name = 'outfit_review_requirement_judgments_v132'
+
+
+class QwenCompactAssessor(QwenRequirementAssessor):
+    """Inactive1.3.3 proposal adapter; same text-only worker and safety floors."""
+    assessment_module = 'assessment_v133'
+    task_name = 'outfit_review_compact_judgments_v133'
+
+
+class QwenLinkedAdviceAssessor(QwenCompactAssessor):
+    """Inactive1.3.3 generation revision; unchanged worker and safety controls."""
+    assessment_module = 'assessment_v133g'
+    task_name = 'outfit_review_linked_advice_judgments_v133g'

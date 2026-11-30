@@ -1,8 +1,8 @@
-"""Portable locations for optional retained public verification authorities.
+"""Read-only retained locations and exact historical authority identities.
 
-These helpers relocate references only. They do not accept new source hashes,
-change numerical expectations, or turn missing evidence into passing tests.
-Application runtime code never imports this module.
+Archive certification is separate from current-source approval. These helpers
+never accept new historical hashes, change numerical expectations or turn
+missing evidence into a pass. Application runtime never imports this module.
 """
 import os
 import hashlib
@@ -28,6 +28,42 @@ def review_reference(value):
     if len(text)>2 and text[1:3]==':/' and '/reviews/' in text:
         return review_path(text.split('/reviews/',1)[1])
     return Path(value)
+
+
+def historical_authority(relative, original_sha256):
+    """Read the pinned ancestor, never approve changed live authority bytes."""
+    source = review_path('runtime_isolation_correction_20261109')
+    manifest = (source / 'delivery-final-verified/SOURCE_MANIFEST.json').read_bytes()
+    assert hashlib.sha256(manifest).hexdigest() == '7efecc48d0781af466a8f41eb9155e583b1a3676f8645f7aa90bd325682388b3', 'Original source manifest changed'
+    assert json.loads(manifest)['files'].get(relative) == original_sha256, 'Wrong historical authority identity'
+    target = (source / 'source' / relative).resolve()
+    assert target.is_relative_to((source / 'source').resolve()), 'Historical authority escapes source root'
+    value = target.read_bytes()
+    assert hashlib.sha256(value).hexdigest() == original_sha256, 'Original authority bytes changed'
+    return json.loads(value)
+
+
+def historical_scope(kind):
+    """Verify the actual B0/B1 delivery, separately from current regressions.
+
+    These immutable scopes describe those releases, not an approval for today's
+    changed tree. A passing archive check never certifies the live descendant.
+    """
+    records = {
+        'attribute': ('phase_b1_attribute_implementation_20261104', 'c35a25321e12509afa11aebabf9bbf0605b7c93dac84c55e94aee786f23259f5'),
+        'description': ('phase_b0_attribute_implementation_20261031', '25550050ae04c45ba09535a930a9940fe405b0375e6093fe0a36fd41f5b8495a'),
+    }
+    name, pinned = records[kind]
+    root = review_path(name)
+    raw = (root / 'final-source-hashes.json').read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == pinned, 'Historical delivery manifest changed'
+    sources = json.loads(raw)
+    source = (root / 'source').resolve()
+    for relative, expected in sources.items():
+        target = (source / relative).resolve()
+        assert target.is_relative_to(source), 'Historical source escapes root'
+        assert hashlib.sha256(target.read_bytes()).hexdigest() == expected, ('Historical delivery bytes changed', relative)
+    return source
 
 
 def assert_relocated_authority(relative, current_root, original_sha256):

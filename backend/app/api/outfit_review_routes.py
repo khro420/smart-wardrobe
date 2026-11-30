@@ -10,7 +10,8 @@ from app.application.outfit_review.contract import Frozen, Digest, Prediction
 from app.application.outfit_review.observation_v11 import Prediction as PredictionV11,parse_prediction
 from app.application.outfit_review.confirmation import Correction
 from app.application.outfit_review.service import ReviewService, ReviewError
-from app.application.outfit_review.runtime import QwenObserver, QwenObserverNormalized,QwenAssessor, enabled
+from app.application.outfit_review.activity_occasion import VERSION as ACTIVITY_VERSION
+from app.application.outfit_review.runtime import QwenObserver, QwenObserverNormalized,QwenReasonedAssessor, enabled
 
 def private_response(response: Response):
     response.headers["Cache-Control"] = "no-store"
@@ -29,7 +30,7 @@ async def owner(authorization: str | None = Header(default=None)):
 
 @lru_cache(maxsize=1)
 def _instance():
-    return ReviewService(QwenObserverNormalized(),judge=QwenAssessor().generate)
+    return ReviewService(QwenObserverNormalized(),judge=QwenReasonedAssessor().generate)
 
 
 def service():
@@ -84,9 +85,11 @@ class Evaluate(Frozen):
 
 @router.get("/capabilities")
 def capabilities(user: str = Depends(owner)):
-    return {"version": "outfit-review-prototype-1.0.0", "enabled": enabled(), "candidate": "Qwen3-VL-4B-Instruct-Q4_K_M",
-            "assets_present": QwenObserver().assets_available(), "gpu_confirmation_required": True,
-            "numeric_scoring": "conditional_experimental", "ai_feedback":True,"observation_version":"outfit-review-observation-1.1.1", "saved_history": False, "photo_ttl_seconds": ReviewService.TTL}
+    from app.development.outfit_review_pilot.student1_runtime import available
+    return {"version": "outfit-review-prototype-1.0.0", "enabled": enabled(), "candidate": "Student 1 garment extraction",
+            "assets_present": available(), "gpu_confirmation_required": True,"automatic_recognition":"student1_only",
+            "numeric_scoring": "conditional_experimental", "ai_feedback":True,"feedback_version":"outfit-review-feedback-1.2.0","observation_version":"outfit-review-observation-1.1.1", "saved_history": False, "photo_ttl_seconds": ReviewService.TTL,
+            "occasion_version":ACTIVITY_VERSION,"occasion_scope":"source_grounded_activity_with_legacy_compatibility"}
 
 
 @router.post("", status_code=201)
@@ -118,8 +121,8 @@ def delete(id: str, user: str = Depends(owner), app: ReviewService = Depends(ser
 
 @router.post("/{id}/analyze", status_code=202)
 def analyze(id: str, body: Analyze, user: str = Depends(owner), app: ReviewService = Depends(service)):
-    invoke(app.analyze, id, user, body.gpu_available)
-    return invoke(app.view, id, user)
+    invoke(app.view,id,user)  # Preserve ownership/not-found checks on historical sessions.
+    raise HTTPException(409,{"code":"RecognitionSourceChanged","message":"Garment extraction now uses Student 1. Use the current Outfit Review workflow. Earlier observations and confirmed reviews remain readable."})
 
 
 @router.patch("/{id}/inventory")

@@ -37,6 +37,10 @@ def target(s,c,owner,wearer,rid):
 @router.get('/{recommendation_id}/feedback')
 def get_feedback(recommendation_id:str,wearer_profile_id:str,request:Request,user_id:str=Depends(current_user_id),x_wardrobe_profile_id:str|None=Header(default=None)):
     try:
+        from app.application.recommendation import registered_recommendations as registered
+        if registered.owns(user_id,recommendation_id):
+            wearer=resolve_wearer(user_id,wearer_profile_id,x_wardrobe_profile_id)
+            return registered.feedback(user_id,wearer.profile_id,recommendation_id)
         s=store_for(request,user_id,wearer_profile_id,x_wardrobe_profile_id)
         with s.connection() as c:
             c.execute('BEGIN');key=target(s,c,user_id,wearer_profile_id,recommendation_id)
@@ -49,6 +53,10 @@ def get_feedback(recommendation_id:str,wearer_profile_id:str,request:Request,use
 @router.put('/{recommendation_id}/feedback')
 def put_feedback(recommendation_id:str,body:FeedbackBody,request:Request,user_id:str=Depends(current_user_id),x_wardrobe_profile_id:str|None=Header(default=None)):
     try:
+        from app.application.recommendation import registered_recommendations as registered
+        if registered.owns(user_id,recommendation_id):
+            wearer=resolve_wearer(user_id,body.wearer_profile_id,x_wardrobe_profile_id)
+            return registered.feedback(user_id,wearer.profile_id,recommendation_id,body.verdict,write=True)
         wearer=body.wearer_profile_id;s=store_for(request,user_id,wearer,x_wardrobe_profile_id)
         with s.connection() as c:
             c.execute('BEGIN IMMEDIATE');key=target(s,c,user_id,wearer,recommendation_id)

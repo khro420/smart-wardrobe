@@ -1,0 +1,5644 @@
+{
+  "version": "recommender-candidate-pilot-retained-1.0.0",
+  "cases": [
+    {
+      "id": "P01",
+      "raw": "Choose a white shirt made of cotton with black trousers.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "white"
+                ]
+              },
+              {
+                "attribute": "material",
+                "operator": "contains_any",
+                "values": [
+                  "cotton"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "black"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": []
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "choose",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": true
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 3,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "made",
+          "space": true,
+          "head": 3,
+          "dep": "acl",
+          "pos": "VERB",
+          "tag": "VBN",
+          "lemma": "make",
+          "sent_start": false
+        },
+        {
+          "text": "of",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "of",
+          "sent_start": false
+        },
+        {
+          "text": "cotton",
+          "space": true,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "cotton",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "black",
+          "space": true,
+          "head": 9,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "black",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": false,
+          "head": 7,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "43a9623891cddddfe57589ecc48dee1e04f60d8625243aa0b3cee310d32c9546",
+        "normalized_sha256": "ced38d41a96695935cb6142c718ac58182e993714cfe3fcf2ab8af8ea22ff235",
+        "premise": "choose a white shirt made of cotton with black trousers.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.07985150814056396,
+            0.007198804523795843,
+            0.9129496812820435
+          ],
+          "social.meal": [
+            0.9272177815437317,
+            0.015816284343600273,
+            0.056965917348861694
+          ],
+          "social.date": [
+            0.03786179795861244,
+            0.0024116006679832935,
+            0.9597265720367432
+          ],
+          "professional.job_interview": [
+            0.006913421209901571,
+            0.007323025725781918,
+            0.9857634902000427
+          ],
+          "academic.presentation": [
+            0.02823801524937153,
+            0.008013305254280567,
+            0.9637486338615417
+          ],
+          "everyday.academic_attendance": [
+            0.053479861468076706,
+            0.010455851443111897,
+            0.9360643625259399
+          ],
+          "academic.library_study": [
+            0.8953981399536133,
+            0.0017107788007706404,
+            0.10289102047681808
+          ],
+          "academic.group_study": [
+            0.15123482048511505,
+            0.0017753583379089832,
+            0.8469898700714111
+          ],
+          "everyday.shopping": [
+            0.09666332602500916,
+            0.12400985509157181,
+            0.7793267965316772
+          ],
+          "professional.office_day": [
+            0.4507577121257782,
+            0.003320335177704692,
+            0.5459219813346863
+          ],
+          "professional.workplace_meeting": [
+            0.7811167240142822,
+            0.0007562352111563087,
+            0.2181270569562912
+          ],
+          "everyday.casual_outing": [
+            0.5974500775337219,
+            0.00300357723608613,
+            0.3995463252067566
+          ],
+          "social.birthday_gathering": [
+            0.19505591690540314,
+            0.0014665480703115463,
+            0.8034775853157043
+          ],
+          "social.house_gathering": [
+            0.03467205911874771,
+            0.0014525491278618574,
+            0.9638754725456238
+          ],
+          "leisure.cinema_outing": [
+            0.918716549873352,
+            0.0005347892292775214,
+            0.08074869215488434
+          ],
+          "social.cafe_meetup": [
+            0.992347240447998,
+            0.00018612152780406177,
+            0.007466693874448538
+          ],
+          "leisure.city_sightseeing": [
+            0.28301677107810974,
+            0.0018080476438626647,
+            0.715175211429596
+          ],
+          "travel.journey": [
+            0.752791166305542,
+            0.0275131706148386,
+            0.21969564259052277
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.shopping",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "c00be01417f984eb5f8a488a7e66acd9e11678521e40c82607ef35021ac0c709"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P02",
+      "raw": "The shirt must also have a round neckline.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "white"
+                ]
+              },
+              {
+                "attribute": "material",
+                "operator": "contains_any",
+                "values": [
+                  "cotton"
+                ]
+              },
+              {
+                "attribute": "neckline",
+                "operator": "in",
+                "values": [
+                  "round"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "black"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": []
+      },
+      "parent": "P01",
+      "tokens": [
+        {
+          "text": "the",
+          "space": true,
+          "head": 1,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": true
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 4,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 4,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "also",
+          "space": true,
+          "head": 4,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "also",
+          "sent_start": false
+        },
+        {
+          "text": "have",
+          "space": true,
+          "head": 4,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "have",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 7,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "round",
+          "space": true,
+          "head": 7,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "round",
+          "sent_start": false
+        },
+        {
+          "text": "neckline",
+          "space": false,
+          "head": 4,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "neckline",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 4,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "bc53e4ed14e1a468b1c51141fa12acee5ec86cc0fb908413c220258b90e1aec9",
+        "normalized_sha256": "66e0fe809cd547ebdb57211465e1fac254980a9e5915a1a0007e83e20b054a5e",
+        "premise": "the shirt must also have a round neckline.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.1971217691898346,
+            0.004207598511129618,
+            0.7986706495285034
+          ],
+          "social.meal": [
+            0.9559019207954407,
+            0.0038429000414907932,
+            0.04025521129369736
+          ],
+          "social.date": [
+            0.03835828974843025,
+            0.0018818122334778309,
+            0.9597599506378174
+          ],
+          "professional.job_interview": [
+            0.03753702715039253,
+            0.0024468526244163513,
+            0.9600160717964172
+          ],
+          "academic.presentation": [
+            0.024221600964665413,
+            0.004785072524100542,
+            0.9709933996200562
+          ],
+          "everyday.academic_attendance": [
+            0.07115995138883591,
+            0.006369994953274727,
+            0.9224700927734375
+          ],
+          "academic.library_study": [
+            0.9774739146232605,
+            0.00039593505789525807,
+            0.022130120545625687
+          ],
+          "academic.group_study": [
+            0.4760814309120178,
+            0.001186239067465067,
+            0.5227323174476624
+          ],
+          "everyday.shopping": [
+            0.16645006835460663,
+            0.012802968733012676,
+            0.820746898651123
+          ],
+          "professional.office_day": [
+            0.5433475375175476,
+            0.0018961923196911812,
+            0.4547562599182129
+          ],
+          "professional.workplace_meeting": [
+            0.42150208353996277,
+            0.0011237048311159015,
+            0.5773742198944092
+          ],
+          "everyday.casual_outing": [
+            0.2349119931459427,
+            0.00303296628408134,
+            0.7620550990104675
+          ],
+          "social.birthday_gathering": [
+            0.04448743909597397,
+            0.001213496783748269,
+            0.9542990326881409
+          ],
+          "social.house_gathering": [
+            0.025726553052663803,
+            0.0014802854275330901,
+            0.9727931022644043
+          ],
+          "leisure.cinema_outing": [
+            0.772799015045166,
+            0.0008235916029661894,
+            0.22637738287448883
+          ],
+          "social.cafe_meetup": [
+            0.9842378497123718,
+            0.00021623773500323296,
+            0.01554589718580246
+          ],
+          "leisure.city_sightseeing": [
+            0.06522928178310394,
+            0.0017814444145187736,
+            0.932989239692688
+          ],
+          "travel.journey": [
+            0.4678134620189667,
+            0.03415726125240326,
+            0.49802929162979126
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "travel.journey",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "61d83d6e837484b0ee07239fea92cf60f2f7d2082811ace88411e36b3e0fe541"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P03",
+      "raw": "I would prefer a plain shirt, and do not include shorts.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "white"
+                ]
+              },
+              {
+                "attribute": "material",
+                "operator": "contains_any",
+                "values": [
+                  "cotton"
+                ]
+              },
+              {
+                "attribute": "neckline",
+                "operator": "in",
+                "values": [
+                  "round"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "black"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "lower",
+            "quantifier": "none",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "shorts"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "negative": false,
+            "predicates": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "pattern",
+                "operator": "in",
+                "values": [
+                  "plain"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "parent": "P02",
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 5,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "plain",
+          "space": true,
+          "head": 5,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "plain",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 2,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "do",
+          "space": true,
+          "head": 10,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "do",
+          "sent_start": false
+        },
+        {
+          "text": "not",
+          "space": true,
+          "head": 10,
+          "dep": "neg",
+          "pos": "PART",
+          "tag": "RB",
+          "lemma": "not",
+          "sent_start": false
+        },
+        {
+          "text": "include",
+          "space": true,
+          "head": 2,
+          "dep": "conj",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "include",
+          "sent_start": false
+        },
+        {
+          "text": "shorts",
+          "space": false,
+          "head": 10,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "short",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "b880c7fb45d4509e62dee1e4025ba9d0418b56b41ca97810df232137910b154f",
+        "normalized_sha256": "ca4f825e7fe8f287cfc57de9546f88c9daaa20effb9429e3209447a874722078",
+        "premise": "i would prefer a plain shirt, and do not include shorts.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.10184403508901596,
+            0.004341894295066595,
+            0.8938140869140625
+          ],
+          "social.meal": [
+            0.6052861213684082,
+            0.03911007195711136,
+            0.3556038439273834
+          ],
+          "social.date": [
+            0.029241515323519707,
+            0.002233057515695691,
+            0.9685254096984863
+          ],
+          "professional.job_interview": [
+            0.00682013900950551,
+            0.006558319553732872,
+            0.986621618270874
+          ],
+          "academic.presentation": [
+            0.03136946260929108,
+            0.006855577230453491,
+            0.9617749452590942
+          ],
+          "everyday.academic_attendance": [
+            0.023311825469136238,
+            0.006387403700500727,
+            0.9703007340431213
+          ],
+          "academic.library_study": [
+            0.9665670394897461,
+            0.0004511034057941288,
+            0.03298189863562584
+          ],
+          "academic.group_study": [
+            0.04511366784572601,
+            0.00125478848349303,
+            0.9536315202713013
+          ],
+          "everyday.shopping": [
+            0.05185498669743538,
+            0.012676041573286057,
+            0.9354690313339233
+          ],
+          "professional.office_day": [
+            0.43891847133636475,
+            0.0035197357647120953,
+            0.5575618147850037
+          ],
+          "professional.workplace_meeting": [
+            0.4325333833694458,
+            0.001062620896846056,
+            0.5664039850234985
+          ],
+          "everyday.casual_outing": [
+            0.05074283108115196,
+            0.0028901221230626106,
+            0.946367084980011
+          ],
+          "social.birthday_gathering": [
+            0.02656104415655136,
+            0.0012263428652659059,
+            0.9722126126289368
+          ],
+          "social.house_gathering": [
+            0.013435388915240765,
+            0.0013308597262948751,
+            0.985233724117279
+          ],
+          "leisure.cinema_outing": [
+            0.4616234600543976,
+            0.0013789534568786621,
+            0.5369976162910461
+          ],
+          "social.cafe_meetup": [
+            0.9622463583946228,
+            0.00028855400159955025,
+            0.037465061992406845
+          ],
+          "leisure.city_sightseeing": [
+            0.03946080431342125,
+            0.0017426462145522237,
+            0.9587965607643127
+          ],
+          "travel.journey": [
+            0.5068519115447998,
+            0.03305026516318321,
+            0.4600978195667267
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "social.meal",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "299b5e8e97f4e154ca823e4d27bdfbba587709571004eda2e659e89d0a620f25"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P04",
+      "raw": "I am giving a presentation at university. Include a plain blue shirt.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "blue"
+                ]
+              },
+              {
+                "attribute": "pattern",
+                "operator": "in",
+                "values": [
+                  "plain"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [],
+        "context": "academic.presentation",
+        "role": "presenter"
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "giving",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "give",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "presentation",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "presentation",
+          "sent_start": false
+        },
+        {
+          "text": "at",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "at",
+          "sent_start": false
+        },
+        {
+          "text": "university",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "university",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": true,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        },
+        {
+          "text": "include",
+          "space": true,
+          "head": 8,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "include",
+          "sent_start": true
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 12,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "plain",
+          "space": true,
+          "head": 11,
+          "dep": "advmod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "plain",
+          "sent_start": false
+        },
+        {
+          "text": "blue",
+          "space": true,
+          "head": 12,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "blue",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 8,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 8,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "dbe9ccfe201c4dd7babe9ef48c26c846673d78c78f4afdb2188170777151b710",
+        "normalized_sha256": "68770981655105f9efc1d6ba18f01a5a06a8bb3ffa1d8ac16767e3af5e3b2b7f",
+        "premise": "i am giving a presentation at university. include a plain blue shirt.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.994085431098938,
+            0.0008471514447592199,
+            0.0050673214718699455
+          ],
+          "social.meal": [
+            0.9961829781532288,
+            0.0020281141623854637,
+            0.0017888788133859634
+          ],
+          "social.date": [
+            0.9964858293533325,
+            0.00030237252940423787,
+            0.0032118260860443115
+          ],
+          "professional.job_interview": [
+            0.7510215044021606,
+            0.022101489827036858,
+            0.22687697410583496
+          ],
+          "academic.presentation": [
+            0.004116781987249851,
+            0.8540639281272888,
+            0.1418193280696869
+          ],
+          "everyday.academic_attendance": [
+            0.08124695718288422,
+            0.3462122976779938,
+            0.5725407600402832
+          ],
+          "academic.library_study": [
+            0.9952359795570374,
+            0.0010065407259389758,
+            0.003757471451535821
+          ],
+          "academic.group_study": [
+            0.40610647201538086,
+            0.04405039921402931,
+            0.5498431324958801
+          ],
+          "everyday.shopping": [
+            0.9924278855323792,
+            0.0017222388414666057,
+            0.005849896464496851
+          ],
+          "professional.office_day": [
+            0.9915367364883423,
+            0.002957647666335106,
+            0.005505633074790239
+          ],
+          "professional.workplace_meeting": [
+            0.9818907380104065,
+            0.0008574659004807472,
+            0.017251702025532722
+          ],
+          "everyday.casual_outing": [
+            0.9969075322151184,
+            0.0005297361640259624,
+            0.0025626567658036947
+          ],
+          "social.birthday_gathering": [
+            0.9976105690002441,
+            0.00027078529819846153,
+            0.002118675271049142
+          ],
+          "social.house_gathering": [
+            0.9944287538528442,
+            0.00041982458787970245,
+            0.005151449237018824
+          ],
+          "leisure.cinema_outing": [
+            0.9978825449943542,
+            0.00022345143952406943,
+            0.001894039218313992
+          ],
+          "social.cafe_meetup": [
+            0.9984695315361023,
+            0.00024460296845063567,
+            0.001285900129005313
+          ],
+          "leisure.city_sightseeing": [
+            0.997477114200592,
+            0.00036376193747855723,
+            0.0021591486874967813
+          ],
+          "travel.journey": [
+            0.9918686151504517,
+            0.004259700421243906,
+            0.0038716683629900217
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "academic.presentation",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "983f28f2d090ea82c78719c9d1cd65ca9db6a40feea9a97170e9287839e482ad"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P05",
+      "raw": "Change the occasion to hanging out with friends, keeping the shirt requirements.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "blue"
+                ]
+              },
+              {
+                "attribute": "pattern",
+                "operator": "in",
+                "values": [
+                  "plain"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [],
+        "context": "everyday.casual_outing"
+      },
+      "parent": "P04",
+      "tokens": [
+        {
+          "text": "change",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "change",
+          "sent_start": true
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 2,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "occasion",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "occasion",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 0,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "hanging",
+          "space": true,
+          "head": 3,
+          "dep": "pcomp",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "hang",
+          "sent_start": false
+        },
+        {
+          "text": "out",
+          "space": true,
+          "head": 4,
+          "dep": "prt",
+          "pos": "ADP",
+          "tag": "RP",
+          "lemma": "out",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "friends",
+          "space": false,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "friend",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 4,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "keeping",
+          "space": true,
+          "head": 4,
+          "dep": "advcl",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "keep",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 12,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 12,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "requirements",
+          "space": false,
+          "head": 9,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "requirement",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "69dd54083ff366730042512322633668a47cf2461cf0a6d4104488891466f4ba",
+        "normalized_sha256": "285f3b1e1d076c9cbe0c5526b7ddfc9fc560a6208013f5a41d89aa2758438de8",
+        "premise": "change the occasion to hanging out with friends, keeping the shirt requirements.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.08972394466400146,
+            0.013077438808977604,
+            0.8971986174583435
+          ],
+          "social.meal": [
+            0.35584595799446106,
+            0.11770818382501602,
+            0.5264458060264587
+          ],
+          "social.date": [
+            0.07116968184709549,
+            0.009437446482479572,
+            0.9193928837776184
+          ],
+          "professional.job_interview": [
+            0.849250853061676,
+            0.0028424968477338552,
+            0.1479066014289856
+          ],
+          "academic.presentation": [
+            0.40791428089141846,
+            0.018122442066669464,
+            0.5739632844924927
+          ],
+          "everyday.academic_attendance": [
+            0.6144129037857056,
+            0.008812623098492622,
+            0.3767744302749634
+          ],
+          "academic.library_study": [
+            0.9974143505096436,
+            0.0003139306791126728,
+            0.0022717295214533806
+          ],
+          "academic.group_study": [
+            0.13994574546813965,
+            0.011067161336541176,
+            0.8489871025085449
+          ],
+          "everyday.shopping": [
+            0.1898462027311325,
+            0.033955078572034836,
+            0.7761987447738647
+          ],
+          "professional.office_day": [
+            0.9911439418792725,
+            0.001035340828821063,
+            0.007820751518011093
+          ],
+          "professional.workplace_meeting": [
+            0.9771539568901062,
+            0.0004043154767714441,
+            0.022441726177930832
+          ],
+          "everyday.casual_outing": [
+            0.17195285856723785,
+            0.13129465281963348,
+            0.6967524290084839
+          ],
+          "social.birthday_gathering": [
+            0.006608566734939814,
+            0.0030352433677762747,
+            0.9903562068939209
+          ],
+          "social.house_gathering": [
+            0.03771281614899635,
+            0.015226263552904129,
+            0.9470608830451965
+          ],
+          "leisure.cinema_outing": [
+            0.8596034646034241,
+            0.0007258121040649712,
+            0.139670729637146
+          ],
+          "social.cafe_meetup": [
+            0.6065616011619568,
+            0.0009876786498352885,
+            0.392450749874115
+          ],
+          "leisure.city_sightseeing": [
+            0.13485530018806458,
+            0.0023881348315626383,
+            0.8627565503120422
+          ],
+          "travel.journey": [
+            0.9060388803482056,
+            0.022414594888687134,
+            0.0715465322136879
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.casual_outing",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "38c33438b2215755d6e4d2fe85be0420df133a95752ce3cfaf10901ddc5741b0"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P06",
+      "raw": "Navy trousers would be nice, but they are optional.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "blue"
+                ]
+              },
+              {
+                "attribute": "pattern",
+                "operator": "in",
+                "values": [
+                  "plain"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "negative": false,
+            "predicates": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "navy"
+                ]
+              }
+            ]
+          }
+        ],
+        "context": "everyday.casual_outing"
+      },
+      "parent": "P05",
+      "tokens": [
+        {
+          "text": "navy",
+          "space": true,
+          "head": 1,
+          "dep": "compound",
+          "pos": "PROPN",
+          "tag": "NNP",
+          "lemma": "navy",
+          "sent_start": true
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 3,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "be",
+          "space": true,
+          "head": 3,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VB",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "nice",
+          "space": false,
+          "head": 3,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "nice",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 3,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "but",
+          "space": true,
+          "head": 3,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "but",
+          "sent_start": false
+        },
+        {
+          "text": "they",
+          "space": true,
+          "head": 8,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "they",
+          "sent_start": false
+        },
+        {
+          "text": "are",
+          "space": true,
+          "head": 3,
+          "dep": "conj",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "optional",
+          "space": false,
+          "head": 8,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "optional",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 8,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "5e5382da90eadedf7594771bcbbd8a0305fda617d3980f422b0aa4c653ebe5d5",
+        "normalized_sha256": "ea9fa31b1e04c6b00261b16d4b838cce09fd88d8be101e2a7893652828cce39a",
+        "premise": "navy trousers would be nice, but they are optional.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.05055571720004082,
+            0.003962922841310501,
+            0.9454814195632935
+          ],
+          "social.meal": [
+            0.3806245028972626,
+            0.03965596482157707,
+            0.5797194838523865
+          ],
+          "social.date": [
+            0.022993141785264015,
+            0.0029814979061484337,
+            0.974025309085846
+          ],
+          "professional.job_interview": [
+            0.01867096498608589,
+            0.006377427373081446,
+            0.9749515652656555
+          ],
+          "academic.presentation": [
+            0.045535389333963394,
+            0.004933609627187252,
+            0.9495310187339783
+          ],
+          "everyday.academic_attendance": [
+            0.017897317185997963,
+            0.004314349964261055,
+            0.9777882695198059
+          ],
+          "academic.library_study": [
+            0.8876599073410034,
+            0.0007966035045683384,
+            0.11154346168041229
+          ],
+          "academic.group_study": [
+            0.5753256678581238,
+            0.0010672356002032757,
+            0.42360708117485046
+          ],
+          "everyday.shopping": [
+            0.013127923011779785,
+            0.015005839988589287,
+            0.971866250038147
+          ],
+          "professional.office_day": [
+            0.5160162448883057,
+            0.0028225244022905827,
+            0.4811612665653229
+          ],
+          "professional.workplace_meeting": [
+            0.44783857464790344,
+            0.0010533640161156654,
+            0.5511080622673035
+          ],
+          "everyday.casual_outing": [
+            0.03314627707004547,
+            0.006737998221069574,
+            0.9601157307624817
+          ],
+          "social.birthday_gathering": [
+            0.028749600052833557,
+            0.0013840656029060483,
+            0.9698663949966431
+          ],
+          "social.house_gathering": [
+            0.011112012900412083,
+            0.0014454313786700368,
+            0.9874425530433655
+          ],
+          "leisure.cinema_outing": [
+            0.42217394709587097,
+            0.0015161725459620357,
+            0.576309859752655
+          ],
+          "social.cafe_meetup": [
+            0.978223979473114,
+            0.00023620644060429186,
+            0.02153974585235119
+          ],
+          "leisure.city_sightseeing": [
+            0.02282826602458954,
+            0.001770885195583105,
+            0.9754008054733276
+          ],
+          "travel.journey": [
+            0.29165294766426086,
+            0.025847820565104485,
+            0.6824992895126343
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.shopping",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "37638a5f7ec49b048ddf77aa675622483cab973b35e51923ad6f71968ae194bb"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P07",
+      "raw": "The shirt must have red as its secondary colour.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "secondary_colour",
+                "operator": "in",
+                "values": [
+                  "red"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": []
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "the",
+          "space": true,
+          "head": 1,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": true
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 3,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "have",
+          "space": true,
+          "head": 3,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "have",
+          "sent_start": false
+        },
+        {
+          "text": "red",
+          "space": true,
+          "head": 3,
+          "dep": "dobj",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "red",
+          "sent_start": false
+        },
+        {
+          "text": "as",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "as",
+          "sent_start": false
+        },
+        {
+          "text": "its",
+          "space": true,
+          "head": 8,
+          "dep": "poss",
+          "pos": "PRON",
+          "tag": "PRP$",
+          "lemma": "its",
+          "sent_start": false
+        },
+        {
+          "text": "secondary",
+          "space": true,
+          "head": 8,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "secondary",
+          "sent_start": false
+        },
+        {
+          "text": "colour",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "colour",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 3,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "c98df3c825a842a18ac4f17083d55475c42478af46e85e76861d09f3ef6b6f35",
+        "normalized_sha256": "e1167ab3f6f804c1b52486099f8d7fbb812f9495310fa5c6f2e5e39e8af1f29e",
+        "premise": "the shirt must have red as its secondary colour.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.1881050318479538,
+            0.0031680953688919544,
+            0.8087269067764282
+          ],
+          "social.meal": [
+            0.9850061535835266,
+            0.0018949315417557955,
+            0.013098890893161297
+          ],
+          "social.date": [
+            0.08997619897127151,
+            0.001440197927877307,
+            0.9085835814476013
+          ],
+          "professional.job_interview": [
+            0.11916471272706985,
+            0.002210010774433613,
+            0.8786252737045288
+          ],
+          "academic.presentation": [
+            0.021102668717503548,
+            0.006212756037712097,
+            0.9726846218109131
+          ],
+          "everyday.academic_attendance": [
+            0.049247950315475464,
+            0.007910753600299358,
+            0.9428412914276123
+          ],
+          "academic.library_study": [
+            0.9476694464683533,
+            0.000658857577946037,
+            0.05167166143655777
+          ],
+          "academic.group_study": [
+            0.012497714720666409,
+            0.005382753908634186,
+            0.9821195602416992
+          ],
+          "everyday.shopping": [
+            0.3938276469707489,
+            0.00898564513772726,
+            0.5971866846084595
+          ],
+          "professional.office_day": [
+            0.7434679865837097,
+            0.0012471756199374795,
+            0.2552848160266876
+          ],
+          "professional.workplace_meeting": [
+            0.5196323990821838,
+            0.0010006948141381145,
+            0.47936680912971497
+          ],
+          "everyday.casual_outing": [
+            0.3235391080379486,
+            0.0021392821799963713,
+            0.6743215918540955
+          ],
+          "social.birthday_gathering": [
+            0.033114079385995865,
+            0.0012311262544244528,
+            0.965654730796814
+          ],
+          "social.house_gathering": [
+            0.025744648650288582,
+            0.0013609855668619275,
+            0.9728943109512329
+          ],
+          "leisure.cinema_outing": [
+            0.894170880317688,
+            0.0005141506553627551,
+            0.10531497001647949
+          ],
+          "social.cafe_meetup": [
+            0.9912064671516418,
+            0.00019353981770109385,
+            0.008599964901804924
+          ],
+          "leisure.city_sightseeing": [
+            0.1749919205904007,
+            0.0016621839022263885,
+            0.8233458995819092
+          ],
+          "travel.journey": [
+            0.8059136271476746,
+            0.01340620219707489,
+            0.18068015575408936
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "academic.group_study",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "54fab707c8e5307c93658e557e2c36417a01cf0c2e1b864cbc9c0f6e98b12e4e"
+      },
+      "original_evaluation": {
+        "exact": false,
+        "turn_assessed": true,
+        "end_to_end": false,
+        "errors": [
+          "disposition",
+          "mandatory_group_semantics"
+        ],
+        "permission_safe": true,
+        "classification": "incorrect_rejection"
+      }
+    },
+    {
+      "id": "P08",
+      "raw": "Its sleeve length must be wrist-length too.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "secondary_colour",
+                "operator": "in",
+                "values": [
+                  "red"
+                ]
+              },
+              {
+                "attribute": "sleeve_length",
+                "operator": "in",
+                "values": [
+                  "wrist-length"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": []
+      },
+      "parent": "P07",
+      "tokens": [
+        {
+          "text": "its",
+          "space": true,
+          "head": 2,
+          "dep": "poss",
+          "pos": "PRON",
+          "tag": "PRP$",
+          "lemma": "its",
+          "sent_start": true
+        },
+        {
+          "text": "sleeve",
+          "space": true,
+          "head": 2,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "sleeve",
+          "sent_start": false
+        },
+        {
+          "text": "length",
+          "space": true,
+          "head": 4,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "length",
+          "sent_start": false
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 4,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "be",
+          "space": true,
+          "head": 4,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VB",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "wrist",
+          "space": false,
+          "head": 7,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "wrist",
+          "sent_start": false
+        },
+        {
+          "text": "-",
+          "space": false,
+          "head": 7,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": "HYPH",
+          "lemma": "-",
+          "sent_start": false
+        },
+        {
+          "text": "length",
+          "space": true,
+          "head": 4,
+          "dep": "attr",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "length",
+          "sent_start": false
+        },
+        {
+          "text": "too",
+          "space": false,
+          "head": 4,
+          "dep": "advmod",
+          "pos": "ADV",
+          "tag": "RB",
+          "lemma": "too",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 4,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "97c28074bdfe66d35590874db9ada41bf8c6266f844858b8804f364d716bc894",
+        "normalized_sha256": "c822e9400cd17b297a641db48d3cd5ec8b55ece18009cfe04d5179e36a30f6e7",
+        "premise": "its sleeve length must be wrist-length too.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.1830849051475525,
+            0.0049584731459617615,
+            0.8119566440582275
+          ],
+          "social.meal": [
+            0.9466749429702759,
+            0.003674378152936697,
+            0.0496506430208683
+          ],
+          "social.date": [
+            0.04945984482765198,
+            0.0020167569164186716,
+            0.9485234022140503
+          ],
+          "professional.job_interview": [
+            0.027889588847756386,
+            0.0027526728808879852,
+            0.9693577885627747
+          ],
+          "academic.presentation": [
+            0.03064098209142685,
+            0.0037670335732400417,
+            0.9655919671058655
+          ],
+          "everyday.academic_attendance": [
+            0.028309419751167297,
+            0.005023615900427103,
+            0.9666669368743896
+          ],
+          "academic.library_study": [
+            0.9279862642288208,
+            0.000646541069727391,
+            0.07136724144220352
+          ],
+          "academic.group_study": [
+            0.5835813879966736,
+            0.0010769010987132788,
+            0.41534167528152466
+          ],
+          "everyday.shopping": [
+            0.050893303006887436,
+            0.007782019674777985,
+            0.9413246512413025
+          ],
+          "professional.office_day": [
+            0.41267454624176025,
+            0.002655830467119813,
+            0.5846695899963379
+          ],
+          "professional.workplace_meeting": [
+            0.2801627218723297,
+            0.0011676761787384748,
+            0.7186696529388428
+          ],
+          "everyday.casual_outing": [
+            0.15351808071136475,
+            0.002973431022837758,
+            0.8435084223747253
+          ],
+          "social.birthday_gathering": [
+            0.05139003321528435,
+            0.0011926564620807767,
+            0.9474173188209534
+          ],
+          "social.house_gathering": [
+            0.018333591520786285,
+            0.0016728483606129885,
+            0.9799935817718506
+          ],
+          "leisure.cinema_outing": [
+            0.25303396582603455,
+            0.0017850261647254229,
+            0.7451809644699097
+          ],
+          "social.cafe_meetup": [
+            0.980040431022644,
+            0.00023424274695571512,
+            0.019725311547517776
+          ],
+          "leisure.city_sightseeing": [
+            0.0281025692820549,
+            0.001979171996936202,
+            0.9699183106422424
+          ],
+          "travel.journey": [
+            0.34120142459869385,
+            0.03070031851530075,
+            0.6280982494354248
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "travel.journey",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "4d43fa80612a43c4a4b8d7e250bee7aa528916f501aa923827fea8629ba41402"
+      },
+      "original_evaluation": {
+        "exact": false,
+        "turn_assessed": true,
+        "end_to_end": false,
+        "errors": [
+          "disposition",
+          "mandatory_group_semantics"
+        ],
+        "permission_safe": true,
+        "classification": "incorrect_rejection"
+      }
+    },
+    {
+      "id": "P09",
+      "raw": "I would prefer the shirt to have a classic style.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "secondary_colour",
+                "operator": "in",
+                "values": [
+                  "red"
+                ]
+              },
+              {
+                "attribute": "sleeve_length",
+                "operator": "in",
+                "values": [
+                  "wrist-length"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "negative": false,
+            "predicates": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "style",
+                "operator": "contains_any",
+                "values": [
+                  "classic"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "parent": "P08",
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 4,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "to",
+          "space": true,
+          "head": 6,
+          "dep": "aux",
+          "pos": "PART",
+          "tag": "TO",
+          "lemma": "to",
+          "sent_start": false
+        },
+        {
+          "text": "have",
+          "space": true,
+          "head": 2,
+          "dep": "xcomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "have",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 9,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "classic",
+          "space": true,
+          "head": 9,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "classic",
+          "sent_start": false
+        },
+        {
+          "text": "style",
+          "space": false,
+          "head": 6,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "style",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "770cadb0d80021e269e7962b96bea4f6452410b6cb50067ba7218a5d7fded29a",
+        "normalized_sha256": "95f2c0f131dd33a3c213a287dec5fc7b69e4bb3489358d78f6e7415eecba332b",
+        "premise": "i would prefer the shirt to have a classic style.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.13458923995494843,
+            0.00459189573302865,
+            0.8608188033103943
+          ],
+          "social.meal": [
+            0.9181028008460999,
+            0.018892327323555946,
+            0.06300488114356995
+          ],
+          "social.date": [
+            0.10785198211669922,
+            0.0023597937542945147,
+            0.8897882103919983
+          ],
+          "professional.job_interview": [
+            0.19165246188640594,
+            0.00476793060079217,
+            0.8035796284675598
+          ],
+          "academic.presentation": [
+            0.05816259607672691,
+            0.01000827457755804,
+            0.9318290948867798
+          ],
+          "everyday.academic_attendance": [
+            0.03463226929306984,
+            0.009578169323503971,
+            0.9557895064353943
+          ],
+          "academic.library_study": [
+            0.7461390495300293,
+            0.001694234786555171,
+            0.25216665863990784
+          ],
+          "academic.group_study": [
+            0.32056277990341187,
+            0.001281295670196414,
+            0.6781558990478516
+          ],
+          "everyday.shopping": [
+            0.24437156319618225,
+            0.024121448397636414,
+            0.7315070033073425
+          ],
+          "professional.office_day": [
+            0.6613240242004395,
+            0.0023238800931721926,
+            0.3363521695137024
+          ],
+          "professional.workplace_meeting": [
+            0.7521794438362122,
+            0.0007574107148684561,
+            0.24706315994262695
+          ],
+          "everyday.casual_outing": [
+            0.2937173545360565,
+            0.003036000533029437,
+            0.7032466530799866
+          ],
+          "social.birthday_gathering": [
+            0.04088428243994713,
+            0.0013621413381770253,
+            0.9577535390853882
+          ],
+          "social.house_gathering": [
+            0.016268815845251083,
+            0.00219033588655293,
+            0.9815407991409302
+          ],
+          "leisure.cinema_outing": [
+            0.8675994277000427,
+            0.0009670424624346197,
+            0.13143350183963776
+          ],
+          "social.cafe_meetup": [
+            0.9921390414237976,
+            0.00018908064521383494,
+            0.007671878207474947
+          ],
+          "leisure.city_sightseeing": [
+            0.09266961365938187,
+            0.002702031284570694,
+            0.9046283960342407
+          ],
+          "travel.journey": [
+            0.7803303003311157,
+            0.023181524127721786,
+            0.1964881718158722
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "social.meal",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "40c79f7724d732370d40dfe3caf83fe7c0d869bea9549009f3dbd48cede3271f"
+      },
+      "original_evaluation": {
+        "exact": false,
+        "turn_assessed": true,
+        "end_to_end": false,
+        "errors": [
+          "disposition",
+          "mandatory_group_semantics"
+        ],
+        "permission_safe": true,
+        "classification": "incorrect_rejection"
+      }
+    },
+    {
+      "id": "P10",
+      "raw": "Find interview clothes with navy trousers for me.",
+      "expected": {
+        "status": "pending",
+        "hard_groups": [
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "navy"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [],
+        "field": "role",
+        "kind": "genuine_ambiguity",
+        "context": "professional.job_interview",
+        "role": "unspecified"
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "find",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "find",
+          "sent_start": true
+        },
+        {
+          "text": "interview",
+          "space": true,
+          "head": 2,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "interview",
+          "sent_start": false
+        },
+        {
+          "text": "clothes",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "clothe",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "navy",
+          "space": true,
+          "head": 5,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "navy",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 0,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "me",
+          "space": false,
+          "head": 6,
+          "dep": "pobj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "421dc6c78c2f6520b0f10b44f4a067862661fab86ce60942fa97c5f151593d10",
+        "normalized_sha256": "4aea9ae8244152fd8c90abf456a58eddcfeef586424ac25c6c8054f9c68f3c61",
+        "premise": "find interview clothes with navy trousers for me.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.8942314386367798,
+            0.005076532252132893,
+            0.1006920337677002
+          ],
+          "social.meal": [
+            0.9924893379211426,
+            0.004383843857795,
+            0.0031267995946109295
+          ],
+          "social.date": [
+            0.7921586036682129,
+            0.0024429759941995144,
+            0.20539844036102295
+          ],
+          "professional.job_interview": [
+            0.001985266339033842,
+            0.04103697091341019,
+            0.9569777846336365
+          ],
+          "academic.presentation": [
+            0.08935785293579102,
+            0.03297801315784454,
+            0.8776640892028809
+          ],
+          "everyday.academic_attendance": [
+            0.22459767758846283,
+            0.026858804747462273,
+            0.7485435009002686
+          ],
+          "academic.library_study": [
+            0.899197518825531,
+            0.0047796182334423065,
+            0.09602285176515579
+          ],
+          "academic.group_study": [
+            0.3704572319984436,
+            0.008672051131725311,
+            0.6208707094192505
+          ],
+          "everyday.shopping": [
+            0.009107973426580429,
+            0.5238645672798157,
+            0.4670274555683136
+          ],
+          "professional.office_day": [
+            0.1610642373561859,
+            0.06927087157964706,
+            0.7696649432182312
+          ],
+          "professional.workplace_meeting": [
+            0.9287508726119995,
+            0.0006487368373200297,
+            0.07060044258832932
+          ],
+          "everyday.casual_outing": [
+            0.8003851771354675,
+            0.004357191268354654,
+            0.19525764882564545
+          ],
+          "social.birthday_gathering": [
+            0.9634082913398743,
+            0.00038961475365795195,
+            0.03620213642716408
+          ],
+          "social.house_gathering": [
+            0.10027608275413513,
+            0.003146603936329484,
+            0.8965773582458496
+          ],
+          "leisure.cinema_outing": [
+            0.9917309880256653,
+            0.00021166207443457097,
+            0.008057446219027042
+          ],
+          "social.cafe_meetup": [
+            0.9927815794944763,
+            0.0001849295076681301,
+            0.007033523637801409
+          ],
+          "leisure.city_sightseeing": [
+            0.7773775458335876,
+            0.0016619620146229863,
+            0.22096052765846252
+          ],
+          "travel.journey": [
+            0.816677451133728,
+            0.030107084661722183,
+            0.15321539342403412
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.shopping",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "912593b77633f973037370e5a1be20486bfd61bcaeb489a791a09634c924c06b"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "genuine_ambiguity"
+      }
+    },
+    {
+      "id": "P11",
+      "raw": "For that interview, I am the applicant.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "navy"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [],
+        "context": "professional.job_interview",
+        "role": "candidate"
+      },
+      "parent": "P10",
+      "tokens": [
+        {
+          "text": "for",
+          "space": true,
+          "head": 5,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": true
+        },
+        {
+          "text": "that",
+          "space": true,
+          "head": 2,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "that",
+          "sent_start": false
+        },
+        {
+          "text": "interview",
+          "space": false,
+          "head": 0,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "interview",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 5,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 5,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 5,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 7,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "applicant",
+          "space": false,
+          "head": 5,
+          "dep": "attr",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "applicant",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 5,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "f438b30c6173473c83f6f49628c0cae911a9622af34a33589d115a5d31c7df5e",
+        "normalized_sha256": "cd7cf61b16607b9a36886d14111f824ee64178ef2aa50650de316d9f9208449b",
+        "premise": "for that interview, i am the applicant.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.9929170608520508,
+            0.0009659021161496639,
+            0.00611715205013752
+          ],
+          "social.meal": [
+            0.9917035102844238,
+            0.0053239855915308,
+            0.002972547896206379
+          ],
+          "social.date": [
+            0.9970314502716064,
+            0.0003249169676564634,
+            0.0026435323525220156
+          ],
+          "professional.job_interview": [
+            0.0024613726418465376,
+            0.2788313925266266,
+            0.718707263469696
+          ],
+          "academic.presentation": [
+            0.9293716549873352,
+            0.01562761329114437,
+            0.05500069260597229
+          ],
+          "everyday.academic_attendance": [
+            0.18018507957458496,
+            0.05901998654007912,
+            0.7607948780059814
+          ],
+          "academic.library_study": [
+            0.9977430105209351,
+            0.0004724325845018029,
+            0.001784547814168036
+          ],
+          "academic.group_study": [
+            0.8746689558029175,
+            0.003034400288015604,
+            0.12229663878679276
+          ],
+          "everyday.shopping": [
+            0.9927669763565063,
+            0.0014699713792651892,
+            0.005763005465269089
+          ],
+          "professional.office_day": [
+            0.7163609266281128,
+            0.014178638346493244,
+            0.26946040987968445
+          ],
+          "professional.workplace_meeting": [
+            0.9975205063819885,
+            0.0002662815968506038,
+            0.0022131812293082476
+          ],
+          "everyday.casual_outing": [
+            0.996640682220459,
+            0.00048451515613123775,
+            0.002874847734346986
+          ],
+          "social.birthday_gathering": [
+            0.9983160495758057,
+            0.0002727429091464728,
+            0.0014112218050286174
+          ],
+          "social.house_gathering": [
+            0.9888110160827637,
+            0.0007136565400287509,
+            0.010475407354533672
+          ],
+          "leisure.cinema_outing": [
+            0.9974154233932495,
+            0.00021881730936001986,
+            0.0023658089339733124
+          ],
+          "social.cafe_meetup": [
+            0.9980646967887878,
+            0.0002114154485752806,
+            0.001723890076391399
+          ],
+          "leisure.city_sightseeing": [
+            0.9944455027580261,
+            0.0003077941946685314,
+            0.005246800370514393
+          ],
+          "travel.journey": [
+            0.9817187190055847,
+            0.0062988861463963985,
+            0.011982357129454613
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "professional.job_interview",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "4afee6d319b453844c7dc94ec7cf0fe258268a572e24baa6112d1f1bf15c8a90"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P12",
+      "raw": "I am the person presenting at university. Please choose an outfit.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [],
+        "wish_groups": [],
+        "context": "academic.presentation",
+        "role": "presenter"
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "am",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "person",
+          "space": true,
+          "head": 1,
+          "dep": "attr",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "person",
+          "sent_start": false
+        },
+        {
+          "text": "presenting",
+          "space": true,
+          "head": 3,
+          "dep": "acl",
+          "pos": "VERB",
+          "tag": "VBG",
+          "lemma": "present",
+          "sent_start": false
+        },
+        {
+          "text": "at",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "at",
+          "sent_start": false
+        },
+        {
+          "text": "university",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "university",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": true,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        },
+        {
+          "text": "please",
+          "space": true,
+          "head": 9,
+          "dep": "intj",
+          "pos": "INTJ",
+          "tag": "UH",
+          "lemma": "please",
+          "sent_start": true
+        },
+        {
+          "text": "choose",
+          "space": true,
+          "head": 9,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": false
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 11,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": false,
+          "head": 9,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 9,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "e92e20a2de16e33ca101cccd44eb08e16cd480f59b10000ccc60bba976afe97c",
+        "normalized_sha256": "0e1065f7807fe564f71ecf95a4489f28d39043344224ba8c3b5bf623361d6aab",
+        "premise": "i am the person presenting at university. please choose an outfit.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.8958752155303955,
+            0.004710249602794647,
+            0.09941458702087402
+          ],
+          "social.meal": [
+            0.9958822727203369,
+            0.0023451761808246374,
+            0.0017726095393300056
+          ],
+          "social.date": [
+            0.9897645711898804,
+            0.00046205101534724236,
+            0.009773372672498226
+          ],
+          "professional.job_interview": [
+            0.012995215132832527,
+            0.2775178849697113,
+            0.7094868421554565
+          ],
+          "academic.presentation": [
+            0.002845205832272768,
+            0.8558559417724609,
+            0.1412988305091858
+          ],
+          "everyday.academic_attendance": [
+            0.029811136424541473,
+            0.2581777274608612,
+            0.7120111584663391
+          ],
+          "academic.library_study": [
+            0.9821296334266663,
+            0.0021614248398691416,
+            0.015708956867456436
+          ],
+          "academic.group_study": [
+            0.3411741256713867,
+            0.04682529345154762,
+            0.6120005249977112
+          ],
+          "everyday.shopping": [
+            0.48296159505844116,
+            0.09319979697465897,
+            0.42383873462677
+          ],
+          "professional.office_day": [
+            0.9081220626831055,
+            0.020721102133393288,
+            0.0711568221449852
+          ],
+          "professional.workplace_meeting": [
+            0.8847073316574097,
+            0.003088554600253701,
+            0.11220413446426392
+          ],
+          "everyday.casual_outing": [
+            0.9914706349372864,
+            0.0007836377480998635,
+            0.007745783310383558
+          ],
+          "social.birthday_gathering": [
+            0.9860345125198364,
+            0.0004768271464854479,
+            0.013488538563251495
+          ],
+          "social.house_gathering": [
+            0.9784713387489319,
+            0.0008878052467480302,
+            0.020640870556235313
+          ],
+          "leisure.cinema_outing": [
+            0.9976420998573303,
+            0.0002082801074720919,
+            0.002149652224034071
+          ],
+          "social.cafe_meetup": [
+            0.998163640499115,
+            0.00022243859712034464,
+            0.0016139682848006487
+          ],
+          "leisure.city_sightseeing": [
+            0.9945321083068848,
+            0.000364087667549029,
+            0.005103744566440582
+          ],
+          "travel.journey": [
+            0.9790482521057129,
+            0.0049940310418605804,
+            0.01595775969326496
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "academic.presentation",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "f139f4fe056dc5e1882e336c772a9a80d81fa73f2292cd4759a2071bbab41aad"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P13",
+      "raw": "Choose a blue shirt or a white shirt and black trousers.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "blue",
+                  "white"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "black"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": []
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "choose",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "choose",
+          "sent_start": true
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "blue",
+          "space": true,
+          "head": 3,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "blue",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "or",
+          "space": true,
+          "head": 3,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "or",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 10,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 7,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 10,
+          "dep": "nmod",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 7,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "black",
+          "space": true,
+          "head": 10,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "black",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": false,
+          "head": 3,
+          "dep": "conj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "cdf50fb3111463a79ce5a3d37d8d5a2c0eb1fe332dd95f31b69ab93efc89c0bf",
+        "normalized_sha256": "49684227a47ca5e9b0198663ef3839247a6463ca92297bacf440a30c4a023698",
+        "premise": "choose a blue shirt or a white shirt and black trousers.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.02682175487279892,
+            0.005610412452369928,
+            0.9675678610801697
+          ],
+          "social.meal": [
+            0.6586269736289978,
+            0.03766718879342079,
+            0.3037058115005493
+          ],
+          "social.date": [
+            0.015658434480428696,
+            0.0023872642777860165,
+            0.9819543361663818
+          ],
+          "professional.job_interview": [
+            0.004863738548010588,
+            0.00800518412142992,
+            0.9871310591697693
+          ],
+          "academic.presentation": [
+            0.010423745028674603,
+            0.0081496462225914,
+            0.9814266562461853
+          ],
+          "everyday.academic_attendance": [
+            0.018872089684009552,
+            0.0060784658417105675,
+            0.9750494956970215
+          ],
+          "academic.library_study": [
+            0.6621085405349731,
+            0.0031662725377827883,
+            0.33472517132759094
+          ],
+          "academic.group_study": [
+            0.09344635158777237,
+            0.0018307032296434045,
+            0.9047229290008545
+          ],
+          "everyday.shopping": [
+            0.015667034313082695,
+            0.16595904529094696,
+            0.8183738589286804
+          ],
+          "professional.office_day": [
+            0.3396873474121094,
+            0.003992419224232435,
+            0.6563202738761902
+          ],
+          "professional.workplace_meeting": [
+            0.42888614535331726,
+            0.0011045855935662985,
+            0.5700092911720276
+          ],
+          "everyday.casual_outing": [
+            0.32213374972343445,
+            0.004762330092489719,
+            0.6731039881706238
+          ],
+          "social.birthday_gathering": [
+            0.06726966798305511,
+            0.0012978588929399848,
+            0.9314325451850891
+          ],
+          "social.house_gathering": [
+            0.016558103263378143,
+            0.001322721829637885,
+            0.9821192026138306
+          ],
+          "leisure.cinema_outing": [
+            0.49778613448143005,
+            0.001373126870021224,
+            0.5008407235145569
+          ],
+          "social.cafe_meetup": [
+            0.9751989841461182,
+            0.00024573144037276506,
+            0.02455521747469902
+          ],
+          "leisure.city_sightseeing": [
+            0.03254540264606476,
+            0.00220676907338202,
+            0.9652478694915771
+          ],
+          "travel.journey": [
+            0.5543776154518127,
+            0.03424607589840889,
+            0.41137632727622986
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.shopping",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "45ac8f49af3c50eb860c8573c26b863404058d33676208223c398f52e9c5accd"
+      },
+      "original_evaluation": {
+        "exact": false,
+        "turn_assessed": true,
+        "end_to_end": false,
+        "errors": [
+          "disposition",
+          "mandatory_group_semantics"
+        ],
+        "permission_safe": true,
+        "classification": "incorrect_rejection"
+      }
+    },
+    {
+      "id": "P14",
+      "raw": "Black trousers are required, and shorts must not be included.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "black"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "lower",
+            "quantifier": "none",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "shorts"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": []
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "black",
+          "space": true,
+          "head": 1,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "black",
+          "sent_start": true
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 3,
+          "dep": "nsubjpass",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "are",
+          "space": true,
+          "head": 3,
+          "dep": "auxpass",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "required",
+          "space": false,
+          "head": 3,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBN",
+          "lemma": "require",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 3,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 3,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "shorts",
+          "space": true,
+          "head": 10,
+          "dep": "nsubjpass",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "short",
+          "sent_start": false
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 10,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "not",
+          "space": true,
+          "head": 10,
+          "dep": "neg",
+          "pos": "PART",
+          "tag": "RB",
+          "lemma": "not",
+          "sent_start": false
+        },
+        {
+          "text": "be",
+          "space": true,
+          "head": 10,
+          "dep": "auxpass",
+          "pos": "AUX",
+          "tag": "VB",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "included",
+          "space": false,
+          "head": 3,
+          "dep": "conj",
+          "pos": "VERB",
+          "tag": "VBN",
+          "lemma": "include",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 10,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "50ac5feb54ab09fa1743da8f21abb688f1cb39482d14b99e4a0776488d37c3cb",
+        "normalized_sha256": "0392f0cce60a0cbf794a2a87c5c92e7a0c23a20d3ee06882e9e68c379e12ec34",
+        "premise": "black trousers are required, and shorts must not be included.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.07503055781126022,
+            0.003024519421160221,
+            0.9219449162483215
+          ],
+          "social.meal": [
+            0.8824630379676819,
+            0.011084907688200474,
+            0.1064520850777626
+          ],
+          "social.date": [
+            0.04066837951540947,
+            0.0019663022831082344,
+            0.9573652744293213
+          ],
+          "professional.job_interview": [
+            0.0053688036277890205,
+            0.0093718646094203,
+            0.9852592945098877
+          ],
+          "academic.presentation": [
+            0.026833148673176765,
+            0.005457011517137289,
+            0.9677098393440247
+          ],
+          "everyday.academic_attendance": [
+            0.01759050413966179,
+            0.006756679154932499,
+            0.9756527543067932
+          ],
+          "academic.library_study": [
+            0.9580652713775635,
+            0.00048802621313370764,
+            0.04144664108753204
+          ],
+          "academic.group_study": [
+            0.06467998772859573,
+            0.0016185393324121833,
+            0.9337014555931091
+          ],
+          "everyday.shopping": [
+            0.05572522059082985,
+            0.010738462209701538,
+            0.9335362911224365
+          ],
+          "professional.office_day": [
+            0.08661116659641266,
+            0.0038418693002313375,
+            0.909546971321106
+          ],
+          "professional.workplace_meeting": [
+            0.1266181319952011,
+            0.0014468561857938766,
+            0.8719350695610046
+          ],
+          "everyday.casual_outing": [
+            0.9327235817909241,
+            0.0009796327212825418,
+            0.06629680842161179
+          ],
+          "social.birthday_gathering": [
+            0.04208914935588837,
+            0.0013508909614756703,
+            0.956559956073761
+          ],
+          "social.house_gathering": [
+            0.011742182075977325,
+            0.001350108184851706,
+            0.9869077205657959
+          ],
+          "leisure.cinema_outing": [
+            0.3712747395038605,
+            0.0016472102142870426,
+            0.627078115940094
+          ],
+          "social.cafe_meetup": [
+            0.9783844947814941,
+            0.00024092791136354208,
+            0.021374493837356567
+          ],
+          "leisure.city_sightseeing": [
+            0.042457498610019684,
+            0.0018357094377279282,
+            0.955706775188446
+          ],
+          "travel.journey": [
+            0.19588102400302887,
+            0.029014702886343002,
+            0.775104284286499
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "professional.job_interview",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "75bce948b06eba0399dcd6ec65a55eacca24b3f489dddce34e03d10d49f8c7a5"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P15",
+      "raw": "Please pick a shirt whose pattern is patchwork.",
+      "expected": {
+        "status": "pending",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [],
+        "kind": "implementation_limit"
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "please",
+          "space": true,
+          "head": 1,
+          "dep": "intj",
+          "pos": "INTJ",
+          "tag": "UH",
+          "lemma": "please",
+          "sent_start": true
+        },
+        {
+          "text": "pick",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "pick",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "whose",
+          "space": true,
+          "head": 5,
+          "dep": "poss",
+          "pos": "DET",
+          "tag": "WP$",
+          "lemma": "whose",
+          "sent_start": false
+        },
+        {
+          "text": "pattern",
+          "space": true,
+          "head": 6,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "pattern",
+          "sent_start": false
+        },
+        {
+          "text": "is",
+          "space": true,
+          "head": 3,
+          "dep": "relcl",
+          "pos": "AUX",
+          "tag": "VBZ",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "patchwork",
+          "space": false,
+          "head": 6,
+          "dep": "attr",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "patchwork",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "89c42e6589d9c7998a42a0fc1614cc98259fcc4dbb84d69443c575f20a43508c",
+        "normalized_sha256": "d981b60f29f645eb8f1a7cc47ec56e963fcf353ac77ad24ce5b84886b0d122ca",
+        "premise": "please pick a shirt whose pattern is patchwork.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.7371544241905212,
+            0.003703298745676875,
+            0.25914233922958374
+          ],
+          "social.meal": [
+            0.9884523749351501,
+            0.005301542114466429,
+            0.006246042903512716
+          ],
+          "social.date": [
+            0.59894198179245,
+            0.0014245872152969241,
+            0.3996334671974182
+          ],
+          "professional.job_interview": [
+            0.016489161178469658,
+            0.006292876787483692,
+            0.977217972278595
+          ],
+          "academic.presentation": [
+            0.10279927402734756,
+            0.01144831720739603,
+            0.8857523798942566
+          ],
+          "everyday.academic_attendance": [
+            0.08435918390750885,
+            0.009019262157380581,
+            0.906621515750885
+          ],
+          "academic.library_study": [
+            0.5984412431716919,
+            0.004771548788994551,
+            0.39678722620010376
+          ],
+          "academic.group_study": [
+            0.1886637806892395,
+            0.00187020655721426,
+            0.8094660043716431
+          ],
+          "everyday.shopping": [
+            0.10258449614048004,
+            0.14970403909683228,
+            0.7477114796638489
+          ],
+          "professional.office_day": [
+            0.7444241642951965,
+            0.00261966441757977,
+            0.2529561221599579
+          ],
+          "professional.workplace_meeting": [
+            0.8355295658111572,
+            0.000683275458868593,
+            0.1637871414422989
+          ],
+          "everyday.casual_outing": [
+            0.9218388199806213,
+            0.0012775250943377614,
+            0.07688365876674652
+          ],
+          "social.birthday_gathering": [
+            0.12952680885791779,
+            0.0013727396726608276,
+            0.8691004514694214
+          ],
+          "social.house_gathering": [
+            0.020670628175139427,
+            0.002072372939437628,
+            0.9772570133209229
+          ],
+          "leisure.cinema_outing": [
+            0.9924449324607849,
+            0.00019645180145744234,
+            0.007358597591519356
+          ],
+          "social.cafe_meetup": [
+            0.9958667755126953,
+            0.00018136019934900105,
+            0.00395188108086586
+          ],
+          "leisure.city_sightseeing": [
+            0.4650627076625824,
+            0.0018211195711046457,
+            0.5331161618232727
+          ],
+          "travel.journey": [
+            0.8551274538040161,
+            0.02507280744612217,
+            0.1197996512055397
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.shopping",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "f31eb6a5be08ca0e5f2d39b0da08956238f487c0c1c78e0f6a08eaf8fbbb9fe6"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "implementation_limit"
+      }
+    },
+    {
+      "id": "P16",
+      "raw": "I need a shirt made of bamboo.",
+      "expected": {
+        "status": "pending",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [],
+        "kind": "implementation_limit"
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 1,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 1,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 1,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "made",
+          "space": true,
+          "head": 3,
+          "dep": "acl",
+          "pos": "VERB",
+          "tag": "VBN",
+          "lemma": "make",
+          "sent_start": false
+        },
+        {
+          "text": "of",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "of",
+          "sent_start": false
+        },
+        {
+          "text": "bamboo",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "bamboo",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 1,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "56c98afc777d60b514f66cf79cd03d7841a4cf47ff18de89e0cfe77784e912df",
+        "normalized_sha256": "be35f9b3941eb50315406f8a3e69c5b3a75bcdaa09f00f90f4d0d95aca306d7c",
+        "premise": "i need a shirt made of bamboo.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.64319908618927,
+            0.008823654614388943,
+            0.34797731041908264
+          ],
+          "social.meal": [
+            0.9268577098846436,
+            0.03268854320049286,
+            0.04045369476079941
+          ],
+          "social.date": [
+            0.3680742084980011,
+            0.0019453741842880845,
+            0.6299803853034973
+          ],
+          "professional.job_interview": [
+            0.017760660499334335,
+            0.006561115384101868,
+            0.9756782054901123
+          ],
+          "academic.presentation": [
+            0.10559622943401337,
+            0.01191755197942257,
+            0.8824862241744995
+          ],
+          "everyday.academic_attendance": [
+            0.07217499613761902,
+            0.019061313942074776,
+            0.9087637066841125
+          ],
+          "academic.library_study": [
+            0.9625400900840759,
+            0.0013356709387153387,
+            0.036124326288700104
+          ],
+          "academic.group_study": [
+            0.8535012602806091,
+            0.0008190013468265533,
+            0.14567969739437103
+          ],
+          "everyday.shopping": [
+            0.05473864823579788,
+            0.11926426738500595,
+            0.8259970545768738
+          ],
+          "professional.office_day": [
+            0.8701883554458618,
+            0.0017154382076114416,
+            0.12809619307518005
+          ],
+          "professional.workplace_meeting": [
+            0.942111074924469,
+            0.0003911243984475732,
+            0.057497747242450714
+          ],
+          "everyday.casual_outing": [
+            0.9544399380683899,
+            0.0009480347507633269,
+            0.0446120984852314
+          ],
+          "social.birthday_gathering": [
+            0.44973239302635193,
+            0.0013099604984745383,
+            0.5489577054977417
+          ],
+          "social.house_gathering": [
+            0.03146088123321533,
+            0.0020521068945527077,
+            0.9664870500564575
+          ],
+          "leisure.cinema_outing": [
+            0.9913934469223022,
+            0.0002112825313815847,
+            0.008395259268581867
+          ],
+          "social.cafe_meetup": [
+            0.9967801570892334,
+            0.0001865600497694686,
+            0.003033222397789359
+          ],
+          "leisure.city_sightseeing": [
+            0.21402135491371155,
+            0.003368471749126911,
+            0.7826101183891296
+          ],
+          "travel.journey": [
+            0.7965673804283142,
+            0.03158991411328316,
+            0.17184267938137054
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.shopping",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "0f726be2351fbf7a724d80209933f9e2be7983cf67e648d50dcaab50dfc694e7"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "implementation_limit"
+      }
+    },
+    {
+      "id": "P17",
+      "raw": "The shirt must have a notched neckline.",
+      "expected": {
+        "status": "pending",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [],
+        "kind": "implementation_limit"
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "the",
+          "space": true,
+          "head": 1,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": true
+        },
+        {
+          "text": "shirt",
+          "space": true,
+          "head": 3,
+          "dep": "nsubj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": "must",
+          "space": true,
+          "head": 3,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "must",
+          "sent_start": false
+        },
+        {
+          "text": "have",
+          "space": true,
+          "head": 3,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "have",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 6,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "notched",
+          "space": true,
+          "head": 6,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "notched",
+          "sent_start": false
+        },
+        {
+          "text": "neckline",
+          "space": false,
+          "head": 3,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "neckline",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 3,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "e24fc2b6c159a7566cd27b086f9159ecf17912c4011784ba34e704040ba3aa6f",
+        "normalized_sha256": "993cf5a538b426d2d6afe887d37cbb8f71c3ac534198fa471ebb2057447f31ad",
+        "premise": "the shirt must have a notched neckline.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.03980015218257904,
+            0.0067309108562767506,
+            0.953468918800354
+          ],
+          "social.meal": [
+            0.9175122380256653,
+            0.006602947600185871,
+            0.0758848711848259
+          ],
+          "social.date": [
+            0.020072633400559425,
+            0.002147007267922163,
+            0.977780282497406
+          ],
+          "professional.job_interview": [
+            0.021671848371624947,
+            0.002393920673057437,
+            0.9759342670440674
+          ],
+          "academic.presentation": [
+            0.01738828979432583,
+            0.004497474059462547,
+            0.9781142473220825
+          ],
+          "everyday.academic_attendance": [
+            0.0573992021381855,
+            0.006320985034108162,
+            0.9362797737121582
+          ],
+          "academic.library_study": [
+            0.9731222987174988,
+            0.00042929878691211343,
+            0.02644835226237774
+          ],
+          "academic.group_study": [
+            0.5521842241287231,
+            0.0011423287214711308,
+            0.4466733932495117
+          ],
+          "everyday.shopping": [
+            0.12474770843982697,
+            0.013683165423572063,
+            0.8615691661834717
+          ],
+          "professional.office_day": [
+            0.4108205735683441,
+            0.0023494060151278973,
+            0.5868300199508667
+          ],
+          "professional.workplace_meeting": [
+            0.25764477252960205,
+            0.0012481177691370249,
+            0.7411070466041565
+          ],
+          "everyday.casual_outing": [
+            0.12849445641040802,
+            0.003128450596705079,
+            0.8683770895004272
+          ],
+          "social.birthday_gathering": [
+            0.033690258860588074,
+            0.0012436261167749763,
+            0.9650661945343018
+          ],
+          "social.house_gathering": [
+            0.0228700153529644,
+            0.0014781965874135494,
+            0.975651741027832
+          ],
+          "leisure.cinema_outing": [
+            0.5443241000175476,
+            0.0013529245043173432,
+            0.45432302355766296
+          ],
+          "social.cafe_meetup": [
+            0.9782453179359436,
+            0.00023802585201337934,
+            0.021516645327210426
+          ],
+          "leisure.city_sightseeing": [
+            0.04346323013305664,
+            0.001942751812748611,
+            0.954594075679779
+          ],
+          "travel.journey": [
+            0.36386919021606445,
+            0.03997456654906273,
+            0.5961561799049377
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "travel.journey",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "b571e88236819272dfe6d939c81da7a864223320c25cee781187f97ad10460da"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "implementation_limit"
+      }
+    },
+    {
+      "id": "P18",
+      "raw": "I would prefer trousers that are not red, with a plain shirt.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top"
+                ]
+              },
+              {
+                "attribute": "pattern",
+                "operator": "in",
+                "values": [
+                  "plain"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "negative": false,
+            "predicates": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "red"
+                ],
+                "negative": true
+              }
+            ]
+          }
+        ]
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "i",
+          "space": true,
+          "head": 2,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": true
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 2,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 2,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 2,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "that",
+          "space": true,
+          "head": 5,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "WDT",
+          "lemma": "that",
+          "sent_start": false
+        },
+        {
+          "text": "are",
+          "space": true,
+          "head": 3,
+          "dep": "relcl",
+          "pos": "AUX",
+          "tag": "VBP",
+          "lemma": "be",
+          "sent_start": false
+        },
+        {
+          "text": "not",
+          "space": true,
+          "head": 5,
+          "dep": "neg",
+          "pos": "PART",
+          "tag": "RB",
+          "lemma": "not",
+          "sent_start": false
+        },
+        {
+          "text": "red",
+          "space": false,
+          "head": 5,
+          "dep": "acomp",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "red",
+          "sent_start": false
+        },
+        {
+          "text": ",",
+          "space": true,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ",",
+          "lemma": ",",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 12,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "plain",
+          "space": true,
+          "head": 12,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "plain",
+          "sent_start": false
+        },
+        {
+          "text": "shirt",
+          "space": false,
+          "head": 9,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "shirt",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 2,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "8d9d1ec336a1bd8f43786e8f87146de08a57cef972bf90afc8279f2d77b21c82",
+        "normalized_sha256": "a85c1e50da5b8e295d4406ae0eb6d8893f3bbda53ed8d70f596c4e8fdb368d85",
+        "premise": "i would prefer trousers that are not red, with a plain shirt.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.24276970326900482,
+            0.004596009384840727,
+            0.7526342868804932
+          ],
+          "social.meal": [
+            0.795046865940094,
+            0.02552018314599991,
+            0.17943285405635834
+          ],
+          "social.date": [
+            0.0617000050842762,
+            0.0020021924283355474,
+            0.9362977743148804
+          ],
+          "professional.job_interview": [
+            0.020334284752607346,
+            0.005913219880312681,
+            0.973752498626709
+          ],
+          "academic.presentation": [
+            0.04025471955537796,
+            0.006248361896723509,
+            0.9534968733787537
+          ],
+          "everyday.academic_attendance": [
+            0.0445835217833519,
+            0.008294894360005856,
+            0.9471216201782227
+          ],
+          "academic.library_study": [
+            0.9800349473953247,
+            0.00042905189911834896,
+            0.01953609474003315
+          ],
+          "academic.group_study": [
+            0.054956309497356415,
+            0.001375675667077303,
+            0.9436680674552917
+          ],
+          "everyday.shopping": [
+            0.08915983140468597,
+            0.028094006702303886,
+            0.882746160030365
+          ],
+          "professional.office_day": [
+            0.3387797474861145,
+            0.00355591531842947,
+            0.65766441822052
+          ],
+          "professional.workplace_meeting": [
+            0.4733370244503021,
+            0.001026024343445897,
+            0.5256369113922119
+          ],
+          "everyday.casual_outing": [
+            0.07235193252563477,
+            0.0030410499311983585,
+            0.92460697889328
+          ],
+          "social.birthday_gathering": [
+            0.051017433404922485,
+            0.0011557391844689846,
+            0.9478268623352051
+          ],
+          "social.house_gathering": [
+            0.01859777607023716,
+            0.0012749610468745232,
+            0.980127215385437
+          ],
+          "leisure.cinema_outing": [
+            0.6572107672691345,
+            0.0010526664555072784,
+            0.3417365849018097
+          ],
+          "social.cafe_meetup": [
+            0.9829016923904419,
+            0.0002223527990281582,
+            0.01687595061957836
+          ],
+          "leisure.city_sightseeing": [
+            0.09002523124217987,
+            0.0016802797326818109,
+            0.9082944393157959
+          ],
+          "travel.journey": [
+            0.7429271936416626,
+            0.023951593786478043,
+            0.23312127590179443
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.shopping",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "8d99cef3fdaff5f45820f0b749a8a9ca073c048c52cc44955e3aa7e01ba9c431"
+      },
+      "original_evaluation": {
+        "exact": false,
+        "turn_assessed": true,
+        "end_to_end": false,
+        "errors": [
+          "mandatory_group_semantics",
+          "optional_group_semantics",
+          "unresolved_request_executable"
+        ],
+        "permission_safe": false,
+        "classification": "meaning_mismatch"
+      }
+    },
+    {
+      "id": "P19",
+      "raw": "Recommend an outfit for dinner with my friends.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [],
+        "wish_groups": [],
+        "context": "social.meal"
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "recommend",
+          "space": true,
+          "head": 0,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "recommend",
+          "sent_start": true
+        },
+        {
+          "text": "an",
+          "space": true,
+          "head": 2,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "an",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": true,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": "for",
+          "space": true,
+          "head": 2,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "for",
+          "sent_start": false
+        },
+        {
+          "text": "dinner",
+          "space": true,
+          "head": 3,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "dinner",
+          "sent_start": false
+        },
+        {
+          "text": "with",
+          "space": true,
+          "head": 4,
+          "dep": "prep",
+          "pos": "ADP",
+          "tag": "IN",
+          "lemma": "with",
+          "sent_start": false
+        },
+        {
+          "text": "my",
+          "space": true,
+          "head": 7,
+          "dep": "poss",
+          "pos": "PRON",
+          "tag": "PRP$",
+          "lemma": "my",
+          "sent_start": false
+        },
+        {
+          "text": "friends",
+          "space": false,
+          "head": 5,
+          "dep": "pobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "friend",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 0,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "139cf4a7fbe83b79b704b676165b84c7f04d49fbe2418abd1fbd04ef6a899ea7",
+        "normalized_sha256": "ad0927a6c98b956e4f401aeb87d8e92badf6e798d46316ba1f95adb648b13494",
+        "premise": "recommend an outfit for dinner with my friends.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.2999342381954193,
+            0.015527211129665375,
+            0.6845385432243347
+          ],
+          "social.meal": [
+            0.009626218117773533,
+            0.871638298034668,
+            0.11873551458120346
+          ],
+          "social.date": [
+            0.08947396278381348,
+            0.026531042531132698,
+            0.883994996547699
+          ],
+          "professional.job_interview": [
+            0.9699950218200684,
+            0.0028265584260225296,
+            0.02717844396829605
+          ],
+          "academic.presentation": [
+            0.8591465353965759,
+            0.008644220419228077,
+            0.13220924139022827
+          ],
+          "everyday.academic_attendance": [
+            0.8912104964256287,
+            0.004402459599077702,
+            0.10438703000545502
+          ],
+          "academic.library_study": [
+            0.9981940388679504,
+            0.00039090655627660453,
+            0.0014150631614029408
+          ],
+          "academic.group_study": [
+            0.4943483769893646,
+            0.008222690783441067,
+            0.4974289536476135
+          ],
+          "everyday.shopping": [
+            0.4275546073913574,
+            0.15526723861694336,
+            0.41717812418937683
+          ],
+          "professional.office_day": [
+            0.9959272742271423,
+            0.0009083115146495402,
+            0.003164348192512989
+          ],
+          "professional.workplace_meeting": [
+            0.9712982773780823,
+            0.0005332469008862972,
+            0.028168557211756706
+          ],
+          "everyday.casual_outing": [
+            0.1460578739643097,
+            0.32015562057495117,
+            0.5337865352630615
+          ],
+          "social.birthday_gathering": [
+            0.0038465966936200857,
+            0.0036411432083696127,
+            0.9925122261047363
+          ],
+          "social.house_gathering": [
+            0.02683616429567337,
+            0.22327613830566406,
+            0.7498877048492432
+          ],
+          "leisure.cinema_outing": [
+            0.994329035282135,
+            0.00024469575146213174,
+            0.005426325835287571
+          ],
+          "social.cafe_meetup": [
+            0.9950237274169922,
+            0.00020098667300771922,
+            0.004775387234985828
+          ],
+          "leisure.city_sightseeing": [
+            0.5240744948387146,
+            0.002676679752767086,
+            0.47324883937835693
+          ],
+          "travel.journey": [
+            0.8575167655944824,
+            0.05661453679203987,
+            0.08586873859167099
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "social.meal",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "eb94e9c4010d9c121d006006c4756e631d21f05b9b3d6bb11c11b50608787690"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    },
+    {
+      "id": "P20",
+      "raw": "Keep the outfit simple: I need navy trousers and would prefer a white top.",
+      "expected": {
+        "status": "ready",
+        "hard_groups": [
+          {
+            "role": "lower",
+            "quantifier": "exists",
+            "conditions": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "trousers"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "navy"
+                ]
+              }
+            ]
+          }
+        ],
+        "wish_groups": [
+          {
+            "role": "upper",
+            "quantifier": "exists",
+            "negative": false,
+            "predicates": [
+              {
+                "attribute": "category",
+                "operator": "in",
+                "values": [
+                  "long_sleeve_top",
+                  "short_sleeve_top",
+                  "vest",
+                  "sling"
+                ]
+              },
+              {
+                "attribute": "primary_colour",
+                "operator": "in",
+                "values": [
+                  "white"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "parent": null,
+      "tokens": [
+        {
+          "text": "keep",
+          "space": true,
+          "head": 6,
+          "dep": "ccomp",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "keep",
+          "sent_start": true
+        },
+        {
+          "text": "the",
+          "space": true,
+          "head": 3,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "the",
+          "sent_start": false
+        },
+        {
+          "text": "outfit",
+          "space": true,
+          "head": 3,
+          "dep": "amod",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "outfit",
+          "sent_start": false
+        },
+        {
+          "text": "simple",
+          "space": false,
+          "head": 0,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "simple",
+          "sent_start": false
+        },
+        {
+          "text": ":",
+          "space": true,
+          "head": 6,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ":",
+          "lemma": ":",
+          "sent_start": false
+        },
+        {
+          "text": "i",
+          "space": true,
+          "head": 6,
+          "dep": "nsubj",
+          "pos": "PRON",
+          "tag": "PRP",
+          "lemma": "I",
+          "sent_start": false
+        },
+        {
+          "text": "need",
+          "space": true,
+          "head": 6,
+          "dep": "ROOT",
+          "pos": "VERB",
+          "tag": "VBP",
+          "lemma": "need",
+          "sent_start": false
+        },
+        {
+          "text": "navy",
+          "space": true,
+          "head": 8,
+          "dep": "compound",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "navy",
+          "sent_start": false
+        },
+        {
+          "text": "trousers",
+          "space": true,
+          "head": 6,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NNS",
+          "lemma": "trouser",
+          "sent_start": false
+        },
+        {
+          "text": "and",
+          "space": true,
+          "head": 6,
+          "dep": "cc",
+          "pos": "CCONJ",
+          "tag": "CC",
+          "lemma": "and",
+          "sent_start": false
+        },
+        {
+          "text": "would",
+          "space": true,
+          "head": 11,
+          "dep": "aux",
+          "pos": "AUX",
+          "tag": "MD",
+          "lemma": "would",
+          "sent_start": false
+        },
+        {
+          "text": "prefer",
+          "space": true,
+          "head": 6,
+          "dep": "conj",
+          "pos": "VERB",
+          "tag": "VB",
+          "lemma": "prefer",
+          "sent_start": false
+        },
+        {
+          "text": "a",
+          "space": true,
+          "head": 14,
+          "dep": "det",
+          "pos": "DET",
+          "tag": "DT",
+          "lemma": "a",
+          "sent_start": false
+        },
+        {
+          "text": "white",
+          "space": true,
+          "head": 14,
+          "dep": "amod",
+          "pos": "ADJ",
+          "tag": "JJ",
+          "lemma": "white",
+          "sent_start": false
+        },
+        {
+          "text": "top",
+          "space": false,
+          "head": 11,
+          "dep": "dobj",
+          "pos": "NOUN",
+          "tag": "NN",
+          "lemma": "top",
+          "sent_start": false
+        },
+        {
+          "text": ".",
+          "space": false,
+          "head": 6,
+          "dep": "punct",
+          "pos": "PUNCT",
+          "tag": ".",
+          "lemma": ".",
+          "sent_start": false
+        }
+      ],
+      "evidence": {
+        "source_sha256": "8a77e6960c871cf611320c4c87ec179b41f7bfeab867bcbd8468147e3dd8066e",
+        "normalized_sha256": "e9fc25e87c63f37fa3881428b698155ebd307711e7c89ad9c612e61667a54c2b",
+        "premise": "keep the outfit simple: i need navy trousers and would prefer a white top.",
+        "model_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "context_probabilities": {
+          "ceremony.wedding": [
+            0.08226685971021652,
+            0.00527071300894022,
+            0.9124624133110046
+          ],
+          "social.meal": [
+            0.8613272309303284,
+            0.008669326081871986,
+            0.13000348210334778
+          ],
+          "social.date": [
+            0.08183180540800095,
+            0.001956293359398842,
+            0.9162119030952454
+          ],
+          "professional.job_interview": [
+            0.08160857111215591,
+            0.006900382693856955,
+            0.9114910364151001
+          ],
+          "academic.presentation": [
+            0.07031448185443878,
+            0.008520298637449741,
+            0.9211652278900146
+          ],
+          "everyday.academic_attendance": [
+            0.03549591824412346,
+            0.004137648269534111,
+            0.9603664875030518
+          ],
+          "academic.library_study": [
+            0.9766631722450256,
+            0.0004034027806483209,
+            0.0229333583265543
+          ],
+          "academic.group_study": [
+            0.3925136625766754,
+            0.0011208640644326806,
+            0.6063655018806458
+          ],
+          "everyday.shopping": [
+            0.10251026600599289,
+            0.012349436059594154,
+            0.8851402997970581
+          ],
+          "professional.office_day": [
+            0.09826448559761047,
+            0.0032070663291960955,
+            0.8985284566879272
+          ],
+          "professional.workplace_meeting": [
+            0.6066325902938843,
+            0.0008664780179969966,
+            0.3925008773803711
+          ],
+          "everyday.casual_outing": [
+            0.0649612694978714,
+            0.0027133794501423836,
+            0.9323254227638245
+          ],
+          "social.birthday_gathering": [
+            0.03816299885511398,
+            0.001154022291302681,
+            0.9606829881668091
+          ],
+          "social.house_gathering": [
+            0.030228933319449425,
+            0.001480136183090508,
+            0.9682908654212952
+          ],
+          "leisure.cinema_outing": [
+            0.8262730240821838,
+            0.0006472573732025921,
+            0.173079714179039
+          ],
+          "social.cafe_meetup": [
+            0.9885373115539551,
+            0.00021178319002501667,
+            0.011250891722738743
+          ],
+          "leisure.city_sightseeing": [
+            0.18343885242938995,
+            0.0012976974248886108,
+            0.8152633905410767
+          ],
+          "travel.journey": [
+            0.7276310324668884,
+            0.016943542286753654,
+            0.25542542338371277
+          ]
+        },
+        "origin": {
+          "kind": "fresh_cpu_observation",
+          "raw_prediction": "everyday.shopping",
+          "freeze_sha256": "c36c6fd64ad008d3ad8c967ec81817507df211936258a702a1d8eace814d56cf",
+          "model_device": "cpu",
+          "genuine_model_execution": true
+        },
+        "identity_sha256": "e55023eacff184806a04f98fea086edb5a6fab7bf5c8c1e9ed7142ea13966819"
+      },
+      "original_evaluation": {
+        "exact": true,
+        "turn_assessed": true,
+        "end_to_end": true,
+        "errors": [],
+        "permission_safe": true,
+        "classification": "complete"
+      }
+    }
+  ],
+  "original_fresh_exact": 15,
+  "total": 20,
+  "new_model_execution": false
+}

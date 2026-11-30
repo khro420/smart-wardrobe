@@ -31,6 +31,11 @@ def saved(tmp_path, monkeypatch):
     monkeypatch.setattr(processing, 'get_garment_adapter', lambda: Detector())
     monkeypatch.setattr(processing, 'get_standardisation_adapter', lambda: GeneratedVtoffStub())
     with TestClient(app, headers={'X-User-Id':'saved-owner'}) as client:
+        # This disposable synthetic wearer must satisfy the current mandatory
+        # category policy; the test's detector/inference assertions stay intact.
+        from tests.test_wearer_category_policy import set_gender
+        profiles=client.get('/api/v1/account/wardrobe-profiles').json()
+        profile_id=next(p['id'] for p in profiles if p['is_default']);set_gender(client,profile_id,'female')
         uploaded=client.post('/api/v1/processing/jobs', files={'file':('garments.jpg',jpeg(),'image/jpeg')})
         assert uploaded.status_code==202, uploaded.text
         job=client.get('/api/v1/processing/jobs/'+uploaded.json()['id']).json()
@@ -51,9 +56,11 @@ def saved(tmp_path, monkeypatch):
         assert manual.status_code==201, manual.text
         person=client.post('/api/v1/media/person-images',files={'file':('person.jpg',jpeg(),'image/jpeg')})
         assert person.status_code==201, person.text
-        yield {'client':client,'owner':'saved-owner','outfit':manual.json()['id'],
-               'normal':first['outfit_id'],'ids':first['garment_ids'],'extra':result.json()['garment_ids'][0],
-               'items':item_ids[:2],'job':job['id'],'person':person.json()['id'],'path':db.DATABASE_PATH}
+        from app.application.wardrobe.profile_service import profile_scope
+        with profile_scope(profile_id):
+            yield {'client':client,'owner':'saved-owner','outfit':manual.json()['id'],
+                   'normal':first['outfit_id'],'ids':first['garment_ids'],'extra':result.json()['garment_ids'][0],
+                   'items':item_ids[:2],'job':job['id'],'person':person.json()['id'],'path':db.DATABASE_PATH}
 
 
 def mutate(saved, condition):
@@ -77,7 +84,11 @@ def mutate(saved, condition):
             c.execute('DELETE FROM garments WHERE id=?',(gid,))
         elif condition=='media': c.execute('UPDATE garments SET preferred_media_id=(SELECT preferred_media_id FROM garments WHERE id=?) WHERE id=?',(saved['extra'],gid))
         elif condition=='category': c.execute("UPDATE garments SET category='skirt' WHERE id=?",(gid,))
-        elif condition=='outerwear': c.execute("UPDATE garments SET category='long_sleeve_outwear' WHERE id=?",(gid,))
+        elif condition=='outerwear':
+            # A supported owner category edit updates its mirrored role/layer
+            # evidence too; a category-only corrupt row must remain rejected.
+            response=saved['client'].patch('/api/v1/wardrobe/garments/'+gid,json={'category':'long_sleeve_outwear'})
+            assert response.status_code==200,response.text
         elif condition=='role': c.execute("UPDATE outfit_items SET role='garment' WHERE outfit_id=? AND garment_id=?",(outfit,gid))
         elif condition=='unsupported_role': c.execute("UPDATE outfit_items SET role='unsupported' WHERE outfit_id=? AND garment_id=?",(outfit,gid))
         elif condition=='order': c.execute('UPDATE outfit_items SET item_order=3-item_order WHERE outfit_id=?',(outfit,))

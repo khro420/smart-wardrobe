@@ -38,6 +38,8 @@ def _conflict():
 router = APIRouter(prefix="/recommendations", tags=["NLP outfit recommendations"])
 from app.development.mixed_wardrobe.feedback import router as explicit_feedback_router
 router.include_router(explicit_feedback_router)
+from app.api.recommender_candidate_routes import router as candidate_router
+router.include_router(candidate_router)
 
 
 @router.get("/capabilities")
@@ -98,8 +100,16 @@ def capabilities(request: Request, user_id: str = Depends(current_user_id), home
     from app.development.main_fixture.gateway import capabilities as fixture_capabilities
     result['synthetic_fixture']=fixture_capabilities(user_id)
     from app.development.mixed_wardrobe.gateway import capabilities as mixed_capabilities
-    result['mixed_wardrobe']=mixed_capabilities(user_id,request.client.host if request.client else None)
-    if result['mixed_wardrobe']['enabled']:result['synthetic_fixture']['enabled']=False
+    from app.application.recommendation.registered_recommendations import capabilities as registered_capabilities
+    result['registered_wardrobe']=registered_capabilities()
+    if result['registered_wardrobe']['enabled']:
+        # A health/capability read must not load development NLP models or
+        # depend on another owner's installed fixture catalogue.
+        result['mixed_wardrobe']={'enabled':False,'profile':'phase2nd_mixed_v1','scope':'mixed_original_and_synthetic_v1'}
+        result['synthetic_fixture']['enabled']=False
+    else:
+        result['mixed_wardrobe']=mixed_capabilities(user_id,request.client.host if request.client else None)
+        if result['mixed_wardrobe']['enabled']:result['synthetic_fixture']['enabled']=False
     return result
 
 
@@ -149,8 +159,26 @@ def create(body: AssistantRecommendationCreate, request: Request, user_id: str =
     mixed_parent=bool(body.refinement and body.refinement.kind=='alternative' and mixed.owns_parent(user_id,body.refinement.parent_recommendation_id))
     receipt_namespace=mixed.receipt_namespace(user_id,body.submission_key)
     mixed_receipt=receipt_namespace=='mixed'
+    from app.application.recommendation import registered_recommendations as registered
+    registered_parent=bool(body.refinement and registered.owns(user_id,getattr(body.refinement,'parent_recommendation_id',None)))
+    registered_receipt=registered.owns(user_id,body.submission_key,receipt=True)
+    plain=not any(getattr(body,k) is not None for k in ('attribute_conditions','preference_profile','compatibility_profile'))
+    plain=plain and (body.refinement is None or body.refinement.kind!='initial' or not body.refinement.excluded_categories)
+    if pipeline in (None,'integrated') and (registered_parent or registered_receipt or registered.enabled() and receipt_namespace is None and plain and (body.refinement is None or body.refinement.kind=='initial')):
+        if body.model_extra:return JSONResponse(status_code=422,content={'status':'InvalidInput','complete':False})
+        try:
+            value,code=registered.submit(user_id,body,x_wardrobe_profile_id)
+            return JSONResponse(status_code=code,content=value)
+        except FixtureError as error:return JSONResponse(status_code=error.status,content={'status':error.code,'outcome':error.code,'complete':False})
+        except HTTPException:raise
+        except Exception as error:
+            from app.domain.value_objects.attribute_conditions import AttributeRequestError
+            if isinstance(error,AttributeRequestError):return JSONResponse(status_code=422,content={'status':error.status,'outcome':error.status,'context_reason':error.reason,'complete':False})
+            from app.application.recommendation.failure_diagnostics import log_failure
+            log_failure('assistant','registered_wardrobe','PersistenceFailure',error)
+            return JSONResponse(status_code=503,content={'status':'PersistenceFailure','outcome':'PersistenceFailure','complete':False})
     if pipeline in (None,'integrated') and receipt_namespace=='fixture':pipeline=PIPELINE
-    if pipeline in (None,'integrated') and (mixed_parent or mixed_receipt or receipt_namespace is None and mixed.capabilities(user_id,host)['enabled'] and (body.refinement is None or body.refinement.kind=='initial')):
+    if pipeline in (None,'integrated') and (mixed_parent or mixed_receipt or not registered.enabled() and receipt_namespace is None and mixed.capabilities(user_id,host)['enabled'] and (body.refinement is None or body.refinement.kind=='initial')):
         if body.model_extra:return JSONResponse(status_code=422,content={'status':'InvalidInput','outcome':'InvalidInput','complete':False})
         try:
             value,code=mixed.submit(user_id,body,x_wardrobe_profile_id,host)

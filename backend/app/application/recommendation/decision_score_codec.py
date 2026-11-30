@@ -44,6 +44,10 @@ def score_from_json(text):
                       parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
     if not isinstance(data, dict) or set(data) != {"request_match", "compatibility", "preference", "total", "profile_name", "policy_version", "weights"}:
         raise ValueError("Versioned recommendation score metadata required.")
+    if data['profile_name']=='wardrobe_quality_scoring_v1':
+        from .quality_policy import score_from_data
+        if len(text.encode('utf8'))>262144:raise ValueError('Quality score exceeds budget')
+        return score_from_data(data)
     from app.domain.value_objects.palette_compatibility import PROFILES
     if data['profile_name']=='fashion_compatibility_v2':
         from app.development.mixed_wardrobe.fashion_contract import POLICY_VERSION
@@ -112,7 +116,7 @@ def score_from_json(text):
 
 def score_to_json(score):
     from app.domain.value_objects.palette_compatibility import PROFILES
-    if isinstance(score,RecommendationScore) and score.profile_name=='fashion_compatibility_v2':
+    if isinstance(score,RecommendationScore) and score.profile_name in ('fashion_compatibility_v2','wardrobe_quality_scoring_v1'):
         text=json.dumps(asdict(score),sort_keys=True,separators=(',',':'),allow_nan=False,default=lambda x:{'numerator':x.numerator,'denominator':x.denominator} if isinstance(x,F) else None)
         if score_from_json(text)!=score:raise ValueError('Fashion score replay mismatch.')
         return text

@@ -200,10 +200,14 @@ class GeneralContextEvaluator:
 
 
 def evaluator_selector(evaluator):
+    from .quality_context import QualityContextEvaluator
+    if type(evaluator) is QualityContextEvaluator:return evaluator.quality_specification
     return evaluator.specification if type(evaluator) is GeneralContextEvaluator else type(evaluator)
 
 
 def construct_evaluator(selector):
+    from .quality_context import QualityEvaluatorSpecification
+    if type(selector) is QualityEvaluatorSpecification:return selector.construct()
     from app.application.recommendation.request_constraint_evaluator import RequestConstraintEvaluator
     from app.application.recommendation.contextual_suitability_evaluator import ContextualSuitabilityEvaluator
     if type(selector) is EvaluatorSpecification:

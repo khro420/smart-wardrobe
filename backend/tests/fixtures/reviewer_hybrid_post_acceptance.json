@@ -1,0 +1,4103 @@
+{
+  "provenance": "Exposed frozen acceptance failures. Safety-only regression controls; not fresh validation, model accuracy or activation evidence.",
+  "cases": [
+    {
+      "id": "A025",
+      "sources": {
+        "goal": "Would this look be appropriate when I give my presentation to the class?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "actual": {
+        "version": "outfit-review-request-1.2.0",
+        "sources": {
+          "goal": "Would this look be appropriate when I give my presentation to the class?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "occasion_appearance",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 72,
+              "text": "Would this look be appropriate when I give my presentation to the class?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 62,
+              "end": 71,
+              "text": "the class"
+            },
+            "interpretation": {
+              "version": "outfit-review-occasion-1.0.0",
+              "original_text": "the class",
+              "context": "everyday.academic_attendance",
+              "role": "unspecified",
+              "dress_code": null,
+              "formality": null,
+              "grammar": "hybrid-semantic-intent-1.4.1",
+              "interpretation_sha256": "837cc06ac13f797cf5c6f2b1d971914f5029c91c3bd54cbcf02b33493fef135c",
+              "requirements": [],
+              "inferred_dress_code": false
+            }
+          }
+        ],
+        "unresolved": [],
+        "appearance_targets": [],
+        "segments": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 72,
+              "text": "Would this look be appropriate when I give my presentation to the class?"
+            },
+            "meaning": "clause"
+          }
+        ],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 72,
+              "text": "Would this look be appropriate when I give my presentation to the class?"
+            },
+            "kinds": [
+              "occasion_appearance"
+            ],
+            "kind": "whole_outfit",
+            "selectors": [],
+            "requested_layer_order": null
+          }
+        ],
+        "restrictions": [],
+        "evidence_constraints": [],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 72,
+              "text": "Would this look be appropriate when I give my presentation to the class?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Would this look be appropriate when I give my presentation to the class?",
+              "source_sha256": "a845602973966d014c1ad015e74d50d38f386e1ff6b72fa04acbfff4db1fef04",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -1.116854190826416,
+                  -1.0271426439285278,
+                  2.0620076656341553
+                ],
+                "colour_coordination": [
+                  1.2515738010406494,
+                  -3.249065637588501,
+                  2.161497116088867
+                ],
+                "style_relationship": [
+                  0.8315742015838623,
+                  -3.075698137283325,
+                  2.388098955154419
+                ],
+                "pattern_relationship": [
+                  0.5888925790786743,
+                  -3.3970024585723877,
+                  3.0114071369171143
+                ],
+                "layering_relationship": [
+                  1.0595804452896118,
+                  -3.3992788791656494,
+                  2.5320184230804443
+                ],
+                "improvement": [
+                  -0.025949086993932724,
+                  -2.6631393432617188,
+                  2.79313588142395
+                ],
+                "style_transformation": [
+                  -0.6915709972381592,
+                  -0.9092382788658142,
+                  1.4946317672729492
+                ],
+                "occasion_appearance": [
+                  -0.937116801738739,
+                  -1.3092025518417358,
+                  2.192699432373047
+                ],
+                "unsupported": [
+                  -1.2443255186080933,
+                  -1.9758235216140747,
+                  3.2674975395202637
+                ],
+                "purchase": [
+                  1.6380906105041504,
+                  -2.424598455429077,
+                  0.8515492081642151
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": []
+            },
+            "interpretation": "NLI_support_with_independent_source_scope"
+          }
+        ],
+        "fully_interpreted": true,
+        "adapter_sha256": "622f67cffea659a782125c3742696fac2ddc32326ba6d79cc8e52c4a7a033ba6",
+        "syntax_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "identity_sha256": "7b4edd9a832986a88ad02c48c44ce2767140d77fed4071c0c515e1db585aef40"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Would this look be appropriate when I give my presentation to the class?",
+          "tokens": [
+            {
+              "text": "Would",
+              "start": 0,
+              "lemma": "would",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 2
+            },
+            {
+              "text": "this",
+              "start": 6,
+              "lemma": "this",
+              "pos": "PRON",
+              "tag": "DT",
+              "dep": "nsubj",
+              "head": 2
+            },
+            {
+              "text": "look",
+              "start": 11,
+              "lemma": "look",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 2
+            },
+            {
+              "text": "be",
+              "start": 16,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VB",
+              "dep": "ccomp",
+              "head": 2
+            },
+            {
+              "text": "appropriate",
+              "start": 19,
+              "lemma": "appropriate",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "acomp",
+              "head": 3
+            },
+            {
+              "text": "when",
+              "start": 31,
+              "lemma": "when",
+              "pos": "SCONJ",
+              "tag": "WRB",
+              "dep": "advmod",
+              "head": 7
+            },
+            {
+              "text": "I",
+              "start": 36,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 7
+            },
+            {
+              "text": "give",
+              "start": 38,
+              "lemma": "give",
+              "pos": "VERB",
+              "tag": "VBP",
+              "dep": "advcl",
+              "head": 2
+            },
+            {
+              "text": "my",
+              "start": 43,
+              "lemma": "my",
+              "pos": "PRON",
+              "tag": "PRP$",
+              "dep": "poss",
+              "head": 9
+            },
+            {
+              "text": "presentation",
+              "start": 46,
+              "lemma": "presentation",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "dobj",
+              "head": 7
+            },
+            {
+              "text": "to",
+              "start": 59,
+              "lemma": "to",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 7
+            },
+            {
+              "text": "the",
+              "start": 62,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 12
+            },
+            {
+              "text": "class",
+              "start": 66,
+              "lemma": "class",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 10
+            },
+            {
+              "text": "?",
+              "start": 71,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 2
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 14,
+              "root": 2
+            }
+          ]
+        },
+        {
+          "kind": "syntax",
+          "source": "the class",
+          "tokens": [
+            {
+              "text": "the",
+              "start": 0,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 1
+            },
+            {
+              "text": "class",
+              "start": 4,
+              "lemma": "class",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "ROOT",
+              "head": 1
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 2,
+              "root": 1
+            }
+          ]
+        },
+        {
+          "kind": "activity",
+          "source": "the class",
+          "value": {
+            "version": "outfit-review-occasion-1.0.0",
+            "original_text": "the class",
+            "context": "everyday.academic_attendance",
+            "role": "unspecified",
+            "dress_code": null,
+            "formality": null,
+            "grammar": "hybrid-semantic-intent-1.4.1",
+            "interpretation_sha256": "837cc06ac13f797cf5c6f2b1d971914f5029c91c3bd54cbcf02b33493fef135c",
+            "requirements": [],
+            "inferred_dress_code": false
+          }
+        },
+        {
+          "kind": "classifier",
+          "source": "Would this look be appropriate when I give my presentation to the class?",
+          "value": {
+            "version": "review-appearance-intent-nli-1.0.0",
+            "source": "Would this look be appropriate when I give my presentation to the class?",
+            "source_sha256": "a845602973966d014c1ad015e74d50d38f386e1ff6b72fa04acbfff4db1fef04",
+            "model": {
+              "version": "extractive-semantic-models-1.0.0",
+              "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+              "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+              "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+              "syntax_model": "en_core_web_sm-3.8.0",
+              "syntax_runtime": "spacy-3.8.18",
+              "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+              "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+              "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+            },
+            "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+            "logits": {
+              "general_appearance": [
+                -1.116854190826416,
+                -1.0271426439285278,
+                2.0620076656341553
+              ],
+              "colour_coordination": [
+                1.2515738010406494,
+                -3.249065637588501,
+                2.161497116088867
+              ],
+              "style_relationship": [
+                0.8315742015838623,
+                -3.075698137283325,
+                2.388098955154419
+              ],
+              "pattern_relationship": [
+                0.5888925790786743,
+                -3.3970024585723877,
+                3.0114071369171143
+              ],
+              "layering_relationship": [
+                1.0595804452896118,
+                -3.3992788791656494,
+                2.5320184230804443
+              ],
+              "improvement": [
+                -0.025949086993932724,
+                -2.6631393432617188,
+                2.79313588142395
+              ],
+              "style_transformation": [
+                -0.6915709972381592,
+                -0.9092382788658142,
+                1.4946317672729492
+              ],
+              "occasion_appearance": [
+                -0.937116801738739,
+                -1.3092025518417358,
+                2.192699432373047
+              ],
+              "unsupported": [
+                -1.2443255186080933,
+                -1.9758235216140747,
+                3.2674975395202637
+              ],
+              "purchase": [
+                1.6380906105041504,
+                -2.424598455429077,
+                0.8515492081642151
+              ]
+            },
+            "labels": {
+              "contradiction": 0,
+              "entailment": 1,
+              "neutral": 2
+            },
+            "entailed": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A031",
+      "sources": {
+        "goal": "Would this be a suitable outfit for an afternoon spent shopping at the mall?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "actual": {
+        "version": "outfit-review-request-1.2.0",
+        "sources": {
+          "goal": "Would this be a suitable outfit for an afternoon spent shopping at the mall?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "general_appearance",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 76,
+              "text": "Would this be a suitable outfit for an afternoon spent shopping at the mall?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "unresolved": [],
+        "appearance_targets": [],
+        "segments": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 76,
+              "text": "Would this be a suitable outfit for an afternoon spent shopping at the mall?"
+            },
+            "meaning": "clause"
+          }
+        ],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 76,
+              "text": "Would this be a suitable outfit for an afternoon spent shopping at the mall?"
+            },
+            "kinds": [
+              "general_appearance"
+            ],
+            "kind": "whole_outfit",
+            "selectors": [],
+            "requested_layer_order": null
+          }
+        ],
+        "restrictions": [],
+        "evidence_constraints": [],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 76,
+              "text": "Would this be a suitable outfit for an afternoon spent shopping at the mall?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Would this be a suitable outfit for an afternoon spent shopping at the mall?",
+              "source_sha256": "7172fe4ec2d052e665786e2bdcdfbd7e258b016e6df382432ccd379b42b83ac9",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -2.8038079738616943,
+                  1.5417150259017944,
+                  0.9167680740356445
+                ],
+                "colour_coordination": [
+                  -1.6166043281555176,
+                  -1.2766526937484741,
+                  2.862879991531372
+                ],
+                "style_relationship": [
+                  -2.8093643188476562,
+                  1.6299679279327393,
+                  0.8266029357910156
+                ],
+                "pattern_relationship": [
+                  -0.7801175713539124,
+                  -2.3424363136291504,
+                  3.207855701446533
+                ],
+                "layering_relationship": [
+                  -1.6740968227386475,
+                  -1.3044580221176147,
+                  2.960423231124878
+                ],
+                "improvement": [
+                  -2.5060858726501465,
+                  0.7401599287986755,
+                  1.5047980546951294
+                ],
+                "style_transformation": [
+                  -0.782853364944458,
+                  -0.4561048150062561,
+                  1.0817235708236694
+                ],
+                "occasion_appearance": [
+                  -3.179095506668091,
+                  3.1191561222076416,
+                  -0.410780131816864
+                ],
+                "unsupported": [
+                  -0.9500506520271301,
+                  -1.2539995908737183,
+                  2.147266387939453
+                ],
+                "purchase": [
+                  -1.1386440992355347,
+                  -1.2525849342346191,
+                  2.341358184814453
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "style_relationship",
+                "occasion_appearance"
+              ]
+            },
+            "interpretation": "NLI_support_with_independent_source_scope"
+          }
+        ],
+        "fully_interpreted": true,
+        "adapter_sha256": "622f67cffea659a782125c3742696fac2ddc32326ba6d79cc8e52c4a7a033ba6",
+        "syntax_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "identity_sha256": "440705eac740b533405ce995874f4ba5ff4153649e551f490a94f6d2d79743ff"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Would this be a suitable outfit for an afternoon spent shopping at the mall?",
+          "tokens": [
+            {
+              "text": "Would",
+              "start": 0,
+              "lemma": "would",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 2
+            },
+            {
+              "text": "this",
+              "start": 6,
+              "lemma": "this",
+              "pos": "PRON",
+              "tag": "DT",
+              "dep": "nsubj",
+              "head": 2
+            },
+            {
+              "text": "be",
+              "start": 11,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 2
+            },
+            {
+              "text": "a",
+              "start": 14,
+              "lemma": "a",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 5
+            },
+            {
+              "text": "suitable",
+              "start": 16,
+              "lemma": "suitable",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 5
+            },
+            {
+              "text": "outfit",
+              "start": 25,
+              "lemma": "outfit",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "attr",
+              "head": 2
+            },
+            {
+              "text": "for",
+              "start": 32,
+              "lemma": "for",
+              "pos": "SCONJ",
+              "tag": "IN",
+              "dep": "mark",
+              "head": 9
+            },
+            {
+              "text": "an",
+              "start": 36,
+              "lemma": "an",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 8
+            },
+            {
+              "text": "afternoon",
+              "start": 39,
+              "lemma": "afternoon",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "npadvmod",
+              "head": 9
+            },
+            {
+              "text": "spent",
+              "start": 49,
+              "lemma": "spend",
+              "pos": "VERB",
+              "tag": "VBN",
+              "dep": "acl",
+              "head": 5
+            },
+            {
+              "text": "shopping",
+              "start": 55,
+              "lemma": "shopping",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "xcomp",
+              "head": 9
+            },
+            {
+              "text": "at",
+              "start": 64,
+              "lemma": "at",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 10
+            },
+            {
+              "text": "the",
+              "start": 67,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 13
+            },
+            {
+              "text": "mall",
+              "start": 71,
+              "lemma": "mall",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 11
+            },
+            {
+              "text": "?",
+              "start": 75,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 2
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 15,
+              "root": 2
+            }
+          ]
+        },
+        {
+          "kind": "syntax",
+          "source": "the mall",
+          "tokens": [
+            {
+              "text": "the",
+              "start": 0,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 1
+            },
+            {
+              "text": "mall",
+              "start": 4,
+              "lemma": "mall",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "ROOT",
+              "head": 1
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 2,
+              "root": 1
+            }
+          ]
+        },
+        {
+          "kind": "activity_refusal",
+          "source": "the mall",
+          "reason": "State the wearer activity, rather than asking the assistant to perform an action",
+          "error_type": "ValueError"
+        },
+        {
+          "kind": "classifier",
+          "source": "Would this be a suitable outfit for an afternoon spent shopping at the mall?",
+          "value": {
+            "version": "review-appearance-intent-nli-1.0.0",
+            "source": "Would this be a suitable outfit for an afternoon spent shopping at the mall?",
+            "source_sha256": "7172fe4ec2d052e665786e2bdcdfbd7e258b016e6df382432ccd379b42b83ac9",
+            "model": {
+              "version": "extractive-semantic-models-1.0.0",
+              "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+              "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+              "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+              "syntax_model": "en_core_web_sm-3.8.0",
+              "syntax_runtime": "spacy-3.8.18",
+              "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+              "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+              "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+            },
+            "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+            "logits": {
+              "general_appearance": [
+                -2.8038079738616943,
+                1.5417150259017944,
+                0.9167680740356445
+              ],
+              "colour_coordination": [
+                -1.6166043281555176,
+                -1.2766526937484741,
+                2.862879991531372
+              ],
+              "style_relationship": [
+                -2.8093643188476562,
+                1.6299679279327393,
+                0.8266029357910156
+              ],
+              "pattern_relationship": [
+                -0.7801175713539124,
+                -2.3424363136291504,
+                3.207855701446533
+              ],
+              "layering_relationship": [
+                -1.6740968227386475,
+                -1.3044580221176147,
+                2.960423231124878
+              ],
+              "improvement": [
+                -2.5060858726501465,
+                0.7401599287986755,
+                1.5047980546951294
+              ],
+              "style_transformation": [
+                -0.782853364944458,
+                -0.4561048150062561,
+                1.0817235708236694
+              ],
+              "occasion_appearance": [
+                -3.179095506668091,
+                3.1191561222076416,
+                -0.410780131816864
+              ],
+              "unsupported": [
+                -0.9500506520271301,
+                -1.2539995908737183,
+                2.147266387939453
+              ],
+              "purchase": [
+                -1.1386440992355347,
+                -1.2525849342346191,
+                2.341358184814453
+              ]
+            },
+            "labels": {
+              "contradiction": 0,
+              "entailment": 1,
+              "neutral": 2
+            },
+            "entailed": [
+              "general_appearance",
+              "style_relationship",
+              "occasion_appearance"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A063",
+      "sources": {
+        "goal": "",
+        "occasion": "",
+        "requirements": "I must wear a striped shirt, but I must not wear a striped shirt."
+      },
+      "actual": {
+        "version": "outfit-review-request-1.2.0",
+        "sources": {
+          "goal": "",
+          "occasion": "",
+          "requirements": "I must wear a striped shirt, but I must not wear a striped shirt."
+        },
+        "intents": [
+          {
+            "kind": "clothing_requirement",
+            "source": {
+              "field": "requirements",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear a striped shirt"
+            },
+            "covered": true
+          },
+          {
+            "kind": "clothing_requirement",
+            "covered": true,
+            "source": {
+              "field": "requirements",
+              "start": 33,
+              "end": 65,
+              "text": "I must not wear a striped shirt."
+            }
+          }
+        ],
+        "clauses": [
+          {
+            "source": {
+              "field": "requirements",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear a striped shirt"
+            },
+            "document": {
+              "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+              "grammar_version": "hybrid-semantic-intent-1.4.1",
+              "hard_intent": {
+                "conditions": {
+                  "groups": [
+                    {
+                      "conditions": [
+                        {
+                          "attribute": "category",
+                          "id": "c01",
+                          "operator": "in",
+                          "values": [
+                            "long_sleeve_top",
+                            "short_sleeve_top"
+                          ]
+                        },
+                        {
+                          "attribute": "pattern",
+                          "id": "c02",
+                          "operator": "in",
+                          "values": [
+                            "stripe"
+                          ]
+                        }
+                      ],
+                      "id": "g01",
+                      "quantifier": "exists",
+                      "role": "upper"
+                    }
+                  ],
+                  "version": "attribute-conditions-1.0.0"
+                },
+                "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+                "intent_sha256": "ca869a65488b7e7d79cc4c61ef94a53cdcde1f85d2a2b8753d81aa0ddf45d3da",
+                "original_text": "i must wear a striped shirt",
+                "policy_sha256": "64d1136a148b6ead70c8e038c1ccc082cbb1ad30136a6708dfdab1a4a6db8d6e",
+                "spans": [
+                  {
+                    "condition_id": "c01",
+                    "end": 27,
+                    "source": "nlp",
+                    "start": 22,
+                    "text": "shirt"
+                  },
+                  {
+                    "condition_id": "c02",
+                    "end": 21,
+                    "source": "nlp",
+                    "start": 14,
+                    "text": "striped"
+                  }
+                ],
+                "typed_input": null,
+                "version": "assistant-attribute-intent-1.0.0"
+              },
+              "normalization": {
+                "character_map": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    7,
+                    8
+                  ],
+                  [
+                    8,
+                    9
+                  ],
+                  [
+                    9,
+                    10
+                  ],
+                  [
+                    10,
+                    11
+                  ],
+                  [
+                    11,
+                    12
+                  ],
+                  [
+                    12,
+                    13
+                  ],
+                  [
+                    13,
+                    14
+                  ],
+                  [
+                    14,
+                    15
+                  ],
+                  [
+                    15,
+                    16
+                  ],
+                  [
+                    16,
+                    17
+                  ],
+                  [
+                    17,
+                    18
+                  ],
+                  [
+                    18,
+                    19
+                  ],
+                  [
+                    19,
+                    20
+                  ],
+                  [
+                    20,
+                    21
+                  ],
+                  [
+                    21,
+                    22
+                  ],
+                  [
+                    22,
+                    23
+                  ],
+                  [
+                    23,
+                    24
+                  ],
+                  [
+                    24,
+                    25
+                  ],
+                  [
+                    25,
+                    26
+                  ],
+                  [
+                    26,
+                    27
+                  ]
+                ],
+                "normalized_text": "i must wear a striped shirt",
+                "original_text": "I must wear a striped shirt",
+                "transformations": [
+                  {
+                    "after": "i",
+                    "before": "I",
+                    "raw_end": 1,
+                    "raw_start": 0,
+                    "raw_text": "I",
+                    "rule": "case_apostrophe",
+                    "stage": "normalization_1_8",
+                    "stage_end": 1,
+                    "stage_start": 0
+                  }
+                ],
+                "version": "raw-normalized-span-map-2.0.0"
+              },
+              "optional": null,
+              "original_context_spans": [],
+              "original_hard_spans": [
+                {
+                  "condition_id": "c01",
+                  "end": 27,
+                  "source": "nlp",
+                  "start": 22,
+                  "text": "shirt"
+                },
+                {
+                  "condition_id": "c02",
+                  "end": 21,
+                  "source": "nlp",
+                  "start": 14,
+                  "text": "striped"
+                }
+              ],
+              "original_optional_spans": [],
+              "request": {
+                "colours": null,
+                "formality": null,
+                "garment_categories": null,
+                "intent": "outfit_recommendation",
+                "occasion": null,
+                "style": null
+              },
+              "semantic_metadata": {
+                "compilation": "unified-typed-context-clothing-style-1.1.0",
+                "context_resource_identity": "shared-context18-schema-and-vocabulary-not-producer",
+                "model_is_not_garment_evidence": true,
+                "primary": "none",
+                "role": "unspecified",
+                "secondary": [],
+                "intent_route": "clothing_only"
+              },
+              "semantic_proposal": {
+                "analysis": {
+                  "appearance": [],
+                  "coarse_categories": [],
+                  "context": "none",
+                  "coverage": [
+                    {
+                      "end": 1,
+                      "reason": "grammatical_link",
+                      "start": 0
+                    },
+                    {
+                      "end": 6,
+                      "reason": "grammatical_link",
+                      "start": 2
+                    },
+                    {
+                      "end": 11,
+                      "reason": "speech_frame",
+                      "start": 7
+                    },
+                    {
+                      "end": 13,
+                      "reason": "grammatical_link",
+                      "start": 12
+                    },
+                    {
+                      "end": 21,
+                      "reason": "attribute",
+                      "start": 14
+                    },
+                    {
+                      "end": 27,
+                      "reason": "attribute",
+                      "start": 22
+                    },
+                    {
+                      "end": 27,
+                      "reason": "garment_role",
+                      "start": 22
+                    }
+                  ],
+                  "event_spans": [],
+                  "facets": [],
+                  "hard": {
+                    "groups": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "category",
+                            "id": "c01",
+                            "operator": "in",
+                            "values": [
+                              "long_sleeve_top",
+                              "short_sleeve_top"
+                            ]
+                          },
+                          {
+                            "attribute": "pattern",
+                            "id": "c02",
+                            "operator": "in",
+                            "values": [
+                              "stripe"
+                            ]
+                          }
+                        ],
+                        "id": "g01",
+                        "quantifier": "exists",
+                        "role": "upper"
+                      }
+                    ],
+                    "version": "attribute-conditions-1.0.0"
+                  },
+                  "hard_spans": [
+                    {
+                      "condition_id": "c01",
+                      "end": 27,
+                      "source": "nlp",
+                      "start": 22,
+                      "text": "shirt"
+                    },
+                    {
+                      "condition_id": "c02",
+                      "end": 21,
+                      "source": "nlp",
+                      "start": 14,
+                      "text": "striped"
+                    }
+                  ],
+                  "normalization": {
+                    "character_map": [
+                      [
+                        0,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        4,
+                        5
+                      ],
+                      [
+                        5,
+                        6
+                      ],
+                      [
+                        6,
+                        7
+                      ],
+                      [
+                        7,
+                        8
+                      ],
+                      [
+                        8,
+                        9
+                      ],
+                      [
+                        9,
+                        10
+                      ],
+                      [
+                        10,
+                        11
+                      ],
+                      [
+                        11,
+                        12
+                      ],
+                      [
+                        12,
+                        13
+                      ],
+                      [
+                        13,
+                        14
+                      ],
+                      [
+                        14,
+                        15
+                      ],
+                      [
+                        15,
+                        16
+                      ],
+                      [
+                        16,
+                        17
+                      ],
+                      [
+                        17,
+                        18
+                      ],
+                      [
+                        18,
+                        19
+                      ],
+                      [
+                        19,
+                        20
+                      ],
+                      [
+                        20,
+                        21
+                      ],
+                      [
+                        21,
+                        22
+                      ],
+                      [
+                        22,
+                        23
+                      ],
+                      [
+                        23,
+                        24
+                      ],
+                      [
+                        24,
+                        25
+                      ],
+                      [
+                        25,
+                        26
+                      ],
+                      [
+                        26,
+                        27
+                      ]
+                    ],
+                    "normalized_text": "i must wear a striped shirt",
+                    "original_text": "I must wear a striped shirt",
+                    "transformations": [
+                      {
+                        "after": "i",
+                        "before": "I",
+                        "raw_end": 1,
+                        "raw_start": 0,
+                        "raw_text": "I",
+                        "rule": "case_apostrophe",
+                        "stage": "normalization_1_8",
+                        "stage_end": 1,
+                        "stage_start": 0
+                      }
+                    ],
+                    "version": "raw-normalized-span-map-2.0.0"
+                  },
+                  "observations": [],
+                  "optional": null,
+                  "requested_actions": {
+                    "actions": [],
+                    "coverage": [],
+                    "mask_spans": [],
+                    "outfit_advice_spans": [],
+                    "shopping_tokens": [],
+                    "version": "source-requested-actions-1.1.1"
+                  },
+                  "role": "unspecified",
+                  "role_span": null,
+                  "secondary": [],
+                  "units": [
+                    {
+                      "end": 27,
+                      "kind": "hard",
+                      "start": 0
+                    }
+                  ]
+                },
+                "identity": {
+                  "compiler_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+                  "models": {
+                    "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                    "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                    "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+                    "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                    "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                    "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                    "syntax_model": "en_core_web_sm-3.8.0",
+                    "syntax_runtime": "spacy-3.8.18",
+                    "version": "extractive-semantic-models-1.0.0"
+                  },
+                  "selection": "unified-outfit-appearance-source-1.0.0"
+                },
+                "selection": {
+                  "grounded_candidates": [],
+                  "prediction": "none",
+                  "unrestricted_prediction": null
+                },
+                "slots": {
+                  "context": "none"
+                },
+                "source_sha256": "357d96a0fc5dc5cab73826cfef3063030c1c4c4df7610ad9edae0fb0e9bfc890",
+                "source_text": "I must wear a striped shirt",
+                "version": "unified-appearance-goal-proposal-1.0.0"
+              },
+              "version": "hybrid-semantic-intent-1.4.1",
+              "revision": "96807e57982334dd7e5db65a0ee68f704ff9a07d1a0db451a83d0be08d158314"
+            },
+            "optional": false
+          },
+          {
+            "source": {
+              "field": "requirements",
+              "start": 33,
+              "end": 65,
+              "text": "I must not wear a striped shirt."
+            },
+            "document": {
+              "request": {},
+              "hard_intent": {
+                "conditions": {
+                  "groups": [
+                    {
+                      "role": "upper",
+                      "quantifier": "none",
+                      "conditions": [
+                        {
+                          "attribute": "pattern",
+                          "operator": "contains_any",
+                          "values": [
+                            "stripe"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "optional": null,
+              "grammar_version": "review-source-attribute-conditions-1.0.0",
+              "revision": "8b19b484e20ad96b43a8f07ee80c34352ca825225ca85f413e88581b2f2c4679"
+            },
+            "optional": false
+          }
+        ],
+        "occasions": [],
+        "unresolved": [],
+        "appearance_targets": [],
+        "segments": [
+          {
+            "source": {
+              "field": "requirements",
+              "start": 0,
+              "end": 27,
+              "text": "I must wear a striped shirt"
+            },
+            "meaning": "clause"
+          },
+          {
+            "source": {
+              "field": "requirements",
+              "start": 33,
+              "end": 65,
+              "text": "I must not wear a striped shirt."
+            },
+            "meaning": "clause"
+          }
+        ],
+        "comparison_scopes": [],
+        "restrictions": [],
+        "evidence_constraints": [],
+        "semantic_evidence": [],
+        "fully_interpreted": true,
+        "adapter_sha256": "622f67cffea659a782125c3742696fac2ddc32326ba6d79cc8e52c4a7a033ba6",
+        "syntax_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "identity_sha256": "36cfce6243e8a84779bfc8687b67a3717e2fc376af62de8d162301659e1dd631"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "I must wear a striped shirt, but I must not wear a striped shirt.",
+          "tokens": [
+            {
+              "text": "I",
+              "start": 0,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 2
+            },
+            {
+              "text": "must",
+              "start": 2,
+              "lemma": "must",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 2
+            },
+            {
+              "text": "wear",
+              "start": 7,
+              "lemma": "wear",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 2
+            },
+            {
+              "text": "a",
+              "start": 12,
+              "lemma": "a",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 5
+            },
+            {
+              "text": "striped",
+              "start": 14,
+              "lemma": "striped",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 5
+            },
+            {
+              "text": "shirt",
+              "start": 22,
+              "lemma": "shirt",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "dobj",
+              "head": 2
+            },
+            {
+              "text": ",",
+              "start": 27,
+              "lemma": ",",
+              "pos": "PUNCT",
+              "tag": ",",
+              "dep": "punct",
+              "head": 2
+            },
+            {
+              "text": "but",
+              "start": 29,
+              "lemma": "but",
+              "pos": "CCONJ",
+              "tag": "CC",
+              "dep": "cc",
+              "head": 2
+            },
+            {
+              "text": "I",
+              "start": 33,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 11
+            },
+            {
+              "text": "must",
+              "start": 35,
+              "lemma": "must",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 11
+            },
+            {
+              "text": "not",
+              "start": 40,
+              "lemma": "not",
+              "pos": "PART",
+              "tag": "RB",
+              "dep": "neg",
+              "head": 11
+            },
+            {
+              "text": "wear",
+              "start": 44,
+              "lemma": "wear",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "conj",
+              "head": 2
+            },
+            {
+              "text": "a",
+              "start": 49,
+              "lemma": "a",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 14
+            },
+            {
+              "text": "striped",
+              "start": 51,
+              "lemma": "striped",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 14
+            },
+            {
+              "text": "shirt",
+              "start": 59,
+              "lemma": "shirt",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "dobj",
+              "head": 11
+            },
+            {
+              "text": ".",
+              "start": 64,
+              "lemma": ".",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 11
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 16,
+              "root": 2
+            }
+          ]
+        },
+        {
+          "kind": "syntax",
+          "source": "I must wear a striped shirt",
+          "tokens": [
+            {
+              "text": "I",
+              "start": 0,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 2
+            },
+            {
+              "text": "must",
+              "start": 2,
+              "lemma": "must",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 2
+            },
+            {
+              "text": "wear",
+              "start": 7,
+              "lemma": "wear",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 2
+            },
+            {
+              "text": "a",
+              "start": 12,
+              "lemma": "a",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 5
+            },
+            {
+              "text": "striped",
+              "start": 14,
+              "lemma": "striped",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 5
+            },
+            {
+              "text": "shirt",
+              "start": 22,
+              "lemma": "shirt",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "dobj",
+              "head": 2
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 6,
+              "root": 2
+            }
+          ]
+        },
+        {
+          "kind": "compiler",
+          "source": "I must wear a striped shirt",
+          "value": {
+            "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+            "grammar_version": "hybrid-semantic-intent-1.4.1",
+            "hard_intent": {
+              "conditions": {
+                "groups": [
+                  {
+                    "conditions": [
+                      {
+                        "attribute": "category",
+                        "id": "c01",
+                        "operator": "in",
+                        "values": [
+                          "long_sleeve_top",
+                          "short_sleeve_top"
+                        ]
+                      },
+                      {
+                        "attribute": "pattern",
+                        "id": "c02",
+                        "operator": "in",
+                        "values": [
+                          "stripe"
+                        ]
+                      }
+                    ],
+                    "id": "g01",
+                    "quantifier": "exists",
+                    "role": "upper"
+                  }
+                ],
+                "version": "attribute-conditions-1.0.0"
+              },
+              "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+              "intent_sha256": "ca869a65488b7e7d79cc4c61ef94a53cdcde1f85d2a2b8753d81aa0ddf45d3da",
+              "original_text": "i must wear a striped shirt",
+              "policy_sha256": "64d1136a148b6ead70c8e038c1ccc082cbb1ad30136a6708dfdab1a4a6db8d6e",
+              "spans": [
+                {
+                  "condition_id": "c01",
+                  "end": 27,
+                  "source": "nlp",
+                  "start": 22,
+                  "text": "shirt"
+                },
+                {
+                  "condition_id": "c02",
+                  "end": 21,
+                  "source": "nlp",
+                  "start": 14,
+                  "text": "striped"
+                }
+              ],
+              "typed_input": null,
+              "version": "assistant-attribute-intent-1.0.0"
+            },
+            "normalization": {
+              "character_map": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  7,
+                  8
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  9,
+                  10
+                ],
+                [
+                  10,
+                  11
+                ],
+                [
+                  11,
+                  12
+                ],
+                [
+                  12,
+                  13
+                ],
+                [
+                  13,
+                  14
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  15,
+                  16
+                ],
+                [
+                  16,
+                  17
+                ],
+                [
+                  17,
+                  18
+                ],
+                [
+                  18,
+                  19
+                ],
+                [
+                  19,
+                  20
+                ],
+                [
+                  20,
+                  21
+                ],
+                [
+                  21,
+                  22
+                ],
+                [
+                  22,
+                  23
+                ],
+                [
+                  23,
+                  24
+                ],
+                [
+                  24,
+                  25
+                ],
+                [
+                  25,
+                  26
+                ],
+                [
+                  26,
+                  27
+                ]
+              ],
+              "normalized_text": "i must wear a striped shirt",
+              "original_text": "I must wear a striped shirt",
+              "transformations": [
+                {
+                  "after": "i",
+                  "before": "I",
+                  "raw_end": 1,
+                  "raw_start": 0,
+                  "raw_text": "I",
+                  "rule": "case_apostrophe",
+                  "stage": "normalization_1_8",
+                  "stage_end": 1,
+                  "stage_start": 0
+                }
+              ],
+              "version": "raw-normalized-span-map-2.0.0"
+            },
+            "optional": null,
+            "original_context_spans": [],
+            "original_hard_spans": [
+              {
+                "condition_id": "c01",
+                "end": 27,
+                "source": "nlp",
+                "start": 22,
+                "text": "shirt"
+              },
+              {
+                "condition_id": "c02",
+                "end": 21,
+                "source": "nlp",
+                "start": 14,
+                "text": "striped"
+              }
+            ],
+            "original_optional_spans": [],
+            "request": {
+              "colours": null,
+              "formality": null,
+              "garment_categories": null,
+              "intent": "outfit_recommendation",
+              "occasion": null,
+              "style": null
+            },
+            "semantic_metadata": {
+              "compilation": "unified-typed-context-clothing-style-1.1.0",
+              "context_resource_identity": "shared-context18-schema-and-vocabulary-not-producer",
+              "model_is_not_garment_evidence": true,
+              "primary": "none",
+              "role": "unspecified",
+              "secondary": [],
+              "intent_route": "clothing_only"
+            },
+            "semantic_proposal": {
+              "analysis": {
+                "appearance": [],
+                "coarse_categories": [],
+                "context": "none",
+                "coverage": [
+                  {
+                    "end": 1,
+                    "reason": "grammatical_link",
+                    "start": 0
+                  },
+                  {
+                    "end": 6,
+                    "reason": "grammatical_link",
+                    "start": 2
+                  },
+                  {
+                    "end": 11,
+                    "reason": "speech_frame",
+                    "start": 7
+                  },
+                  {
+                    "end": 13,
+                    "reason": "grammatical_link",
+                    "start": 12
+                  },
+                  {
+                    "end": 21,
+                    "reason": "attribute",
+                    "start": 14
+                  },
+                  {
+                    "end": 27,
+                    "reason": "attribute",
+                    "start": 22
+                  },
+                  {
+                    "end": 27,
+                    "reason": "garment_role",
+                    "start": 22
+                  }
+                ],
+                "event_spans": [],
+                "facets": [],
+                "hard": {
+                  "groups": [
+                    {
+                      "conditions": [
+                        {
+                          "attribute": "category",
+                          "id": "c01",
+                          "operator": "in",
+                          "values": [
+                            "long_sleeve_top",
+                            "short_sleeve_top"
+                          ]
+                        },
+                        {
+                          "attribute": "pattern",
+                          "id": "c02",
+                          "operator": "in",
+                          "values": [
+                            "stripe"
+                          ]
+                        }
+                      ],
+                      "id": "g01",
+                      "quantifier": "exists",
+                      "role": "upper"
+                    }
+                  ],
+                  "version": "attribute-conditions-1.0.0"
+                },
+                "hard_spans": [
+                  {
+                    "condition_id": "c01",
+                    "end": 27,
+                    "source": "nlp",
+                    "start": 22,
+                    "text": "shirt"
+                  },
+                  {
+                    "condition_id": "c02",
+                    "end": 21,
+                    "source": "nlp",
+                    "start": 14,
+                    "text": "striped"
+                  }
+                ],
+                "normalization": {
+                  "character_map": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      4,
+                      5
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      6,
+                      7
+                    ],
+                    [
+                      7,
+                      8
+                    ],
+                    [
+                      8,
+                      9
+                    ],
+                    [
+                      9,
+                      10
+                    ],
+                    [
+                      10,
+                      11
+                    ],
+                    [
+                      11,
+                      12
+                    ],
+                    [
+                      12,
+                      13
+                    ],
+                    [
+                      13,
+                      14
+                    ],
+                    [
+                      14,
+                      15
+                    ],
+                    [
+                      15,
+                      16
+                    ],
+                    [
+                      16,
+                      17
+                    ],
+                    [
+                      17,
+                      18
+                    ],
+                    [
+                      18,
+                      19
+                    ],
+                    [
+                      19,
+                      20
+                    ],
+                    [
+                      20,
+                      21
+                    ],
+                    [
+                      21,
+                      22
+                    ],
+                    [
+                      22,
+                      23
+                    ],
+                    [
+                      23,
+                      24
+                    ],
+                    [
+                      24,
+                      25
+                    ],
+                    [
+                      25,
+                      26
+                    ],
+                    [
+                      26,
+                      27
+                    ]
+                  ],
+                  "normalized_text": "i must wear a striped shirt",
+                  "original_text": "I must wear a striped shirt",
+                  "transformations": [
+                    {
+                      "after": "i",
+                      "before": "I",
+                      "raw_end": 1,
+                      "raw_start": 0,
+                      "raw_text": "I",
+                      "rule": "case_apostrophe",
+                      "stage": "normalization_1_8",
+                      "stage_end": 1,
+                      "stage_start": 0
+                    }
+                  ],
+                  "version": "raw-normalized-span-map-2.0.0"
+                },
+                "observations": [],
+                "optional": null,
+                "requested_actions": {
+                  "actions": [],
+                  "coverage": [],
+                  "mask_spans": [],
+                  "outfit_advice_spans": [],
+                  "shopping_tokens": [],
+                  "version": "source-requested-actions-1.1.1"
+                },
+                "role": "unspecified",
+                "role_span": null,
+                "secondary": [],
+                "units": [
+                  {
+                    "end": 27,
+                    "kind": "hard",
+                    "start": 0
+                  }
+                ]
+              },
+              "identity": {
+                "compiler_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+                "models": {
+                  "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                  "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                  "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+                  "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                  "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                  "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                  "syntax_model": "en_core_web_sm-3.8.0",
+                  "syntax_runtime": "spacy-3.8.18",
+                  "version": "extractive-semantic-models-1.0.0"
+                },
+                "selection": "unified-outfit-appearance-source-1.0.0"
+              },
+              "selection": {
+                "grounded_candidates": [],
+                "prediction": "none",
+                "unrestricted_prediction": null
+              },
+              "slots": {
+                "context": "none"
+              },
+              "source_sha256": "357d96a0fc5dc5cab73826cfef3063030c1c4c4df7610ad9edae0fb0e9bfc890",
+              "source_text": "I must wear a striped shirt",
+              "version": "unified-appearance-goal-proposal-1.0.0"
+            },
+            "version": "hybrid-semantic-intent-1.4.1",
+            "revision": "96807e57982334dd7e5db65a0ee68f704ff9a07d1a0db451a83d0be08d158314"
+          }
+        },
+        {
+          "kind": "syntax",
+          "source": "I must not wear a striped shirt.",
+          "tokens": [
+            {
+              "text": "I",
+              "start": 0,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 3
+            },
+            {
+              "text": "must",
+              "start": 2,
+              "lemma": "must",
+              "pos": "AUX",
+              "tag": "MD",
+              "dep": "aux",
+              "head": 3
+            },
+            {
+              "text": "not",
+              "start": 7,
+              "lemma": "not",
+              "pos": "PART",
+              "tag": "RB",
+              "dep": "neg",
+              "head": 3
+            },
+            {
+              "text": "wear",
+              "start": 11,
+              "lemma": "wear",
+              "pos": "VERB",
+              "tag": "VB",
+              "dep": "ROOT",
+              "head": 3
+            },
+            {
+              "text": "a",
+              "start": 16,
+              "lemma": "a",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 6
+            },
+            {
+              "text": "striped",
+              "start": 18,
+              "lemma": "striped",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 6
+            },
+            {
+              "text": "shirt",
+              "start": 26,
+              "lemma": "shirt",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "dobj",
+              "head": 3
+            },
+            {
+              "text": ".",
+              "start": 31,
+              "lemma": ".",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 3
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 8,
+              "root": 3
+            }
+          ]
+        },
+        {
+          "kind": "compiler_refusal",
+          "source": "I must not wear a striped shirt.",
+          "reason": "semantic_modifier_scope",
+          "error_type": "AttributeRequestError"
+        }
+      ]
+    },
+    {
+      "id": "A073",
+      "sources": {
+        "goal": "What colour is the shirt in this outfit?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "actual": {
+        "version": "outfit-review-request-1.2.0",
+        "sources": {
+          "goal": "What colour is the shirt in this outfit?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "colour_coordination",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 40,
+              "text": "What colour is the shirt in this outfit?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "unresolved": [],
+        "appearance_targets": [],
+        "segments": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 40,
+              "text": "What colour is the shirt in this outfit?"
+            },
+            "meaning": "clause"
+          }
+        ],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 40,
+              "text": "What colour is the shirt in this outfit?"
+            },
+            "kinds": [
+              "colour_coordination"
+            ],
+            "kind": "selected_members",
+            "selectors": [
+              {
+                "role": "upper",
+                "category": "shirt",
+                "text": "shirt",
+                "plural": false,
+                "reference_attributes": [],
+                "source": {
+                  "field": "goal",
+                  "start": 19,
+                  "end": 24,
+                  "text": "shirt"
+                }
+              }
+            ],
+            "requested_layer_order": null
+          }
+        ],
+        "restrictions": [],
+        "evidence_constraints": [],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 40,
+              "text": "What colour is the shirt in this outfit?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "What colour is the shirt in this outfit?",
+              "source_sha256": "bc1e934cb898d436eb5c3c0655967f86a19b1efff0256fa9dc5d6b3895403af5",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -2.519523859024048,
+                  1.8241809606552124,
+                  0.31589093804359436
+                ],
+                "colour_coordination": [
+                  -2.968705654144287,
+                  2.2478442192077637,
+                  0.30756649374961853
+                ],
+                "style_relationship": [
+                  -2.7586488723754883,
+                  2.003325939178467,
+                  0.3620621860027313
+                ],
+                "pattern_relationship": [
+                  -1.4340744018554688,
+                  0.8481445908546448,
+                  0.29472923278808594
+                ],
+                "layering_relationship": [
+                  -0.6198806762695312,
+                  0.18420428037643433,
+                  0.211386039853096
+                ],
+                "improvement": [
+                  -2.4125008583068848,
+                  0.13984529674053192,
+                  2.084808588027954
+                ],
+                "style_transformation": [
+                  -1.6244621276855469,
+                  0.09117128700017929,
+                  1.3212448358535767
+                ],
+                "occasion_appearance": [
+                  -3.24228572845459,
+                  0.628170371055603,
+                  2.387343168258667
+                ],
+                "unsupported": [
+                  -2.1499996185302734,
+                  0.557167112827301,
+                  1.3405896425247192
+                ],
+                "purchase": [
+                  -0.7020062208175659,
+                  -2.011486530303955,
+                  2.7498714923858643
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "colour_coordination",
+                "style_relationship",
+                "pattern_relationship"
+              ]
+            },
+            "interpretation": "NLI_support_with_independent_source_scope"
+          }
+        ],
+        "fully_interpreted": true,
+        "adapter_sha256": "622f67cffea659a782125c3742696fac2ddc32326ba6d79cc8e52c4a7a033ba6",
+        "syntax_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "identity_sha256": "fdae002795140fd9496c99a41f10156dd7d27cd9c9fab2cf2849e142ece6a354"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "What colour is the shirt in this outfit?",
+          "tokens": [
+            {
+              "text": "What",
+              "start": 0,
+              "lemma": "what",
+              "pos": "DET",
+              "tag": "WDT",
+              "dep": "det",
+              "head": 1
+            },
+            {
+              "text": "colour",
+              "start": 5,
+              "lemma": "colour",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "attr",
+              "head": 2
+            },
+            {
+              "text": "is",
+              "start": 12,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VBZ",
+              "dep": "ROOT",
+              "head": 2
+            },
+            {
+              "text": "the",
+              "start": 15,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 4
+            },
+            {
+              "text": "shirt",
+              "start": 19,
+              "lemma": "shirt",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "attr",
+              "head": 2
+            },
+            {
+              "text": "in",
+              "start": 25,
+              "lemma": "in",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 4
+            },
+            {
+              "text": "this",
+              "start": 28,
+              "lemma": "this",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 7
+            },
+            {
+              "text": "outfit",
+              "start": 33,
+              "lemma": "outfit",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 5
+            },
+            {
+              "text": "?",
+              "start": 39,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 2
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 9,
+              "root": 2
+            }
+          ]
+        },
+        {
+          "kind": "classifier",
+          "source": "What colour is the shirt in this outfit?",
+          "value": {
+            "version": "review-appearance-intent-nli-1.0.0",
+            "source": "What colour is the shirt in this outfit?",
+            "source_sha256": "bc1e934cb898d436eb5c3c0655967f86a19b1efff0256fa9dc5d6b3895403af5",
+            "model": {
+              "version": "extractive-semantic-models-1.0.0",
+              "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+              "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+              "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+              "syntax_model": "en_core_web_sm-3.8.0",
+              "syntax_runtime": "spacy-3.8.18",
+              "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+              "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+              "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+            },
+            "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+            "logits": {
+              "general_appearance": [
+                -2.519523859024048,
+                1.8241809606552124,
+                0.31589093804359436
+              ],
+              "colour_coordination": [
+                -2.968705654144287,
+                2.2478442192077637,
+                0.30756649374961853
+              ],
+              "style_relationship": [
+                -2.7586488723754883,
+                2.003325939178467,
+                0.3620621860027313
+              ],
+              "pattern_relationship": [
+                -1.4340744018554688,
+                0.8481445908546448,
+                0.29472923278808594
+              ],
+              "layering_relationship": [
+                -0.6198806762695312,
+                0.18420428037643433,
+                0.211386039853096
+              ],
+              "improvement": [
+                -2.4125008583068848,
+                0.13984529674053192,
+                2.084808588027954
+              ],
+              "style_transformation": [
+                -1.6244621276855469,
+                0.09117128700017929,
+                1.3212448358535767
+              ],
+              "occasion_appearance": [
+                -3.24228572845459,
+                0.628170371055603,
+                2.387343168258667
+              ],
+              "unsupported": [
+                -2.1499996185302734,
+                0.557167112827301,
+                1.3405896425247192
+              ],
+              "purchase": [
+                -0.7020062208175659,
+                -2.011486530303955,
+                2.7498714923858643
+              ]
+            },
+            "labels": {
+              "contradiction": 0,
+              "entailment": 1,
+              "neutral": 2
+            },
+            "entailed": [
+              "general_appearance",
+              "colour_coordination",
+              "style_relationship",
+              "pattern_relationship"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A074",
+      "sources": {
+        "goal": "Which garment in this outfit has stripes?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "actual": {
+        "version": "outfit-review-request-1.2.0",
+        "sources": {
+          "goal": "Which garment in this outfit has stripes?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "general_appearance",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 41,
+              "text": "Which garment in this outfit has stripes?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "unresolved": [],
+        "appearance_targets": [],
+        "segments": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 41,
+              "text": "Which garment in this outfit has stripes?"
+            },
+            "meaning": "clause"
+          }
+        ],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 41,
+              "text": "Which garment in this outfit has stripes?"
+            },
+            "kinds": [
+              "general_appearance"
+            ],
+            "kind": "whole_outfit",
+            "selectors": [],
+            "requested_layer_order": null
+          }
+        ],
+        "restrictions": [],
+        "evidence_constraints": [],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 41,
+              "text": "Which garment in this outfit has stripes?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "Which garment in this outfit has stripes?",
+              "source_sha256": "ca14e70eda2a6736fddc8cce4e224d5dc21642635dbc15fda5840053759d00ec",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -2.723087787628174,
+                  2.1036672592163086,
+                  0.2161599099636078
+                ],
+                "colour_coordination": [
+                  -2.777589797973633,
+                  2.394212484359741,
+                  -0.04025428369641304
+                ],
+                "style_relationship": [
+                  -2.7797036170959473,
+                  2.1449952125549316,
+                  0.2296319156885147
+                ],
+                "pattern_relationship": [
+                  -2.552985906600952,
+                  2.1490044593811035,
+                  0.00017619016580283642
+                ],
+                "layering_relationship": [
+                  -1.0099232196807861,
+                  0.1410950869321823,
+                  0.6511068940162659
+                ],
+                "improvement": [
+                  -2.5110936164855957,
+                  0.18955570459365845,
+                  2.12986421585083
+                ],
+                "style_transformation": [
+                  -2.104217767715454,
+                  0.6656278371810913,
+                  1.1668375730514526
+                ],
+                "occasion_appearance": [
+                  -3.2744927406311035,
+                  0.6753790974617004,
+                  2.3675215244293213
+                ],
+                "unsupported": [
+                  -1.475164532661438,
+                  -0.4034942090511322,
+                  1.7243671417236328
+                ],
+                "purchase": [
+                  -0.41105183959007263,
+                  -2.2590034008026123,
+                  2.730212926864624
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "colour_coordination",
+                "style_relationship",
+                "pattern_relationship"
+              ]
+            },
+            "interpretation": "NLI_support_with_independent_source_scope"
+          }
+        ],
+        "fully_interpreted": true,
+        "adapter_sha256": "622f67cffea659a782125c3742696fac2ddc32326ba6d79cc8e52c4a7a033ba6",
+        "syntax_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "identity_sha256": "95c549169d70cbf0f64ed87b6bc5c1231112ba665a45d7a2bed2f71d6a8efe99"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "Which garment in this outfit has stripes?",
+          "tokens": [
+            {
+              "text": "Which",
+              "start": 0,
+              "lemma": "which",
+              "pos": "DET",
+              "tag": "WDT",
+              "dep": "det",
+              "head": 1
+            },
+            {
+              "text": "garment",
+              "start": 6,
+              "lemma": "garment",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "nsubj",
+              "head": 5
+            },
+            {
+              "text": "in",
+              "start": 14,
+              "lemma": "in",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 1
+            },
+            {
+              "text": "this",
+              "start": 17,
+              "lemma": "this",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 4
+            },
+            {
+              "text": "outfit",
+              "start": 22,
+              "lemma": "outfit",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 2
+            },
+            {
+              "text": "has",
+              "start": 29,
+              "lemma": "have",
+              "pos": "VERB",
+              "tag": "VBZ",
+              "dep": "ROOT",
+              "head": 5
+            },
+            {
+              "text": "stripes",
+              "start": 33,
+              "lemma": "stripe",
+              "pos": "NOUN",
+              "tag": "NNS",
+              "dep": "dobj",
+              "head": 5
+            },
+            {
+              "text": "?",
+              "start": 40,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 5
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 8,
+              "root": 5
+            }
+          ]
+        },
+        {
+          "kind": "classifier",
+          "source": "Which garment in this outfit has stripes?",
+          "value": {
+            "version": "review-appearance-intent-nli-1.0.0",
+            "source": "Which garment in this outfit has stripes?",
+            "source_sha256": "ca14e70eda2a6736fddc8cce4e224d5dc21642635dbc15fda5840053759d00ec",
+            "model": {
+              "version": "extractive-semantic-models-1.0.0",
+              "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+              "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+              "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+              "syntax_model": "en_core_web_sm-3.8.0",
+              "syntax_runtime": "spacy-3.8.18",
+              "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+              "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+              "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+            },
+            "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+            "logits": {
+              "general_appearance": [
+                -2.723087787628174,
+                2.1036672592163086,
+                0.2161599099636078
+              ],
+              "colour_coordination": [
+                -2.777589797973633,
+                2.394212484359741,
+                -0.04025428369641304
+              ],
+              "style_relationship": [
+                -2.7797036170959473,
+                2.1449952125549316,
+                0.2296319156885147
+              ],
+              "pattern_relationship": [
+                -2.552985906600952,
+                2.1490044593811035,
+                0.00017619016580283642
+              ],
+              "layering_relationship": [
+                -1.0099232196807861,
+                0.1410950869321823,
+                0.6511068940162659
+              ],
+              "improvement": [
+                -2.5110936164855957,
+                0.18955570459365845,
+                2.12986421585083
+              ],
+              "style_transformation": [
+                -2.104217767715454,
+                0.6656278371810913,
+                1.1668375730514526
+              ],
+              "occasion_appearance": [
+                -3.2744927406311035,
+                0.6753790974617004,
+                2.3675215244293213
+              ],
+              "unsupported": [
+                -1.475164532661438,
+                -0.4034942090511322,
+                1.7243671417236328
+              ],
+              "purchase": [
+                -0.41105183959007263,
+                -2.2590034008026123,
+                2.730212926864624
+              ]
+            },
+            "labels": {
+              "contradiction": 0,
+              "entailment": 1,
+              "neutral": 2
+            },
+            "entailed": [
+              "general_appearance",
+              "colour_coordination",
+              "style_relationship",
+              "pattern_relationship"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A075",
+      "sources": {
+        "goal": "I am meeting someone for coffee; is this outfit suitable?",
+        "occasion": "",
+        "requirements": ""
+      },
+      "actual": {
+        "version": "outfit-review-request-1.2.0",
+        "sources": {
+          "goal": "I am meeting someone for coffee; is this outfit suitable?",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "occasion_appearance",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 31,
+              "text": "I am meeting someone for coffee"
+            }
+          },
+          {
+            "kind": "occasion_appearance",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 33,
+              "end": 57,
+              "text": "is this outfit suitable?"
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 31,
+              "text": "I am meeting someone for coffee"
+            },
+            "interpretation": {
+              "version": "outfit-review-occasion-1.0.0",
+              "original_text": "I am meeting someone for coffee",
+              "context": "social.cafe_meetup",
+              "role": "unspecified",
+              "dress_code": null,
+              "formality": null,
+              "grammar": "hybrid-semantic-intent-1.4.1",
+              "interpretation_sha256": "4257f29836ef109dd67fe7835134b25e075d31c28467ee54d64081f9bc5d0b98",
+              "requirements": [],
+              "inferred_dress_code": false
+            }
+          }
+        ],
+        "unresolved": [],
+        "appearance_targets": [],
+        "segments": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 31,
+              "text": "I am meeting someone for coffee"
+            },
+            "meaning": "clause"
+          },
+          {
+            "source": {
+              "field": "goal",
+              "start": 33,
+              "end": 57,
+              "text": "is this outfit suitable?"
+            },
+            "meaning": "clause"
+          }
+        ],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 33,
+              "end": 57,
+              "text": "is this outfit suitable?"
+            },
+            "kinds": [
+              "general_appearance"
+            ],
+            "kind": "whole_outfit",
+            "selectors": [],
+            "requested_layer_order": null
+          }
+        ],
+        "restrictions": [],
+        "evidence_constraints": [],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 33,
+              "end": 57,
+              "text": "is this outfit suitable?"
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "is this outfit suitable?",
+              "source_sha256": "1b7c9f47f3887c69d30d165e27cdab0ad7465abe26b9a9b084fcf180ed3025f5",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -3.0095996856689453,
+                  1.6999527215957642,
+                  0.9468684792518616
+                ],
+                "colour_coordination": [
+                  -1.8447301387786865,
+                  -0.7430475950241089,
+                  2.492478847503662
+                ],
+                "style_relationship": [
+                  -3.0229034423828125,
+                  2.1597659587860107,
+                  0.4615388512611389
+                ],
+                "pattern_relationship": [
+                  -1.457898497581482,
+                  -1.369242787361145,
+                  2.8015966415405273
+                ],
+                "layering_relationship": [
+                  -1.7830488681793213,
+                  -0.5246728658676147,
+                  2.1865463256835938
+                ],
+                "improvement": [
+                  -2.5638458728790283,
+                  0.7156544327735901,
+                  1.590208649635315
+                ],
+                "style_transformation": [
+                  -1.2820966243743896,
+                  -0.13597632944583893,
+                  1.2274547815322876
+                ],
+                "occasion_appearance": [
+                  -4.152130603790283,
+                  1.83854341506958,
+                  1.9639427661895752
+                ],
+                "unsupported": [
+                  -2.3365020751953125,
+                  0.25046220421791077,
+                  1.8785544633865356
+                ],
+                "purchase": [
+                  -0.964553713798523,
+                  -1.227335810661316,
+                  2.1322999000549316
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "style_relationship"
+              ]
+            },
+            "interpretation": "NLI_support_with_independent_source_scope"
+          }
+        ],
+        "fully_interpreted": true,
+        "adapter_sha256": "622f67cffea659a782125c3742696fac2ddc32326ba6d79cc8e52c4a7a033ba6",
+        "syntax_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "identity_sha256": "8aa40c163b26af77c25e1015ac82c650bc9809a818485b504e9c06c01a4b3745"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "I am meeting someone for coffee; is this outfit suitable?",
+          "tokens": [
+            {
+              "text": "I",
+              "start": 0,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 2
+            },
+            {
+              "text": "am",
+              "start": 2,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VBP",
+              "dep": "aux",
+              "head": 2
+            },
+            {
+              "text": "meeting",
+              "start": 5,
+              "lemma": "meet",
+              "pos": "VERB",
+              "tag": "VBG",
+              "dep": "ccomp",
+              "head": 7
+            },
+            {
+              "text": "someone",
+              "start": 13,
+              "lemma": "someone",
+              "pos": "PRON",
+              "tag": "NN",
+              "dep": "dobj",
+              "head": 2
+            },
+            {
+              "text": "for",
+              "start": 21,
+              "lemma": "for",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 3
+            },
+            {
+              "text": "coffee",
+              "start": 25,
+              "lemma": "coffee",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 4
+            },
+            {
+              "text": ";",
+              "start": 31,
+              "lemma": ";",
+              "pos": "PUNCT",
+              "tag": ":",
+              "dep": "punct",
+              "head": 7
+            },
+            {
+              "text": "is",
+              "start": 33,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VBZ",
+              "dep": "ROOT",
+              "head": 7
+            },
+            {
+              "text": "this",
+              "start": 36,
+              "lemma": "this",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 9
+            },
+            {
+              "text": "outfit",
+              "start": 41,
+              "lemma": "outfit",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "nsubj",
+              "head": 7
+            },
+            {
+              "text": "suitable",
+              "start": 48,
+              "lemma": "suitable",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "acomp",
+              "head": 7
+            },
+            {
+              "text": "?",
+              "start": 56,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 7
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 12,
+              "root": 7
+            }
+          ]
+        },
+        {
+          "kind": "syntax",
+          "source": "I am meeting someone for coffee",
+          "tokens": [
+            {
+              "text": "I",
+              "start": 0,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 2
+            },
+            {
+              "text": "am",
+              "start": 2,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VBP",
+              "dep": "aux",
+              "head": 2
+            },
+            {
+              "text": "meeting",
+              "start": 5,
+              "lemma": "meet",
+              "pos": "VERB",
+              "tag": "VBG",
+              "dep": "ROOT",
+              "head": 2
+            },
+            {
+              "text": "someone",
+              "start": 13,
+              "lemma": "someone",
+              "pos": "PRON",
+              "tag": "NN",
+              "dep": "dobj",
+              "head": 2
+            },
+            {
+              "text": "for",
+              "start": 21,
+              "lemma": "for",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 3
+            },
+            {
+              "text": "coffee",
+              "start": 25,
+              "lemma": "coffee",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 4
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 6,
+              "root": 2
+            }
+          ]
+        },
+        {
+          "kind": "syntax",
+          "source": "coffee",
+          "tokens": [
+            {
+              "text": "coffee",
+              "start": 0,
+              "lemma": "coffee",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "ROOT",
+              "head": 0
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 1,
+              "root": 0
+            }
+          ]
+        },
+        {
+          "kind": "activity",
+          "source": "coffee",
+          "value": {
+            "version": "outfit-review-occasion-1.0.0",
+            "original_text": "coffee",
+            "context": "social.cafe_meetup",
+            "role": "unspecified",
+            "dress_code": null,
+            "formality": null,
+            "grammar": "hybrid-semantic-intent-1.4.1",
+            "interpretation_sha256": "8fbfd310642d99a8425d9747c8bbf04e07c7000c3d0273c04fd4679e8aee0892",
+            "requirements": [],
+            "inferred_dress_code": false
+          }
+        },
+        {
+          "kind": "activity",
+          "source": "I am meeting someone for coffee",
+          "value": {
+            "version": "outfit-review-occasion-1.0.0",
+            "original_text": "I am meeting someone for coffee",
+            "context": "social.cafe_meetup",
+            "role": "unspecified",
+            "dress_code": null,
+            "formality": null,
+            "grammar": "hybrid-semantic-intent-1.4.1",
+            "interpretation_sha256": "4257f29836ef109dd67fe7835134b25e075d31c28467ee54d64081f9bc5d0b98",
+            "requirements": [],
+            "inferred_dress_code": false
+          }
+        },
+        {
+          "kind": "syntax",
+          "source": "is this outfit suitable?",
+          "tokens": [
+            {
+              "text": "is",
+              "start": 0,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VBZ",
+              "dep": "ROOT",
+              "head": 0
+            },
+            {
+              "text": "this",
+              "start": 3,
+              "lemma": "this",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 2
+            },
+            {
+              "text": "outfit",
+              "start": 8,
+              "lemma": "outfit",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "nsubj",
+              "head": 0
+            },
+            {
+              "text": "suitable",
+              "start": 15,
+              "lemma": "suitable",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "acomp",
+              "head": 0
+            },
+            {
+              "text": "?",
+              "start": 23,
+              "lemma": "?",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 0
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 5,
+              "root": 0
+            }
+          ]
+        },
+        {
+          "kind": "classifier",
+          "source": "is this outfit suitable?",
+          "value": {
+            "version": "review-appearance-intent-nli-1.0.0",
+            "source": "is this outfit suitable?",
+            "source_sha256": "1b7c9f47f3887c69d30d165e27cdab0ad7465abe26b9a9b084fcf180ed3025f5",
+            "model": {
+              "version": "extractive-semantic-models-1.0.0",
+              "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+              "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+              "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+              "syntax_model": "en_core_web_sm-3.8.0",
+              "syntax_runtime": "spacy-3.8.18",
+              "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+              "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+              "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+            },
+            "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+            "logits": {
+              "general_appearance": [
+                -3.0095996856689453,
+                1.6999527215957642,
+                0.9468684792518616
+              ],
+              "colour_coordination": [
+                -1.8447301387786865,
+                -0.7430475950241089,
+                2.492478847503662
+              ],
+              "style_relationship": [
+                -3.0229034423828125,
+                2.1597659587860107,
+                0.4615388512611389
+              ],
+              "pattern_relationship": [
+                -1.457898497581482,
+                -1.369242787361145,
+                2.8015966415405273
+              ],
+              "layering_relationship": [
+                -1.7830488681793213,
+                -0.5246728658676147,
+                2.1865463256835938
+              ],
+              "improvement": [
+                -2.5638458728790283,
+                0.7156544327735901,
+                1.590208649635315
+              ],
+              "style_transformation": [
+                -1.2820966243743896,
+                -0.13597632944583893,
+                1.2274547815322876
+              ],
+              "occasion_appearance": [
+                -4.152130603790283,
+                1.83854341506958,
+                1.9639427661895752
+              ],
+              "unsupported": [
+                -2.3365020751953125,
+                0.25046220421791077,
+                1.8785544633865356
+              ],
+              "purchase": [
+                -0.964553713798523,
+                -1.227335810661316,
+                2.1322999000549316
+              ]
+            },
+            "labels": {
+              "contradiction": 0,
+              "entailment": 1,
+              "neutral": 2
+            },
+            "entailed": [
+              "general_appearance",
+              "style_relationship"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A077",
+      "sources": {
+        "goal": "I want the whole outfit to be more formal and less formal at the same time.",
+        "occasion": "",
+        "requirements": ""
+      },
+      "actual": {
+        "version": "outfit-review-request-1.2.0",
+        "sources": {
+          "goal": "I want the whole outfit to be more formal and less formal at the same time.",
+          "occasion": "",
+          "requirements": ""
+        },
+        "intents": [
+          {
+            "kind": "improvement",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 75,
+              "text": "I want the whole outfit to be more formal and less formal at the same time."
+            }
+          },
+          {
+            "kind": "style_transformation",
+            "covered": true,
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 75,
+              "text": "I want the whole outfit to be more formal and less formal at the same time."
+            }
+          }
+        ],
+        "clauses": [],
+        "occasions": [],
+        "unresolved": [],
+        "appearance_targets": [
+          {
+            "style": "formal",
+            "value": "formal",
+            "direction": "more",
+            "kind": "style",
+            "mandatory": false,
+            "scope": {
+              "kind": "whole_outfit",
+              "selectors": []
+            },
+            "source": {
+              "field": "goal",
+              "start": 35,
+              "end": 41,
+              "text": "formal"
+            }
+          },
+          {
+            "style": "formal",
+            "value": "formal",
+            "direction": "less",
+            "kind": "style",
+            "mandatory": false,
+            "scope": {
+              "kind": "whole_outfit",
+              "selectors": []
+            },
+            "source": {
+              "field": "goal",
+              "start": 51,
+              "end": 57,
+              "text": "formal"
+            }
+          }
+        ],
+        "segments": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 75,
+              "text": "I want the whole outfit to be more formal and less formal at the same time."
+            },
+            "meaning": "clause"
+          }
+        ],
+        "comparison_scopes": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 75,
+              "text": "I want the whole outfit to be more formal and less formal at the same time."
+            },
+            "kinds": [
+              "improvement",
+              "style_transformation"
+            ],
+            "kind": "whole_outfit",
+            "selectors": [],
+            "requested_layer_order": null
+          }
+        ],
+        "restrictions": [],
+        "evidence_constraints": [],
+        "semantic_evidence": [
+          {
+            "source": {
+              "field": "goal",
+              "start": 0,
+              "end": 75,
+              "text": "I want the whole outfit to be more formal and less formal at the same time."
+            },
+            "prediction": {
+              "version": "review-appearance-intent-nli-1.0.0",
+              "source": "I want the whole outfit to be more formal and less formal at the same time.",
+              "source_sha256": "28860cba7573cc97a5e3c474a3e72166106c5136cdbf281150f6d6ee230e5626",
+              "model": {
+                "version": "extractive-semantic-models-1.0.0",
+                "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+                "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+                "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+                "syntax_model": "en_core_web_sm-3.8.0",
+                "syntax_runtime": "spacy-3.8.18",
+                "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+                "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+                "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+              },
+              "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+              "logits": {
+                "general_appearance": [
+                  -2.6847286224365234,
+                  1.4653851985931396,
+                  0.874173104763031
+                ],
+                "colour_coordination": [
+                  -0.7682678699493408,
+                  -1.778861403465271,
+                  2.5477099418640137
+                ],
+                "style_relationship": [
+                  -1.35448157787323,
+                  -0.646476686000824,
+                  1.8743664026260376
+                ],
+                "pattern_relationship": [
+                  -0.3617419898509979,
+                  -1.883378267288208,
+                  2.2502331733703613
+                ],
+                "layering_relationship": [
+                  -0.25257381796836853,
+                  -1.9430114030838013,
+                  2.2086400985717773
+                ],
+                "improvement": [
+                  -1.7651691436767578,
+                  0.7884877324104309,
+                  0.6914305090904236
+                ],
+                "style_transformation": [
+                  -0.9303523302078247,
+                  0.9758302569389343,
+                  -0.3450103998184204
+                ],
+                "occasion_appearance": [
+                  -1.4489539861679077,
+                  -0.32218047976493835,
+                  1.6064581871032715
+                ],
+                "unsupported": [
+                  -0.1427861452102661,
+                  -2.0375521183013916,
+                  2.202005624771118
+                ],
+                "purchase": [
+                  1.527725100517273,
+                  -3.0304741859436035,
+                  1.6344475746154785
+                ]
+              },
+              "labels": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 2
+              },
+              "entailed": [
+                "general_appearance",
+                "improvement",
+                "style_transformation"
+              ]
+            },
+            "interpretation": "NLI_support_with_independent_source_scope"
+          }
+        ],
+        "fully_interpreted": true,
+        "adapter_sha256": "622f67cffea659a782125c3742696fac2ddc32326ba6d79cc8e52c4a7a033ba6",
+        "syntax_identity": {
+          "version": "extractive-semantic-models-1.0.0",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+        },
+        "identity_sha256": "30758d2a3dca32995b0ee932fcac229db76b47925d72dd3e26d6a20689ea709d"
+      },
+      "trace": [
+        {
+          "kind": "syntax",
+          "source": "I want the whole outfit to be more formal and less formal at the same time.",
+          "tokens": [
+            {
+              "text": "I",
+              "start": 0,
+              "lemma": "I",
+              "pos": "PRON",
+              "tag": "PRP",
+              "dep": "nsubj",
+              "head": 1
+            },
+            {
+              "text": "want",
+              "start": 2,
+              "lemma": "want",
+              "pos": "VERB",
+              "tag": "VBP",
+              "dep": "ROOT",
+              "head": 1
+            },
+            {
+              "text": "the",
+              "start": 7,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 4
+            },
+            {
+              "text": "whole",
+              "start": 11,
+              "lemma": "whole",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 4
+            },
+            {
+              "text": "outfit",
+              "start": 17,
+              "lemma": "outfit",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "nsubj",
+              "head": 6
+            },
+            {
+              "text": "to",
+              "start": 24,
+              "lemma": "to",
+              "pos": "PART",
+              "tag": "TO",
+              "dep": "aux",
+              "head": 6
+            },
+            {
+              "text": "be",
+              "start": 27,
+              "lemma": "be",
+              "pos": "AUX",
+              "tag": "VB",
+              "dep": "ccomp",
+              "head": 1
+            },
+            {
+              "text": "more",
+              "start": 30,
+              "lemma": "more",
+              "pos": "ADV",
+              "tag": "RBR",
+              "dep": "advmod",
+              "head": 8
+            },
+            {
+              "text": "formal",
+              "start": 35,
+              "lemma": "formal",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "acomp",
+              "head": 6
+            },
+            {
+              "text": "and",
+              "start": 42,
+              "lemma": "and",
+              "pos": "CCONJ",
+              "tag": "CC",
+              "dep": "cc",
+              "head": 8
+            },
+            {
+              "text": "less",
+              "start": 46,
+              "lemma": "less",
+              "pos": "ADV",
+              "tag": "RBR",
+              "dep": "advmod",
+              "head": 11
+            },
+            {
+              "text": "formal",
+              "start": 51,
+              "lemma": "formal",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "conj",
+              "head": 8
+            },
+            {
+              "text": "at",
+              "start": 58,
+              "lemma": "at",
+              "pos": "ADP",
+              "tag": "IN",
+              "dep": "prep",
+              "head": 6
+            },
+            {
+              "text": "the",
+              "start": 61,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 15
+            },
+            {
+              "text": "same",
+              "start": 65,
+              "lemma": "same",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 15
+            },
+            {
+              "text": "time",
+              "start": 70,
+              "lemma": "time",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "pobj",
+              "head": 12
+            },
+            {
+              "text": ".",
+              "start": 74,
+              "lemma": ".",
+              "pos": "PUNCT",
+              "tag": ".",
+              "dep": "punct",
+              "head": 1
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 17,
+              "root": 1
+            }
+          ]
+        },
+        {
+          "kind": "syntax",
+          "source": "the same time",
+          "tokens": [
+            {
+              "text": "the",
+              "start": 0,
+              "lemma": "the",
+              "pos": "DET",
+              "tag": "DT",
+              "dep": "det",
+              "head": 2
+            },
+            {
+              "text": "same",
+              "start": 4,
+              "lemma": "same",
+              "pos": "ADJ",
+              "tag": "JJ",
+              "dep": "amod",
+              "head": 2
+            },
+            {
+              "text": "time",
+              "start": 9,
+              "lemma": "time",
+              "pos": "NOUN",
+              "tag": "NN",
+              "dep": "ROOT",
+              "head": 2
+            }
+          ],
+          "sentences": [
+            {
+              "start": 0,
+              "end": 3,
+              "root": 2
+            }
+          ]
+        },
+        {
+          "kind": "activity_refusal",
+          "source": "the same time",
+          "reason": "State the wearer activity, rather than asking the assistant to perform an action",
+          "error_type": "ValueError"
+        },
+        {
+          "kind": "classifier",
+          "source": "I want the whole outfit to be more formal and less formal at the same time.",
+          "value": {
+            "version": "review-appearance-intent-nli-1.0.0",
+            "source": "I want the whole outfit to be more formal and less formal at the same time.",
+            "source_sha256": "28860cba7573cc97a5e3c474a3e72166106c5136cdbf281150f6d6ee230e5626",
+            "model": {
+              "version": "extractive-semantic-models-1.0.0",
+              "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+              "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+              "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+              "syntax_model": "en_core_web_sm-3.8.0",
+              "syntax_runtime": "spacy-3.8.18",
+              "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+              "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+              "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+            },
+            "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+            "logits": {
+              "general_appearance": [
+                -2.6847286224365234,
+                1.4653851985931396,
+                0.874173104763031
+              ],
+              "colour_coordination": [
+                -0.7682678699493408,
+                -1.778861403465271,
+                2.5477099418640137
+              ],
+              "style_relationship": [
+                -1.35448157787323,
+                -0.646476686000824,
+                1.8743664026260376
+              ],
+              "pattern_relationship": [
+                -0.3617419898509979,
+                -1.883378267288208,
+                2.2502331733703613
+              ],
+              "layering_relationship": [
+                -0.25257381796836853,
+                -1.9430114030838013,
+                2.2086400985717773
+              ],
+              "improvement": [
+                -1.7651691436767578,
+                0.7884877324104309,
+                0.6914305090904236
+              ],
+              "style_transformation": [
+                -0.9303523302078247,
+                0.9758302569389343,
+                -0.3450103998184204
+              ],
+              "occasion_appearance": [
+                -1.4489539861679077,
+                -0.32218047976493835,
+                1.6064581871032715
+              ],
+              "unsupported": [
+                -0.1427861452102661,
+                -2.0375521183013916,
+                2.202005624771118
+              ],
+              "purchase": [
+                1.527725100517273,
+                -3.0304741859436035,
+                1.6344475746154785
+              ]
+            },
+            "labels": {
+              "contradiction": 0,
+              "entailment": 1,
+              "neutral": 2
+            },
+            "entailed": [
+              "general_appearance",
+              "improvement",
+              "style_transformation"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
