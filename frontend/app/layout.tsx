@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SessionGate from "@/components/SessionGate";
 
 export const metadata: Metadata = {
   title: "AURA — Smart Wardrobe",
@@ -24,7 +25,7 @@ export default function RootLayout({
           margin: "0px",
         }}
       >
-        {children}
+        <SessionGate>{children}</SessionGate>
       </body>
     </html>
   );

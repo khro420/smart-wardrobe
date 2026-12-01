@@ -77,6 +77,15 @@ class SqliteRecommendationRepository:
             raise ValueError("Expected Homepage persistence command.")
         return self._persist(command)
 
+    def latest_homepage_key(self, user_id, wearer_profile_id=None):
+        """Previous complete draw for this owner/wearer; no model or rescoring."""
+        conn = self._connect()
+        try:
+            row = conn.execute("SELECT id FROM recommendations WHERE user_id=? AND profile_id IS ? AND recommendation_type='homepage' AND status IN ('available','saved') ORDER BY created_at DESC,id DESC LIMIT 1", (user_id,wearer_profile_id)).fetchone()
+            if row is None:return None
+            return tuple((r['garment_role'],r['garment_id']) for r in conn.execute('SELECT garment_role,garment_id FROM recommendation_items WHERE recommendation_id=? ORDER BY item_order',(row['id'],)))
+        finally:conn.close()
+
     def _persist(self, command: RecommendationWrite):
         if not isinstance(command, RecommendationWrite):
             raise ValueError("Expected immutable persistence command.")

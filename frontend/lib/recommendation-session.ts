@@ -19,9 +19,9 @@ export function homepageFlowKey(wearerProfileId = getSelectedWardrobeProfileId()
   if (!isWearerId(wearerProfileId)) throw new Error("Choose the intended wearer first.");
   const owner = sessionOwner(wearerProfileId);
   const state = window.history.state ?? {};
-  if (state.wardrobeHomepage?.owner === owner) return state.wardrobeHomepage.key as string;
   const key = crypto.randomUUID();
-  // Preserve Next's own history fields; one flow is one browser history entry.
+  // A fresh mounted/resumed Home visit starts a new idempotent submission.
+  // Reload/back must not replay a previous browser history entry's draw.
   window.history.replaceState({ ...state, wardrobeHomepage: { owner, key } }, "");
   return key;
 }

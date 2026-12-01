@@ -17,7 +17,7 @@ export default function AuthPage() {
         await register(email.trim(), password, displayName.trim(), confirmation);
         setMode("login"); setPassword(""); setConfirmation(""); setNotice("Account created. Sign in to continue.");
       } else {
-        const session = await login(email.trim(), password); saveAccessToken(session.access_token); router.push("/");
+        const session = await login(email.trim(), password); saveAccessToken(session.access_token); router.replace("/");
       }
     } catch (e) { setError(e instanceof Error ? e.message : "Authentication failed."); }
     finally { setBusy(false); }

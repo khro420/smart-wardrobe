@@ -157,7 +157,7 @@ def test_all_four_structures_persist_exact_order(store):
             c.execute("INSERT INTO processing_items(id,job_id,detected_category,confidence,crop_media_id,preferred_media_id,attributes_json,review_status,created_at) VALUES(?,'job',?,1,'media','media','{}','confirmed','now')",(identifier,category))
             c.execute("INSERT INTO garments(id,user_id,processing_item_id,preferred_media_id,name,category,attributes_json,created_at,updated_at) VALUES(?,'owner',?,'media',?,?,'{}','now','now')",(identifier,identifier,identifier,category))
     expected = [ [('top','upper'),('bottom','lower')], [('top','upper'),('bottom','lower'),('outer','outerwear')], [('garment','one_piece')], [('garment','one_piece'),('outer','outerwear')] ]
-    for index,draws in enumerate(([1,1,1],[0,1,1],[1,0,1],[1,1,0])):
+    for index,draws in enumerate(([1,1,1],[1,1],[0,1],[1,0])):
         sequence = iter(draws)
         result = service(store,ReservoirSelector(lambda n:next(sequence))).recommend('owner',f'structure-{index}')
         assert result['status'] == 'Selected'
@@ -213,6 +213,7 @@ def test_concurrent_homepage_retries_persist_one(store):
     path, repo, _ = store
     barrier = threading.Barrier(4)
     class ConcurrentRepository:
+        def latest_homepage_key(self,*args):return repo.latest_homepage_key(*args)
         def find_homepage_submission(self,*args):
             result = repo.find_homepage_submission(*args)
             barrier.wait(timeout=5)
@@ -241,6 +242,7 @@ def test_existing_conflict_rejected_before_generation(store):
 def test_lost_response_recovers_committed_result_without_reroll(store):
     path, repo, _ = store
     class LostResponseRepository:
+        def latest_homepage_key(self,*args):return repo.latest_homepage_key(*args)
         def find_homepage_submission(self,*args):
             return repo.find_homepage_submission(*args)
         def persist_homepage(self,command):

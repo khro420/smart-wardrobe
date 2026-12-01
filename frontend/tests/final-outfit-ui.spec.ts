@@ -17,7 +17,8 @@ async function setup(page:Page,{refuse=false,busyRating=false}:{refuse?:boolean;
  await page.addInitScript(id=>{sessionStorage.setItem("smart_wardrobe_access_token","ui-only-intercepted-token");sessionStorage.setItem("smart_wardrobe_profile_id",id);},profile);
  await page.route("**/api/v1/**",async route=>{
   const req=route.request(),url=new URL(req.url()),p=url.pathname;let data:unknown={};let status=200;
-  if(p.includes("/candidate/capabilities")){candidateReads++;data={enabled:true,interpreter:"isolated-research"};}
+  if(p.endsWith("/account/profile"))data={id:"disposable-ui-owner",display_name:"UI owner"};
+  else if(p.includes("/candidate/capabilities")){candidateReads++;data={enabled:true,interpreter:"isolated-research"};}
   else if(p.includes("/wardrobe-profiles")&&p.endsWith("/category-eligibility"))data={version:"wearer-category-capabilities-1.0.0",enabled:false,configured:true,profile_id:profile,allowed_categories:record.items.map((i:{category:string})=>i.category)};
   else if(p.endsWith("/wardrobe-profiles"))data=[{id:profile,name:"My wardrobe",is_default:true,status:"active"}];
   else if(p.endsWith("/activity"))data={jobs:[]};

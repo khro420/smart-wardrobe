@@ -19,18 +19,22 @@ class ReservoirSelector:
     def __init__(self, random_below=None):
         self.random_below = random_below or randbelow
 
-    def select(self, session):
-        selected, count = None, 0
+    def select(self, session, *, avoid_key=None):
+        selected, fallback, count, alternatives = None, None, 0, 0
         try:
             for candidate in session:
                 if not isinstance(candidate, OutfitCandidate):
                     raise IncompleteSelection("Invalid candidate stream.")
                 count += 1
-                if count == 1:
+                if avoid_key is not None and candidate.key == avoid_key:
+                    fallback = candidate
+                    continue
+                alternatives += 1
+                if alternatives == 1:
                     selected = candidate
                 else:
-                    draw = self.random_below(count)
-                    if isinstance(draw, bool) or not isinstance(draw, int) or not 0 <= draw < count:
+                    draw = self.random_below(alternatives)
+                    if isinstance(draw, bool) or not isinstance(draw, int) or not 0 <= draw < alternatives:
                         raise IncompleteSelection("Invalid random source.")
                     if draw == 0:
                         selected = candidate
@@ -41,7 +45,7 @@ class ReservoirSelector:
             if result.status not in expected:
                 raise IncompleteSelection("Unexpected terminal candidate status.")
             session.close()  # Even a late close failure invalidates the sample.
-            return ReservoirSelection(selected, count, result.status)
+            return ReservoirSelection(selected or fallback, count, result.status)
         except BaseException:
             try:
                 session.close()

@@ -28,6 +28,8 @@ class HomepageRecommendationService:
             timings["lookup_seconds"] = perf_counter() - start
             if prior is not None:
                 return self._success(prior, True, timings)
+            previous = self.repository.latest_homepage_key(user_id,wearer.profile_id if wearer else None)
+            avoid_key = previous if isinstance(previous,tuple) and previous else None
             stage = "generation"
             start = perf_counter()
             from app.application.wardrobe import wearer_category_service as categories
@@ -46,7 +48,7 @@ class HomepageRecommendationService:
                 session = None
                 return {"status": status, "complete": False}
             start = perf_counter()
-            selection = self.selector.select(session)
+            selection = self.selector.select(session,avoid_key=avoid_key) if avoid_key is not None else self.selector.select(session)
             session = None
             timings["enumeration_selection_seconds"] = perf_counter() - start
             if selection.candidate is None:
@@ -55,7 +57,8 @@ class HomepageRecommendationService:
                 return {"status": selection.status, "complete": True, "candidate_count": 0, "timings": timings}
             provenance = {
                 "homepage_policy": "phase5b-1.0.0", "structure_policy": self.engine.generator.policy.version,
-                "selection": "uniform_candidate_reservoir_v1", "candidate_count": selection.count,
+                "selection": "uniform_nonrepeating_reservoir_v1", "candidate_count": selection.count,
+                "previous_outfit_avoided": avoid_key is not None and selection.candidate.key != avoid_key,
                 "validity": "approved_structural_policy_only", "compatibility_scoring": "not_applicable",
             }
             command = RecommendationWrite(user_id, "homepage", submission_key, "{}", selection.candidate, json.dumps(provenance),wearer=wearer,eligibility=scope.eligibility if scope else None)

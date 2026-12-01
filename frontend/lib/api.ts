@@ -37,6 +37,15 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new Error("Could not connect to the wardrobe service. Check your connection and try again.");
   }
   if (!response.ok) {
+    // Expiry/revocation from any protected API closes only that same session.
+    // A late response must never clear a newer sign-in; failed login/logout
+    // retain their existing form/revocation handling.
+    if (response.status === 401 && typeof window !== "undefined" && !["/account/login","/account/register","/account/logout"].includes(path)) {
+      const sent = headers.get("Authorization");
+      if(sent && sent === `Bearer ${getAccessToken()}`){
+        clearAccessToken();window.dispatchEvent(new Event("smart-wardrobe-session-expired"));
+      }
+    }
     const detail = await response.json().catch(() => null);
     const quotaError = response.status === 409 && detail?.detail?.code === "WardrobeQuotaExceeded" && typeof detail.detail.message === "string" ? detail.detail : undefined;
     const outcome = quotaError?.code ?? detail?.detail?.code ?? (typeof detail?.outcome === "string" ? detail.outcome : typeof detail?.status === "string" ? detail.status : undefined);

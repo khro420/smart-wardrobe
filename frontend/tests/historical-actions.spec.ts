@@ -6,12 +6,13 @@ async function fixtures(page: Page, options: Options = {}) {
   const calls: { path: string; method: string; body: Record<string,string> | null }[] = [];
   let saved = options.saved ?? false, stateFailures = options.stateFailures ?? 0, saveFailures = options.saveFailures ?? 0;
   let phase = options.phase ?? "queued";
-  await page.addInitScript(() => sessionStorage.setItem("smart_wardrobe_access_token","owner.9999999999.synthetic"));
+  await page.addInitScript(() => {if(!sessionStorage.getItem("test-history-session-seeded")){sessionStorage.setItem("smart_wardrobe_access_token","owner.9999999999.synthetic");sessionStorage.setItem("test-history-session-seeded","yes");}});
   await page.route("**/api/v1/**", async route => {
     const request = route.request(), url = new URL(request.url());
     const body = request.method() === "POST" ? request.postDataJSON() : null;
     calls.push({path:url.pathname,method:request.method(),body});
     const json = (value: unknown,status=200) => route.fulfill({status,json:value});
+    if (url.pathname.endsWith("/account/profile")) return json({id:"disposable-history-owner",display_name:"History owner"});
     if (url.pathname.endsWith("/saved-outfit")) {
       if (stateFailures-- > 0) return json({detail:"Temporary status failure"},503);
       return json({saved,outfit_id:saved ? "independent-outfit" : null});
@@ -63,9 +64,9 @@ for (const options of [{},{saved:true},{eligible:false},{outerwear:true},{confli
  });
 }
 
-test('history authentication errors are visible and do not trigger generation',async({page})=>{
+test('history authentication expiry returns to login and does not trigger generation',async({page})=>{
  const calls=await fixtures(page);await page.route('**/api/v1/chats/first',route=>route.fulfill({status:401,json:{detail:'Expired'}}));
- await page.goto('/history/first');await expect(page.locator('main [role="alert"]')).toContainText('session has expired');
+ await page.goto('/history/first');await expect(page).toHaveURL(/\/auth$/);await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible();
  expect(calls.filter(c=>c.method!=='GET')).toEqual([]);
 });
 
