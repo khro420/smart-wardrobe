@@ -32,6 +32,40 @@ test.afterAll(async()=>{
  }
 });
 
+test("occasion patch keeps unanswered suitability visible through real routes",async({page})=>{
+ test.skip(process.env.SMART_WARDROBE_OCCASION_BROWSER!=="true","Requires the focused offline occasion controls");
+ const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto(origin);await page.evaluate(t=>sessionStorage.setItem("smart_wardrobe_access_token",t),token);await page.addScriptTag({path:bundle});
+ await page.getByLabel("JPEG or PNG",{exact:false}).setInputFiles({name:"synthetic-control.png",mimeType:"image/png",buffer:readFileSync(path.join(folder,"synthetic-control.png"))});
+ await page.getByLabel("I have permission to use this real photo for outfit review.",{exact:true}).check();
+ await page.getByRole("button",{name:"Upload reference photo",exact:true}).click();
+ await expect(page.getByText("Photo saved privately outside the wardrobe. Confirm the facts below.",{exact:true})).toBeVisible();
+ await page.getByLabel("Clothing type 1",{exact:true}).selectOption("shirt");
+ await page.getByLabel("Add colour to item 1",{exact:true}).selectOption("white");
+ await page.getByRole("button",{name:"Add garment",exact:true}).click();
+ await page.getByLabel("Clothing type 2",{exact:true}).selectOption("shorts");
+ await page.getByLabel("Add colour to item 2",{exact:true}).selectOption("black");
+ const input=page.getByLabel("What would you like to know about your outfit?",{exact:true});
+ const confirmed=page.getByLabel("I checked the clothes for the intended person",{exact:false});
+ const result=page.getByRole("region",{name:"Quick preview results",exact:true});
+ const responses:unknown[]=[];
+ for(const [question,label] of [["Is this outfit suitable for a wedding?","wedding"],["Is this outfit suitable for the office?","office day"]]){
+  await input.fill(question);await expect(confirmed).not.toBeChecked();await confirmed.check();
+  const response=page.waitForResponse(r=>r.url().endsWith("/evaluate")&&r.request().method()==="POST");
+  await page.getByRole("button",{name:"Review my outfit",exact:true}).click();
+  const saved=await response;expect(saved.status()).toBe(200);const body=await saved.json();responses.push(body);
+  expect(body.occasion_feedback.version).toBe("active-review-request-feedback-1.4.8");
+  await expect(result.getByText(`I cannot yet tell whether this outfit suits the ${label}.`,{exact:true})).toBeVisible();
+  await expect(result.getByText(/What look is expected for/)).toBeVisible();
+  await expect(result.getByText(/Confirm the style of your shirt and shorts/)).toBeVisible();
+  await expect(result.getByText(/No major appearance change|You can keep this combination/)).toHaveCount(0);
+  await expect(page.getByLabel("Clothing type 1",{exact:true})).toHaveValue("shirt");
+ }
+ expect(errors).toEqual([]);
+ await page.screenshot({path:path.join(folder,"occasion-patch.png")});
+ writeFileSync(path.join(folder,"OCCASION_RESULTS.json"),JSON.stringify({responses,errors,disposable:true,new_model_calls:0},null,2));
+});
+
 test("candidate actual routes preserve corrections, current result, second question and binding",async({page})=>{
  const requests:string[]=[];page.on("request",r=>{if(r.url().includes("/api/"))requests.push(r.method()+" "+new URL(r.url()).pathname);});
  await page.goto(origin);await page.evaluate(t=>sessionStorage.setItem("smart_wardrobe_access_token",t),token);await page.addScriptTag({path:bundle});

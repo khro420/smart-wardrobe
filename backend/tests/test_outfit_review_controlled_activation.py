@@ -60,7 +60,11 @@ def test_retained_fresh_failures_are_fixed_without_another_model_run(row):
 
 def test_dispatch_and_reversible_profile(monkeypatch):
     monkeypatch.delenv(dispatch.OVERRIDE,raising=False)
-    assert dispatch.capabilities()==dict(request_interpretation_version=language.VERSION,request_feedback_version=candidate.VERSION)
+    capability=dispatch.capabilities()
+    assert capability['request_interpretation_version']==dispatch.OCCASION
+    assert capability['request_feedback_version']=='active-review-request-feedback-1.4.8'
+    assert capability['request_version_source']=='current_default'
+    assert not capability['historical_request_override']
     assert dispatch.resolve(dispatch.LEGACY)[1]=='active-review-request-feedback-1.2.0'
     monkeypatch.setenv(dispatch.OVERRIDE,dispatch.LEGACY)
     assert dispatch.capabilities()['request_feedback_version']=='active-review-request-feedback-1.2.0'

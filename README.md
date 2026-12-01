@@ -80,13 +80,13 @@ live environment files, tokens, database files or config backups to Git.
 - Assistant: **registered-wardrobe-quality-1.2.1**;
   grammar **hybrid-semantic-intent-1.4.5**; 18 supported contexts.
 - Active normal source: owned, confirmed registered garments only.
-- Reviewer: request **outfit-review-request-1.2.7** and assessment
-  **active-review-request-feedback-1.4.7**, using Student 1's original extraction.
+- Reviewer: request **outfit-review-request-1.2.8** and assessment
+  **active-review-request-feedback-1.4.8**, using Student 1's original extraction.
 - `SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED=true`.
 - `SMART_WARDROBE_RECOMMENDATION_PROFILE=registered_wardrobe_quality_v1`.
 - `SMART_WARDROBE_OUTFIT_REVIEW_ENABLED=true`.
 - `SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION=monitored_desktop_v1`.
-- `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.7`.
+- `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.8`.
 - Existing YOLO, ColorAnalyzer, masks/crops, SigLIP and Fashionpedia are unchanged.
   Extraction's actual device remains selected by Student 1's original code.
 - Existing exact scoring, requirement filters, abstention, ratings and history
@@ -211,6 +211,17 @@ confirmation. RAM, VRAM, worker ownership, exclusive locks/leases, monitoring,
 timeouts and cleanup are unchanged. This handoff does not authorize new
 inference or establish general fashion accuracy. Performance/NFR-02 acceptance
 remains deferred. No live source-machine account or wardrobe is part of setup.
+
+For a Reviewer deployment mismatch, compare the authenticated
+`/api/v1/outfit-reviews/clothes/capabilities` response between machines: request
+and feedback versions, historical override, implementation fingerprint, pinned
+NLI revision and installed syntax versions. The resource metadata there checks
+presence/size only; run `backend/scripts/setup_semantic_nlp.py --metadata-only`
+from the backend virtual environment for the full file/hash check without
+loading models. Missing language tools are an installation problem, rather
+than an unsupported wedding or other occasion question. Setup writes the
+current Reviewer selector; an explicit older process/environment override still
+selects its historical reader. Stop the owned backend and restart after setup.
 
 The handoff was checked in an independent source export with a new virtual
 environment, `npm ci`, a successful production build, full 36-file resource

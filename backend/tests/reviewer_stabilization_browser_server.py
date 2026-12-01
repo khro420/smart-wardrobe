@@ -18,9 +18,11 @@ def main():
     pattern=os.getenv('SMART_WARDROBE_PATTERN_BROWSER')=='true'
     conversation_mode=os.getenv('SMART_WARDROBE_CONVERSATION_BROWSER')=='true'
     scenario_mode=os.getenv('SMART_WARDROBE_CONDITIONAL_BROWSER')=='true'
-    stable=os.getenv('SMART_WARDROBE_COMPLETION_BROWSER')=='true' or scenario_mode or conversation_mode
+    occasion_mode=os.getenv('SMART_WARDROBE_OCCASION_BROWSER')=='true'
+    stable=os.getenv('SMART_WARDROBE_COMPLETION_BROWSER')=='true' or scenario_mode or conversation_mode or occasion_mode
     os.environ['SMART_WARDROBE_REVIEWER_REQUEST_VERSION']='outfit-review-request-1.2.7' if conversation_mode else 'outfit-review-request-1.2.6' if scenario_mode else 'outfit-review-request-1.2.5' if stable else 'outfit-review-request-1.2.4' if pattern else 'outfit-review-request-1.2.3' if colour else 'outfit-review-request-1.2.2' if diverse else 'outfit-review-request-1.2.1' if practical else 'outfit-review-request-1.2.0'
     os.environ['SMART_WARDROBE_ENVIRONMENT']='development'
+    if occasion_mode:os.environ['SMART_WARDROBE_REVIEWER_REQUEST_VERSION']='outfit-review-request-1.2.8'
     sys.path.insert(0,str(Path.cwd()))
     from copy import deepcopy
     from fastapi import FastAPI,Header,HTTPException
@@ -68,6 +70,14 @@ def main():
         if os.getenv('SMART_WARDROBE_CONVERSATION_EXPOSED_BROWSER')=='true':
             from tests.reviewer_conversation_controls import exposed_controls
             controls=exposed_controls()
+    if occasion_mode:
+        from tests.test_reviewer_occasion_deployment import question,interpret,fixture
+        from app.application.outfit_review import review_request_v128
+        reader=review_request_v128;controls=[];cache={}
+        for tail in ('a wedding','the office'):
+            raw,doc=question(tail);request=interpret(raw,doc)
+            controls.append(dict(id='CPU_OCCASION_'+tail.replace(' ','_'),sources=request['sources'],request=request,
+                garments=deepcopy(fixture('formal_shirt_sporty_shorts')['garments']),layers=[],verification='Annotated source control, not a fresh model result'))
     cache.update({tuple(row['sources'][f] for f in ('goal','occasion','requirements')):row['request'] for row in controls})
     (folder/'CONTROL_CASES.json').write_text(json.dumps([{k:v for k,v in row.items() if k!='request'} for row in controls],indent=2),encoding='utf8')
     def interpreted(*sources):

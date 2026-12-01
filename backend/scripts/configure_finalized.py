@@ -27,7 +27,7 @@ def configure(storage=None,mode='GPU',port=8000):
     write(ROOT/'frontend/.env.local',dict(NEXT_PUBLIC_API_URL='/api/v1',
       SMART_WARDROBE_BACKEND_URL='http://127.0.0.1:'+str(port),SMART_WARDROBE_LOCAL_PROXY_PROFILE='verified_mixed_v1'))
     print(json.dumps(dict(storage=str(storage),mode=mode,local_secret='preserved or generated; never printed',
-      assistant='registered-wardrobe-quality-1.2.1',reviewer='active-review-request-feedback-1.4.7')))
+      assistant='registered-wardrobe-quality-1.2.1',reviewer='active-review-request-feedback-1.4.8')))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--storage');ap.add_argument('--mode',choices=('CPU','GPU'),default='GPU');ap.add_argument('--backend-port',type=int,default=8000);ap.add_argument('--show-storage',action='store_true');a=ap.parse_args()

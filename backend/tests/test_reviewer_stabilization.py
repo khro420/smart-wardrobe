@@ -84,11 +84,11 @@ def test_academic_activity_retains_useful_outfit_findings_without_presentation_r
     assert result['scores'] is None and not args[0]['requirements']
 
 
-def test_explicit_candidate_dispatch_and_rollback_leave_default_historical_versions(monkeypatch):
+def test_explicit_candidate_dispatch_and_rollback_keep_historical_versions_readable(monkeypatch):
     from app.application.outfit_review import review_dispatch as dispatch
     monkeypatch.delenv(dispatch.OVERRIDE,raising=False)
-    assert dispatch.selected()==dispatch.CURRENT
-    with pytest.raises(ValueError):dispatch.resolve(reader.VERSION)
+    assert dispatch.selected()==dispatch.OCCASION
+    assert dispatch.resolve(reader.VERSION)[1]=='active-review-request-feedback-1.4.0'
     monkeypatch.setenv(dispatch.OVERRIDE,reader.VERSION)
     assert dispatch.capabilities()['request_feedback_version']=='active-review-request-feedback-1.4.0'
     assert dispatch.resolve(dispatch.CURRENT)[1]=='active-review-request-feedback-1.3.0'
