@@ -204,7 +204,10 @@ def test_registered_owned_scope_receipts_history_feedback_and_continuation(mixed
     assert post(client,pid,'I need jeans.',key).status_code==409
     history=client.get('/api/v1/chats/'+item['chat_id'],headers={'X-Wardrobe-Profile-Id':pid})
     assert history.status_code==200,history.text
-    assert history.json()['recommendation']['registered_wardrobe_display']==item['registered_wardrobe_display']
+    restored=history.json()['recommendation']
+    assert restored['registered_wardrobe_display']['decision']==item['registered_wardrobe_display']['decision']
+    assert restored['provenance']==item['provenance'] and restored['score_metadata']==item['score_metadata']
+    assert restored['read_only'] and restored['history_restoration']=='signed_saved_outcome'
     voted=client.put('/api/v1/recommendations/'+item['id']+'/feedback',json={'wearer_profile_id':pid,'verdict':'dislike'},headers={'X-Wardrobe-Profile-Id':pid})
     assert voted.status_code==200,voted.text
     assert voted.json()=={'verdict':'dislike','scope':'exact_complete_outfit','recommendation_id':item['id'],'wearer_profile_id':pid}

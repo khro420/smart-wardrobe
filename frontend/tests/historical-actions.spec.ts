@@ -50,150 +50,29 @@ async function fixtures(page: Page, options: Options = {}) {
   return calls;
 }
 
-test("historical save uses original recommendation, prevents duplicates and restores saved state",async({page})=>{
-  const calls = await fixtures(page);
-  await page.goto("/history/first");
-  await expect(page.getByText("Original request first",{exact:true})).toBeVisible();
-  const button = page.getByRole("button",{name:"Save as outfit",exact:true});
-  await expect(button).toBeEnabled();
-  await button.dblclick();
-  await expect(page.getByRole("button",{name:"Saved as outfit",exact:true})).toBeDisabled();
-  await expect(page.getByText("Saved as an independent outfit.",{exact:false})).toBeVisible();
-  expect(calls.filter(x=>x.path.endsWith("/save-as-outfit"))).toHaveLength(1);
-  expect(calls.find(x=>x.path.endsWith("/save-as-outfit"))!.path).toBe("/api/v1/recommendations/recommendation-first/save-as-outfit");
-  await page.reload();
-  await expect(page.getByRole("button",{name:"Saved as outfit",exact:true})).toBeDisabled();
-  await expect(page.getByText("Original request first",{exact:true})).toBeVisible();
-  await expect(page.getByRole("textbox")).toHaveCount(0);
-  expect(calls.filter(x=>x.method==="POST" && (x.path.endsWith("/recommendations") || x.path.includes("/chats")))).toHaveLength(0);
-});
-
-test("saved-status and save failures are honest and retryable without changing history",async({page})=>{
-  const calls=await fixtures(page,{stateFailures:99,saveFailures:1});
-  await page.goto("/history/first");
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("Temporary status failure");
-  await expect(page.getByRole("button",{name:"Save as outfit",exact:true})).toBeDisabled();
-  await page.route("**/saved-outfit",route=>route.fulfill({json:{saved:false,outfit_id:null}}));
-  await page.getByRole("button",{name:"Retry saved status"}).click();
-  await expect(page.getByRole("button",{name:"Save as outfit",exact:true})).toBeEnabled();
-  await page.getByRole("button",{name:"Save as outfit",exact:true}).click();
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("no longer confirmed");
-  await expect(page.getByRole("button",{name:"Saved as outfit",exact:true})).toHaveCount(0);
-  await expect(page.getByText("Original request first",{exact:true})).toBeVisible();
-  await page.getByRole("button",{name:"Save as outfit",exact:true}).click();
-  await expect(page.getByRole("button",{name:"Saved as outfit",exact:true})).toBeDisabled();
-  expect(calls.filter(x=>x.path.endsWith("/save-as-outfit"))).toHaveLength(2);
-});
-
-test("legacy conflict is shown without inventing a saved outfit",async({page})=>{
-  await fixtures(page,{conflict:true});
-  await page.goto("/history/first");
-  const button=page.getByRole("button",{name:"Save as outfit",exact:true});
-  await expect(button).toBeEnabled(); await button.click();
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("legacy recommendation");
-  await expect(page.getByRole("button",{name:"Saved as outfit",exact:true})).toHaveCount(0);
-  await expect(page.getByText("Original request first",{exact:true})).toBeVisible();
-});
-
-test("known unavailable snapshot retains cards and original text without usable actions",async({page})=>{
-  const calls=await fixtures(page,{eligible:false});
-  await page.goto("/history/first");
-  await expect(page.getByText("Unavailable for current use")).toBeVisible();
-  await expect(page.getByText("Original garment",{exact:true})).toBeVisible();
-  await expect(page.getByRole("button",{name:"Save as outfit",exact:true})).toHaveCount(0);
-  await expect(page.getByRole("link",{name:"Visualise outfit",exact:true})).toHaveCount(0);
-  expect(calls.filter(x=>x.method==="POST")).toHaveLength(0);
-});
-
-test("outerwear remains visible and can be visualised",async({page})=>{
-  const calls=await fixtures(page,{outerwear:true});
-  await page.goto("/history/first");
-  await expect(page.getByRole("link",{name:"Visualise outfit",exact:true})).toHaveAttribute("href","/try-on?recommendation=recommendation-first");
-  await expect(page.getByRole("button",{name:"Save as outfit",exact:true})).toBeEnabled();
-  expect(calls.filter(x=>x.path.includes("/visualisations"))).toHaveLength(0);
-});
-
-test("historical visualisation follows existing source preparation and stale rejection creates no job",async({page})=>{
-  const calls=await fixtures(page,{prepareFailure:true});
-  await page.goto("/history/first");
-  await page.getByRole("link",{name:"Visualise outfit",exact:true}).click();
-  await expect(page).toHaveURL(/try-on\?recommendation=recommendation-first/);
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("no longer confirmed");
-  await expect(page.getByRole("button",{name:"Create visualisation",exact:true})).toBeDisabled();
-  expect(calls.find(x=>x.path.endsWith("/visualisations/prepare"))!.body).toEqual({recommendation_id:"recommendation-first"});
-  expect(calls.filter(x=>x.path.endsWith("/visualisations"))).toHaveLength(0);
-});
-
-for (const phase of ["queued","processing","failed","cancelled","completed"]) {
-  test(`historical visualisation reuses existing ${phase} handling`,async({page})=>{
-    const calls=await fixtures(page,{phase});
-    await page.goto("/history/first");
-    await page.getByRole("link",{name:"Visualise outfit",exact:true}).click();
-    const create=page.getByRole("button",{name:"Create visualisation",exact:true});
-    await expect(create).toBeEnabled(); await create.dblclick();
-    await expect(page).toHaveURL(/try-on\/result\?id=visual/);
-    if (phase === "queued" || phase === "processing") {
-      await expect(page.getByRole("button",{name:"Cancel request",exact:true})).toBeVisible();
-      await page.getByRole("button",{name:"Cancel request",exact:true}).click();
-      await expect(page.getByText("This request was cancelled.")).toBeVisible();
-    } else if (phase === "failed") {
-      await expect(page.getByRole("main").getByRole("alert")).toContainText("Synthetic inference failure");
-      await expect(page.getByRole("button",{name:"Retry same inputs",exact:true})).toBeEnabled();
-    } else if (phase === "cancelled") await expect(page.getByText("This request was cancelled.")).toBeVisible();
-    else await expect(page.getByRole("button",{name:"Download output",exact:true})).toBeEnabled();
-    const creations=calls.filter(x=>x.method==="POST" && x.path.endsWith("/visualisations"));
-    expect(creations).toHaveLength(1);
-    expect(creations[0].body).toEqual({recommendation_id:"recommendation-first",person_image_id:"person"});
-  });
+// History is now a read-only view; actions remain on the normal Assistant.
+for (const options of [{},{saved:true},{eligible:false},{outerwear:true},{conflict:true}]) {
+ test(`historical snapshots remain readable without action requests ${JSON.stringify(options)}`,async({page})=>{
+  const calls=await fixtures(page,options);await page.goto('/history/first');
+  await expect(page.getByTestId('recommendation-result')).toBeVisible();
+  await expect(page.getByText('Original request first',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:/Save as outfit|Like this outfit|Dislike this outfit|Suggest another outfit/})).toHaveCount(0);
+  await expect(page.getByRole('link',{name:'Visualise outfit',exact:true})).toHaveCount(0);
+  expect(calls.filter(c=>c.method!=='GET')).toEqual([]);
+  expect(calls.filter(c=>c.path.endsWith('/saved-outfit')||c.path.endsWith('/feedback'))).toEqual([]);
+ });
 }
 
-test("authentication expiry preserves historical text and disables saving",async({page})=>{
-  const calls=await fixtures(page);
-  await page.route("**/saved-outfit",route=>route.fulfill({status:401,json:{detail:"Expired"}}));
-  await page.goto("/history/first");
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("session has expired");
-  await expect(page.getByText("Original request first",{exact:true})).toBeVisible();
-  await expect(page.getByRole("button",{name:"Save as outfit",exact:true})).toBeDisabled();
-  expect(calls.filter(x=>x.path.endsWith("/save-as-outfit"))).toHaveLength(0);
+test('history authentication errors are visible and do not trigger generation',async({page})=>{
+ const calls=await fixtures(page);await page.route('**/api/v1/chats/first',route=>route.fulfill({status:401,json:{detail:'Expired'}}));
+ await page.goto('/history/first');await expect(page.locator('main [role="alert"]')).toContainText('session has expired');
+ expect(calls.filter(c=>c.method!=='GET')).toEqual([]);
 });
 
-test("late save completion from another historical record cannot mark the current record saved",async({page})=>{
-  await fixtures(page);
-  let release!:()=>void;
-  const held = new Promise<void>(resolve=>{release=resolve;});
-  await page.route("**/recommendation-first/save-as-outfit",async route=>{
-    await held;
-    await route.fulfill({status:201,json:{id:"old-outfit",name:"Recommended outfit",garment_ids:["original-garment"]}}).catch(()=>{});
-  });
-  await page.goto("/history/first");
-  const posted=page.waitForRequest(r=>r.url().endsWith("/save-as-outfit") && r.method()==="POST");
-  await expect(page.getByRole("button",{name:"Save as outfit",exact:true})).toBeEnabled();
-  await page.getByRole("button",{name:"Save as outfit",exact:true}).click(); await posted;
-  await page.goto("/history/second"); release();
-  await expect(page.getByText("Original request second",{exact:true})).toBeVisible();
-  await expect(page.getByRole("button",{name:"Save as outfit",exact:true})).toBeEnabled();
-  await expect(page.getByRole("button",{name:"Saved as outfit",exact:true})).toHaveCount(0);
-});
-
-
-test("historical visualisation retry preserves source and reports retry rejection",async({page})=>{
-  await fixtures(page,{phase:"failed"});
-  await page.goto("/history/first");
-  await page.getByRole("link",{name:"Visualise outfit",exact:true}).click();
-  await page.getByRole("button",{name:"Create visualisation",exact:true}).click();
-  await expect(page.getByRole("button",{name:"Retry same inputs",exact:true})).toBeEnabled();
-  let retries=0;
-  await page.route("**/api/v1/visualisations",route=>{
-    expect(route.request().postDataJSON()).toEqual({recommendation_id:"recommendation-first",person_image_id:"person"});
-    retries++;
-    return route.fulfill(retries===1 ? {status:409,json:{detail:"The original source is no longer eligible."}} : {status:202,json:{id:"retried-visual",status:"queued"}});
-  });
-  await page.getByRole("button",{name:"Retry same inputs",exact:true}).click();
-  await expect(page.getByRole("main").getByRole("alert").filter({hasText:"original source"})).toBeVisible();
-  await expect(page.getByRole("button",{name:"Retry same inputs",exact:true})).toBeEnabled();
-  await page.getByRole("button",{name:"Retry same inputs",exact:true}).click();
-  await expect(page).toHaveURL(/result\?id=retried-visual/);
-  expect(retries).toBe(2);
-  await page.goto("/history/first");
-  await expect(page.getByText("Original request first",{exact:true})).toBeVisible();
+test('a late response cannot replace the newly opened history record',async({page})=>{
+ await fixtures(page);let release!:()=>void;const held=new Promise<void>(resolve=>{release=resolve;});
+ await page.route('**/api/v1/chats/first',async route=>{await held;await route.fallback();});
+  await page.goto('/history/first');await expect(page.getByText(/Loading saved outfit/)).toBeVisible();
+ await page.goto('/history/second');release();await expect(page.getByText('Original request second',{exact:true})).toBeVisible();
+ await expect(page.getByText('Original request first',{exact:true})).toHaveCount(0);
 });

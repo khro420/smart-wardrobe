@@ -75,6 +75,22 @@ class SqliteChatHistoryQuery:
         except Exception:
             raise ValueError('Invalid history cursor.') from None
 
+    @staticmethod
+    def _previews(conn, owner, recommendation_id):
+        """Small display snapshots only; no full proof replay or garment inference."""
+        previews = []
+        for row in conn.execute('SELECT i.garment_id,s.display_json FROM recommendation_items i LEFT JOIN recommendation_item_snapshots s USING(recommendation_id,garment_id) WHERE i.recommendation_id=? ORDER BY i.item_order LIMIT 4', (recommendation_id,)):
+            try:
+                value = json.loads(row['display_json']) if row['display_json'] else {}
+                if not isinstance(value,dict):value={}
+            except (ValueError,TypeError):value={}
+            media = value.get('preferred_media_id')
+            accessible = isinstance(media,str) and conn.execute("SELECT 1 FROM media_assets WHERE id=? AND user_id=? AND status='available'", (media,owner)).fetchone()
+            previews.append(dict(garment_id=row['garment_id'],name=value.get('name') if isinstance(value.get('name'),str) else None,
+                category=value.get('category') if isinstance(value.get('category'),str) else None,
+                preferred_media_id=media if accessible else None))
+        return previews
+
     def search(self,user_id,search='',limit=50,cursor=None,profile_id=None,view='active'):
         binding = self._binding(user_id,[view,profile_id],search)
         position = self._decode_cursor(cursor,binding) if cursor else None
@@ -94,7 +110,7 @@ class SqliteChatHistoryQuery:
                 params += [date,date,identifier]
             rows = conn.execute("SELECT c.id AS chat_id,c.request_text,c.created_at,c.completed_at,r.id AS recommendation_id,r.status AS recommendation_status "+sql+' ORDER BY c.created_at DESC,c.id ASC LIMIT ?',(*params,limit+1)).fetchall()
             page,more = rows[:limit],len(rows)>limit
-            items = [{**dict(row),'read_only':True} for row in page]
+            items = [{**dict(row),'read_only':True,'previews':self._previews(conn,user_id,row['recommendation_id'])} for row in page]
             next_cursor = None
             if more:
                 next_cursor = self._encode_cursor({'v':1,'binding':binding,'anchor':position['anchor'] if position else [page[0]['created_at'],page[0]['chat_id']],
@@ -109,8 +125,16 @@ class SqliteChatHistoryQuery:
             # Protected helper reuse is internal to persistence, never a writer
             # call: the supplied connection is query_only and mode=ro.
             try:
-                recommendation = self.reader._read(conn,user_id,row['recommendation_id'],account_history=True)
-            except (ValueError,TypeError):
+                metadata=conn.execute('SELECT provenance_json FROM recommendation_metadata WHERE recommendation_id=?',(row['recommendation_id'],)).fetchone()
+                provenance=json.loads(metadata[0]) if metadata else {}
+                signed = [key for key in ('registered_wardrobe_selection','phase2nd_mixed_selection','phase2nd_fixture_selection') if isinstance(provenance,dict) and key in provenance]
+                if signed:
+                    if len(signed)!=1:raise ValueError('Ambiguous saved history namespace.')
+                    from app.application.chat_history.saved_history import read_signed_history
+                    recommendation=read_signed_history(conn,user_id,row['recommendation_id'],signed[0])
+                else:
+                    recommendation = self.reader._read(conn,user_id,row['recommendation_id'],account_history=True)
+            except (ValueError,TypeError,KeyError):
                 raise RuntimeError('Stored history evidence could not be restored.') from None
             for item in recommendation['items']:
                 media = item.get('preferred_media_id')
