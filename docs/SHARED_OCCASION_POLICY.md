@@ -21,7 +21,7 @@ were captured before editing. The unchanged global `context_18_v1` setting still
 supports existing integrated paths; the new registered selector supplies its
 own 22-context bundle. Do not replace that global setting with `context_22_v2`.
 
-Activation status: **Activated locally through the two explicit selectors and an owned backend-only restart. Health and process configuration verified; final authenticated live HTTP capabilities remain pending normal sign-in.**.
+Activation status: **Activated locally and authenticated live capability verification completed on 3 December 2026. Both consumer APIs, the shared bundle/catalogue and the owned backend runtime selectors match the intended upgrade.**
 
 New installations receive these portable defaults; an existing explicitly selected
 profile is preserved by setup, so opting an existing checkout in requires these
@@ -369,11 +369,56 @@ owned backend and its launch helpers restarted. The live database SHA256 remains
 `a1e688897499d1d050a5f693fc7a6af8c250781a90ba30937baba2bbcd32f5d8`.
 Exactly two private configuration entries changed; all others match the backup.
 
-The normal sign-in helper timed out without authentication. Consequently **the
-final authenticated capability read on the user's live instance is not complete**.
-No credentials were bypassed, tokens fabricated or private live recommendations
-created. The existing authenticated disposable CPU/API and real-browser results
-are separate evidence and do not replace that missing live check.
+### Authenticated live activation closure (3 December 2026)
+
+After the earlier sign-in windows timed out, the owner signed in normally in a
+fresh verification browser. Two authenticated **GET** requests through the live
+Next.js proxy returned HTTP200:
+
+- `/api/v1/recommendations/capabilities`
+- `/api/v1/outfit-reviews/clothes/capabilities`
+
+| Verified property | Actual live result |
+|---|---|
+| Assistant interpreter | `hybrid-semantic-intent-1.7.0` |
+| Registered selection | `registered-wardrobe-quality-1.5.0` |
+| Reviewer request | `outfit-review-request-1.2.9` |
+| Reviewer assessment | `active-review-request-feedback-1.4.9` |
+| Active registered context support and ranking bundle | `context_22_v2` in both Assistant capability fields |
+| Common occasions | 22 distinct IDs in each feature, with exact set equality |
+| Shared policy | Both features report `c889d1117d0efc35fe35c388582d690154433405c15a2ac7b865628be0032738` |
+| Assistant selector | `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=shared_occasion_v1` |
+| Reviewer selector | `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.9` |
+
+The two selectors were independently checked in the existing owned backend's
+process environment, including its process-creation identity. The global
+`SMART_WARDROBE_ASSISTANT_CONTEXT_BUNDLE=context_18_v1` remains intentionally
+unchanged for older integrated paths; the active registered shared consumer
+advertises and uses its own `context_22_v2` bundle. No configuration correction
+was needed.
+
+The database and ignored backend configuration SHA256 digests match the snapshots
+taken before this verification. The database also still matches the pre-upgrade
+digest recorded above. No source code, application records, wardrobe data,
+configuration or model files were changed. No service restart, model inference,
+extraction, recommendation generation or new test execution was performed. The
+normal authentication token stayed in memory and was not saved; the temporary
+verification browser closed after the checks. Generation and mutation requests
+were blocked by the verification browser guard, except the owner's normal login.
+
+Complete private responses and preservation evidence are retained under
+`AUTHENTICATED_FINAL_20261203_070204/`: `BEFORE.json`,
+`recommendations_capabilities.private.json`,
+`outfit-reviews_clothes_capabilities.private.json`, `RESULT.json` and `AFTER.json`.
+`FINAL_ACTIVATION_VERIFIED.json` records the completed activation verification at
+the private evidence root. Earlier timed-out records and `FINAL_DELIVERY.json`
+remain unchanged as historical evidence; their pending status is superseded by
+this successful authenticated check.
+
+This closes the live-authentication evidence gap. It confirms deployment and
+capability consistency, not new NLP accuracy, fashion validation or performance
+acceptance. The genuine CPU/model, retained replay and disposable browser results
+remain distinct evidence categories.
 
 The six regression skips are explicit model/browser/private-data opt-ins. The
 new genuine CPU and browser opt-ins were executed separately as reported above;
