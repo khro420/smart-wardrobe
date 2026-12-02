@@ -142,11 +142,13 @@ def test_complete_interpretation_to_independent_assessment_handoff(case,inventor
     if case=='B057':assert all(r['truth'] is None for r in assessment['requirements'])  # An unordered palette is not primary-colour proof.
 
 
-def test_unactivated_candidate_has_no_production_dispatch_or_permission():
+def test_unactivated_candidate_has_no_production_dispatch_or_permission(monkeypatch):
     from app.application.outfit_review import review_dispatch
     from app.api.outfit_review_active_routes import ActiveEvaluate
     from tests.test_outfit_review_request_feedback import body
     from pydantic import ValidationError
+    # This archival isolation test explicitly selects its original dispatch.
+    monkeypatch.setenv(review_dispatch.OVERRIDE,review_dispatch.CURRENT)
     assert review_dispatch.selected()=='outfit-review-request-1.1.0'
     with pytest.raises(ValueError):review_dispatch.resolve(reader.VERSION)
     value=body();value['review_request_version']=reader.VERSION

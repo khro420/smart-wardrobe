@@ -22,7 +22,7 @@ class EvaluatorSpecification:
 
     @classmethod
     def current(cls, bundle_id='legacy_8_v1', *, interview_default=False):
-        if interview_default and bundle_id not in ('context_18_v1','context_22_v1'):
+        if interview_default and bundle_id not in ('context_18_v1','context_22_v1','context_22_v2'):
             raise ValueError('Interview default requires the approved context18 bundle.')
         registry = ContextPolicyRegistry.load(bundle_id=bundle_id)
         if bundle_id!='legacy_8_v1':
@@ -69,9 +69,9 @@ class GeneralContextEvaluator:
                 observed=replace(request,formality=None)
                 plan=compile_context(self.registry,observed)
                 binding=self.registry.binding_for(request.context.situation.value)
-                if (plan.reason=='required_context_missing' and binding.required_context==('situation','role')
+                if (plan.reason=='required_context_missing' and (binding.required_context==('situation','role') or self.specification.bundle_id=='context_22_v2' and binding.required_context==('situation',))
                         and binding.appearance_required):
-                    predicate=next((p for p in binding.predicates if p.role==request.context.role.value and p.dress_code=='smart_casual'),None)
+                    predicate=next((p for p in binding.predicates if p.role in (None,request.context.role.value) and p.dress_code=='smart_casual'),None)
                     self._plan=ContextPlan(True,'approved_interview_default',binding,predicate,('Smart-casual interview policy default; no dress code was specified.',)) if predicate else plan
                 else:self._plan=plan
             else:self._plan = compile_context(self.registry, request)
@@ -81,7 +81,7 @@ class GeneralContextEvaluator:
     def inferred_interview_default(self,request):
         return (self.specification.version==INTERVIEW_DEFAULT_SPEC and type(request) is GeneralContextRequest
                 and request.context.situation.value=='professional.job_interview'
-                and request.context.role.value in ('candidate','interviewer')
+                and (request.context.role.value in ('candidate','interviewer') or self.specification.bundle_id=='context_22_v2' and request.context.role.state=='Unspecified')
                 and request.context.dress_code.state=='Unspecified' and request.context.formality.state=='Unspecified'
                 and request.context.facets.state=='Unspecified' and request.formality=='smart_casual')
 

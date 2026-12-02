@@ -5,6 +5,10 @@ from .attribute_support import accepts_resources as current_or_legacy
 
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ shared=Path(__file__).with_name('config').joinpath('registered_pre_shared_resources.v1.json').read_bytes()
+ if hashlib.sha256(shared).hexdigest()!='9ad17307854bb39f1e18bbe759bd56c82b413ca124720f984724c146e868a7a0':raise ValueError('Changed pre-shared checkpoint authority')
+ saved=json.loads(shared)['resources']
+ if version in saved and value==saved[version]:return True
  expansion=Path(__file__).with_name('config').joinpath('registered_pre_expansion_resources.v1.json').read_bytes()
  if hashlib.sha256(expansion).hexdigest()!='621462dc966967417fa791474fead5ed67cc94003b314dbdfac223e12e72c792':raise ValueError('Changed pre-expansion checkpoint authority')
  saved_expansion=json.loads(expansion)['resources']

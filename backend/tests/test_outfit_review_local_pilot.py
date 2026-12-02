@@ -125,6 +125,7 @@ def test_private_media_ownership_integrity_safe_paths_and_no_filename_reuse(env)
 
 def test_manual_preview_preserves_unknowns_goal_evidence_context_and_no_human_credit(env):
     client,store,_=env;id=upload(client);data=body()
+    before_runtime={name for name in sys.modules if name.startswith('app.application.outfit_review') and name.endswith('.runtime')}
     response=evaluate(client,id,data);assert response.status_code==200,response.text
     result=response.json();candidate=result['candidate']
     assert result==evaluate(client,id,data).json()
@@ -137,7 +138,8 @@ def test_manual_preview_preserves_unknowns_goal_evidence_context_and_no_human_cr
     assert candidate['scores'] is None and candidate['garment_changes']==[]
     assert candidate['interpretations'][1]['goal']['source_text']==data['goal']
     assert not store.path('UNIT_ACCOUNT','formal').exists()
-    assert not any(name.endswith('.runtime') for name in sys.modules if name.startswith('app.application.outfit_review'))
+    # Other collected integration suites may already import the runtime module.
+    assert {name for name in sys.modules if name.startswith('app.application.outfit_review') and name.endswith('.runtime')}==before_runtime
 
 
 @pytest.mark.parametrize('kind',['manual','goal','real','unknown','foreign_layer','unconfirmed_layer','cycle','duplicate','unsafe_id','extra'])

@@ -105,3 +105,25 @@ restoration is necessary, review only affected hunks and preserve subsequent
 teammate work. Run the existing model-free regression suites; no GPU inference
 is needed for rollback. The original rollback phrase still means original
 1.4.5, not 1.5.1.
+
+## Shared occasion and optional-role rollback
+
+**ROLLBACK SMART WARDROBE TO PRE-SHARED-OCCASION-POLICY**
+
+The annotated immutable `smart-wardrobe-v1.6.0-pre-shared-occasion-policy` checkpoint
+points to `02516b7117c858a484687cdfc7ffa90a61206c3a`. Set only:
+
+```dotenv
+SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=occasion_expansion_v1
+SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.8
+```
+
+Preserve all other settings. Restart only the owned backend with the documented
+Windows launcher, then verify Assistant 1.6.0 / selection 1.4.0 and Reviewer
+request 1.2.8 / assessment 1.4.8 through authenticated capabilities. Each selector
+is independent. Keep additive source/policy versions and historical readers so
+new saved records remain accessible. Do not reinterpret or migrate old records.
+If source restoration is necessary, inspect this checkpoint and restore only
+reviewed affected hunks, retaining teammate work and all user data. Do not move
+tags, reset Git, force push or delete evidence. The earlier two commands keep
+their original meanings. No model inference is required for rollback.

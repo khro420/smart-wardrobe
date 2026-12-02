@@ -150,6 +150,9 @@ class ContextPolicyRegistry:
 
     @classmethod
     def load(cls, registry_path=None, taxonomy_path=None, *, bundle_id='legacy_8_v1'):
+        if bundle_id=='context_22_v2':
+            from .shared_occasion_policy import registry
+            return registry()
         if bundle_id=='context_22_v1':
             if registry_path is not None or taxonomy_path is not None:raise ValueError('Occasion catalogue paths cannot be supplied')
             from .occasion_catalogue import registry
@@ -270,7 +273,7 @@ class ContextPolicyRegistry:
             for s in self.situations], 'limits': 'Ordinary campus, shopping, outings, date and dinner use exact declarations or provisional saved-style information, which may be unreviewed. Ordinary class excludes lab, PE and uniform requirements. Wedding and university-presentation policies still require their reviewed evidence; interviews additionally require reviewed construction and dated condition observations. Other recognised situations are unavailable.'}
         if self.bundle_id!='legacy_8_v1':
             from app.application.recommendation.context_bundle import ContextBundle
-            grammar=ContextBundle.load('context_18_v1' if self.bundle_id=='context_22_v1' else self.bundle_id).read('application/nlp/config/context_grammar.v2.json')
+            grammar=ContextBundle.load('context_18_v1' if self.bundle_id in ('context_22_v1','context_22_v2') else self.bundle_id).read('application/nlp/config/context_grammar.v2.json')
             expressions={item['situation']:item for item in grammar['expressions']}
             for item in result['situations']:
                 if not item['policy_available']:continue

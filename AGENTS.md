@@ -22,3 +22,11 @@ If the user issues `ROLLBACK SMART WARDROBE TO PRE-OCCASION-EXPANSION`, follow
 The annotated checkpoint `smart-wardrobe-v1.5.1-pre-occasion-expansion` is immutable.
 Restore only the documented 1.5.1 activation setting and affected reviewed hunks;
 preserve historical readers, unrelated work, user data and both earlier tags.
+
+## Shared occasion policy rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-SHARED-OCCASION-POLICY`,
+follow [docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
+The immutable annotated checkpoint is `smart-wardrobe-v1.6.0-pre-shared-occasion-policy`.
+Restore the documented Assistant and Reviewer selectors independently; retain
+additive historical readers, unrelated work and user data. Never reset the tree.

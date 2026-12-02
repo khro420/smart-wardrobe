@@ -103,11 +103,13 @@ def capabilities(request: Request, user_id: str = Depends(current_user_id), home
     from app.application.recommendation.registered_recommendations import capabilities as registered_capabilities
     result['registered_wardrobe']=registered_capabilities()
     if result['registered_wardrobe']['enabled']:
-        if result['registered_wardrobe'].get('semantic_context_profile')=='occasion_expansion_v1':
+        if result['registered_wardrobe'].get('semantic_context_profile') in ('occasion_expansion_v1','shared_occasion_v1'):
             from app.application.recommendation.context_policy_registry import ContextPolicyRegistry
-            result['context_support']=ContextPolicyRegistry.load(bundle_id='context_22_v1').capabilities()
+            selected_bundle='context_22_v2' if result['registered_wardrobe']['semantic_context_profile']=='shared_occasion_v1' else 'context_22_v1'
+            result['context_support']=ContextPolicyRegistry.load(bundle_id=selected_bundle).capabilities()
             from app.application.recommendation.occasion_catalogue import policy as occasion_policy
-            expanded=occasion_policy()
+            from app.application.recommendation.shared_occasion_policy import policy as shared_policy
+            expanded=shared_policy() if selected_bundle=='context_22_v2' else occasion_policy()
             result['context_ranking']={**result.get('context_ranking',{}),'bundle_id':expanded.bundle_id,'policy_version':expanded.policy_version,'catalogue_version':expanded.catalogue_version,'policy_sha256':expanded.policy_sha256,'catalogue_sha256':expanded.catalogue_sha256,'objectives':[dict(situation=e.objective.situation,target=e.objective.target,authority=e.objective.authority) for e in expanded.entries]}
         # A health/capability read must not load development NLP models or
         # depend on another owner's installed fixture catalogue.

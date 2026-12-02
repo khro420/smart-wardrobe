@@ -14,8 +14,13 @@ def configure(storage=None,mode='GPU',port=8000):
     values=parse(ROOT/'backend/.env.portable')
     # Preserve an explicit stable rollback during subsequent setup runs.
     semantic=old.get('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE',values.get('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE','stable_source_v1'))
-    if semantic not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1'):raise ValueError('Unknown Assistant semantic profile')
+    if semantic not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1','shared_occasion_v1'):raise ValueError('Unknown Assistant semantic profile')
     values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=semantic
+    reviewer=old.get('SMART_WARDROBE_REVIEWER_REQUEST_VERSION',values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION'])
+    # Preserve explicit per-feature rollback across subsequent setup runs.
+    allowed={f'outfit-review-request-1.2.{i}' for i in range(10)}|{'outfit-review-request-1.0.0','outfit-review-request-1.1.0'}
+    if reviewer not in allowed:raise ValueError('Unknown Reviewer request version')
+    values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION']=reviewer
     token=old.get('SMART_WARDROBE_TOKEN_SECRET','')
     if len(token)<32 or token.startswith(('GENERATE','change-','replace-')):token=secrets.token_hex(32)
     database=old.get('SMART_WARDROBE_DATABASE') if storage==destination() else None
@@ -31,7 +36,7 @@ def configure(storage=None,mode='GPU',port=8000):
     write(ROOT/'frontend/.env.local',dict(NEXT_PUBLIC_API_URL='/api/v1',
       SMART_WARDROBE_BACKEND_URL='http://127.0.0.1:'+str(port),SMART_WARDROBE_LOCAL_PROXY_PROFILE='verified_mixed_v1'))
     print(json.dumps(dict(storage=str(storage),mode=mode,local_secret='preserved or generated; never printed',
-      assistant={'occasion_expansion_v1':'registered-wardrobe-quality-1.4.0','active_minilm_v2':'registered-wardrobe-quality-1.3.1','active_minilm_v1':'registered-wardrobe-quality-1.3.0','stable_source_v1':'registered-wardrobe-quality-1.2.1'}[semantic],reviewer='active-review-request-feedback-1.4.8')))
+      assistant={'shared_occasion_v1':'registered-wardrobe-quality-1.5.0','occasion_expansion_v1':'registered-wardrobe-quality-1.4.0','active_minilm_v2':'registered-wardrobe-quality-1.3.1','active_minilm_v1':'registered-wardrobe-quality-1.3.0','stable_source_v1':'registered-wardrobe-quality-1.2.1'}[semantic],reviewer_request=reviewer)))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--storage');ap.add_argument('--mode',choices=('CPU','GPU'),default='GPU');ap.add_argument('--backend-port',type=int,default=8000);ap.add_argument('--show-storage',action='store_true');a=ap.parse_args()

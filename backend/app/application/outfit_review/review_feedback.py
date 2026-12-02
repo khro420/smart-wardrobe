@@ -80,7 +80,11 @@ def _requirement_results(request,c,projections=None,*,clause_model=None,requirem
             truth,reason=comparator.comparison(entry,c)
             record={**entry,'source':{**entry['source'],'field':source['field']},'truth':truth,'reason':reason,
                 'disposition':'unresolved' if truth is None else 'supported_alignment' if truth else 'supported_conflict'}
-            record['text']=_explain_requirement(record,c);records.append(record)
+            record['text']=_explain_requirement(record,c)
+            if clause.get('question_kind')=='confirmed_inventory_presence_not_wearer_obligation':
+                record['assessment_purpose']='inventory_question'
+                record['text']=('The confirmed outfit contains the clothing details in your question' if truth is True else 'The confirmed outfit does not contain the clothing details in your question' if truth is False else 'The confirmed information cannot settle the clothing details in your question')+': '+source['text']+'. This question is not a requirement to change clothes.'
+            records.append(record)
     # Conditions encoded with the occasion are just as authoritative as those
     # in the separate requirements box. Preserve complete OR/negated groups.
     for event in request['occasions']:
@@ -88,6 +92,9 @@ def _requirement_results(request,c,projections=None,*,clause_model=None,requirem
         if not (value.get('requirements') or value.get('dress_code') or value.get('formality')):continue
         from .activity_occasion import ActivityOccasion
         reader=ActivityOccasion if value['version']=='outfit-review-occasion-1.1.0' else Occasion
+        if value['version']=='outfit-review-shared-occasion-1.0.0':
+            from .shared_occasion_adapter import SharedReviewOccasion
+            reader=SharedReviewOccasion
         # Stored interpretations are JSON: strict tuple fields must be read
         # through the versioned JSON reader, retaining its identity validation.
         model=reader.model_validate_json(json.dumps(value))

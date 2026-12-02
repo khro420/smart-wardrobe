@@ -7,15 +7,16 @@ from . import registered_recommendations_v4 as general
 from . import registered_recommendations_v5 as executable
 from . import registered_recommendations_v6 as corrected
 from . import registered_recommendations_v7 as occasions
+from . import registered_recommendations_v8 as shared
 import os
 
 PRACTICAL_ENV='SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED'
 SEMANTIC_ENV='SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'
 def active():
     selected=os.getenv(SEMANTIC_ENV,'stable_source_v1')
-    if selected not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1'):raise ValueError('Unknown Assistant semantic profile')
+    if selected not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1','shared_occasion_v1'):raise ValueError('Unknown Assistant semantic profile')
     if os.getenv(PRACTICAL_ENV,'false').casefold()!='true':return current
-    return occasions if selected=='occasion_expansion_v1' else corrected if selected=='active_minilm_v2' else executable if selected=='active_minilm_v1' else general
+    return shared if selected=='shared_occasion_v1' else occasions if selected=='occasion_expansion_v1' else corrected if selected=='active_minilm_v2' else executable if selected=='active_minilm_v1' else general
 
 def __getattr__(name):return getattr(active(),name)
 
@@ -23,6 +24,7 @@ def __getattr__(name):return getattr(active(),name)
 # current default changes. New practical proofs call their own guarded reader.
 def guarded_propose(raw):return current.guarded_propose(raw)
 def guarded_document(raw,proposal):
+    if isinstance(proposal,dict) and proposal.get('version')==shared.language.PROPOSAL:return shared.guarded_document(raw,proposal)
     if isinstance(proposal,dict) and proposal.get('version')==occasions.language.PROPOSAL:return occasions.guarded_document(raw,proposal)
     if isinstance(proposal,dict) and proposal.get('version')==corrected.language.PROPOSAL:
         return corrected.guarded_document(raw,proposal)
@@ -39,6 +41,7 @@ def _reader(version):
     if version==executable.VERSION:return executable
     if version==corrected.VERSION:return corrected
     if version==occasions.VERSION:return occasions
+    if version==shared.VERSION:return shared
     raise current.FixtureError('UnsupportedRecommendationVersion')
 
 def _version(c,owner,identifier,field='id'):
@@ -48,6 +51,7 @@ def _version(c,owner,identifier,field='id'):
     return json.loads(row[0])['version'] if row else None
 
 def restore_rows(catalog,gender):
+    if catalog.get('resources')==shared.resources():return shared.restore_rows(catalog,gender)
     if catalog.get('resources')==occasions.resources():return occasions.restore_rows(catalog,gender)
     if catalog.get('resources')==corrected.resources():return corrected.restore_rows(catalog,gender)
     if catalog.get('resources')==executable.resources():return executable.restore_rows(catalog,gender)
@@ -56,6 +60,7 @@ def restore_rows(catalog,gender):
     if catalog.get('resources')==practical.resources():return practical.restore_rows(catalog,gender)
     if catalog.get('resources')==general.resources():return general.restore_rows(catalog,gender)
     from .registered_archive_resources import accepts_resources as archive
+    if archive(catalog.get('resources'),occasions.resources(),occasions.VERSION):return occasions.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),corrected.resources(),corrected.VERSION):return corrected.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),executable.resources(),executable.VERSION):return executable.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),general.resources(),general.VERSION):return general.restore_rows(catalog,gender)

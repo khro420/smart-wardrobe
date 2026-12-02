@@ -70,7 +70,7 @@ class GeneralContext:
     bundle_id: str = 'legacy_8_v1'
 
     def __post_init__(self):
-        if ((self.version,self.bundle_id) not in (('general-context-1.0.0','legacy_8_v1'),('general-context-1.1.0','context_18_v1'),('general-context-1.2.0','context_22_v1')) or not isinstance(self.original_text, str)):
+        if ((self.version,self.bundle_id) not in (('general-context-1.0.0','legacy_8_v1'),('general-context-1.1.0','context_18_v1'),('general-context-1.2.0','context_22_v1'),('general-context-1.3.0','context_22_v2')) or not isinstance(self.original_text, str)):
             raise ValueError('Invalid context schema.')
         if (self.facets.state not in ('Unspecified','Known') or len(self.facets.values)>2
                 or len(set(self.facets.values))!=len(self.facets.values)

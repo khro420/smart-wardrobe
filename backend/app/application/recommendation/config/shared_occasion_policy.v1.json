@@ -1,0 +1,104 @@
+{
+  "version": "shared-occasion-policy-1.0.0",
+  "bundle": "context_22_v2",
+  "baseline_catalogue_sha256": "9714c914a481b273fbb4ca2f904a15f15f7c23e66e44d2fe22cbb622647858f1",
+  "contexts": {
+    "ceremony.wedding": "Someone is getting married or attending a wedding.",
+    "social.meal": "Someone is having dinner or eating a meal.",
+    "social.date": "Someone is going on a romantic date.",
+    "professional.job_interview": "Someone is attending or conducting a job interview.",
+    "academic.presentation": "Someone is presenting or attending a presentation at university.",
+    "everyday.academic_attendance": "Someone is going to uni, university classes or lectures.",
+    "academic.library_study": "Someone is studying or revising in a library.",
+    "academic.group_study": "People are studying together with classmates.",
+    "everyday.shopping": "Someone is going shopping or going to buy some things.",
+    "professional.office_day": "Someone is spending an ordinary day working at the office.",
+    "professional.workplace_meeting": "Someone is attending a business meeting with colleagues.",
+    "everyday.casual_outing": "Someone is hanging out casually with friends.",
+    "social.birthday_gathering": "Someone is attending a birthday party.",
+    "social.house_gathering": "Someone is visiting a friend's home.",
+    "leisure.cinema_outing": "Someone is watching a film at a movie theater.",
+    "social.cafe_meetup": "People are meeting at a cafe for coffee.",
+    "leisure.city_sightseeing": "Someone is sightseeing and exploring the city.",
+    "travel.journey": "Someone is travelling on a bus, train or flight.",
+    "activity.sports_exercise": "Someone is exercising.",
+    "leisure.outdoor_recreation": "Someone is spending leisure time in a park.",
+    "social.festival_carnival": "Someone is attending a music festival.",
+    "social.general_party": "Someone is attending a party."
+  },
+  "role_policy": {
+    "professional.job_interview": {
+      "mandatory": false,
+      "explicit": [
+        "candidate",
+        "interviewer"
+      ],
+      "assumed": null,
+      "default_target": "smart casual"
+    },
+    "academic.presentation": {
+      "mandatory": false,
+      "explicit": [
+        "presenter",
+        "attendee"
+      ],
+      "assumed": null,
+      "default_target": "smart casual",
+      "attendee_styles": [
+        "casual",
+        "smart casual"
+      ],
+      "venue_inferred": false
+    },
+    "ceremony.wedding": {
+      "mandatory": false,
+      "explicit": [
+        "guest"
+      ],
+      "assumed": "guest",
+      "assumption_is_explicit_fact": false,
+      "specialised": [
+        "bride",
+        "groom",
+        "bridesmaid",
+        "groomsman",
+        "photographer",
+        "officiant"
+      ]
+    }
+  },
+  "ownership": "positive wearer activity or source-bound outfit purpose; not another actor, quoted, negated or hypothetical event",
+  "semantic_policy": "minilm-context-admission-2.0.0",
+  "feature_specific": {
+    "reviewer": [
+      "broad athletic/social/academic/professional/ceremonial/creative/travel/general appearance observation; no specialised compliance",
+      "review.interview: interview type not established, no automatic job-interview convention"
+    ]
+  },
+  "limits": "Recorded appearance labels do not establish event compliance, physical fit, comfort, weather protection, sporting performance, safety or equipment requirements.",
+  "purpose_hypotheses": {
+    "ceremony.wedding": "The topic is a wedding.",
+    "social.meal": "The topic is a meal.",
+    "social.date": "The topic is a romantic date.",
+    "professional.job_interview": "The topic is a job interview.",
+    "academic.presentation": "The topic is a presentation.",
+    "everyday.academic_attendance": "The topic is attending university classes.",
+    "academic.library_study": "The topic is studying in a library.",
+    "academic.group_study": "The topic is studying together with classmates.",
+    "everyday.shopping": "The topic is shopping.",
+    "professional.office_day": "The topic is working in an office.",
+    "professional.workplace_meeting": "The topic is a business meeting.",
+    "everyday.casual_outing": "The topic is hanging out with friends.",
+    "social.birthday_gathering": "The topic is a birthday party.",
+    "social.house_gathering": "The topic is visiting a friend's home.",
+    "leisure.cinema_outing": "The topic is watching a film in a cinema.",
+    "social.cafe_meetup": "The topic is meeting for coffee at a cafe.",
+    "leisure.city_sightseeing": "The topic is city sightseeing.",
+    "travel.journey": "The topic is travelling.",
+    "activity.sports_exercise": "The topic is physical exercise.",
+    "leisure.outdoor_recreation": "The topic is leisure in a park.",
+    "social.festival_carnival": "The topic is a music festival.",
+    "social.general_party": "The topic is a social party."
+  },
+  "semantic_framing": "Activity statements use the preserved 22 scene hypotheses. Reviewer purpose fragments use the same catalogue with explicit topic hypotheses; raw source is not rewritten into a first-person event. Both use the same full contrast/separation acceptance rules."
+}

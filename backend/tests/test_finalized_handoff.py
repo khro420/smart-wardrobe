@@ -49,7 +49,7 @@ def test_fresh_configuration_is_complete_and_secret_is_local(configured):
     assert module.parse(root / 'frontend/.env.local')['SMART_WARDROBE_BACKEND_URL'] == 'http://127.0.0.1:8108'
     assert values['SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION'] == 'monitored_desktop_v1'
     assert values['SMART_WARDROBE_RECOMMENDATION_PROFILE'] == 'registered_wardrobe_quality_v1'
-    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'] == 'occasion_expansion_v1'
+    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'] == 'shared_occasion_v1'
 
 
 def test_configuration_preserves_explicit_semantic_rollback(configured):
@@ -236,3 +236,12 @@ def test_configuration_preserves_pre_expansion_rollback(configured):
     (root/'backend/.env').write_text('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=active_minilm_v2\n')
     module.configure()
     assert module.parse(root/'backend/.env')['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=='active_minilm_v2'
+
+
+def test_setup_preserves_independent_pre_shared_feature_rollbacks(configured):
+    module,root=configured
+    (root/'backend/.env').write_text('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=occasion_expansion_v1\nSMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.8\n')
+    module.configure()
+    values=module.parse(root/'backend/.env')
+    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=='occasion_expansion_v1'
+    assert values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION']=='outfit-review-request-1.2.8'

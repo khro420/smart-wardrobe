@@ -131,6 +131,8 @@ def test_candidate_does_not_execute_any_historical_reader_or_select_production(m
     from app.application.outfit_review import review_request,review_request_candidate,review_request_v12,review_request_hybrid,review_dispatch
     for module in (review_request,review_request_candidate,review_request_v12,review_request_hybrid):monkeypatch.setattr(module,'interpret',lambda *a,**kw:pytest.fail('Historical interpreter cascade'))
     value,_=retained('A049');assert value['fully_interpreted']
+    # This archival isolation test explicitly selects its original dispatch.
+    monkeypatch.setenv(review_dispatch.OVERRIDE,review_dispatch.CURRENT)
     assert review_dispatch.selected()=='outfit-review-request-1.1.0'
     with pytest.raises(ValueError):review_dispatch.resolve(reader.VERSION)
 

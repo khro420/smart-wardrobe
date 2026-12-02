@@ -77,12 +77,15 @@ activation setting. Setup generates the real ignored `backend/.env` and
 `frontend/.env.local`, resolving paths for the destination PC. Do not force-add
 live environment files, tokens, database files or config backups to Git.
 
-- Assistant: **registered-wardrobe-quality-1.4.0**;
-  grammar **hybrid-semantic-intent-1.6.0**; 22 supported contexts, including
+- Assistant: **registered-wardrobe-quality-1.5.0**;
+  grammar **hybrid-semantic-intent-1.7.0**; 22 supported contexts, including
   recreational exercise, picnic/park leisure, music festivals/carnivals and general parties.
+- Shared occasion interpretation: `shared_occasion_v1`, optional interview and
+  presentation roles, separately disclosed ordinary wedding-guest assumption.
+  Architecture, actual CPU/API/browser evidence and rollback: [shared occasion report](docs/SHARED_OCCASION_POLICY.md).
 - Active normal source: owned, confirmed registered garments only.
-- Reviewer: request **outfit-review-request-1.2.8** and assessment
-  **active-review-request-feedback-1.4.8**, using Student 1's original extraction.
+- Reviewer: request **outfit-review-request-1.2.9** and assessment
+  **active-review-request-feedback-1.4.9**, using Student 1's original extraction.
 - `SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED=true`.
 - `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=occasion_expansion_v1`: deterministic
   context first, then source-bound MiniLM fallback for eligible unfamiliar

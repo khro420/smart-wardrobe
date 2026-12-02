@@ -112,7 +112,7 @@ def test_actual_cpu_minilm_normal_registered_api_and_browser(mixed,monkeypatch,t
     release()
 
 
-def run_registered_browser(client,profile,module,evidence,selected_profile):
+def run_registered_browser(client,profile,module,evidence,selected_profile,*,browser_config='playwright.active-minilm.config.ts'):
     """Owned real browser/server lifecycle; caller labels genuine versus retained NLP."""
     import json,time,socket,threading,subprocess,shutil
     from pathlib import Path
@@ -140,7 +140,7 @@ def run_registered_browser(client,profile,module,evidence,selected_profile):
                 with urllib.request.urlopen(f'http://127.0.0.1:{browser_port}/auth',timeout=3) as r:
                     if r.status==200:break
             except OSError:time.sleep(.5)
-        result=subprocess.run([shutil.which('npx.cmd'),'playwright','test','--config','playwright.active-minilm.config.ts','--reporter=json'],cwd=front,
+        result=subprocess.run([shutil.which('npx.cmd'),'playwright','test','--config',browser_config,'--reporter=json'],cwd=front,
             env=os.environ|{'SMART_WARDROBE_ACTIVE_MINILM_BROWSER':str(auth)},capture_output=True,text=True,timeout=240,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         (evidence/'BROWSER_RESULT.json').write_text(result.stdout);(evidence/'BROWSER_STDERR.log').write_text(result.stderr)
         assert result.returncode==0,result.stdout[-7000:]+result.stderr[-1000:]

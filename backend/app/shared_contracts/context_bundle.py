@@ -40,6 +40,9 @@ class ContextBundle:
 
     @classmethod
     def load(cls,identifier=EXPANDED):
+        if identifier=='context_22_v2':
+            from .shared_occasion_resources import bundle
+            return bundle()
         if identifier=='context_22_v1':
             from .occasion_resources import bundle
             return bundle()
@@ -57,6 +60,9 @@ class ContextBundle:
 
     @property
     def record(self):
+        if self.identifier=='context_22_v2':
+            from .shared_occasion_resources import record
+            return record()
         if self.identifier=='context_22_v1':
             from .occasion_resources import record
             return record()
@@ -71,6 +77,8 @@ def bundle_for_request(request):
     return getattr(getattr(request,'context',None),'bundle_id',LEGACY)
 
 def archived_record(policy_version,policy_hash,catalogue_version,catalogue_hash,bundle_hash=None):
+    from .shared_occasion_resources import HASH as SHARED,record as shared_record
+    if (policy_version,policy_hash,catalogue_version,catalogue_hash)==('context-relevance-policy-2.1.0',SHARED,'context-relevance-objectives-2.1.0',SHARED) and bundle_hash in (None,SHARED):return shared_record()
     from .occasion_resources import HASH,record as occasion_record
     if (policy_version,policy_hash,catalogue_version,catalogue_hash)==('context-relevance-policy-2.0.0',HASH,'context-relevance-objectives-2.0.0',HASH) and bundle_hash in (None,HASH):return occasion_record()
     for record in ARCHIVES.values():
