@@ -12,6 +12,10 @@ def destination(explicit=None):
 def configure(storage=None,mode='GPU',port=8000):
     storage=destination(storage);old=parse(ROOT/'backend/.env')
     values=parse(ROOT/'backend/.env.portable')
+    # Preserve an explicit stable rollback during subsequent setup runs.
+    semantic=old.get('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE',values.get('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE','stable_source_v1'))
+    if semantic not in ('stable_source_v1','active_minilm_v1'):raise ValueError('Unknown Assistant semantic profile')
+    values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=semantic
     token=old.get('SMART_WARDROBE_TOKEN_SECRET','')
     if len(token)<32 or token.startswith(('GENERATE','change-','replace-')):token=secrets.token_hex(32)
     database=old.get('SMART_WARDROBE_DATABASE') if storage==destination() else None
@@ -27,7 +31,7 @@ def configure(storage=None,mode='GPU',port=8000):
     write(ROOT/'frontend/.env.local',dict(NEXT_PUBLIC_API_URL='/api/v1',
       SMART_WARDROBE_BACKEND_URL='http://127.0.0.1:'+str(port),SMART_WARDROBE_LOCAL_PROXY_PROFILE='verified_mixed_v1'))
     print(json.dumps(dict(storage=str(storage),mode=mode,local_secret='preserved or generated; never printed',
-      assistant='registered-wardrobe-quality-1.2.1',reviewer='active-review-request-feedback-1.4.8')))
+      assistant='registered-wardrobe-quality-1.3.0' if semantic=='active_minilm_v1' else 'registered-wardrobe-quality-1.2.1',reviewer='active-review-request-feedback-1.4.8')))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--storage');ap.add_argument('--mode',choices=('CPU','GPU'),default='GPU');ap.add_argument('--backend-port',type=int,default=8000);ap.add_argument('--show-storage',action='store_true');a=ap.parse_args()

@@ -77,12 +77,20 @@ activation setting. Setup generates the real ignored `backend/.env` and
 `frontend/.env.local`, resolving paths for the destination PC. Do not force-add
 live environment files, tokens, database files or config backups to Git.
 
-- Assistant: **registered-wardrobe-quality-1.2.1**;
-  grammar **hybrid-semantic-intent-1.4.5**; 18 supported contexts.
+- Assistant: **registered-wardrobe-quality-1.3.0**;
+  grammar **hybrid-semantic-intent-1.5.0**; the same 18 supported contexts.
 - Active normal source: owned, confirmed registered garments only.
 - Reviewer: request **outfit-review-request-1.2.8** and assessment
   **active-review-request-feedback-1.4.8**, using Student 1's original extraction.
 - `SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED=true`.
+- `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=active_minilm_v1`: deterministic
+  context first, then source-bound MiniLM fallback for eligible unfamiliar
+  activities. Attribute logic and contextual roles remain deterministic. Weak
+  or competing evidence requests clarification; no highest-class guessing.
+  The previous `stable_source_v1` remains selectable. Existing installations
+  without this additive setting retain the stable profile; setup preserves an
+  explicit rollback. See [implementation evidence](docs/NLP_ACTIVE_MINILM.md)
+  and [rollback procedure](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
 - `SMART_WARDROBE_RECOMMENDATION_PROFILE=registered_wardrobe_quality_v1`.
 - `SMART_WARDROBE_OUTFIT_REVIEW_ENABLED=true`.
 - `SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION=monitored_desktop_v1`.
