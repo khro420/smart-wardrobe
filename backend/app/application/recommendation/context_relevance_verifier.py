@@ -177,7 +177,7 @@ def _validate_expanded_plan(data,record,request):
     typed=GeneralContext(**fields)
     rebuilt=GeneralContextRequest(intent=payload['intent'],occasion=payload['occasion'],style=payload['style'],colours=payload['colours'],garment_categories=tuple(GarmentCategoryConstraint(**c) for c in payload['garment_categories']) if payload['garment_categories'] else None,formality=payload['formality'],context=typed)
     normal=lambda value:json.dumps(value,sort_keys=True,separators=(',',':'))
-    if normal(rebuilt.to_dict())!=normal(payload) or typed.bundle_id!='context_18_v1' or typed.grammar_sha256!=record['grammar_sha256'] or typed.taxonomy_sha256!=record['taxonomy_sha256'] or sid not in record['targets']:raise ValueError('Invalid archived context frame.')
+    if normal(rebuilt.to_dict())!=normal(payload) or typed.bundle_id!=record.get('bundle_id','context_18_v1') or typed.grammar_sha256!=record['grammar_sha256'] or typed.taxonomy_sha256!=record['taxonomy_sha256'] or sid not in record['targets']:raise ValueError('Invalid archived context frame.')
     if request is not None and normal(request.to_dict())!=normal(payload):raise ValueError('Ranking proof request mismatch.')
     scope=record['scopes'][sid]
     if (typed.activity.value!=scope['activity'] or tuple(typed.style.values)!=((payload['style'],) if payload['style'] else ())

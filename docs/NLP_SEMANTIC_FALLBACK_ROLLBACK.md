@@ -88,3 +88,20 @@ The corrected profile `active_minilm_v2` selects interpreter 1.5.1 / selection
 rollback phrase above continues to mean the **original** stable 1.4.5 profile,
 not this newer pre-correction checkpoint. Preserve additive historical readers,
 both exact resource manifests and unrelated changes during either rollback.
+
+## Occasion expansion rollback
+
+**ROLLBACK SMART WARDROBE TO PRE-OCCASION-EXPANSION**
+
+The immutable annotated `smart-wardrobe-v1.5.1-pre-occasion-expansion` tag points
+to `eb51ee4b0a47667ec96d8c52b055019a63c6fd85` (1.5.1 / selection 1.3.1).
+Set only `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=active_minilm_v2` in the
+ignored local backend environment. Keep the pre-existing `context_18_v1`
+assistant setting and all Reviewer, Student 1, resource and database settings.
+Use the owned backend restart and capability checks above, verifying 1.5.1 /
+selection 1.3.1. Retain additive catalogue/schema/historical readers inactive;
+do not delete expanded-context history or move any checkpoint. If source
+restoration is necessary, review only affected hunks and preserve subsequent
+teammate work. Run the existing model-free regression suites; no GPU inference
+is needed for rollback. The original rollback phrase still means original
+1.4.5, not 1.5.1.

@@ -103,6 +103,12 @@ def capabilities(request: Request, user_id: str = Depends(current_user_id), home
     from app.application.recommendation.registered_recommendations import capabilities as registered_capabilities
     result['registered_wardrobe']=registered_capabilities()
     if result['registered_wardrobe']['enabled']:
+        if result['registered_wardrobe'].get('semantic_context_profile')=='occasion_expansion_v1':
+            from app.application.recommendation.context_policy_registry import ContextPolicyRegistry
+            result['context_support']=ContextPolicyRegistry.load(bundle_id='context_22_v1').capabilities()
+            from app.application.recommendation.occasion_catalogue import policy as occasion_policy
+            expanded=occasion_policy()
+            result['context_ranking']={**result.get('context_ranking',{}),'bundle_id':expanded.bundle_id,'policy_version':expanded.policy_version,'catalogue_version':expanded.catalogue_version,'policy_sha256':expanded.policy_sha256,'catalogue_sha256':expanded.catalogue_sha256,'objectives':[dict(situation=e.objective.situation,target=e.objective.target,authority=e.objective.authority) for e in expanded.entries]}
         # A health/capability read must not load development NLP models or
         # depend on another owner's installed fixture catalogue.
         result['mixed_wardrobe']={'enabled':False,'profile':'phase2nd_mixed_v1','scope':'mixed_original_and_synthetic_v1'}

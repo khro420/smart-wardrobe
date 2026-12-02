@@ -1,0 +1,95 @@
+{
+  "version": "assistant-occasion-catalogue-1.0.0",
+  "bundle_id": "context_22_v1",
+  "baseline_bundle_sha256": "04fc322dd1173471345141b003c668e4d9f59103a28a7c4f06435a5de768844e",
+  "new_contexts": [
+    {
+      "id": "activity.sports_exercise",
+      "label": "Recreational sports and exercise",
+      "activity": "recreational_exercise",
+      "target": "sporty",
+      "allowed_styles": [
+        "sporty"
+      ],
+      "phrases": [
+        "recreational exercise",
+        "sports and exercise"
+      ],
+      "hypothesis": "Someone is exercising.",
+      "limits": "Recorded sporty appearance is not proof of breathability, stretch, comfort, safety, protection, technical performance or sport-specific equipment suitability."
+    },
+    {
+      "id": "leisure.outdoor_recreation",
+      "label": "Picnics and park leisure",
+      "activity": "outdoor_leisure",
+      "target": "casual",
+      "allowed_styles": [
+        "casual",
+        "sporty"
+      ],
+      "phrases": [
+        "picnic",
+        "park leisure"
+      ],
+      "hypothesis": "Someone is spending leisure time in a park.",
+      "limits": "An ordinary leisure appearance suggestion; weather protection, terrain, comfort and specialist outdoor equipment are not established."
+    },
+    {
+      "id": "social.festival_carnival",
+      "label": "Music festivals and carnivals",
+      "activity": "festival_attendance",
+      "target": "streetwear",
+      "allowed_styles": [
+        "casual",
+        "streetwear"
+      ],
+      "phrases": [
+        "music festival",
+        "carnival"
+      ],
+      "hypothesis": "Someone is attending a music festival.",
+      "limits": "A provisional casual/streetwear appearance suggestion; venue rules, weather, comfort, materials and religious or ceremonial dress codes are not established."
+    },
+    {
+      "id": "social.general_party",
+      "label": "General social parties",
+      "activity": "social_celebration",
+      "target": "smart casual",
+      "allowed_styles": [
+        "casual",
+        "smart casual"
+      ],
+      "phrases": [
+        "social party",
+        "general celebration"
+      ],
+      "hypothesis": "Someone is attending a party.",
+      "limits": "A provisional social appearance suggestion; no formal dress code, venue compliance, comfort or specific garment requirement is inferred."
+    }
+  ],
+  "model_hypotheses": {
+    "ceremony.wedding": "Someone is getting married or attending a wedding.",
+    "social.meal": "Someone is having dinner or eating a meal.",
+    "social.date": "Someone is going on a romantic date.",
+    "professional.job_interview": "Someone is attending or conducting a job interview.",
+    "academic.presentation": "Someone is presenting or attending a presentation at university.",
+    "everyday.academic_attendance": "Someone is going to uni, university classes or lectures.",
+    "academic.library_study": "Someone is studying or revising in a library.",
+    "academic.group_study": "People are studying together with classmates.",
+    "everyday.shopping": "Someone is going shopping or going to buy some things.",
+    "professional.office_day": "Someone is spending an ordinary day working at the office.",
+    "professional.workplace_meeting": "Someone is attending a business meeting with colleagues.",
+    "everyday.casual_outing": "Someone is hanging out casually with friends.",
+    "social.birthday_gathering": "Someone is attending a birthday party.",
+    "social.house_gathering": "Someone is visiting a friend's home.",
+    "leisure.cinema_outing": "Someone is watching a film at a movie theater.",
+    "social.cafe_meetup": "People are meeting at a cafe for coffee.",
+    "leisure.city_sightseeing": "Someone is sightseeing and exploring the city.",
+    "travel.journey": "Someone is travelling on a bus, train or flight.",
+    "activity.sports_exercise": "Someone is exercising.",
+    "leisure.outdoor_recreation": "Someone is spending leisure time in a park.",
+    "social.festival_carnival": "Someone is attending a music festival.",
+    "social.general_party": "Someone is attending a party."
+  },
+  "assessment_basis": "prototype_appearance_only_not_human_fashion_validation"
+}

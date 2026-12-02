@@ -28,7 +28,7 @@ def interview_objective(request,resolution):
  """Rank the existing disclosed default; do not create a dress-code rule."""
  from app.application.recommendation.general_context_evaluator import EvaluatorSpecification
  from app.domain.value_objects.context_relevance import RelativeObjective
- spec=EvaluatorSpecification.current('context_18_v1',interview_default=True)
+ spec=EvaluatorSpecification.current(request.context.bundle_id,interview_default=True)
  evaluator=spec.construct()
  if resolution.objective is not None or not evaluator.inferred_interview_default(request) or not evaluator.supports(request):return resolution
  objective=RelativeObjective('prototype.'+request.context.situation.value,request.context.situation.value,'smart casual',

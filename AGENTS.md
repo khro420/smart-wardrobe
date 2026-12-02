@@ -14,3 +14,11 @@ changes. Never use a destructive reset, force push or blanket checkout.
 
 Do not run garment/GPU inference for an NLP rollback. Preserve the existing CPU
 model admission floors. A rollback does not authorize unrelated changes.
+
+## Occasion expansion rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-OCCASION-EXPANSION`, follow
+[docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
+The annotated checkpoint `smart-wardrobe-v1.5.1-pre-occasion-expansion` is immutable.
+Restore only the documented 1.5.1 activation setting and affected reviewed hunks;
+preserve historical readers, unrelated work, user data and both earlier tags.

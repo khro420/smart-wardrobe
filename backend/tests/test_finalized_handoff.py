@@ -49,7 +49,7 @@ def test_fresh_configuration_is_complete_and_secret_is_local(configured):
     assert module.parse(root / 'frontend/.env.local')['SMART_WARDROBE_BACKEND_URL'] == 'http://127.0.0.1:8108'
     assert values['SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION'] == 'monitored_desktop_v1'
     assert values['SMART_WARDROBE_RECOMMENDATION_PROFILE'] == 'registered_wardrobe_quality_v1'
-    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'] == 'active_minilm_v2'
+    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'] == 'occasion_expansion_v1'
 
 
 def test_configuration_preserves_explicit_semantic_rollback(configured):
@@ -229,3 +229,10 @@ def test_initialization_creates_only_disposable_account_then_preserves_it(tmp_pa
         assert connection.execute('select id,email,password_hash from users').fetchall() == user
         assert connection.execute('select display_name from users').fetchone()[0] == 'preserve local change'
     assert len(list((tmp_path / 'backups').glob('*.db'))) == 1
+
+
+def test_configuration_preserves_pre_expansion_rollback(configured):
+    module,root=configured
+    (root/'backend/.env').write_text('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=active_minilm_v2\n')
+    module.configure()
+    assert module.parse(root/'backend/.env')['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=='active_minilm_v2'

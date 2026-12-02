@@ -105,6 +105,8 @@ const contextReasons: Record<string, string> = {
   mixed_context_dress_code_required: "Your interview role was understood. Please also state the dress code: this existing job-interview policy supports smart casual only. No dress code was assumed and no outfit was generated.",
   semantic_context_clarification: "Which occasion or activity do you mean? Add a little more context; no clothing requirements were dropped.",
   semantic_context_scope_unavailable: "That event or role cannot be safely mapped to the supported contexts. Wedding support is for the existing guest policy; no bridal, professional or neutral substitute was generated.",
+  semantic_specialist_activity_unavailable: "This activity may need specialist clothing or equipment that saved appearance labels cannot verify. Use a general clothing request, or check the activity's requirements independently.",
+  semantic_spectator_activity_clarification: "Are you attending as a spectator or taking part? Exercise suggestions apply to participants; a spectator outfit needs a separate supported occasion or clothing request.",
   semantic_context_collision: "The activities imply different outfit policies. Please clarify one complete situation; no activity or garment condition was dropped.",
   semantic_frame_modifier_scope: "A comparison or modifier cannot be represented safely. State the exact garment requirements and one activity; weather needs, similarity and relative comparisons were not ignored.",
   semantic_modifier_scope: "The garment modifiers have an unclear or overlapping scope. State each complete garment requirement separately.",

@@ -77,19 +77,22 @@ activation setting. Setup generates the real ignored `backend/.env` and
 `frontend/.env.local`, resolving paths for the destination PC. Do not force-add
 live environment files, tokens, database files or config backups to Git.
 
-- Assistant: **registered-wardrobe-quality-1.3.1**;
-  grammar **hybrid-semantic-intent-1.5.1**; the same 18 supported contexts.
+- Assistant: **registered-wardrobe-quality-1.4.0**;
+  grammar **hybrid-semantic-intent-1.6.0**; 22 supported contexts, including
+  recreational exercise, picnic/park leisure, music festivals/carnivals and general parties.
 - Active normal source: owned, confirmed registered garments only.
 - Reviewer: request **outfit-review-request-1.2.8** and assessment
   **active-review-request-feedback-1.4.8**, using Student 1's original extraction.
 - `SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED=true`.
-- `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=active_minilm_v2`: deterministic
+- `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=occasion_expansion_v1`: deterministic
   context first, then source-bound MiniLM fallback for eligible unfamiliar
   activities. Attribute logic and contextual roles remain deterministic. Weak
   or competing evidence requests clarification; no highest-class guessing.
-  The previous `active_minilm_v1` (1.5.0) and `stable_source_v1` remain selectable. Existing installations
+  The previous `active_minilm_v2` (1.5.1), `active_minilm_v1` (1.5.0) and
+  `stable_source_v1` remain selectable. Existing installations
   without this additive setting retain the stable profile; setup preserves an
-  explicit rollback. See [implementation evidence](docs/NLP_ACTIVE_MINILM.md)
+  explicit rollback. See the [occasion catalogue and verification](docs/ASSISTANT_OCCASION_EXPANSION.md),
+  [earlier implementation evidence](docs/NLP_ACTIVE_MINILM.md)
   and [rollback procedure](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
   The [manual-test correction report](docs/NLP_MINILM_1_5_1_CORRECTION.md)
   separates language results from real wardrobe evidence limitations.

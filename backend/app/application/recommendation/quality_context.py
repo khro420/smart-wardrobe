@@ -41,13 +41,17 @@ class QualityContextEvaluator(GeneralContextEvaluator):
         result['quality_policy_sha256']=POLICY_HASH
         result['legacy_evidence_contract']=result.get('evidence_contract')
         result['evidence_contract']='qualified_style_set_quality_v1'
-        objective=ContextRelevancePolicy.load(bundle_id='context_18_v1').resolve(request).objective
+        objective=ContextRelevancePolicy.load(bundle_id=request.context.bundle_id).resolve(request).objective
         if objective is not None and request.context.dress_code.state!='Known' and request.context.formality.state!='Known' and request.formality is None:
             old=result.get('policy_note')
             note='No dress code was supplied. The recorded appearance target guides ranking; it does not exclude other qualified known styles or establish event compliance.'
             result['legacy_policy_note']=old
             result['assumptions']=[note if value==old else value for value in result['assumptions']]
             result['policy_note']=None if note in result['assumptions'] else note
+        if request.context.situation.value=='activity.sports_exercise':
+            result['limits_note']='Based on recorded sporty appearance only. Breathability, stretch, moisture-wicking, comfort, safety, protection and sport-specific performance have not been verified.'
+            result['policy_note']='Only recorded sporty style can establish this provisional exercise appearance suggestion.'
+            return result
         result['limits_note']='Recorded style labels are provisional appearance evidence. An implicit appearance target ranks known styles rather than imposing an unstated clothing requirement. Explicit restrictions remain mandatory; an external dress code is not verified.'
         return result
 
@@ -57,6 +61,7 @@ class QualityContextEvaluator(GeneralContextEvaluator):
         plan=self.plan(request)
         # A primary style proxy cannot discharge a separate contextual binding.
         if plan.secondary:return original
+        if request.context.situation.value=='activity.sports_exercise':return original
         if plan.binding.evidence_contract!='saved_singleton_style_provisional_v1':return original
         style=self.mapper.classify(garment).style;source=garment.saved_attribute_evidence
         if style.state!='Known' or not style.values or garment.contextual_suitability.review_state=='Malformed' or source.state!='Absent' and not source.current(garment):return original
@@ -65,7 +70,7 @@ class QualityContextEvaluator(GeneralContextEvaluator):
         # Explicit codes/formality require actual matching recorded labels.
         inferred=self.inferred_interview_default(request)
         explicit=request.context.dress_code.state=='Known' or request.context.formality.state=='Known' or request.formality is not None and not inferred
-        objective=ContextRelevancePolicy.load(bundle_id='context_18_v1').resolve(request).objective
+        objective=ContextRelevancePolicy.load(bundle_id=request.context.bundle_id).resolve(request).objective
         implicit=not explicit and field=='occasion' and objective is not None
         # The inferred appearance objective ranks a known style; it is not an
         # unstated mandatory style ban. Exact/adjacent/other earn 1/3/4/0 in R.

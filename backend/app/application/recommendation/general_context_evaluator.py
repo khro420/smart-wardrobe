@@ -22,7 +22,7 @@ class EvaluatorSpecification:
 
     @classmethod
     def current(cls, bundle_id='legacy_8_v1', *, interview_default=False):
-        if interview_default and bundle_id!='context_18_v1':
+        if interview_default and bundle_id not in ('context_18_v1','context_22_v1'):
             raise ValueError('Interview default requires the approved context18 bundle.')
         registry = ContextPolicyRegistry.load(bundle_id=bundle_id)
         if bundle_id!='legacy_8_v1':

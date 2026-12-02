@@ -1,0 +1,17 @@
+{
+  "version": "minilm-context-admission-2.0.0",
+  "status": "calibrated",
+  "ontology_sha256": "ecded0c992a6162c202766454a037cb7f28a1a1cb8b0a0a6ef8a94fecb6e572b",
+  "hypotheses_sha256": "f29c45910071efc44cd9174c815e6232e0882ef8d92b03a21efdd36197b854a2",
+  "thresholds": {
+    "entailment_minus_neutral": 0.8596328496932983,
+    "entailment_minus_contradiction": 2.1221579909324646,
+    "context_separation": 1.6028280407190323
+  },
+  "basis": "Original 1.5.1 acceptance floors and separation retained after actual expanded-catalogue CPU calibration. Narrower hypotheses remove demonstrated disjunctive-hypothesis overacceptance; no lowered thresholds.",
+  "calibration_basis": {
+    "approach": "Retained original calibration and actual 13-hypothesis CPU probe, no threshold reductions; full-pipeline and held-out verification required before activation.",
+    "scores_sha256": "65fff55727a94131f0a94ec3851b4b9308b4a797e0dcb2c1cf84b0666163ed56",
+    "negative_source_scope": "Participant/negation/specialist protection remains independent of model scores."
+  }
+}

@@ -5,6 +5,10 @@ from .attribute_support import accepts_resources as current_or_legacy
 
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ expansion=Path(__file__).with_name('config').joinpath('registered_pre_expansion_resources.v1.json').read_bytes()
+ if hashlib.sha256(expansion).hexdigest()!='621462dc966967417fa791474fead5ed67cc94003b314dbdfac223e12e72c792':raise ValueError('Changed pre-expansion checkpoint authority')
+ saved_expansion=json.loads(expansion)['resources']
+ if version in saved_expansion and value==saved_expansion[version]:return True
  correction=Path(__file__).with_name('config').joinpath('registered_pre_correction_resources.v1.json').read_bytes()
  if hashlib.sha256(correction).hexdigest()!='c636074977661e60149ed61bac50bca815cfc2ab4ff6065b5b06761c207b6435':raise ValueError('Changed pre-correction checkpoint authority')
  pinned_correction=json.loads(correction)['resources']

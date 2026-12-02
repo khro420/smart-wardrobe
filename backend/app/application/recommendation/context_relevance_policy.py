@@ -125,6 +125,10 @@ class ContextRelevancePolicy:
         file. Production defaults pin all five approved entries. There is no reload
         or implicit acceptance of an edited file under its old digest.
         """
+        if bundle_id=='context_22_v1':
+            if policy_path is not None or catalogue_path is not None or expected_hashes is not None:raise ValueError('Occasion catalogue paths cannot be supplied')
+            from .occasion_catalogue import policy
+            return policy()
         if bundle_id!='legacy_8_v1':
             if policy_path is not None or catalogue_path is not None or expected_hashes is not None:raise ValueError('Expanded bundle paths are server-allowlisted only.')
             from app.application.recommendation.context_bundle import ContextBundle

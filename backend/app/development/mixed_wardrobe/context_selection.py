@@ -16,10 +16,10 @@ from app.application.recommendation.preference_scorer import PreferenceScorer
 from app.domain.value_objects.recommendation_score import RecommendationScore
 
 
-def resources(*, interview_default=False):
-    spec = EvaluatorSpecification.current('context_18_v1',interview_default=True) if interview_default else EvaluatorSpecification.current('context_18_v1')
-    policy = ContextRelevancePolicy.load(bundle_id='context_18_v1')
-    return {'evaluator': asdict(spec), 'bundle_sha256': ContextBundle.load('context_18_v1').manifest_sha256,
+def resources(*, interview_default=False,bundle_id='context_18_v1'):
+    spec = EvaluatorSpecification.current(bundle_id,interview_default=True) if interview_default else EvaluatorSpecification.current(bundle_id)
+    policy = ContextRelevancePolicy.load(bundle_id=bundle_id)
+    return {'evaluator': asdict(spec), 'bundle_sha256': ContextBundle.load(bundle_id).manifest_sha256,
             'ranking_profile': PROFILE, 'policy_version': policy.policy_version, 'policy_sha256': policy.policy_sha256,
             'catalogue_version': policy.catalogue_version, 'catalogue_sha256': policy.catalogue_sha256,
             'preferences': 'p1', 'compatibility': 'c1', 'optional_policy': 'request_local_bounded_preference_v1'}
@@ -36,14 +36,15 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
     by_id = {r.snapshot.garment_id: r for r in rows}
     owner = catalog['fixture']['owner_id']
     scope = core.digest(catalog)
+    bundle_id=request.context.bundle_id
     default = bool(data.get('interview_default',{}).get('inferred'))
-    spec = EvaluatorSpecification.current('context_18_v1',interview_default=True) if default else EvaluatorSpecification.current('context_18_v1')
+    spec = EvaluatorSpecification.current(bundle_id,interview_default=True) if default else EvaluatorSpecification.current(bundle_id)
     evaluator = spec.construct()
     if _quality is not None:
         from app.application.recommendation.quality_context import QualityEvaluatorSpecification
         evaluator=QualityEvaluatorSpecification(spec,mapper_profile=getattr(_quality,'mapper_profile',None)).construct()
     fashion = _fashion(rows,request,scope,independent,evaluator) if _fashion else None
-    settings = resources(interview_default=default)
+    settings = resources(interview_default=default,bundle_id=bundle_id)
     if _quality is not None:
         from app.application.recommendation.quality_policy import POLICY_HASH
         settings={**settings,'quality_policy_sha256':POLICY_HASH,'implicit_appearance':'ranking_only_for_qualified_known_styles'}
@@ -56,7 +57,7 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
         validate(_personalization,owner,wearer_id)
     preferences = read_preferences(catalog, wearer_id)
     normalized = PreferenceNormalizer().normalize(owner, preferences)
-    policy = ContextRelevancePolicy.load(bundle_id='context_18_v1')
+    policy = ContextRelevancePolicy.load(bundle_id=bundle_id)
     resolution = policy.resolve(request)
     if _objective is not None:resolution=_objective(request,resolution)
     objective = resolution.objective

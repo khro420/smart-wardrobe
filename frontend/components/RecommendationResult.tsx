@@ -206,6 +206,7 @@ function RecommendationResultContent({ recommendation, historical = false, histo
       {onEdit&&<button type="button" disabled={pending} onClick={onEdit} className="aura-button-quiet"><PencilLine size={16} aria-hidden="true"/>Edit this request</button>}
     </div>
     <RecommendationOverview assessment={evidence?.decision.evidence_assessment} fashion={evidence?.decision.fashion} items={recommendation.items}/>
+    {evidence?.decision.context?.summary.situation === "activity.sports_exercise" && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">Chosen for recorded sporty appearance. Comfort, breathability, safety and suitability for the physical activity have not been verified.</p>}
     {!historical && <PersonalizationControls value={evidence?.decision.personalization} recommendationId={recommendation.id} wearerId={recommendation.intended_wearer?.profile_id ?? recommendation.wearer_association?.profile_id}/>}
     <details className="aura-disclosure" aria-label="Selection details and limitations"><summary>Selection details &amp; limitations</summary><div className="space-y-4 pt-4">
     <NormalizedInputExplanation value={recommendation.input_normalization} />

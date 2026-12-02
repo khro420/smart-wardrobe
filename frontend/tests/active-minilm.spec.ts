@@ -80,6 +80,23 @@ test('normal Assistant executes semantic context, preserves requirements, saves 
    }
   }
  }
+ if(info.semantic_profile==='occasion_expansion_v1'){
+  for(const item of [
+   {raw:"I'm playing badminton and I need black shorts.",context:'activity.sports_exercise'},
+   {raw:"I'm going for a picnic.",context:'leisure.outdoor_recreation'},
+   {raw:"I'm attending a music festival.",context:'social.festival_carnival'},
+   {raw:"I'm going to a party.",context:'social.general_party'},
+  ]){
+   await page.goto(info.site+'/assistant');await page.getByRole('button',{name:'New Chat',exact:true}).click();
+   await expect(page.getByRole('button',{name:'Gym or exercise',exact:true})).toBeVisible();
+   await page.getByLabel('What would you like to wear?',{exact:true}).fill(item.raw);
+   const pending=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/api/v1/recommendations');
+   await page.getByRole('button',{name:'Suggest an outfit',exact:true}).click();const result=await pending;
+   expect(result.status()).toBe(201);expect((await result.json()).provenance.registered_wardrobe_selection.semantic_proposal.slots.context).toBe(item.context);
+   await expect(page.getByTestId('recommendation-result')).toBeVisible();
+   if(item.context==='activity.sports_exercise')await expect(page.getByText('Chosen for recorded sporty appearance.',{exact:false})).toBeVisible();
+  }
+ }
  const reviewReady=page.waitForResponse(r=>r.request().method()==='GET'&&new URL(r.url()).pathname==='/api/v1/outfit-reviews/clothes/capabilities');
  await page.goto(info.site+'/outfit-review');
  expect((await reviewReady).status()).toBe(200);
