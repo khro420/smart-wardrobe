@@ -1,5 +1,11 @@
 # Executable MiniLM context fallback
 
+This page retains the original 1.5.0 implementation evidence. The corrected
+consumer compiler is **1.5.1**, selection **1.3.1**, explicitly selected with
+`active_minilm_v2`. See the [correction report](NLP_MINILM_1_5_1_CORRECTION.md)
+for actual manual, original-case rerun and held-out results. Historical numbers
+below remain historical; they are not overwritten by corrected results.
+
 ## Versions and recovery
 
 The preserved annotated checkpoint is `smart-wardrobe-pre-active-minilm-v1`,

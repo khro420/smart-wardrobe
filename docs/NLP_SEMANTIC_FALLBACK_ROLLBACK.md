@@ -71,3 +71,20 @@ It may be activated only after genuine calibration/held-out evaluation and
 integration evidence. Until then the stable profile remains selected.
 Private execution evidence is stored outside Git under the local SmartWardrobe
 reviews directory. It must not be committed with credentials or private data.
+
+## Additional pre-correction checkpoint
+
+The separate annotated checkpoint
+`smart-wardrobe-active-minilm-v1.5.0-pre-correction` preserves commit
+`aa6400001e0c653283d0356f0d3a946499b9172e`. Never move or overwrite it.
+It retains interpreter 1.5.0 / selection 1.3.0. Select
+`SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=active_minilm_v1` to restore that
+profile, then use the same owned-service procedure and verify capabilities.
+It includes the known manual-test limitations documented in the correction
+report; its signed historical records remain readable after correction.
+
+The corrected profile `active_minilm_v2` selects interpreter 1.5.1 / selection
+1.3.1. Portable setup preserves all three explicit selections. The original
+rollback phrase above continues to mean the **original** stable 1.4.5 profile,
+not this newer pre-correction checkpoint. Preserve additive historical readers,
+both exact resource manifests and unrelated changes during either rollback.
