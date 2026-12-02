@@ -1,0 +1,29 @@
+{
+  "version": "minilm-context-admission-1.0.0",
+  "status": "calibrated",
+  "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+  "thresholds": {
+    "entailment_minus_neutral": 0.8596328496932983,
+    "entailment_minus_contradiction": 2.1221579909324646,
+    "context_separation": 2.3011453300714493
+  },
+  "calibration": {
+    "raw_results_sha256": "00157197d6974a282d36b10a41b112bd4e5e291c5d76b44fb93aec4bd6022275",
+    "case_freeze_sha256": "bce65d5e79fa7639845166fcd715304fbab0ff8d89ffca7087887937376fac94",
+    "eligible_cases": 19,
+    "correct_contexts": 7,
+    "false_context_acceptances": 0,
+    "accepted_ids": [
+      "C01",
+      "C04",
+      "C06",
+      "C07",
+      "C09",
+      "C10",
+      "C11"
+    ],
+    "held_out": false,
+    "roles_and_conditions": "Not assigned by NLI; validated downstream by existing policies"
+  },
+  "scoring": "minimum of entailment-neutral and entailment-contradiction contrasts; separation uses the same joint support; raw logits are not calibrated probabilities"
+}

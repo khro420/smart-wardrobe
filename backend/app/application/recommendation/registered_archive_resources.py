@@ -5,6 +5,10 @@ from .attribute_support import accepts_resources as current_or_legacy
 
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ raw_checkpoint=Path(__file__).with_name('config').joinpath('registered_pre_minilm_resources.v1.json').read_bytes()
+ if hashlib.sha256(raw_checkpoint).hexdigest()!='4cadbbb5fc21fa8d06857685b43b8aa5793dcf94290e833b52e5218a4165a9f0':raise ValueError('Changed pre-MiniLM checkpoint authority')
+ checkpoint=json.loads(raw_checkpoint)['resources']
+ if version in checkpoint and checkpoint[version]==value:return True
  new=Path(__file__).with_name('config').joinpath('registered_general_historical_resources.v1.json').read_bytes()
  if hashlib.sha256(new).hexdigest()!='d066b6d628803765b15946e49f849e2f515b21124e114ac527320185c10c1dd5':raise ValueError('Changed general-request archive identity')
  prior=json.loads(new)['resources']

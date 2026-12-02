@@ -1,0 +1,73 @@
+# Reversible executable MiniLM context interpretation
+
+## Recognized user command
+
+**ROLLBACK SMART WARDROBE NLP TO PRE-ACTIVE-MINILM V1**
+
+Checkpoint: annotated tag `smart-wardrobe-pre-active-minilm-v1`, commit
+`88bef0fefc7d09294e82060de46bb5d97b9b38fe`.
+The tag must never be moved or overwritten.
+
+## Preserved stable configuration
+
+The stable consumer path is `registered-wardrobe-quality-1.2.1`, interpreter
+`hybrid-semantic-intent-1.4.5`, with:
+
+```dotenv
+SMART_WARDROBE_RECOMMENDATION_PROFILE=registered_wardrobe_quality_v1
+SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED=true
+SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=stable_source_v1
+```
+
+The last setting is additive: its absence also selects the stable source path.
+Keep every other environment setting intact. Reviewer request 1.2.8 and its
+assessment, Student 1, resources, scoring and database must not be rolled back.
+
+## Safe procedure
+
+1. Inspect `git status --short`, current HEAD and `git show --no-patch
+   smart-wardrobe-pre-active-minilm-v1`. Verify the peeled tag equals the SHA
+   above. Preserve unrelated dirty work before any source restoration.
+2. Prefer configuration-only rollback: set only
+   `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=stable_source_v1` in the ignored
+   local backend `.env` and any explicitly used startup override. Do not restore
+   an entire old `.env` or copy signing secrets. The pre-upgrade value was absent.
+3. The original `semantic_general.py`, `semantic_general_source.py`,
+   `semantic_structured.py`, `semantic_model.py` and
+   the v4 selection/scoring logic remain unchanged. Its source-restoration
+   import additionally uses the existing exact historical-resource reader,
+   necessary because dispatch source is part of the catalogue fingerprint.
+   Keep this narrow compatibility fix and the pinned checkpoint resource entry.
+   Inspect diffs against the tag. If later changes genuinely require source rollback, restore only
+   the affected reviewed hunks after preserving subsequent legitimate work.
+   Keep additive historical readers for any results made with the new version.
+4. Keep the new files and version readers inactive where safe. Do not delete
+   proof rows, alter signatures, migrate historical records, reset IDs or run
+   current NLP to rewrite old outcomes.
+5. Inspect the owned-service record and process creation identities. Use
+   `scripts/Start-Windows.ps1 -Stop -BackendOnly`, then
+   `scripts/Start-Windows.ps1 -BackendOnly` only after verifying the backend is
+   owned and processing/VTON jobs are idle. Preserve the frontend and unrelated
+   applications. No model inference is needed to inspect capabilities.
+6. Verify `/health`, frontend access, authentication and authenticated
+   recommendation capabilities. Normal new requests must advertise
+   `registered-wardrobe-quality-1.2.1` / `hybrid-semantic-intent-1.4.5`.
+7. Run focused model-free regressions for active dispatch, historical signed
+   reading, requirements, quality ranking and shared Reviewer isolation.
+   Use disposable databases and an isolated environment; older fixture suites
+   must not inherit the live activation selectors. Genuine NLP execution still
+   requires its unchanged 8 GiB preload / 2 GiB runtime admission.
+8. Report checkpoint SHA, selected versions, actual checks, unresolved issues
+   and files/configuration changed. Do not push without authorization.
+
+Never use `git reset --hard`, force-push, blanket file restoration, database
+replacement or automatic model retries. Rollback means restoring the preserved
+consumer behaviour, not erasing subsequent repository history.
+
+## Upgrade boundary
+
+`active_minilm_v1` is a separately versioned, opt-in consumer implementation.
+It may be activated only after genuine calibration/held-out evaluation and
+integration evidence. Until then the stable profile remains selected.
+Private execution evidence is stored outside Git under the local SmartWardrobe
+reviews directory. It must not be committed with credentials or private data.

@@ -62,6 +62,7 @@ const contextualMessages = new Set([
   "No complete eligible outfit is available for this wedding request. Check your wardrobe before starting a new chat.",
 ]);
 const contextReasons: Record<string, string> = {
+  semantic_context_policy_unavailable: "Local occasion interpretation is not ready on this backend. Your wardrobe and requirements are unchanged.",
   semantic_sleeve_target_clarification: "Please name the garment, such as a short-sleeved top, or ask for something with long sleeves. A bare sleeve description does not establish a garment type.",
   semantic_optional_style_unavailable: "Optional outfit-style wishes are not supported. Your wish was not converted into a mandatory condition. One supported top or bottom colour preference can be used instead.",
   semantic_style_scope_unavailable: "That outfit-style combination cannot be represented safely. State one required style; no style restriction was ignored.",
@@ -100,12 +101,12 @@ const contextReasons: Record<string, string> = {
   language_ambiguous_activity: "Which activity do you mean? For example, an ordinary office day, a work meeting, dinner, or a casual outing with friends.",
   language_context_clarification: "Please clarify the activity. For an interview, say whether it is a job interview and your role. For a presentation, say where it takes place and whether you are presenting or attending.",
   mixed_context_dress_code_required: "Your interview role was understood. Please also state the dress code: this existing job-interview policy supports smart casual only. No dress code was assumed and no outfit was generated.",
-  semantic_context_clarification: "Please name the activity or purpose and any required role. A mall visit, team meeting or unspecified seminar does not establish one supported outfit context; no purpose was guessed.",
+  semantic_context_clarification: "Which occasion or activity do you mean? Add a little more context; no clothing requirements were dropped.",
   semantic_context_scope_unavailable: "That event or role cannot be safely mapped to the supported contexts. Wedding support is for the existing guest policy; no bridal, professional or neutral substitute was generated.",
   semantic_context_collision: "The activities imply different outfit policies. Please clarify one complete situation; no activity or garment condition was dropped.",
   semantic_frame_modifier_scope: "A comparison or modifier cannot be represented safely. State the exact garment requirements and one activity; weather needs, similarity and relative comparisons were not ignored.",
   semantic_modifier_scope: "The garment modifiers have an unclear or overlapping scope. State each complete garment requirement separately.",
-  semantic_role_clarification: "Please state your role explicitly. For a job interview, say candidate or interviewer; no role was assumed.",
+  semantic_role_clarification: "Please state your role, such as interview candidate or interviewer, or presentation speaker or attendee. No role was assumed.",
   semantic_clarification_required: "Please clarify the activity and any required role. The semantic interpretation was uncertain, so no outfit was generated.",
   semantic_unsupported_requirement: "One condition or comparison cannot be represented by the current policies. State explicit garment requirements and a supported activity; nothing was silently ignored.",
   semantic_source_grounding: "The interpretation could not be verified against your exact words. Please restate the request with explicit activity and garment requirements.",
