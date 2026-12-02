@@ -25,6 +25,11 @@ def bank(category_api,monkeypatch):
     from app.development.main_fixture.store import PROFILE
     root=db.DATABASE_PATH.resolve().parent;target=root/'media';target.mkdir(exist_ok=True)
     monkeypatch.setattr(media,'MEDIA_DIR',target)
+    # The read-only signed history reader checks the same configured database
+    # and media authority as the fixture writer, not unrelated live constants.
+    from app.infrastructure import config
+    monkeypatch.setattr(config,'DATABASE_PATH',db.DATABASE_PATH)
+    monkeypatch.setattr(config,'MEDIA_DIR',target)
     monkeypatch.setattr(security,'ALLOW_DEVELOPMENT_IDENTITY',False)
     monkeypatch.setenv(ENV,PROFILE)
     monkeypatch.setenv('SMART_WARDROBE_MAIN_FIXTURE_CONFIG',str(root/'phase2nd/runtime.private.json'))

@@ -120,7 +120,16 @@ def test_fashion_authenticated_mixed_persistence_and_locked_independence(mixed,m
     assert post(client,pid,'I need a purple top and denim trousers.',key).json()['id']==data['id']
     assert post(client,pid,'I need jeans.',key).status_code==409
     history=client.get('/api/v1/chats/'+data['chat_id'],headers={'X-Wardrobe-Profile-Id':pid})
-    assert history.status_code==200 and history.json()['recommendation']['mixed_wardrobe_display']==data['mixed_wardrobe_display']
+    assert history.status_code==200,history.text
+    saved=history.json()['recommendation']
+    # History preserves the signed outcome and is deliberately read-only;
+    # active source counts and continuation permissions are not re-evaluated.
+    assert saved['read_only'] and saved['history_restoration']=='signed_saved_outcome'
+    assert saved['provenance']==data['provenance'] and saved['score_metadata']==data['score_metadata']
+    expected={k:v for k,v in data['mixed_wardrobe_display'].items() if k!='source_counts'}
+    expected['scope']='historical_development'
+    assert saved['mixed_wardrobe_display']==expected
+    assert 'development_continuation' not in saved
     for item in data['items']:assert client.get('/api/v1/media/'+item['preferred_media_id']).status_code==200
     # Genuine server-bound child retains the new scoring contract and excludes bases.
     action=data['development_continuation']['next_action'];assert action

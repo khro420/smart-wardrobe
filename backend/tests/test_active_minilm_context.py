@@ -154,8 +154,10 @@ def test_rollback_command_and_frozen_consumer_identity_are_documented():
 
 
 @pytest.mark.parametrize('loaded,available,permitted',[(False,7,False),(False,8,True),(True,1.9,False),(True,2,True)])
-def test_new_execution_retains_preload_and_runtime_memory_admission(monkeypatch,loaded,available,permitted):
-    from app.application.recommendation import registered_recommendations_v5 as runner
+@pytest.mark.parametrize('version',[5,6])
+def test_new_execution_retains_preload_and_runtime_memory_admission(monkeypatch,loaded,available,permitted,version):
+    import importlib
+    runner=importlib.import_module('app.application.recommendation.registered_recommendations_v'+str(version))
     import psutil
     events=[]
     class Model:
@@ -175,8 +177,10 @@ def test_new_execution_retains_preload_and_runtime_memory_admission(monkeypatch,
         assert events==[]
 
 
-def test_runtime_hook_is_removed_after_interpretation_failure(monkeypatch):
-    from app.application.recommendation import registered_recommendations_v5 as runner
+@pytest.mark.parametrize('version',[5,6])
+def test_runtime_hook_is_removed_after_interpretation_failure(monkeypatch,version):
+    import importlib
+    runner=importlib.import_module('app.application.recommendation.registered_recommendations_v'+str(version))
     import psutil
     events=[]
     class Model:

@@ -13,7 +13,7 @@ from tests.test_recommender_quality import (
     test_registered_owned_scope_receipts_history_feedback_and_continuation as exercise_registered)
 
 
-@pytest.mark.parametrize('profile',['stable_source_v1','active_minilm_v1'])
+@pytest.mark.parametrize('profile',['stable_source_v1','active_minilm_v1','active_minilm_v2'])
 def test_registered_capture_filtering_feedback_alternatives_history_and_save(mixed,monkeypatch,profile):
     monkeypatch.setenv(dispatch.PRACTICAL_ENV,'true')
     monkeypatch.setenv(dispatch.SEMANTIC_ENV,profile)
@@ -41,7 +41,12 @@ def test_actual_cpu_minilm_normal_registered_api_and_browser(mixed,monkeypatch,t
     from app.application.outfit_review import review_dispatch
     client,old,profile,ids,email,password=mixed
     monkeypatch.setenv(dispatch.ENV,dispatch.PROFILE)
-    monkeypatch.setenv(dispatch.PRACTICAL_ENV,'true');monkeypatch.setenv(dispatch.SEMANTIC_ENV,'active_minilm_v1')
+    selected_profile=os.getenv('SMART_WARDROBE_ACTUAL_MINILM_PROFILE','active_minilm_v1')
+    assert selected_profile in ('active_minilm_v1','active_minilm_v2')
+    monkeypatch.setenv(dispatch.PRACTICAL_ENV,'true');monkeypatch.setenv(dispatch.SEMANTIC_ENV,selected_profile)
+    if selected_profile=='active_minilm_v2':
+        from tests.test_minilm_correction_registered import confirmed_control
+        confirmed_control(client,ids)
     module=dispatch.active();evidence=Path(os.environ['SMART_WARDROBE_ACTIVE_MINILM_EVIDENCE'])
     evidence.mkdir(exist_ok=True,parents=True)
     if psutil.virtual_memory().available<8*2**30:pytest.fail('Unchanged 8 GiB genuine model preload floor not met; no model loaded')
@@ -63,7 +68,7 @@ def test_actual_cpu_minilm_normal_registered_api_and_browser(mixed,monkeypatch,t
     request.addfinalizer(finish_telemetry)
     start=time.perf_counter();module._guarded_cpu(lambda:None);load_seconds=time.perf_counter()-start
     assert next(models.load()[2].parameters()).device.type=='cpu'
-    assert client.get('/api/v1/recommendations/capabilities').json()['registered_wardrobe']['grammar_version']=='hybrid-semantic-intent-1.5.0'
+    assert client.get('/api/v1/recommendations/capabilities').json()['registered_wardrobe']['grammar_version']==module.language.GRAMMAR
     records=[]
     for raw in ["I'm joining a nuptial ceremony as a guest.","I'm gathering with classmates to finish our coursework together.","I'm attending an employment screening as a candidate and I need black trousers."]:
         begin=time.perf_counter();response=post(client,profile,raw)
@@ -95,10 +100,10 @@ def test_actual_cpu_minilm_normal_registered_api_and_browser(mixed,monkeypatch,t
         # Only start our own server on a free port; never terminate another one.
         with socket.socket() as listener:listener.bind(('127.0.0.1',browser_port))
         child=subprocess.Popen([shutil.which('node.exe'),str(front/'node_modules/next/dist/bin/next'),'dev','--webpack','--hostname','127.0.0.1','--port',str(browser_port)],cwd=front,
-            env=os.environ|{'SMART_WARDROBE_BACKEND_URL':f'http://127.0.0.1:{port}'},stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            env=os.environ|{'SMART_WARDROBE_BACKEND_URL':f'http://127.0.0.1:{port}','SMART_WARDROBE_BUILD_DIR':'.next-browser-verification'},stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         birth=psutil.Process(child.pid).create_time();auth=evidence/'BROWSER_AUTH.private.json'
         auth.write_text(json.dumps({'api':f'http://127.0.0.1:{port}','site':f'http://127.0.0.1:{browser_port}',
-            'token':client.headers['Authorization'].removeprefix('Bearer '),'profile':profile}))
+            'token':client.headers['Authorization'].removeprefix('Bearer '),'profile':profile,'semantic_profile':selected_profile,'selection_version':module.VERSION}))
         try:
             import urllib.request
             for _ in range(60):

@@ -13,7 +13,7 @@ def record(raw,proposal=None,diagnostics=None,*,stage,outcome,reason=None):
     resolution=(proposal or {}).get('analysis',{}).get('context_resolution') or diagnostics or {}
     value={'version':'assistant-private-semantic-diagnostic-1.0.0','timestamp':datetime.now(timezone.utc).isoformat(),
         'request':raw,'stage':stage,'validation_outcome':outcome,'reason':reason,
-        'rule_context':'none' if resolution.get('fallback_invoked') else resolution.get('context'),
+        'rule_context':resolution.get('rule_context','none' if resolution.get('fallback_invoked') else resolution.get('context')),
         'context_resolution':resolution,'model_identity':(proposal or {}).get('identity'),
         'mandatory_conditions':(proposal or {}).get('analysis',{}).get('hard'),
         'optional_preference':(proposal or {}).get('analysis',{}).get('optional'),

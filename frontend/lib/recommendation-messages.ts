@@ -63,6 +63,8 @@ const contextualMessages = new Set([
 ]);
 const contextReasons: Record<string, string> = {
   semantic_context_policy_unavailable: "Local occasion interpretation is not ready on this backend. Your wardrobe and requirements are unchanged.",
+  semantic_cinema_venue_clarification: "Will you be watching at a cinema or somewhere else? Please include the venue so I can assess the right occasion.",
+  semantic_context_ownership: "Is this your occasion or someone else’s? State the activity you’ll attend and keep any clothing requirements in your request.",
   semantic_sleeve_target_clarification: "Please name the garment, such as a short-sleeved top, or ask for something with long sleeves. A bare sleeve description does not establish a garment type.",
   semantic_optional_style_unavailable: "Optional outfit-style wishes are not supported. Your wish was not converted into a mandatory condition. One supported top or bottom colour preference can be used instead.",
   semantic_style_scope_unavailable: "That outfit-style combination cannot be represented safely. State one required style; no style restriction was ignored.",

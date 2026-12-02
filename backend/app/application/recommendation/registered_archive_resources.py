@@ -5,6 +5,10 @@ from .attribute_support import accepts_resources as current_or_legacy
 
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ correction=Path(__file__).with_name('config').joinpath('registered_pre_correction_resources.v1.json').read_bytes()
+ if hashlib.sha256(correction).hexdigest()!='c636074977661e60149ed61bac50bca815cfc2ab4ff6065b5b06761c207b6435':raise ValueError('Changed pre-correction checkpoint authority')
+ pinned_correction=json.loads(correction)['resources']
+ if version in pinned_correction and value==pinned_correction[version]:return True
  raw_checkpoint=Path(__file__).with_name('config').joinpath('registered_pre_minilm_resources.v1.json').read_bytes()
  if hashlib.sha256(raw_checkpoint).hexdigest()!='4cadbbb5fc21fa8d06857685b43b8aa5793dcf94290e833b52e5218a4165a9f0':raise ValueError('Changed pre-MiniLM checkpoint authority')
  checkpoint=json.loads(raw_checkpoint)['resources']

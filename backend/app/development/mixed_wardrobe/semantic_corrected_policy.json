@@ -1,0 +1,49 @@
+{
+  "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+  "thresholds": {
+    "entailment_minus_neutral": 0.8596328496932983,
+    "entailment_minus_contradiction": 2.1221579909324646,
+    "context_separation": 1.6028280407190323
+  },
+  "version": "minilm-context-admission-1.1.0",
+  "status": "calibrated",
+  "hypotheses_sha256": "8c64f3f27719cce57f6c27d3023c1a6e8b08f189a298bc6acb1e6a3b99ba9de3",
+  "minimum_thresholds": {
+    "entailment_minus_neutral": 0.8596328496932983,
+    "entailment_minus_contradiction": 2.1221579909324646
+  },
+  "calibration_plan": {
+    "fixed_absolute_evidence": "Keep original entailment-neutral and entailment-contradiction minima; no lowering.",
+    "separation": "Select largest measured separation preserving maximum correctly labelled calibration contexts with zero unsupported accepted contexts; verify later on frozen held-out controls.",
+    "M06": "Role-clarification intent has no frozen context label; exclude from context-threshold fitting and test full downstream outcome separately."
+  },
+  "calibration": {
+    "results_sha256": "4a737ffaac0fd9c962539e7a0becbc82170e508d4a4b2cd23e0eb8ccc559d2a1",
+    "freeze_sha256": "2f76a0d615a7bddeb4d496f0d36968445e1ce9490d751ee976d5f4a605782269",
+    "context_correct": 15,
+    "false_eligible_context_acceptances": 0,
+    "accepted_ids": [
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C11",
+      "C13",
+      "C14",
+      "C15",
+      "M01",
+      "M02",
+      "M03",
+      "M07"
+    ],
+    "held_out": false,
+    "qualification": "Source eligibility for B03/B08 corrected using separate genuine dependency captures and retained replay; full executable refusals require fresh final verification. M06 downstream missing-role outcome is assessed separately, not scored as a no-context classification.",
+    "fixed_absolute_thresholds": true,
+    "prior_separation": 2.3011453300714493,
+    "selection": "Largest observed separation at maximum correct contexts with no wrong eligible calibration contexts; no held-out examples used.",
+    "source_projection_qualification": "At least one complete view passes every absolute threshold; the participant-removed view must agree and not contradict. Motion-purpose projections are independently source-bound and will be checked in final validation."
+  }
+}
