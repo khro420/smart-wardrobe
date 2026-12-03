@@ -1,4 +1,4 @@
-﻿"""Disposable API controls for the versioned multi-garment review."""
+"""Disposable API controls for the versioned multi-garment review."""
 import os,pytest
 from tests.test_shared_occasion_end_to_end import configure_review,image,review_body
 
@@ -13,8 +13,14 @@ def test_real_multi_garment_review(monkeypatch,tmp_path,question,style,mismatche
  from fastapi.testclient import TestClient
  from app.application.outfit_review import review_dispatch
  from app.api import outfit_review_active_routes as routes
- app=FastAPI();app.include_router(routes.router,prefix='/api/v1');app.dependency_overrides[routes.owner]=lambda:'disposable';app.dependency_overrides[routes.local_transport]=lambda:None
- client=TestClient(app,base_url='http://localhost');configure_review(monkeypatch,tmp_path);monkeypatch.setenv(review_dispatch.OVERRIDE,review_dispatch.MULTI)
+ from app.infrastructure.persistence.postgresql_repository import initialise_database
+ from app.infrastructure.security import issue_access_token
+ initialise_database()
+ app=FastAPI();app.include_router(routes.router,prefix='/api/v1')
+ client=TestClient(app,base_url='http://localhost',client=('127.0.0.1',50000))
+ assert client.get('/api/v1/outfit-reviews/clothes/capabilities').status_code==401
+ client.headers['Authorization']='Bearer '+issue_access_token('disposable-fyp-reviewer')
+ configure_review(monkeypatch,tmp_path);monkeypatch.setenv(review_dispatch.OVERRIDE,review_dispatch.MULTI)
  root='/api/v1/outfit-reviews/clothes';p=client.post(root+'/photos',files={'file':('c.png',image(),'image/png')},data={'permission':'true'});assert p.status_code==201
  b=review_body(question,style);b['review_request_version']=review_dispatch.MULTI
  r=client.post(root+'/photos/'+p.json()['id']+'/evaluate',json=b);assert r.status_code==200,r.text
