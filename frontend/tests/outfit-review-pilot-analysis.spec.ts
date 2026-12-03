@@ -261,16 +261,15 @@ const extractionFailures=[
 
 test("normal desktop review requires visible permission and keeps readiness metadata separate",async({page})=>{
   const calls=await mount(page,{wrapper:true,extraction:true,desktopAdmission:true});
-  await page.getByRole("button",{name:"Check system readiness",exact:true}).click();
-  await page.getByText("Resource readings",{exact:true}).click();
-  await expect(page.getByText("GPU monitoring: 5/5",{exact:false})).toBeVisible();
-  expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(0);
+  await expect(page.getByRole("button",{name:"Check system readiness",exact:true})).toHaveCount(0);
+  expect(calls.filter(c=>c.path.endsWith("/readiness"))).toHaveLength(0);
   await upload(page);await confirmRealPhoto(page);
   await expect(page.getByText("This permission includes monitored desktop activity.",{exact:false})).toBeVisible();
   await expect(page.getByRole("button",{name:"Extract clothes",exact:true})).toBeDisabled();
   await page.getByLabel("My games are closed, processing/try-on",{exact:false}).check();
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByLabel("Check detected item 1",{exact:true})).toBeVisible();
+  expect(calls.findIndex(c=>c.path.endsWith("/readiness"))).toBeLessThan(calls.findIndex(c=>c.path.endsWith("/extract")));
   expect(calls.find(c=>c.path.endsWith("/extract"))?.body).toMatchObject({desktop_activity_permitted:true,execution_permitted:true,games_closed:true,jobs_idle:true});
   expect(calls.filter(c=>c.path.endsWith("/analyze"))).toHaveLength(0);
   for(const [item,decision] of [[1,"keep"],[2,"keep"],[3,"wrong_person"]] as const)await page.getByLabel(`Check detected item ${item}`,{exact:true}).selectOption(decision);
@@ -379,48 +378,27 @@ test("E18 failed status remains visible if a later recovery request loses the ne
   expect(await page.locator("body").textContent()).not.toContain("SECRET");expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(1);
 });
 
-for(const [status,heading] of [["ready","Ready for extraction"],["gpu_activity","GPU activity detected"],["insufficient_ram","Insufficient available RAM"],["insufficient_vram","Insufficient available GPU memory"],["conflicting_processing","Conflicting AI processing"],["unable_to_verify","Unable to verify readiness"]] as const)
-test(`E18 readiness ${status} works without uploading or extracting`,async({page})=>{
-  const calls=await mount(page,{wrapper:true,readinessStatus:status});
-  await expect(page.getByRole("button",{name:"Check system readiness",exact:true})).toBeVisible();
-  expect(calls.filter(c=>c.path.endsWith("/readiness"))).toHaveLength(0);
-  await page.getByRole("button",{name:"Check system readiness",exact:true}).click();
-  const panel=page.getByRole("region",{name:"System readiness",exact:true});
-  await expect(panel.getByRole("heading",{name:heading,exact:true})).toBeVisible();
-  await expect(panel).toContainText("No resources reserved; no extraction attempt used");
-  if(status==="gpu_activity"){
-    await expect(panel).toContainText("Ordinary browser, editor or desktop rendering");
-    await expect(panel).toContainText("does not prove another AI model is running");
-  }
-  expect(calls.filter(c=>c.path.endsWith("/readiness"))).toHaveLength(1);
-  expect(calls.filter(c=>c.path.endsWith("/photos")||c.path.endsWith("/extract"))).toHaveLength(0);
-});
-
-test("E18 readiness suppresses duplicate checks and preserves the edited outfit",async({page})=>{
-  const calls=await mount(page,{wrapper:true,readinessStatus:"gpu_activity",delay:true});await upload(page);
+for(const [status,description] of [["gpu_activity","GPU activity"],["insufficient_ram","system memory"],["insufficient_vram","GPU memory"],["conflicting_processing","processing or try-on"],["unable_to_verify","could not verify"]] as const)
+test(`automatic readiness ${status} preserves the attempt and draft`,async({page})=>{
+  const calls=await mount(page,{wrapper:true,extraction:true,readinessStatus:status});await upload(page);
   await page.getByLabel("Garment g1 category",{exact:true}).selectOption("shirt");
-  await page.getByRole("button",{name:"Check system readiness",exact:true}).evaluate((b:HTMLButtonElement)=>{b.click();b.click();});
-  await expect(page.getByText("Checking system readiness. This may take up to about 20 seconds; no model is being loaded.",{exact:true})).toBeVisible();
-  await expect(page.getByRole("heading",{name:"GPU activity detected",exact:true})).toBeVisible();
-  await page.getByText("Readiness technical details",{exact:true}).click();
-  await expect(page.getByText(/PID 99, desktop.exe, external, engine 3d/)).toBeVisible();
+  await confirmRealPhoto(page);await page.getByLabel("My games are closed, processing/try-on",{exact:false}).check();
+  await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
+  await expect(page.getByRole("alert")).toContainText(description);
+  await expect(page.getByRole("alert")).toContainText("No extraction attempt was used");
   await expect(page.getByLabel("Garment g1 category",{exact:true})).toHaveValue("shirt");
-  expect(calls.filter(c=>c.path.endsWith("/readiness"))).toHaveLength(1);expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(0);
+  await expect(page.getByRole("button",{name:"Extract clothes",exact:true})).toBeEnabled();
+  expect(calls.filter(c=>c.path.endsWith("/readiness"))).toHaveLength(1);
+  expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(0);
 });
 
-test("E18 readiness backend failure is visible and never triggers a model request",async({page})=>{
-  const calls=await mount(page,{wrapper:true,readinessFailure:true});
-  await page.getByRole("button",{name:"Check system readiness",exact:true}).click();
-  await expect(page.getByRole("alert")).toContainText("Unable to verify readiness");
-  expect(calls.filter(c=>c.path.endsWith("/readiness"))).toHaveLength(1);expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(0);
+test("automatic readiness failure does not expose backend details or start extraction",async({page})=>{
+  const calls=await mount(page,{wrapper:true,extraction:true,readinessFailure:true});await upload(page);
+  await confirmRealPhoto(page);await page.getByLabel("My games are closed, processing/try-on",{exact:false}).check();
+  await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
+  await expect(page.getByRole("alert")).toContainText("Could not check system readiness");
+  expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(0);
   expect(await page.locator("body").textContent()).not.toContain("PRIVATE_KEY");
-});
-
-test("E18 production readiness omits process diagnostics",async({page})=>{
-  await mount(page,{wrapper:true,production:true,readinessStatus:"gpu_activity"});
-  await page.getByRole("button",{name:"Check system readiness",exact:true}).click();
-  await expect(page.getByRole("heading",{name:"GPU activity detected",exact:true})).toBeVisible();
-  await expect(page.getByText("Readiness technical details",{exact:true})).toHaveCount(0);
 });
 const unknown={state:"unknown",values:[]};
 const proposals=[{id:"ai1",source_item_id:"raw-jersey",person_id:"p1",category:"jersey",role:"upper",colours:{state:"observed",values:["red","black"]},pattern:{state:"observed",values:["graphic"]},style:unknown,region:{xyxy:[100,100,800,500]},category_alternatives:[],visibility:"visible",unit:"single"},

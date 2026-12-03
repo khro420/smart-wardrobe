@@ -18,9 +18,9 @@ export function Highlight({path,label}:{path:string;label:string}){
   return url?<img src={url} alt={label} className="max-h-72 max-w-full"/>:<p>Highlight unavailable — use the original photo and keep uncertain details Unknown.</p>;
 }
 
-export default function PilotClothesExtraction({photo,available,desktopAdmission=false,onCancelReady,real,draft,layers,edited,selection=null,onUse,run,unified=false,onResult}:{
+export default function PilotClothesExtraction({photo,available,automaticReadiness=false,desktopAdmission=false,onCancelReady,real,draft,layers,edited,selection=null,onUse,run,unified=false,onResult}:{
   photo:string;available:boolean;real:boolean;draft:PilotGarment[];layers:PilotLayer[];edited:boolean;
-  desktopAdmission?:boolean;
+  desktopAdmission?:boolean;automaticReadiness?:boolean;
   onCancelReady?:(fn:(()=>Promise<void>)|null)=>void;
   selection?:ExtractionReference|null;
   onUse:(value:ClothesExtraction,reference:ExtractionReference)=>void;
@@ -32,6 +32,7 @@ export default function PilotClothesExtraction({photo,available,desktopAdmission
   const [result,setResult]=useState<ClothesExtraction|null>(null),[message,setMessage]=useState("Checking saved extraction status"),[notice,setNotice]=useState<ExtractionNotice|null>(null);
   const [checkedSaved,setCheckedSaved]=useState(false),[inFlight,setInFlight]=useState(false),[recoveryError,setRecoveryError]=useState("");
   const [decisions,setDecisions]=useState<Record<string,ExtractionDecision>>({}),[imported,setImported]=useState(false);
+  const [readinessError,setReadinessError]=useState("");
   const pending=useRef(false),active=useRef(true);
   const cancellationRequested=useRef(false);const [cancelBusy,setCancelBusy]=useState(false);
   const terminal=useRef<ClothesExtraction["state"]|null>(null);
@@ -71,11 +72,26 @@ export default function PilotClothesExtraction({photo,available,desktopAdmission
   async function extract(){
     if(pending.current||attempt)return;
     pending.current=true;setInFlight(true);
-    const request=crypto.randomUUID().replaceAll("-","");setAttempt(request);setNotice(null);setMessage("Submitting extraction request");
-    try{receive(await pilotRequest<ClothesExtraction>(`/photos/${photo}/extract`,pilotJSON({mode:"quick",request_id:request,
-      execution_permitted:permit,games_closed:permit,jobs_idle:permit,real_photo_confirmed:real,desktop_activity_permitted:desktopAdmission&&permit,initial_draft:draft,initial_layers:layers})),request);}
-    catch(error){fail(error);}
-    finally{pending.current=false;if(active.current){setPermit(false);setInFlight(false);}}
+    setNotice(null);setReadinessError("");
+    try{
+      if(automaticReadiness){
+        setMessage("Checking system resources before extraction?");
+        let readiness:{version:string;status:string;ready:boolean;resources_reserved:boolean;attempt_consumed:boolean;extraction_rechecks:boolean};
+        try{readiness=await pilotRequest("/readiness");}
+        catch{setMessage("Ready");setReadinessError("Could not check system readiness. Check that the backend is available, then try again. No extraction attempt was used.");return;}
+        if(!active.current)return;
+        const reasons:Record<string,string>={insufficient_ram:"Not enough available system memory. Close unused apps and try again.",insufficient_vram:"Not enough available GPU memory. Close unused GPU-heavy apps or wait for other work to finish, then try again.",gpu_activity:"GPU activity could not be safely accommodated. Wait for other GPU work to finish, then try again.",conflicting_processing:"Other processing or try-on work is active. Wait for it to finish, then try again.",unable_to_verify:"The system could not verify that extraction is safe. Check the backend and try again."};
+        if(!["student1-readiness-e18-3-0.1.0","student1-review-readiness-1.0.0"].includes(readiness?.version)||readiness.resources_reserved!==false||readiness.attempt_consumed!==false||readiness.extraction_rechecks!==true||readiness.status!=="ready"||readiness.ready!==true){
+          setMessage("Ready");setReadinessError((reasons[readiness?.status]??reasons.unable_to_verify)+" No extraction attempt was used.");return;
+        }
+      }
+      if(!active.current)return;
+      const request=crypto.randomUUID().replaceAll("-","");setAttempt(request);setMessage("Submitting extraction request");
+      try{receive(await pilotRequest<ClothesExtraction>(`/photos/${photo}/extract`,pilotJSON({mode:"quick",request_id:request,
+        execution_permitted:permit,games_closed:permit,jobs_idle:permit,real_photo_confirmed:real,desktop_activity_permitted:desktopAdmission&&permit,initial_draft:draft,initial_layers:layers})),request);}
+      catch(error){fail(error);}
+      finally{if(active.current)setPermit(false);}
+    } finally{pending.current=false;if(active.current){setInFlight(false);}}
   }
   useEffect(()=>{
     if(!onCancelReady)return;
@@ -109,11 +125,12 @@ export default function PilotClothesExtraction({photo,available,desktopAdmission
       <h4 className="font-semibold">{notice.heading}</h4><p>{notice.reason}</p><p>{notice.explanation}</p><p>{notice.next}</p>
       {process.env.NODE_ENV!=="production"&&<details><summary>Technical details</summary><pre className="whitespace-pre-wrap text-xs">{JSON.stringify(notice.technical,null,2)}</pre><p>Private paths, credentials and raw guard logs are not displayed.</p></details>}
     </div>}
+    {readinessError&&<p role="alert">{readinessError}</p>}
     {recoveryError&&<p role="status">{recoveryError}</p>}
     <label className="flex gap-2"><input type="checkbox" checked={permit} onChange={e=>setPermit(e.target.checked)}/>My games are closed, processing/try-on are idle, and I permit this clothes extraction now.</label>
     {desktopAdmission&&<p>This permission includes monitored desktop activity. Ordinary apps can remain open if resource and identity checks pass. Keep games and other AI work idle; extraction stops if safety cannot be verified.</p>}
     {!real&&<p>Check “This is my real example” below before extraction.</p>}
-    <div className="flex flex-wrap gap-2"><button className={button} disabled={!checkedSaved||!available||!real||!permit||!!attempt||expired||!!notice} onClick={()=>run("Extraction request in progress",extract)}>Extract clothes</button>
+    <div className="flex flex-wrap gap-2"><button className={button} disabled={!checkedSaved||!available||!real||!permit||!!attempt||expired||!!notice||inFlight} onClick={()=>run("Extraction request in progress",extract)}>Extract clothes</button>
     <button className={button} disabled={!checkedSaved} onClick={()=>run("Checking saved extraction status (no inference)",()=>recover())}>Check extraction status</button></div>
     {attempt&&<p>This upload retains one extraction attempt. Checking its status or editing clothes never starts another model call. Manual entry remains available.</p>}
     {result?.state==="review_needed"&&!unified&&<>
