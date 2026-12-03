@@ -110,7 +110,7 @@ def _requirement_results(request,c,projections=None,*,clause_model=None,requirem
 
 def _explain_requirement(record,c):
     label='Optional preference' if record['optional'] else 'Requirement'
-    targets=', '.join('/'.join(p.get('values',[])) for p in record['predicates'])
+    targets=', '.join('/'.join(str(v).lower() if isinstance(v,bool) else v for v in p.get('values',[])) for p in record['predicates'])
     if targets:label+=' ('+('avoid matching ' if record['quantifier']=='none' else '')+targets+')'
     source=record['source']['text']
     if record['truth'] is None:

@@ -63,7 +63,7 @@ def validate(value,sources):
     assembler.validate(value,sources,expected_version=VERSION)
     for c in value['clauses']:
         d=c['document']
-        if d['grammar_version'] in (parent.parent.review_conditions.VERSION,conversation.CONDITION_VERSION):
+        if d['grammar_version'] in (parent.parent.review_conditions.VERSION,conversation.CONDITION_VERSION,'review-boolean-conditions-1.0.0'):
             parent.parent.review_conditions.validate(d)
             if d['revision']!=digest(dict(source=c['source']['text'],document={k:x for k,x in d.items() if k!='revision'})):raise ValueError('Reviewer condition source changed')
     return value

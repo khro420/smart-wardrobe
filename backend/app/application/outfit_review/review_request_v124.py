@@ -53,7 +53,7 @@ def correct(value):
             if not re.fullmatch(r'[\w -]*',modifier) or any(re.search(r'\b'+re.escape(c.replace('_',' '))+r'\b',modifier,re.I) for c in source.src.CATEGORIES):continue
             covered=set();attrs=[]
             for x,y,f,v in descriptor_matches(raw):
-                if a<=x<y<=b:attrs.append((x,y,f,v.replace(' ','_')));covered.update(range(x,y))
+                if a<=x<y<=b:attrs.append((x,y,f,(v.replace(' ','_') if isinstance(v,str) else v)));covered.update(range(x,y))
             for match in re.finditer(r'\b('+'|'.join(PATTERNS)+r')\b',raw[a:b],re.I):
                 x,y=a+match.start(),a+match.end();attrs.append((x,y,'pattern',match[1].lower()));covered.update(range(x,y))
             for x,y,f,v in attrs:

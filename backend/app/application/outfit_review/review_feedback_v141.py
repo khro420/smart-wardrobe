@@ -61,11 +61,11 @@ def evaluate(assessment,inventory,refs,data,*,reference_binder=None,requirement_
         cats=[p for p in row['predicates'] if p['attribute']=='category']
         relevant=[by_id[refs[k]['garment_ids'][0]] for k in row['evidence_refs'] if k in refs and refs[k]['garment_ids'] and refs[k]['garment_ids'][0] in by_id]
         relevant=list({g['id']:(n,g) for n,g in relevant}.values())
-        alternatives=lambda p:(' and ' if p['operator']=='contains_all' else ' or ').join(pretty(v) for v in p['values'])
+        alternatives=lambda p:(' and ' if p['operator']=='contains_all' else ' or ').join(('collared' if v else 'not collared') if p['attribute']=='construction_collared' and type(v) is bool else (p['attribute'].replace('construction_','') if v else 'not '+p['attribute'].replace('construction_','')) if type(v) is bool else pretty(v) for v in p['values'])
         label=join([alternatives(p) for p in cats]) if cats else join(name(g) for n,g in relevant)
         detail=join(alternatives(p) for p in targets)
         if row['truth'] is None:
-            attrs=join(p['attribute'].replace('palette_colour','colour').replace('_',' ') for p in targets) if targets else 'clothing type'
+            attrs=join({'construction_collared':'collar','construction_structured':'structure','construction_tailored':'tailoring'}.get(p['attribute'],p['attribute'].replace('palette_colour','colour').replace('_',' ')) for p in targets) if targets else 'clothing type'
             return 'I cannot check '+('your preference' if row['optional'] else 'this requirement')+' yet: the '+attrs+' of the '+label+' '+('is' if len(targets)<2 else 'are')+' not verified. Leave anything you cannot check as Unknown.'
         if row['optional'] and row['truth'] is False and len(targets)==1 and targets[0]['attribute']=='palette_colour' and len(relevant)==1 and known(*relevant[0],'colours'):
             n,g=relevant[0]

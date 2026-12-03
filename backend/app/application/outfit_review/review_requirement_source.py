@@ -26,9 +26,17 @@ def compile(raw,tokens,*,optional=False,descriptor_reader=None,document_validato
         adopted=lemmas & {'invitation','code'} and 'say' in lemmas
         if not adopted:return None,'Is the quoted statement an actual requirement you want this review to follow? A quotation alone does not adopt it.'
     targets=source.selectors(raw,tokens)
-    desc=[(x,y,f,v.replace(' ','_')) for x,y,f,v in descriptor_matches(raw) if a<=x<y<=b]
+    desc=[(x,y,f,v.replace(' ','_') if isinstance(v,str) else v) for x,y,f,v in descriptor_matches(raw) if a<=x<y<=b]
     if not targets and not desc:return None,'State the garment condition and the exact attribute to check; no clothing requirement was inferred.'
-    attr_neg={t.i for x,y,f,v in desc if attribute_negation and f=='sleeve_state' for t in tokens if x<=t.idx<t.idx+len(t)<=y}
+    # A negation directly attached to a boolean adjective negates the
+    # attribute, not the existence of the garment ("a shirt that is not
+    # collared" differs from "do not wear a collared shirt").
+    bool_fields={'construction_collared','construction_structured','construction_tailored','colour_dominance'}
+    bool_neg={t.i for x,y,f,v in desc if attribute_negation and f in bool_fields and type(v) is bool
+              for t in tokens if t.dep_=='neg' and x<=t.head.idx<t.head.idx+len(t.head)<=y}
+    if bool_neg:
+        desc=[(x,y,f,not v if f in bool_fields and type(v) is bool and any(t.i in bool_neg and x<=t.head.idx<t.head.idx+len(t.head)<=y for t in tokens) else v) for x,y,f,v in desc]
+    attr_neg=bool_neg|{t.i for x,y,f,v in desc if attribute_negation and f=='sleeve_state' for t in tokens if x<=t.idx<t.idx+len(t)<=y}
     negations=[t for t in tokens if t.dep_=='neg' and t.i not in attr_neg]
     negative=bool(words & {'no','none','without'} or negations or lemmas & {'avoid','forbid','prohibit'})
     if len([t for t in tokens if t.dep_=='neg'])>1 or any(t.dep_=='neg' and t.head.lemma_ in ('need','avoid','mind') for t in tokens):return None,'Clarify whether you want to exclude the garment or are saying that exclusion is unnecessary. Negation has not been simplified.'
@@ -73,7 +81,7 @@ def compile(raw,tokens,*,optional=False,descriptor_reader=None,document_validato
                 if len(values)>1 and not conjunction and invalid_links:
                     return None,'Several values are bound to the same attribute without a verified alternative. Clarify AND versus OR for that garment.'
                 if field=='primary_colour' and not lemmas & {'primary','main','dominant'}:field='palette_colour'
-                predicates.append(dict(attribute=field,operator='contains_all' if conjunction else 'contains_any' if field in ('pattern','style','palette_colour') else 'in',values=values))
+                predicates.append(dict(attribute=field,operator='contains_all' if conjunction else 'contains_any' if field in ('pattern','style','palette_colour') else 'bool_eq' if field in ('construction_collared','construction_structured','construction_tailored','colour_dominance') else 'in',values=values))
             if not predicates:return None,'The garment condition has no supported attribute or exact category.'
             existential=strict_existentials and ('one' in words or any(t.lemma_ in ('garment','piece','item') and t.tag_!='NNS' and any(c.lower_ in ('a','an') for c in t.children) for t in tokens))
             universal=bool(words & {'every','all'}) or role=='all_selected' and not existential and any(p['attribute']=='style' for p in predicates)
@@ -84,7 +92,8 @@ def compile(raw,tokens,*,optional=False,descriptor_reader=None,document_validato
     if negative:
         for group in groups:group['quantifier']='none'
     if optional and len(groups)!=1:return None,'This optional preference spans several garments. State the preference for each garment separately so its strength and binding stay explicit.'
-    document=dict(request={},hard_intent=None if optional else dict(conditions=dict(groups=groups)),optional=dict(role=groups[0]['role'],quantifier=groups[0]['quantifier'],predicates=groups[0]['conditions']) if optional else None,grammar_version=grammar_version or VERSION)
+    selected_grammar='review-boolean-conditions-1.0.0' if any(p['attribute'] in bool_fields for g in groups for p in g['conditions']) else grammar_version or VERSION
+    document=dict(request={},hard_intent=None if optional else dict(conditions=dict(groups=groups)),optional=dict(role=groups[0]['role'],quantifier=groups[0]['quantifier'],predicates=groups[0]['conditions']) if optional else None,grammar_version=selected_grammar)
     document['revision']=language.digest(dict(source=raw[a:b],document=document));(document_validator or validate)(document)
     return document,None
 
@@ -99,6 +108,9 @@ def validate(document):
         if not group['conditions']:raise ValueError('Empty requirement is not a verified condition')
         for predicate in group['conditions']:
             field=predicate['attribute'];values=predicate['values']
+            if field in ('construction_collared','construction_structured','construction_tailored','colour_dominance'):
+                if predicate['operator']!='bool_eq' or len(values)!=1 or type(values[0]) is not bool:raise ValueError('Invalid boolean reviewer condition')
+                continue
             domain=source.CATEGORIES if field=='category' else CANONICAL_ENUMS.get('primary_colour' if field=='palette_colour' else field)
             if not domain or not values or not all(v.replace('_',' ') in domain or v in domain for v in values):raise ValueError('Unregistered reviewer requirement value')
             if predicate['operator'] not in ('in','contains_any','contains_all'):raise ValueError('Unsupported exact reviewer operator')

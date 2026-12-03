@@ -32,6 +32,9 @@ def validate(document):
         if g['role'] not in {*source.source.ROLES.values(),'all_selected'} or g['quantifier'] not in ('exists','none','all_present'):raise ValueError('Unsupported reviewer requirement scope')
         if not g['conditions']:raise ValueError('Empty requirement')
         for p in g['conditions']:
+            if p['attribute'] in ('construction_collared','construction_structured','construction_tailored','colour_dominance'):
+                if p['operator']!='bool_eq' or len(p['values'])!=1 or type(p['values'][0]) is not bool:raise ValueError('Invalid boolean reviewer condition')
+                continue
             domain=DOMAINS.get(p['attribute'])
             if domain:
                 if not p['values'] or any(review_reference.normalize(p['attribute'],v) not in domain for v in p['values']):raise ValueError('Unregistered exact reviewer value')

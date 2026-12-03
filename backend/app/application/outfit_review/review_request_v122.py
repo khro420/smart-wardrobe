@@ -51,7 +51,7 @@ def _reference(s):
     attrs=[];covered=set()
     for a,b,f,v in descriptor_matches(before):
         if f not in ('primary_colour','style','pattern'):return None
-        attrs.append(dict(attribute=f,value=v.replace(' ','_'),source=_span(s,offset+a,offset+b),text=before[a:b]));covered.update(range(a,b))
+        attrs.append(dict(attribute=f,value=(v.replace(' ','_') if isinstance(v,str) else v),source=_span(s,offset+a,offset+b),text=before[a:b]));covered.update(range(a,b))
     if any(not c.isspace() and i not in covered for i,c in enumerate(before)):return None
     return dict(role=review_source.ROLES.get(cat,'unknown'),category=cat,plural=False,
         text=m.group(),source=_span(s,offset+m.start(),offset+m.end()),reference_attributes=attrs)
@@ -105,7 +105,7 @@ def correct(value):
             if '_' in (ref.get('category') or ''):
                 for a,b,field,v in descriptor_matches(raw):
                     if b<=s['start'] and raw[b:s['start']].isspace() and not any(ch in raw[b:s['start']] for ch in ',;.?!'):
-                        attr=dict(attribute=field,value=v.replace(' ','_'),source=dict(field=s['field'],start=a,end=b,text=raw[a:b]),text=raw[a:b])
+                        attr=dict(attribute=field,value=(v.replace(' ','_') if isinstance(v,str) else v),source=dict(field=s['field'],start=a,end=b,text=raw[a:b]),text=raw[a:b])
                         if attr not in ref['reference_attributes']:ref['reference_attributes'].append(attr)
             # Intensity is not silently discarded. Only the existing navy name
             # establishes a dark-blue relationship; other shade detail abstains.

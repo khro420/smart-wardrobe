@@ -125,7 +125,7 @@ def selectors(raw,doc):
         else:continue
         selector.update(start=t.idx,end=t.idx+len(t),text=t.text,plural=t.tag_=='NNS')
         modifier_indices={c.i for c in t.children if c.dep_ in ('amod','compound')}
-        selector['reference_attributes']=[dict(attribute=f,value=v.replace(' ','_'),start=a,end=b,text=raw[a:b]) for a,b,f,v in descriptors if any(c.i in modifier_indices and a<=c.idx<c.idx+len(c)<=b for c in doc)]
+        selector['reference_attributes']=[dict(attribute=f,value=v.replace(' ','_') if isinstance(v,str) else v,start=a,end=b,text=raw[a:b]) for a,b,f,v in descriptors if any(c.i in modifier_indices and a<=c.idx<c.idx+len(c)<=b for c in doc)]
         rows.append(selector)
     return rows
 
