@@ -68,7 +68,9 @@ def resolve(version):
         from .review_feedback_v152 import build,VERSION
     elif version==INTENT and selected()==INTENT:
         feedback = os.getenv('SMART_WARDROBE_REVIEWER_OBJECTIVE_FEEDBACK', '1.6.0')
-        if feedback == '1.6.1':
+        if feedback == '1.6.2':
+            from .review_feedback_v162 import build,VERSION
+        elif feedback == '1.6.1':
             from .review_feedback_v161 import build,VERSION
         elif feedback == '1.6.0':
             from .review_feedback_v16 import build,VERSION

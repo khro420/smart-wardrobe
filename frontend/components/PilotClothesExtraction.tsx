@@ -28,7 +28,7 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
   unified?:boolean;onResult?:(value:ClothesExtraction)=>void;
 }){
   const {request:pilotRequest,expired}=useReviewTransport();
-  const [permit,setPermit]=useState(false),[replace,setReplace]=useState(false),[attempt,setAttempt]=useState("");
+  const [replace,setReplace]=useState(false),[attempt,setAttempt]=useState("");
   const [result,setResult]=useState<ClothesExtraction|null>(null),[message,setMessage]=useState("Checking saved extraction status"),[notice,setNotice]=useState<ExtractionNotice|null>(null);
   const [checkedSaved,setCheckedSaved]=useState(false),[inFlight,setInFlight]=useState(false),[recoveryError,setRecoveryError]=useState("");
   const [decisions,setDecisions]=useState<Record<string,ExtractionDecision>>({}),[imported,setImported]=useState(false);
@@ -71,16 +71,20 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
   }
   async function extract(){
     if(pending.current||attempt)return;
+    const permit=window.confirm(desktopAdmission
+      ? "Start clothes extraction? Confirm that games are closed and processing/try-on are idle. You permit this extraction with monitored desktop activity. Your other applications may stay open if the safety checks pass."
+      : "Start clothes extraction? Confirm that games are closed and processing/try-on are idle, and that you permit this extraction.");
+    if(!permit)return;
     pending.current=true;setInFlight(true);
     setNotice(null);setReadinessError("");
     try{
       if(automaticReadiness){
-        setMessage("Checking system resources before extraction?");
+        setMessage("Checking system resources");
         let readiness:{version:string;status:string;ready:boolean;resources_reserved:boolean;attempt_consumed:boolean;extraction_rechecks:boolean};
         try{readiness=await pilotRequest("/readiness");}
         catch{setMessage("Ready");setReadinessError("Could not check system readiness. Check that the backend is available, then try again. No extraction attempt was used.");return;}
         if(!active.current)return;
-        const reasons:Record<string,string>={insufficient_ram:"Not enough available system memory. Close unused apps and try again.",insufficient_vram:"Not enough available GPU memory. Close unused GPU-heavy apps or wait for other work to finish, then try again.",gpu_activity:"GPU activity could not be safely accommodated. Wait for other GPU work to finish, then try again.",conflicting_processing:"Other processing or try-on work is active. Wait for it to finish, then try again.",unable_to_verify:"The system could not verify that extraction is safe. Check the backend and try again."};
+        const reasons:Record<string,string>={insufficient_ram:"Insufficient system resources. Please close unnecessary applications and try again.",insufficient_vram:"Insufficient GPU memory. Close unnecessary GPU applications or wait for other work to finish, then try again.",gpu_activity:"GPU activity could not be safely accommodated. Wait for other GPU work to finish, then try again.",conflicting_processing:"Other processing or try-on work is active. Wait for it to finish, then try again.",unable_to_verify:"The system could not verify that extraction is safe. Check the backend and try again."};
         if(!["student1-readiness-e18-3-0.1.0","student1-review-readiness-1.0.0"].includes(readiness?.version)||readiness.resources_reserved!==false||readiness.attempt_consumed!==false||readiness.extraction_rechecks!==true||readiness.status!=="ready"||readiness.ready!==true){
           setMessage("Ready");setReadinessError((reasons[readiness?.status]??reasons.unable_to_verify)+" No extraction attempt was used.");return;
         }
@@ -90,7 +94,7 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
       try{receive(await pilotRequest<ClothesExtraction>(`/photos/${photo}/extract`,pilotJSON({mode:"quick",request_id:request,
         execution_permitted:permit,games_closed:permit,jobs_idle:permit,real_photo_confirmed:real,desktop_activity_permitted:desktopAdmission&&permit,initial_draft:draft,initial_layers:layers})),request);}
       catch(error){fail(error);}
-      finally{if(active.current)setPermit(false);}
+
     } finally{pending.current=false;if(active.current){setInFlight(false);}}
   }
   useEffect(()=>{
@@ -127,10 +131,8 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
     </div>}
     {readinessError&&<p role="alert">{readinessError}</p>}
     {recoveryError&&<p role="status">{recoveryError}</p>}
-    <label className="flex gap-2"><input type="checkbox" checked={permit} onChange={e=>setPermit(e.target.checked)}/>My games are closed, processing/try-on are idle, and I permit this clothes extraction now.</label>
-    {desktopAdmission&&<p>This permission includes monitored desktop activity. Ordinary apps can remain open if resource and identity checks pass. Keep games and other AI work idle; extraction stops if safety cannot be verified.</p>}
     {!real&&<p>Check “This is my real example” below before extraction.</p>}
-    <div className="flex flex-wrap gap-2"><button className={button} disabled={!checkedSaved||!available||!real||!permit||!!attempt||expired||!!notice||inFlight} onClick={()=>run("Extraction request in progress",extract)}>Extract clothes</button>
+    <div className="flex flex-wrap gap-2"><button className={button} disabled={!checkedSaved||!available||!real||!!attempt||expired||!!notice||inFlight} onClick={()=>run("Extraction request in progress",extract)}>Extract clothes</button>
     <button className={button} disabled={!checkedSaved} onClick={()=>run("Checking saved extraction status (no inference)",()=>recover())}>Check extraction status</button></div>
     {attempt&&<p>This upload retains one extraction attempt. Checking its status or editing clothes never starts another model call. Manual entry remains available.</p>}
     {result?.state==="review_needed"&&!unified&&<>

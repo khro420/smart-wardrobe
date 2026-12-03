@@ -114,3 +114,12 @@ Preserve annotated checkpoint `smart-wardrobe-pre-objective-feedback-v1` at
 `a2ca17f41981192d0d5d3fe6d7aec0854364663a`. Restore only the documented
 feedback selector and preserve request interpretation, current user data,
 historical readers and later work.
+
+## Final Reviewer refinement rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-REVIEWER-FINAL`, follow
+[docs/REVIEWER_FINAL_REFINEMENT.md](docs/REVIEWER_FINAL_REFINEMENT.md).
+Preserve annotated checkpoint `smart-wardrobe-pre-reviewer-final-v1` at
+`42ecafa751052965a16ba70b7fe6b49bcf9ddacf`. Restore the documented feedback
+selector independently, preserving interpretation, user data, later work and
+all historical checkpoints.
