@@ -27,6 +27,7 @@ const requestVersions:Record<string,string>={
   "active-review-request-feedback-1.4.9":"outfit-review-request-1.2.9",
   "active-review-request-feedback-1.4.10":"outfit-review-request-1.2.10",
   "active-review-request-feedback-1.5.0":"outfit-review-request-1.3.0",
+  "active-review-request-feedback-1.5.1":"outfit-review-request-1.3.1",
 };
 const appearanceVersions:Record<string,string>={
   "active-review-request-feedback-1.2.0":"review-appearance-heuristics-1.0.0",
@@ -43,11 +44,12 @@ const appearanceVersions:Record<string,string>={
   "active-review-request-feedback-1.4.9":"review-shared-occasion-appearance-1.0.0",
   "active-review-request-feedback-1.4.10":"review-shared-occasion-appearance-1.0.1",
   "active-review-request-feedback-1.5.0":"review-activity-category-appearance-1.0.0",
+  "active-review-request-feedback-1.5.1":"review-activity-category-appearance-1.0.1",
 };
 function structuredRequestMatches(result:OccasionFeedback){
   const review=object(result.review_assessment);
   return !!requestVersions[result.version]&&review.version===result.version&&object(review.request).version===requestVersions[result.version]
-    &&(!["active-review-request-feedback-1.4.0","active-review-request-feedback-1.4.1","active-review-request-feedback-1.4.2","active-review-request-feedback-1.4.3","active-review-request-feedback-1.4.4","active-review-request-feedback-1.4.5","active-review-request-feedback-1.4.6","active-review-request-feedback-1.4.7","active-review-request-feedback-1.4.8","active-review-request-feedback-1.4.9","active-review-request-feedback-1.4.10","active-review-request-feedback-1.5.0"].includes(result.version)||object(review.appearance_evaluation).version===appearanceVersions[result.version]);
+    &&(!["active-review-request-feedback-1.4.0","active-review-request-feedback-1.4.1","active-review-request-feedback-1.4.2","active-review-request-feedback-1.4.3","active-review-request-feedback-1.4.4","active-review-request-feedback-1.4.5","active-review-request-feedback-1.4.6","active-review-request-feedback-1.4.7","active-review-request-feedback-1.4.8","active-review-request-feedback-1.4.9","active-review-request-feedback-1.4.10","active-review-request-feedback-1.5.0","active-review-request-feedback-1.5.1"].includes(result.version)||object(review.appearance_evaluation).version===appearanceVersions[result.version]);
 }
 export function structuredAppearance(result:OccasionFeedback){
   const evaluation=result.review_assessment?.appearance_evaluation;

@@ -302,5 +302,7 @@ test("submission version check preserves the original legacy shape and rejects i
   expect(match("outfit-review-request-1.2.5",undefined)).toBe(false);
   expect(match("outfit-review-request-1.2.4","active-review-request-feedback-1.4.5")).toBe(false);
   expect(match("outfit-review-request-1.2.5","active-review-request-feedback-1.4.5")).toBe(true);
+  expect(match("outfit-review-request-1.3.1","active-review-request-feedback-1.5.1")).toBe(true);
+  expect(match("outfit-review-request-1.3.0","active-review-request-feedback-1.5.1")).toBe(false);
   expect(match(undefined,undefined)).toBe(false);
 });
