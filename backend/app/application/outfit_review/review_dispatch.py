@@ -67,7 +67,13 @@ def resolve(version):
     elif version==SHOPPING and selected() in (SHOPPING,INTENT):
         from .review_feedback_v152 import build,VERSION
     elif version==INTENT and selected()==INTENT:
-        from .review_feedback_v16 import build,VERSION
+        feedback = os.getenv('SMART_WARDROBE_REVIEWER_OBJECTIVE_FEEDBACK', '1.6.0')
+        if feedback == '1.6.1':
+            from .review_feedback_v161 import build,VERSION
+        elif feedback == '1.6.0':
+            from .review_feedback_v16 import build,VERSION
+        else:
+            raise ValueError('Unsupported Reviewer objective feedback version')
     else:raise ValueError('This reviewer version is unavailable; refresh the page before submitting again')
     return build,VERSION
 
