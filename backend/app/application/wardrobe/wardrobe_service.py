@@ -436,8 +436,66 @@ def update_garment(garment_id: str, user_id: str, profile_id: str, payload: dict
             write_style="style" in (payload.get("attributes") or {}),
             write_tags="custom_tags" in (payload.get("attributes") or {}),
         )
+        for field in ('appearance_update','wedding_update'):
+            action=payload.get(field)
+            if action is not None:
+                current=conn.execute('SELECT * FROM garments WHERE id=?',(garment_id,)).fetchone()
+                _save_contextual_review(conn,current,action,source_row=row)
         result = _serialise_garment(conn.execute("SELECT * FROM garments WHERE id=?", (garment_id,)).fetchone())
     return result
+
+
+def _contextual_container(row):
+    attrs=json.loads(row['attributes_json'])
+    try:
+        mirror = json.loads(row['additional_attributes']) if row['additional_attributes'] is not None else {}
+    except (ValueError, TypeError):
+        raise HTTPException(422, 'Stored attribute mirror needs explicit repair before editing.') from None
+    if not isinstance(mirror, dict) or ((CONTEXT_KEY in attrs or CONTEXT_KEY in mirror)
+            and attrs.get(CONTEXT_KEY) != mirror.get(CONTEXT_KEY)):
+        raise HTTPException(422, 'Stored contextual evidence is inconsistent and needs explicit repair.')
+    raw = attrs.get(CONTEXT_KEY, {'schema_version': '1.0.0', 'style_review': None, 'occasion_overrides': {}})
+    if (not isinstance(raw, dict) or set(raw) != {'schema_version', 'style_review', 'occasion_overrides'}
+            or raw['schema_version'] != '1.0.0' or not isinstance(raw['occasion_overrides'], dict)
+            or set(raw['occasion_overrides']) - {'wedding'}):
+        raise HTTPException(422, 'Stored contextual evidence needs explicit repair before editing.')
+    return attrs,mirror,raw
+
+
+def _save_contextual_review(conn,row,payload,*,source_row=None):
+    if payload.get('appearance_review') is not None:
+        attribute_evidence_review.save(conn, row, payload, utcnow(),source_row=source_row)
+        return _serialise_garment(conn.execute('SELECT * FROM garments WHERE id=?', (row['id'],)).fetchone())
+    if not hmac.compare_digest(payload['revision'], contextual_review.revision(row if source_row is None else source_row)):
+        raise HTTPException(409, 'Garment evidence changed. Reload and review before retrying.')
+    if source_row is not None:
+        _contextual_container(source_row)
+    attrs,mirror,raw=_contextual_container(row)
+
+    raw = {**raw, 'occasion_overrides': dict(raw['occasion_overrides'])}
+    if payload.get('review_style') is True:
+        projection = contextual_review.view(row)
+        if projection['style_state'] != 'Known' or len(projection['styles']) != 1 or row['category'] not in GARMENT_STRUCTURE:
+            raise HTTPException(422, 'Choose one supported style and a supported category before reviewing it.')
+        raw['style_review'] = {'source': 'owner_review', 'styles': projection['styles'], 'category': row['category'], 'reviewed_at': utcnow()}
+    elif payload.get('review_style') is False:
+        raw['style_review'] = None
+    if payload.get('review_style') is not None:
+        attrs.pop(owner_style_confirmation.KEY, None)
+        mirror.pop(owner_style_confirmation.KEY, None)
+    if payload.get('wedding_choice') is not None:
+        choice = payload['wedding_choice']
+        if choice == 'unknown':
+            raw['occasion_overrides'].pop('wedding', None)
+        else:
+            raw['occasion_overrides']['wedding'] = [choice]
+    attrs[CONTEXT_KEY] = raw
+    conn.execute('UPDATE garments SET attributes_json=?, updated_at=? WHERE id=?', (json.dumps(attrs), utcnow(), row['id']))
+    # Update only this namespace in the mirror: do not repair or overwrite
+    # unrelated historical style/custom-tag representations.
+    mirror[CONTEXT_KEY] = raw
+    conn.execute('UPDATE garments SET additional_attributes=? WHERE id=?', (json.dumps(mirror), row['id']))
+    return _serialise_garment(conn.execute('SELECT * FROM garments WHERE id=?',(row['id'],)).fetchone())
 
 
 def review_contextual_suitability(garment_id: str, user_id: str, profile_id: str, payload: dict) -> dict:
@@ -446,49 +504,7 @@ def review_contextual_suitability(garment_id: str, user_id: str, profile_id: str
         row = conn.execute("SELECT * FROM garments WHERE id=? AND user_id=? AND status='available'", (garment_id, user_id)).fetchone()
         if row is None:
             raise HTTPException(404, 'Garment was not found.')
-        if payload.get('appearance_review') is not None:
-            attribute_evidence_review.save(conn, row, payload, utcnow())
-            return _serialise_garment(conn.execute('SELECT * FROM garments WHERE id=?', (garment_id,)).fetchone())
-        if not hmac.compare_digest(payload['revision'], contextual_review.revision(row)):
-            raise HTTPException(409, 'Garment evidence changed. Reload and review before retrying.')
-        attrs = json.loads(row['attributes_json'])
-        try:
-            mirror = json.loads(row['additional_attributes']) if row['additional_attributes'] is not None else {}
-        except (ValueError, TypeError):
-            raise HTTPException(422, 'Stored attribute mirror needs explicit repair before editing.') from None
-        if not isinstance(mirror, dict) or ((CONTEXT_KEY in attrs or CONTEXT_KEY in mirror)
-                and attrs.get(CONTEXT_KEY) != mirror.get(CONTEXT_KEY)):
-            raise HTTPException(422, 'Stored contextual evidence is inconsistent and needs explicit repair.')
-        raw = attrs.get(CONTEXT_KEY, {'schema_version': '1.0.0', 'style_review': None, 'occasion_overrides': {}})
-        if (not isinstance(raw, dict) or set(raw) != {'schema_version', 'style_review', 'occasion_overrides'}
-                or raw['schema_version'] != '1.0.0' or not isinstance(raw['occasion_overrides'], dict)
-                or set(raw['occasion_overrides']) - {'wedding'}):
-            raise HTTPException(422, 'Stored contextual evidence needs explicit repair before editing.')
-        raw = {**raw, 'occasion_overrides': dict(raw['occasion_overrides'])}
-        if payload.get('review_style') is True:
-            projection = contextual_review.view(row)
-            if projection['style_state'] != 'Known' or len(projection['styles']) != 1 or row['category'] not in GARMENT_STRUCTURE:
-                raise HTTPException(422, 'Choose one supported style and a supported category before reviewing it.')
-            raw['style_review'] = {'source': 'owner_review', 'styles': projection['styles'], 'category': row['category'], 'reviewed_at': utcnow()}
-        elif payload.get('review_style') is False:
-            raw['style_review'] = None
-        if payload.get('review_style') is not None:
-            attrs.pop(owner_style_confirmation.KEY, None)
-            mirror.pop(owner_style_confirmation.KEY, None)
-        if payload.get('wedding_choice') is not None:
-            choice = payload['wedding_choice']
-            if choice == 'unknown':
-                raw['occasion_overrides'].pop('wedding', None)
-            else:
-                raw['occasion_overrides']['wedding'] = [choice]
-        attrs[CONTEXT_KEY] = raw
-        conn.execute('UPDATE garments SET attributes_json=?, updated_at=? WHERE id=?', (json.dumps(attrs), utcnow(), garment_id))
-        # Update only this namespace in the mirror: do not repair or overwrite
-        # unrelated historical style/custom-tag representations.
-        mirror[CONTEXT_KEY] = raw
-        conn.execute('UPDATE garments SET additional_attributes=? WHERE id=?', (json.dumps(mirror), garment_id))
-        result = _serialise_garment(conn.execute('SELECT * FROM garments WHERE id=?', (garment_id,)).fetchone())
-    return result
+        return _save_contextual_review(conn,row,payload)
 
 
 def _garment_dependencies(conn, garment_id: str, user_id: str, profile_id: str) -> dict:

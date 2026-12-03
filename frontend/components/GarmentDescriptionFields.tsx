@@ -1,4 +1,5 @@
 "use client";
+import {type ReactNode} from 'react';
 import {DESCRIPTION_FIELDS,type DescriptionView,type DescriptionDraft} from '@/lib/api';
 import {useWearerCategoryEligibility} from '@/lib/wearer-category-eligibility';
 import GarmentColourPicker,{GarmentColourPreview} from './GarmentColourPicker';
@@ -54,7 +55,7 @@ function DescriptionControls({ view, draft, onChange, id, imageMediaId, readOnly
   </section>;
 }
 
-export default function GarmentDescriptionFields(props:{view:DescriptionView;draft:DescriptionDraft;onChange:(next:DescriptionDraft)=>void;id:string;imageMediaId?:string|null;readOnly?:boolean}){
+export default function GarmentDescriptionFields(props:{view:DescriptionView;draft:DescriptionDraft;onChange:(next:DescriptionDraft)=>void;id:string;imageMediaId?:string|null;readOnly?:boolean;mainExtra?:ReactNode;advancedExtra?:ReactNode}){
  const primary=['garment_name','category','style','pattern'];
- return <div className="space-y-4"><DescriptionControls {...props} fieldIds={primary}/><details className="aura-disclosure"><summary>More garment details (optional)</summary><p className="mt-3 text-sm text-slate-600">Use details you can verify for specific requests. Exact image colours and palette are separate from the colour family you confirm. Leave uncertain information Unknown.</p><DescriptionControls {...props} id={props.id+'-details'} fieldIds={DESCRIPTION_FIELDS.map(f=>f.id).filter(id=>!primary.includes(id))}/></details>{!props.readOnly&&<button type="button" onClick={()=>props.onChange({})} className="min-h-11 rounded border border-slate-400 px-3">Cancel description changes</button>}</div>;
+ return <div className="space-y-4"><DescriptionControls {...props} fieldIds={primary}/>{props.mainExtra}<details className="aura-disclosure"><summary>More garment details (optional)</summary><p className="mt-3 text-sm text-slate-600">Use details you can verify for specific requests. Exact image colours and palette are separate from the colour family you confirm. Leave uncertain information Unknown.</p><DescriptionControls {...props} id={props.id+'-details'} fieldIds={DESCRIPTION_FIELDS.map(f=>f.id).filter(id=>!primary.includes(id))}/>{props.advancedExtra}</details>{!props.readOnly&&<button type="button" onClick={()=>props.onChange({})} className="min-h-11 rounded border border-slate-400 px-3">Cancel description changes</button>}</div>;
 }

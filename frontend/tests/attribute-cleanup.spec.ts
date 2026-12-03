@@ -15,7 +15,7 @@ test('normal edits qualify multiple styles and colour family without changing im
  const before=await read();const garment=before.find((g:{id:string})=>g.id===fixture.garment_id);expect(garment).toBeTruthy();
  await page.goto(info.site+'/wardrobe');
  const card=page.locator(`[data-garment-id="${garment.id}"]`);await card.getByRole('button',{name:'Edit',exact:true}).click();
- const form=card.getByRole('form',{name:'Edit '+garment.name,exact:true});await expect(form).toBeVisible();
+ const form=page.getByRole('dialog',{name:'Edit garment',exact:true}).getByRole('form',{name:'Edit '+garment.name,exact:true});await expect(form).toBeVisible();
  await expect(form.getByText('More garment details (optional)',{exact:true})).toBeVisible();
  await expect(form.getByLabel('Neckline value',{exact:true})).not.toBeVisible();
  await expect(form.getByLabel('Colour temperature value',{exact:true})).not.toBeVisible();

@@ -205,3 +205,23 @@ confirmations remain stored; the older selector does not apply that new named
 colour authority. Do not rewrite snapshots, delete confirmations, restore a
 database, move tags, reset Git or force push. No inference is needed. Earlier
 rollback commands retain their original meanings.
+
+
+## Garment edit modal rollback
+
+**ROLLBACK SMART WARDROBE TO PRE-EDIT-MODAL**
+
+The immutable annotated `smart-wardrobe-pre-edit-modal` preserves
+`3faeecade3beaf8eb4bd52bedc4bb02c9b6cf601` (Assistant 1.8.0 / selection 1.6.1,
+Reviewer request 1.3.0 / assessment 1.5.0). This change needs no selector rollback.
+Keep `attribute_cleanup_v1` and every model/resource/history setting unchanged.
+
+Inspect the working tree and tag first. Restore only reviewed modal/wardrobe UI
+hunks and, if necessary, the additive atomic appearance/wedding PATCH fields and
+helper refactor. Preserve subsequent teammate work and all older checkpoint tags.
+If reverting backend code, use the owned backend-only shutdown/start procedure
+above, then check health, capabilities and the original separate observation API.
+Keep all saved colour, style, appearance and contextual evidence: the existing
+standalone readers and source schemas remain compatible. Never reset Git, move
+the tag, overwrite a database, delete historical records or force push. No model
+inference is required. Earlier rollback commands keep their original meanings.

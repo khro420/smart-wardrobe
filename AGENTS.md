@@ -63,3 +63,14 @@ Assistant selector `activity_category_v1` and reviewed attribute UI hunks if
 needed. Keep new signed-history readers, owner confirmation records, all user
 data, other selectors and all earlier checkpoints. Never reset the tree or
 restore a database to roll back interface changes.
+
+
+## Garment edit modal rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-EDIT-MODAL`, follow
+[docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
+Preserve the immutable annotated `smart-wardrobe-pre-edit-modal` checkpoint at
+`3faeecade3beaf8eb4bd52bedc4bb02c9b6cf601`. Restore only reviewed modal/UI and
+additive atomic-save changes if needed. Preserve the 1.6.1 colour-family reader,
+all current confirmation records, data, selectors and older rollback checkpoints.
+Do not reset Git, restore a database or delete evidence to roll back the modal.

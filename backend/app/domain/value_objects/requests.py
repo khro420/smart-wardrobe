@@ -41,6 +41,18 @@ class ContextualSuitabilityReview(BaseModel):
         return self
 
 
+class GarmentAppearanceUpdate(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    revision: str = Field(pattern=r'^[0-9a-f]{64}$')
+    appearance_review: AppearanceReview
+
+
+class GarmentWeddingUpdate(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    revision: str = Field(pattern=r'^[0-9a-f]{64}$')
+    wedding_choice: Literal['unknown', 'allow', 'deny']
+
+
 class OwnerStyleConfirmation(BaseModel):
     model_config = ConfigDict(extra='forbid')
     contract: Literal['owner-style-confirmation-1.0.0']
@@ -170,6 +182,8 @@ class ConfirmRequest(BaseModel):
 
 
 class GarmentUpdate(BaseModel):
+    appearance_update: GarmentAppearanceUpdate | None = None
+    wedding_update: GarmentWeddingUpdate | None = None
     colour_family_confirmation: OwnerColourFamily | None = None
     subtype_update: SubtypeUpdate | None = None
     description_update: DescriptionUpdate | None = None

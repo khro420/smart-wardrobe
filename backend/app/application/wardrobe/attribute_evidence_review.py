@@ -23,8 +23,9 @@ def invalidate(attrs):
     attrs.pop(KEY, None)
 
 
-def save(conn, row, payload, now):
-    if not hmac.compare_digest(payload['revision'], revision(row)):
+def save(conn, row, payload, now, *, source_row=None):
+    original = row if source_row is None else source_row
+    if not hmac.compare_digest(payload['revision'], revision(original)):
         raise HTTPException(409, 'Garment evidence changed. Reload and review before retrying.')
     try:
         attrs = json.loads(row['attributes_json'])
@@ -33,6 +34,13 @@ def save(conn, row, payload, now):
             raise ValueError('Inconsistent mirrors.')
     except (ValueError, TypeError):
         raise HTTPException(422, 'Stored appearance evidence needs explicit repair before review.') from None
+    if source_row is not None:
+        try:
+            old_attrs=json.loads(original['attributes_json'])
+            old_mirror=json.loads(original['additional_attributes']) if original['additional_attributes'] is not None else {}
+            if type(old_attrs) is not dict or type(old_mirror) is not dict or old_attrs.get(KEY)!=old_mirror.get(KEY):raise ValueError('Inconsistent original mirrors.')
+        except (ValueError,TypeError):
+            raise HTTPException(422,'Stored appearance evidence needs explicit repair before review.') from None
     action = payload['appearance_review']
     if action.get('withdraw') is True:
         attrs.pop(KEY, None); mirror.pop(KEY, None)

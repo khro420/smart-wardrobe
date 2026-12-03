@@ -1,6 +1,4 @@
 "use client";
-import VerifiedSubtypeFields from "@/components/VerifiedSubtypeFields";
-import { reviewGarmentSubtype } from "@/lib/api";
 import { subtypeSummary } from "@/lib/verified-subtypes";
 import { useWearerCategoryEligibility } from "@/lib/wearer-category-eligibility";
 
@@ -8,16 +6,12 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "re
 import Link from "next/link";
 import { ChevronDown, ChevronUp, Heart, Pencil, Plus, Search, Trash2, WandSparkles, X } from "lucide-react";
 import Layout from "@/components/Layout";
-import DescriptionControls from "@/components/GarmentDescriptionFields";
-import ColourFamilyConfirmation from "@/components/ColourFamilyConfirmation";
+import GarmentEditModal from "@/components/GarmentEditModal";
 import ProtectedImage from "@/components/ProtectedImage";
-import { DESCRIPTION_FIELDS, descriptionUpdate, type DescriptionView, type DescriptionDraft } from "@/lib/api";
-import { reviewContextualSuitability } from "@/lib/api";
-import GarmentSuitabilityFields, { declarationKey, type SuitabilityChoice } from "@/components/GarmentSuitabilityFields";
 import {
   createOutfit, deleteGarment, deleteOutfit, getGarmentDependencies, getGarments,
   getOutfitDependencies, getOutfits, updateGarment, updateOutfit, getWardrobeQuota, wardrobeCapacityText, type WardrobeQuota,
-  type Garment, type GarmentUpdate, type Outfit, type WardrobeSort,
+  type Garment, type Outfit, type WardrobeSort,
 } from "@/lib/api";
 
 const SORT_OPTIONS: { value: WardrobeSort; label: string }[] = [
@@ -27,184 +21,6 @@ const SORT_OPTIONS: { value: WardrobeSort; label: string }[] = [
   { value: "name_desc", label: "Name Z–A" },
   { value: "favourites", label: "Favourites first" },
 ];
-
-const asText = (value: unknown) => typeof value === "string" ? value : "";
-const asCsv = (value: unknown) => Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").join(", ") : asText(value);
-const csv = (value: string) => value.split(",").map((item) => item.trim()).filter(Boolean);
-
-function AppearanceReviewControls({ garment, onSaved, onError }: { garment: Garment; onSaved: () => Promise<void>; onError: (message: string) => void }) {
-  const view = garment.appearance_edit;
-  const original = Object.fromEntries(view?.features ?? []);
-  const initial = Object.fromEntries(["collared_neckline", "tailored_cut", "structured_shape"].map(key => [key, original[key] === true ? "true" : original[key] === false ? "false" : "unknown"]));
-  const [features, setFeatures] = useState(initial);
-  const [condition, setCondition] = useState(view?.condition ?? "unknown");
-  const [pending, setPending] = useState(false);
-  const busy = useRef(false);
-  if (!view) return null;
-  const save = async (withdraw: boolean) => {
-    if (busy.current) return;
-    busy.current = true; setPending(true);
-    const value = (key: string) => features[key] === "unknown" ? null : features[key] === "true";
-    try {
-      await reviewContextualSuitability(garment.id, { revision: view.revision, appearance_review: withdraw ? { withdraw: true } : {
-        construction_features: { collared_neckline: value("collared_neckline"), tailored_cut: value("tailored_cut"), structured_shape: value("structured_shape") },
-        condition_observation: condition as "clean_intact" | "needs_attention" | "unknown" } });
-      await onSaved();
-    } catch (cause) { onError(cause instanceof Error ? cause.message : "Could not save appearance observations."); }
-    finally { busy.current = false; setPending(false); }
-  };
-  return <fieldset className="min-w-0 space-y-2 border-t border-zinc-200 pt-3 [overflow-wrap:anywhere]" disabled={pending} aria-busy={pending}>
-    <legend className="font-bold">Reusable appearance observations</legend>
-    <p>Optional for explicit construction and condition requests. These are your observations, not AI verification or professional certification.</p>
-    <p>{view.current ? "Current value-bound observations." : "No current observations; earlier values may need review."} Last recorded: {view.reviewed_at ?? "never"}.</p>
-    <p>A collar is visible at the neckline. Tailored cut means shaping from darts, panels or a defined waist. Structured shape means construction intended to hold an outline rather than only drape. If uncertain, choose Unknown.</p>
-    {(["collared_neckline", "tailored_cut", "structured_shape"] as const).map(key => <label key={key} className="block">{key.replaceAll("_", " ")}<select aria-label={key.replaceAll("_", " ")} className="mt-1 min-h-11 w-full border-2 border-black bg-white p-2" value={features[key]} onChange={event => setFeatures({ ...features, [key]: event.target.value })}><option value="unknown">Unknown</option><option value="true">Yes, I observed this</option><option value="false">No</option></select></label>)}
-    <label className="block">Dated condition observation<select aria-label="Dated condition observation" className="mt-1 min-h-11 w-full border-2 border-black bg-white p-2" value={condition} onChange={event => setCondition(event.target.value)}><option value="unknown">Unknown</option><option value="clean_intact">I observed it clean and without visible damage</option><option value="needs_attention">Needs attention</option></select></label>
-    <p>This records a dated observation. Check current condition and wearer fit before wearing; shoes and accessories are not assessed.</p>
-    <div className="flex flex-wrap gap-2"><button type="button" onClick={() => void save(false)} className="min-h-11 border-2 border-black px-3">I reviewed these appearance observations</button><button type="button" onClick={() => { setFeatures(initial); setCondition(view.condition ?? "unknown"); }} className="min-h-11 border-2 border-black px-3">Cancel appearance changes</button><button type="button" onClick={() => void save(true)} className="min-h-11 border-2 border-black px-3">Withdraw appearance observations</button></div>
-  </fieldset>;
-}
-
-function ContextualReviewControls({ garment, onSaved, onError }: { garment: Garment; onSaved: () => Promise<void>; onError: (message: string) => void }) {
-  const view = garment.contextual_edit;
-  const [choice, setChoice] = useState(view?.wedding_choice ?? "unknown");
-  const [pending, setPending] = useState(false);
-  const busy = useRef(false);
-  if (!view) return null;
-  const save = async (action: { review_style?: boolean; wedding_choice?: "unknown" | "allow" | "deny" }) => {
-    if (busy.current) return;
-    busy.current = true; setPending(true);
-    try { await reviewContextualSuitability(garment.id, { revision: view.revision, ...action }); await onSaved(); }
-    catch (cause) { onError(cause instanceof Error ? cause.message : "Could not save the contextual review."); }
-    finally { busy.current = false; setPending(false); }
-  };
-  return <details className="mt-3 border-t border-zinc-200 pt-3" aria-label={`Contextual review for ${garment.name}`}>
-    <summary className="cursor-pointer text-sm font-bold">Additional occasion evidence</summary>
-    <div className="mt-2 space-y-3 text-sm" aria-busy={pending}>
-        <p>Confirmed styles are saved in Add/Edit. These additional observations remain available for specific requirements; they do not certify event suitability.</p>
-      {view.wedding_choice!=="unknown"&&<><p>This earlier wedding override is preserved separately from current occasion restrictions.</p><label className="block">Earlier wedding override<select disabled={pending} value={choice} onChange={event => setChoice(event.target.value as typeof choice)} className="mt-1 min-h-11 w-full border-2 border-black bg-white p-2"><option value="unknown">Use attribute inference when supported</option><option value="allow">Allow for wedding</option><option value="deny">Deny for wedding</option></select></label>
-      <button type="button" disabled={pending || choice === view.wedding_choice} onClick={() => void save({ wedding_choice: choice })} className="min-h-11 border-2 border-black px-3 py-1 text-xs font-bold disabled:opacity-40">Save wedding override</button></>}
-      <p>Your explicit Deny always blocks selection. An Allow does not waive another required condition.</p>
-        <AppearanceReviewControls garment={garment} onSaved={onSaved} onError={onError} />
-    </div>
-  </details>;
-}
-
-
-
-function GarmentEditor({ garment, onCancel, onSaved, onError }: { garment: Garment; onCancel: () => void; onSaved: () => Promise<void>; onError: (message: string) => void }) {
-  const categoryPolicy = useWearerCategoryEligibility();
-  const [name, setName] = useState(garment.name);
-  const typedDescription = garment.description?.editable === true && garment.description.update_contract === "garment-description-update-1.0.0";
-  const [descriptionDraft, setDescriptionDraft] = useState<DescriptionDraft>({});
-  const [descriptionRevision, setDescriptionRevision] = useState(garment.description?.revision ?? "");
-  const [familyChoice,setFamilyChoice]=useState<string|undefined>(undefined);
-
-  const [category, setCategory] = useState(garment.category);
-  const [colour, setColour] = useState(garment.primary_colour ?? "");
-  const [pattern, setPattern] = useState(garment.pattern ?? "");
-  const [fit, setFit] = useState(asText(garment.attributes.fit));
-  const attributeStyle = Object.prototype.hasOwnProperty.call(garment.attributes, "style")
-    ? garment.attributes.style : garment.additional_attributes?.style;
-  const currentStyle = garment.style_tags ?? attributeStyle;
-  const [style, setStyle] = useState(asCsv(currentStyle));
-  const [styleMode, setStyleMode] = useState("keep");
-  const [material, setMaterial] = useState(asText(garment.attributes.material));
-  const tagEdit = garment.tag_edit;
-  const [tags, setTags] = useState(tagEdit ? asCsv(tagEdit.ordinary_tags) : asCsv(garment.attributes.custom_tags));
-  const [suitabilityChoices, setSuitabilityChoices] = useState<Record<string, SuitabilityChoice>>({});
-  const [removedAnnotations, setRemovedAnnotations] = useState<number[]>([]);
-  const [temperature, setTemperature] = useState(asText(garment.attributes.color_temperature) || "neutral");
-  const [dominant, setDominant] = useState(garment.attributes.is_dominant === true);
-  const [saving, setSaving] = useState(false);
-
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    const payload: GarmentUpdate = {};
-    if (typedDescription && garment.description) {
-      try {
-        payload.description_update = descriptionUpdate(garment.description,descriptionDraft,descriptionRevision);
-        if (payload.description_update?.operations.descriptive_tags && (Object.keys(suitabilityChoices).length || removedAnnotations.length)) {
-          onError("Save literal tag changes and suitability annotation changes separately."); return;
-        }
-      } catch (cause) { onError(cause instanceof Error ? cause.message : "Could not prepare description changes."); return; }
-    }
-
-    const attributes: NonNullable<GarmentUpdate["attributes"]> = {};
-    if (name !== garment.name) payload.name = name.trim();
-    if (category !== garment.category) payload.category = category.trim();
-    if (colour !== (garment.primary_colour ?? "")) payload.primary_colour = colour.trim() || null;
-    if (pattern !== (garment.pattern ?? "")) payload.pattern = pattern.trim() || null;
-    if (fit !== asText(garment.attributes.fit)) attributes.fit = fit.trim();
-    if (material !== asText(garment.attributes.material)) attributes.material = material.trim();
-    const ordinaryChanged = tags !== (tagEdit ? asCsv(tagEdit.ordinary_tags) : asCsv(garment.attributes.custom_tags));
-    if (ordinaryChanged || Object.keys(suitabilityChoices).length || removedAnnotations.length) {
-      if (!tagEdit?.editable) { onError("Reload the garment before changing its tags. Invalid stored collections require explicit repair."); return; }
-      const ordinary = csv(tags);
-      if (ordinaryChanged && ordinary.some(tag=>tag.toLowerCase().startsWith("rec:"))) { onError("Use the suitability controls for reserved annotations."); return; }
-      const reserved = new Set(tagEdit.reserved_indices);
-      let nextTags = tagEdit.tags.filter((_,index)=>!removedAnnotations.includes(index) && (!ordinaryChanged || reserved.has(index)));
-      if (ordinaryChanged) nextTags = [...nextTags,...ordinary];
-      for (const [key,choice] of Object.entries(suitabilityChoices)) {
-        const declaration = tagEdit.declarations.find(item=>declarationKey(item.field,item.value) === key)!;
-        nextTags = nextTags.filter(tag=>tag.trim() !== declaration.allow_tag && tag.trim() !== declaration.deny_tag);
-        if (choice !== "unknown") nextTags.push(choice === "allow" ? declaration.allow_tag : declaration.deny_tag);
-      }
-      attributes.custom_tags = nextTags;
-    }
-    if (temperature !== (asText(garment.attributes.color_temperature) || "neutral")) attributes.color_temperature = temperature;
-    if (dominant !== (garment.attributes.is_dominant === true)) attributes.is_dominant = dominant;
-    if (styleMode === "unknown") attributes.style = null;
-    if (styleMode === "empty") attributes.style = [];
-    if (styleMode === "values") {
-      const values = csv(style);
-      if (!values.length) { onError("Enter style tags, or explicitly choose Unknown or No assigned tags."); return; }
-      attributes.style = values;
-      const canonical = values.length === 1 ? values[0].trim().toLowerCase().replace(/\s+/g, " ") : undefined;
-      if (garment.style_confirmation && canonical && garment.contextual_edit?.style_options.includes(canonical)) {
-        payload.style_confirmation = { contract: "owner-style-confirmation-1.0.0", expected_revision: garment.style_confirmation.revision, style: canonical };
-      }
-    }
-    if (Object.keys(attributes).length) payload.attributes = attributes;
-    if(familyChoice!==undefined&&garment.colour_family_confirmation)payload.colour_family_confirmation={contract:"owner-colour-family-1.0.0",expected_revision:garment.colour_family_confirmation.revision,family:familyChoice||null};
-    if (!payload.description_update && !payload.attributes && Object.keys(payload).every(key=>key === "description_update")) { onCancel(); return; }
-    setSaving(true);
-    try { await updateGarment(garment.id, payload, tagEdit?.revision); await onSaved(); } catch (caught) { onError(caught instanceof Error ? caught.message : "Could not update the garment."); } finally { setSaving(false); }
-  };
-
-  return <form onSubmit={submit} className="mt-3 min-w-0 space-y-3 border-t border-zinc-200 pt-3" aria-label={`Edit ${garment.name}`}>
-    <VerifiedSubtypeFields key={garment.verified_subtype?.revision ?? garment.id} view={garment.verified_subtype} category={garment.category} onConfirm={async value => { await reviewGarmentSubtype(garment.id,value); await onSaved(); }} />
-    {!typedDescription && garment.description && <details><summary className="cursor-pointer text-sm font-semibold">Stored descriptions (read-only)</summary><DescriptionControls id={`${garment.id}-stored`} view={garment.description} draft={{}} onChange={()=>undefined} readOnly /></details>}
-    {typedDescription && garment.description ? <fieldset disabled={saving} className="min-w-0 space-y-3">
-      <ColourFamilyConfirmation view={garment.colour_family_confirmation} value={familyChoice} onChange={setFamilyChoice} exactColour={garment.primary_colour}/>
-      <DescriptionControls id={garment.id} imageMediaId={garment.preferred_media_id} view={garment.description} draft={descriptionDraft} onChange={next=>{
-        if (!Object.keys(descriptionDraft).length) setDescriptionRevision(garment.description!.revision);
-        setDescriptionDraft(next);
-      }} />
-
-      {tagEdit && <details className="col-span-2 aura-disclosure"><summary>Occasion restrictions (optional)</summary><GarmentSuitabilityFields view={tagEdit} choices={suitabilityChoices} removed={removedAnnotations} onChoice={(key,choice)=>setSuitabilityChoices(current=>({...current,[key]:choice}))} onRemove={index=>setRemovedAnnotations(current=>[...current,index])} /></details>}
-    </fieldset> : <>
-    <div className="grid grid-cols-2 gap-2">
-      <label className="col-span-2 text-xs font-bold">Name<input required maxLength={100} value={name} onChange={(event) => setName(event.target.value)} className="mt-1 w-full border-2 border-black p-2 text-sm" /></label>
-      <label className="text-xs font-bold">Category<select required value={category} onChange={(event) => setCategory(event.target.value)} className="mt-1 w-full border-2 border-black p-2 text-sm">{(categoryPolicy.data?.allowed_categories ?? []).concat(categoryPolicy.data?.allowed_categories.includes(category) ? [] : [category]).map(value => <option key={value} value={value} disabled={!categoryPolicy.permits(value)}>{value.replaceAll("_", " ")}</option>)}</select></label>
-      <label className="text-xs font-bold">Primary colour<input list={`primary-colours-${garment.id}`} maxLength={50} value={colour} onChange={(event) => setColour(event.target.value)} className="mt-1 w-full border-2 border-black p-2 text-sm" /></label>
-      {tagEdit && <><datalist id={`primary-colours-${garment.id}`}>{tagEdit.colour_names.map(name=><option key={name} value={name} />)}</datalist><p className="col-span-2 text-xs text-zinc-600">Review the primary colour explicitly. Supported names: {tagEdit.colour_names.join(", ")}. Exact anchors also work; other hex values may be unknown. No approximate conversion is performed.</p></>}
-      <label className="text-xs font-bold">Pattern<input maxLength={50} value={pattern} onChange={(event) => setPattern(event.target.value)} className="mt-1 w-full border-2 border-black p-2 text-sm" /></label>
-      <label className="text-xs font-bold">Fit<input maxLength={100} value={fit} onChange={(event) => setFit(event.target.value)} className="mt-1 w-full border-2 border-black p-2 text-sm" /></label>
-      <label className="col-span-2 text-xs font-bold">Style evidence<select value={styleMode} onChange={(event) => setStyleMode(event.target.value)} className="mt-1 w-full border-2 border-black bg-white p-2 text-sm"><option value="keep">Preserve current value</option><option value="unknown">Unknown</option><option value="empty">No assigned tags (empty set)</option><option value="values">Assigned style tags</option></select></label>
-      <p className="col-span-2 text-xs text-zinc-600">{garment.style_confirmation ? "Saving an explicit supported style also records your optional confirmation. Ordinary suggestions can use supported saved styles without it. Preserving the current value creates no new human-review event." : "This backend does not yet support style confirmation during editing. The separate contextual review remains available."}</p>
-      <label className="col-span-2 text-xs font-bold">Styles (comma-separated)<input value={style} disabled={styleMode === "unknown" || styleMode === "empty"} onChange={(event) => { setStyle(event.target.value); setStyleMode("values"); }} className="mt-1 w-full border-2 border-black p-2 text-sm" /></label>
-      <p className="col-span-2 text-xs text-zinc-600">Current style evidence: {currentStyle == null ? "Unknown" : Array.isArray(currentStyle) && currentStyle.length === 0 ? "No assigned tags (empty set)" : asCsv(currentStyle) || "Invalid stored value"}. Unknown means missing evidence; an empty set means no assigned style tags. Unchanged values are preserved.</p>
-      <label className="text-xs font-bold">Material<input maxLength={100} value={material} onChange={(event) => setMaterial(event.target.value)} className="mt-1 w-full border-2 border-black p-2 text-sm" /></label>
-      <label className="text-xs font-bold">Tags<input disabled={!tagEdit?.editable} value={tags} onChange={(event) => setTags(event.target.value)} className="mt-1 w-full border-2 border-black p-2 text-sm" /></label>
-      {tagEdit && <details className="col-span-2 aura-disclosure"><summary>Occasion restrictions (optional)</summary><GarmentSuitabilityFields view={tagEdit} choices={suitabilityChoices} removed={removedAnnotations} onChoice={(key,choice)=>setSuitabilityChoices(current=>({...current,[key]:choice}))} onRemove={index=>setRemovedAnnotations(current=>[...current,index])} /></details>}
-      <label className="text-xs font-bold">Colour temperature<select value={temperature} onChange={(event) => setTemperature(event.target.value)} className="mt-1 w-full border-2 border-black bg-white p-2 text-sm"><option value="warm">Warm</option><option value="cool">Cool</option><option value="neutral">Neutral</option></select></label>
-      <label className="flex items-center gap-2 self-end border-2 border-black p-2 text-xs font-bold"><input type="checkbox" checked={dominant} onChange={(event) => setDominant(event.target.checked)} />One dominant colour</label>
-    </div>
-    </>}
-    <div className="flex gap-2"><button disabled={saving} className="bg-black px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{saving ? "Saving…" : "Save changes"}</button><button type="button" onClick={onCancel} className="border-2 border-black px-3 py-2 text-xs font-bold">Cancel</button></div>
-  </form>;
-}
 
 function OutfitEditor({ outfit, garments, onCancel, onSaved, onError }: { outfit: Outfit; garments: Garment[]; onCancel: () => void; onSaved: () => Promise<void>; onError: (message: string) => void }) {
   const [name, setName] = useState(outfit.name);
@@ -377,7 +193,7 @@ export default function WardrobePage() {
       {showOutfitBuilder && <OutfitBuilder garments={allGarments} selectedIds={selectedIds} onToggle={toggleSelection} name={newOutfitName} onNameChange={setNewOutfitName} description={newOutfitDescription} onDescriptionChange={setNewOutfitDescription} onCancel={() => setShowOutfitBuilder(false)} onSubmit={createManualOutfit} saving={creatingOutfit} />}
       <div className="grid gap-3 border-2 border-black p-3 sm:grid-cols-2 lg:grid-cols-4"><label className="flex min-h-11 items-center gap-2 border-2 border-black px-3"><Search className="h-4 w-4" aria-hidden="true" /><input value={garmentQuery} onChange={(event) => setGarmentQuery(event.target.value)} className="w-full py-2 text-sm outline-none" placeholder="Search garments" aria-label="Search garments" /></label><select value={garmentCategory} onChange={(event) => setGarmentCategory(event.target.value)} className="min-h-11 border-2 border-black bg-white px-3 py-2 text-sm" aria-label="Filter garments by category"><option value="">All categories</option>{categories.map((value) => <option key={value} value={value}>{value.replaceAll("_", " ")}</option>)}</select><label className="text-xs font-bold">Primary colour<input value={garmentColour} maxLength={50} onChange={(event) => setGarmentColour(event.target.value)} placeholder="Confirmed family or exact colour" className="mt-1 min-h-11 w-full border-2 border-black px-3 text-sm" /></label><label className="text-xs font-bold">Style filter<input value={garmentStyle} maxLength={100} onChange={(event) => setGarmentStyle(event.target.value)} placeholder="Exact stored style" className="mt-1 min-h-11 w-full border-2 border-black px-3 text-sm" /></label><select aria-label="Filter garments by availability" value={garmentAvailability} onChange={(event) => setGarmentAvailability(event.target.value as typeof garmentAvailability)} className="min-h-11 border-2 border-black bg-white px-3 py-2 text-sm"><option value="available">Available</option><option value="unavailable">Unavailable / other active status</option><option value="archived">Archived</option><option value="all">All stored garments</option></select><select value={garmentFavourite} onChange={(event) => setGarmentFavourite(event.target.value)} className="min-h-11 border-2 border-black bg-white px-3 py-2 text-sm" aria-label="Filter garments by favourite"><option value="">All favourites</option><option value="true">Favourites only</option><option value="false">Not favourites</option></select><select value={garmentSort} onChange={(event) => setGarmentSort(event.target.value as WardrobeSort)} className="min-h-11 border-2 border-black bg-white px-3 py-2 text-sm" aria-label="Sort garments">{SORT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div>
       <div className="flex min-h-10 items-center justify-between gap-3 text-xs text-zinc-500"><span role="status">{loading ? "Updating garments…" : `${garments.length} garment${garments.length === 1 ? "" : "s"} shown`}</span>{garmentFiltersActive && <button type="button" onClick={resetGarmentFilters} className="inline-flex min-h-10 items-center gap-1 px-2 font-bold text-zinc-700 underline"><X className="h-3.5 w-3.5" aria-hidden="true" /> Clear filters</button>}</div>
-      {loading ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading garments">{[0, 1, 2].map((item) => <div key={item} className="ui-skeleton aspect-[4/5] rounded-xl" />)}</div> : garments.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{garments.map((garment) => <article key={garment.id} className={`min-w-0 border-2 border-black bg-white p-3 [overflow-wrap:anywhere] ${editingGarment === garment.id ? "sm:col-span-2 lg:col-span-3" : ""}`} data-garment-id={garment.id}><p className="text-sm">{garment.development_evidence ? `Category: ${garment.category.replaceAll("_", " ")} (synthetic fixture)` : `Garment type: ${subtypeSummary(garment.verified_subtype)}`}</p><div className={`flex items-center justify-center overflow-hidden bg-zinc-100 ${editingGarment === garment.id ? "h-48" : "aspect-square"}`}>{garment.preferred_media_id ? <ProtectedImage mediaId={garment.preferred_media_id} alt={garment.name} className={`h-full w-full ${editingGarment === garment.id ? "object-contain" : "object-cover"}`} /> : <span className="text-xs text-zinc-500">No reviewed image</span>}</div><div className="mt-3 flex items-start justify-between gap-3"><label className="flex flex-1 items-start gap-2"><input type="checkbox" disabled={categoryPolicy.blocked || garment.wearer_category_eligibility?.usable === false || garment.status !== "available"} checked={selectedIds.includes(garment.id)} onChange={() => toggleSelection(garment.id)} aria-label={`Select ${garment.name} for outfit`} /><span><strong className="block">{garment.name}</strong>{garment.wearer_category_eligibility && <span data-testid="garment-wearer-availability" className="block text-xs">{garment.development_evidence ? garment.development_evidence.eligible ? "Synthetic development evidence ? eligible for mixed recommendations; normal outfit actions remain unavailable" : `Synthetic development evidence ? unavailable (${garment.development_evidence.reason ?? "unqualified source"})` : garment.wearer_category_eligibility.usable ? "Usable for selected wearer" : "Shared item; not usable for selected wearer"}</span>}<span className="block text-xs">{garment.status ?? "Unknown status"}</span><span className="text-xs text-zinc-500">{garment.category.replaceAll("_", " ")}{garment.primary_colour ? ` · ${garment.primary_colour}` : ""}{garment.pattern ? ` · ${garment.pattern}` : ""}</span>{garment.colour_family_confirmation?.state==="Known"&&<span className="block text-xs text-slate-600">Confirmed colour: {garment.colour_family_confirmation.family}</span>}</span></label><button type="button" disabled={garment.status !== "available"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg disabled:opacity-40" onClick={() => void perform(() => updateGarment(garment.id, { is_favourite: !garment.is_favourite }).then(() => undefined), "Favourite updated.")} aria-label={`${garment.is_favourite ? "Remove" : "Add"} ${garment.name} ${garment.is_favourite ? "from" : "to"} favourites`} aria-pressed={garment.is_favourite}><Heart className={`h-5 w-5 ${garment.is_favourite ? "fill-black" : ""}`} /></button></div><div className="mt-3 flex gap-2"><button type="button" disabled={garment.status !== "available"} onClick={() => setEditingGarment(editingGarment === garment.id ? null : garment.id)} className="inline-flex min-h-10 items-center gap-1 border-2 border-black px-3 py-1 text-xs font-bold"><Pencil className="h-3 w-3" aria-hidden="true" /> Edit</button><button type="button" disabled={garment.status !== "available"} onClick={() => void archiveGarment(garment)} className="flex h-10 w-10 items-center justify-center border-2 border-black text-rose-700" aria-label={`Archive ${garment.name}`}><Trash2 className="h-4 w-4" /></button></div>{garment.status === "available" && editingGarment !== garment.id && <ContextualReviewControls key={`${garment.id}:${garment.contextual_edit?.revision}`} garment={garment} onSaved={load} onError={setError} />}{garment.status === "available" && editingGarment === garment.id && <GarmentEditor garment={garment} onCancel={() => setEditingGarment(null)} onError={setError} onSaved={async () => { setEditingGarment(null); setNotice("Garment updated."); await load(); }} />}</article>)}</div> : <p className="border-2 border-dashed border-zinc-400 p-8 text-center text-sm text-zinc-500">No matching garments. Adjust the filters or add a wardrobe image.</p>}
+      {loading ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading garments">{[0, 1, 2].map((item) => <div key={item} className="ui-skeleton aspect-[4/5] rounded-xl" />)}</div> : garments.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{garments.map((garment) => <article key={garment.id} className="min-w-0 border-2 border-black bg-white p-3 [overflow-wrap:anywhere]" data-garment-id={garment.id}><p className="text-sm">{garment.development_evidence ? `Category: ${garment.category.replaceAll("_", " ")} (synthetic fixture)` : `Garment type: ${subtypeSummary(garment.verified_subtype)}`}</p><div className="flex aspect-square items-center justify-center overflow-hidden bg-zinc-100">{garment.preferred_media_id ? <ProtectedImage mediaId={garment.preferred_media_id} alt={garment.name} className="h-full w-full object-cover" /> : <span className="text-xs text-zinc-500">No reviewed image</span>}</div><div className="mt-3 flex items-start justify-between gap-3"><label className="flex flex-1 items-start gap-2"><input type="checkbox" disabled={categoryPolicy.blocked || garment.wearer_category_eligibility?.usable === false || garment.status !== "available"} checked={selectedIds.includes(garment.id)} onChange={() => toggleSelection(garment.id)} aria-label={`Select ${garment.name} for outfit`} /><span><strong className="block">{garment.name}</strong>{garment.wearer_category_eligibility && <span data-testid="garment-wearer-availability" className="block text-xs">{garment.development_evidence ? garment.development_evidence.eligible ? "Synthetic development evidence ? eligible for mixed recommendations; normal outfit actions remain unavailable" : `Synthetic development evidence ? unavailable (${garment.development_evidence.reason ?? "unqualified source"})` : garment.wearer_category_eligibility.usable ? "Usable for selected wearer" : "Shared item; not usable for selected wearer"}</span>}<span className="block text-xs">{garment.status ?? "Unknown status"}</span><span className="text-xs text-zinc-500">{garment.category.replaceAll("_", " ")}{garment.primary_colour ? ` · ${garment.primary_colour}` : ""}{garment.pattern ? ` · ${garment.pattern}` : ""}</span>{garment.colour_family_confirmation?.state==="Known"&&<span className="block text-xs text-slate-600">Confirmed colour: {garment.colour_family_confirmation.family}</span>}</span></label><button type="button" disabled={garment.status !== "available"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg disabled:opacity-40" onClick={() => void perform(() => updateGarment(garment.id, { is_favourite: !garment.is_favourite }).then(() => undefined), "Favourite updated.")} aria-label={`${garment.is_favourite ? "Remove" : "Add"} ${garment.name} ${garment.is_favourite ? "from" : "to"} favourites`} aria-pressed={garment.is_favourite}><Heart className={`h-5 w-5 ${garment.is_favourite ? "fill-black" : ""}`} /></button></div><div className="mt-3 flex gap-2"><button type="button" disabled={garment.status !== "available"} data-edit-garment onClick={() => setEditingGarment(garment.id)} className="inline-flex min-h-10 items-center gap-1 border-2 border-black px-3 py-1 text-xs font-bold"><Pencil className="h-3 w-3" aria-hidden="true" /> Edit</button><button type="button" disabled={garment.status !== "available"} onClick={() => void archiveGarment(garment)} className="flex h-10 w-10 items-center justify-center border-2 border-black text-rose-700" aria-label={`Archive ${garment.name}`}><Trash2 className="h-4 w-4" /></button></div></article>)}</div> : <p className="border-2 border-dashed border-zinc-400 p-8 text-center text-sm text-zinc-500">No matching garments. Adjust the filters or add a wardrobe image.</p>}
       <form onSubmit={createManualOutfit} aria-busy={creatingOutfit} className="grid gap-3 border-2 border-black bg-zinc-50 p-4 sm:grid-cols-2 sm:items-end"><label className="text-sm font-bold">Create an outfit from {selectedIds.length} selected garment(s)<input required maxLength={100} disabled={creatingOutfit} value={newOutfitName} onChange={(event) => setNewOutfitName(event.target.value)} className="mt-1 min-h-11 w-full border-2 border-black bg-white p-2" placeholder="Outfit name" /></label><label className="text-sm font-bold">Description (optional)<input maxLength={500} disabled={creatingOutfit} value={newOutfitDescription} onChange={(event) => setNewOutfitDescription(event.target.value)} className="mt-1 min-h-11 w-full border-2 border-black bg-white p-2" placeholder="When or how you wear it" /></label><button type="submit" disabled={!selectedIds.length || !newOutfitName.trim() || creatingOutfit} className="min-h-11 bg-black px-4 py-3 text-xs font-mono font-black uppercase text-white disabled:opacity-40 sm:col-span-2">{creatingOutfit ? "Saving outfit…" : "Save outfit"}</button></form>
     </>}
 
@@ -386,5 +202,5 @@ export default function WardrobePage() {
       <div className="flex min-h-10 items-center justify-between gap-3 text-xs text-zinc-500"><span role="status">{loading ? "Updating outfits…" : `${outfits.length} outfit${outfits.length === 1 ? "" : "s"} shown`}</span>{outfitFiltersActive && <button type="button" onClick={resetOutfitFilters} className="inline-flex min-h-10 items-center gap-1 px-2 font-bold text-zinc-700 underline"><X className="h-3.5 w-3.5" aria-hidden="true" /> Clear filters</button>}</div>
       {loading ? <div className="grid gap-4 md:grid-cols-2" role="status" aria-label="Loading outfits">{[0, 1].map((item) => <div key={item} className="ui-skeleton h-44 rounded-xl" />)}</div> : outfits.length ? <div className="grid gap-4 md:grid-cols-2">{outfits.map((outfit) => <article key={outfit.id} className="border-2 border-black bg-white p-4" data-outfit-id={outfit.id}><div className="flex justify-between gap-3"><div><h2 className="font-black">{outfit.name}</h2>{outfit.description && <p className="mt-1 text-sm text-zinc-600">{outfit.description}</p>}<p className="mt-1 text-xs text-zinc-500">{outfit.creation_type.replace("_", " ")} outfit</p></div><button type="button" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" onClick={() => void perform(() => updateOutfit(outfit.id, { is_favourite: !outfit.is_favourite }).then(() => undefined), "Favourite updated.")} aria-label={`${outfit.is_favourite ? "Remove" : "Add"} ${outfit.name} ${outfit.is_favourite ? "from" : "to"} favourites`} aria-pressed={outfit.is_favourite}><Heart className={`h-5 w-5 ${outfit.is_favourite ? "fill-black" : ""}`} /></button></div><OutfitGarments outfit={outfit} garments={allGarments} /><div className="mt-4 flex flex-wrap gap-2"><Link href={`/try-on?outfit=${outfit.id}`} className="inline-flex min-h-10 items-center gap-1 bg-black px-3 py-2 text-xs font-bold text-white"><WandSparkles className="h-4 w-4" aria-hidden="true" /> Visualise</Link><button type="button" onClick={() => setEditingOutfit(editingOutfit === outfit.id ? null : outfit.id)} className="inline-flex min-h-10 items-center gap-1 border-2 border-black px-3 py-2 text-xs font-bold"><Pencil className="h-3 w-3" aria-hidden="true" /> Edit</button><button type="button" onClick={() => void archiveOutfit(outfit)} className="min-h-10 border-2 border-black px-3 py-2 text-xs font-bold text-rose-700">Archive</button></div>{editingOutfit === outfit.id && <OutfitEditor outfit={outfit} garments={allGarments} onCancel={() => setEditingOutfit(null)} onError={setError} onSaved={async () => { setEditingOutfit(null); setNotice("Outfit updated."); await load(); }} />}</article>)}</div> : <p className="border-2 border-dashed border-zinc-400 p-8 text-center text-sm text-zinc-500">No matching outfits. Adjust the filters or create one from confirmed garments.</p>}
     </>}
-  </div></Layout>;
+  </div>{editingGarment&&allGarments.find(g=>g.id===editingGarment)&&<GarmentEditModal key={editingGarment} garment={allGarments.find(g=>g.id===editingGarment)!} onCancel={()=>setEditingGarment(null)} onSaved={async()=>{await load();setEditingGarment(null);setNotice('Garment updated.');}}/>}</Layout>;
 }

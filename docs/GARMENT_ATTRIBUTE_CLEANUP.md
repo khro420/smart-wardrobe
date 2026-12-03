@@ -151,3 +151,8 @@ No NLP, garment or GPU model execution is part of this cleanup. Existing live
 garments are never automatically relabelled. Reviewer photo confirmations remain
 a separate authority; registered wardrobe editing cannot silently change a
 previous Reviewer assessment.
+
+
+The later [Edit Garment modal refinement](GARMENT_EDIT_MODAL.md) consolidates the
+card-level controls described above. This cleanup record and its verification
+remain the historical baseline; evidence semantics and active versions persist.
