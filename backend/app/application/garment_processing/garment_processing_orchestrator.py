@@ -86,7 +86,7 @@ def run_job(job_id: str, user_id: str, profile_id: str | None = None, admission_
                 candidate_attributes["mirrored_reconstruction"] = mirror_metadata
             # Automatic adapters cannot attest an authenticated owner's style choice.
             from app.application.wardrobe.owner_style_confirmation import KEY as STYLE_CONFIRMATION_KEY
-            for reserved in (STYLE_CONFIRMATION_KEY, SOURCE_KEY, automatic.KEY, 'contextual_suitability_v1', 'appearance_evidence_v1', description.KEY, description.RAW_KEY):
+            for reserved in ('owner_colour_family_v1', STYLE_CONFIRMATION_KEY, SOURCE_KEY, automatic.KEY, 'contextual_suitability_v1', 'appearance_evidence_v1', description.KEY, description.RAW_KEY):
                 candidate_attributes.pop(reserved, None)
             candidate_attributes.pop('wearer_category_eligibility',None)
             if captured_description is not None:

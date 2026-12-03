@@ -48,6 +48,13 @@ class OwnerStyleConfirmation(BaseModel):
     style: str = Field(min_length=1, max_length=100)
 
 
+class OwnerColourFamily(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    contract: Literal['owner-colour-family-1.0.0']
+    expected_revision: str = Field(pattern=r'^[0-9a-f]{64}$')
+    family: Literal['black','white','grey','navy','blue','red','green','yellow','orange','pink','purple','brown','beige','cream'] | None
+
+
 class DescriptionOperation(BaseModel):
     model_config = ConfigDict(extra='forbid')
     kind: Literal['set', 'clear', 'empty', 'unsure']
@@ -87,6 +94,7 @@ class SubtypeUpdate(BaseModel):
 
 
 class ReviewItem(BaseModel):
+    colour_family_confirmation: OwnerColourFamily | None = None
     subtype_update: SubtypeUpdate | None = None
     description_update: DescriptionUpdate | None = None
     style_confirmation: OwnerStyleConfirmation | None = None
@@ -162,6 +170,7 @@ class ConfirmRequest(BaseModel):
 
 
 class GarmentUpdate(BaseModel):
+    colour_family_confirmation: OwnerColourFamily | None = None
     subtype_update: SubtypeUpdate | None = None
     description_update: DescriptionUpdate | None = None
     style_confirmation: OwnerStyleConfirmation | None = None

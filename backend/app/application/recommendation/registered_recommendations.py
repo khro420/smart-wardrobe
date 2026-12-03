@@ -10,15 +10,16 @@ from . import registered_recommendations_v7 as occasions
 from . import registered_recommendations_v8 as shared
 from . import registered_recommendations_v9 as manual
 from . import registered_recommendations_v10 as category
+from . import registered_recommendations_v11 as attributes
 import os
 
 PRACTICAL_ENV='SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED'
 SEMANTIC_ENV='SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'
 def active():
     selected=os.getenv(SEMANTIC_ENV,'stable_source_v1')
-    if selected not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1','shared_occasion_v1','manual_corrections_v1','activity_category_v1'):raise ValueError('Unknown Assistant semantic profile')
+    if selected not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1','shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1'):raise ValueError('Unknown Assistant semantic profile')
     if os.getenv(PRACTICAL_ENV,'false').casefold()!='true':return current
-    return category if selected=='activity_category_v1' else manual if selected=='manual_corrections_v1' else shared if selected=='shared_occasion_v1' else occasions if selected=='occasion_expansion_v1' else corrected if selected=='active_minilm_v2' else executable if selected=='active_minilm_v1' else general
+    return attributes if selected=='attribute_cleanup_v1' else category if selected=='activity_category_v1' else manual if selected=='manual_corrections_v1' else shared if selected=='shared_occasion_v1' else occasions if selected=='occasion_expansion_v1' else corrected if selected=='active_minilm_v2' else executable if selected=='active_minilm_v1' else general
 
 def __getattr__(name):return getattr(active(),name)
 
@@ -38,6 +39,7 @@ def guarded_document(raw,proposal):
     return reader.guarded_document(raw,proposal)
 
 def _reader(version):
+    if version==attributes.VERSION:return attributes
     if version==category.VERSION:return category
     if version==historical.VERSION:return historical
     if version==current.VERSION:return current
@@ -62,6 +64,7 @@ def _version(c,owner,identifier,field='id'):
     return json.loads(row[0])['version'] if row else None
 
 def restore_rows(catalog,gender):
+    if catalog.get('resources')==attributes.resources():return attributes.restore_rows(catalog,gender)
     if catalog.get('resources')==category.resources():return category.restore_rows(catalog,gender)
     if catalog.get('resources')==manual.resources():return manual.restore_rows(catalog,gender)
     if catalog.get('resources')==shared.resources():return shared.restore_rows(catalog,gender)
@@ -73,6 +76,7 @@ def restore_rows(catalog,gender):
     if catalog.get('resources')==practical.resources():return practical.restore_rows(catalog,gender)
     if catalog.get('resources')==general.resources():return general.restore_rows(catalog,gender)
     from .registered_archive_resources import accepts_resources as archive
+    if archive(catalog.get('resources'),category.resources(),category.VERSION):return category.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),manual.resources(),manual.VERSION):return manual.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),historical.resources(),historical.VERSION):return historical.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),current.resources(),current.VERSION):return current.restore_rows(catalog,gender)

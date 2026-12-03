@@ -4,7 +4,7 @@ import json
 from typing import Literal
 from fastapi import HTTPException
 from app.application.ports.workflow_runtime import connection, media_path_for_owner, runtime, utcnow
-from app.application.wardrobe import owner_style_confirmation as style_confirmation
+from app.application.wardrobe import owner_style_confirmation as style_confirmation, owner_colour_family
 from app.application.wardrobe import description_projector as description
 
 from app.domain.value_objects.garment_attributes import GARMENT_STRUCTURE
@@ -92,7 +92,7 @@ def review_job(job_id: str, user_id: str, profile_id: str, updates: list[dict]) 
                     from app.application.wardrobe.wearer_category_service import require_categories
                     require_categories(conn,user_id,profile_id,[item])
             attrs = json.loads(item["attributes_json"])
-            if {style_confirmation.KEY, SOURCE_KEY, automatic.KEY, description.KEY, description.RAW_KEY, 'wearer_category_eligibility','verified_subtype','verified_subtype_evidence','garment_subtype_events_v1'}.intersection(update.get('attributes') or {}):
+            if {style_confirmation.KEY, owner_colour_family.KEY, SOURCE_KEY, automatic.KEY, description.KEY, description.RAW_KEY, 'wearer_category_eligibility','verified_subtype','verified_subtype_evidence','garment_subtype_events_v1'}.intersection(update.get('attributes') or {}):
                 raise HTTPException(422, 'Style confirmation metadata is server-owned.')
             try:
                 update, description_plan = description.prepare_update(item, user_id, update, runtime().description_policy, candidate=True)
@@ -146,6 +146,8 @@ def review_job(job_id: str, user_id: str, profile_id: str, updates: list[dict]) 
                                           name=attrs.get('name'), primary_colour=attrs.get('primary_colour'), pattern=attrs.get('pattern'))
             except description.DescriptionUpdateError as exc:
                 raise HTTPException(exc.status, str(exc)) from exc
+            if update.get('colour_family_confirmation') is not None and update['decision']!='accepted':raise HTTPException(422,'Confirm a colour family only when accepting a candidate.')
+            owner_colour_family.apply(item,user_id,attrs,attrs.get('reviewed_category') or item['detected_category'],preferred_id,attrs.get('primary_colour'),update.get('colour_family_confirmation'),utcnow(),candidate=True)
             from app.application.wardrobe import wearer_category_service as categories
             attrs.pop('wearer_category_eligibility',None)
             if subtype_update is not None:

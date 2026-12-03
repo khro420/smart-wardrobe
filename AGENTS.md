@@ -51,3 +51,15 @@ checkpoint. Restore only Assistant `manual_corrections_v1` and Reviewer
 `outfit-review-request-1.2.10` selectors as needed. Keep additive readers and
 unrelated changes. History retention remains `account_completed_100_v1`;
 rollback never restores deleted history or overwrites current user data.
+
+
+## Garment attribute cleanup rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-ATTRIBUTE-CLEANUP`, follow
+[docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
+Preserve the immutable annotated `smart-wardrobe-v1.8.0-pre-attribute-cleanup`
+checkpoint at `2e6bb43f592637dbd86a2f8c51fac4ba6eb6eefa`. Restore only the
+Assistant selector `activity_category_v1` and reviewed attribute UI hunks if
+needed. Keep new signed-history readers, owner confirmation records, all user
+data, other selectors and all earlier checkpoints. Never reset the tree or
+restore a database to roll back interface changes.

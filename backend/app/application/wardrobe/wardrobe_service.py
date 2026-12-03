@@ -9,7 +9,7 @@ from app.application.ports.workflow_runtime import connection, utcnow, media_pat
 from app.domain.value_objects.garment_attributes import GARMENT_STRUCTURE, GarmentAttributes
 from app.application.wardrobe.garment_tag_edit import tag_edit_view, tag_revision
 from app.application.wardrobe import contextual_review
-from app.application.wardrobe import owner_style_confirmation
+from app.application.wardrobe import owner_style_confirmation, owner_colour_family
 from app.application.wardrobe import description_projector as description
 from app.application.wardrobe import attribute_evidence_review
 from app.domain.value_objects.general_context_evidence import KEY as APPEARANCE_KEY
@@ -89,6 +89,7 @@ def _serialise_garment(row) -> dict:
     data["tag_edit"] = tag_edit_view(row, data)
     data['contextual_edit'] = contextual_review.view(row)
     data['style_confirmation'] = owner_style_confirmation.garment_view(row, data['contextual_edit']['review_current'])
+    data['colour_family_confirmation'] = owner_colour_family.view(row, data['user_id'])
     data['appearance_edit'] = attribute_evidence_review.view(row)
     description_view = description.view(row, data['user_id'], runtime().description_policy)
     if description_view is not None:
@@ -163,9 +164,7 @@ def list_garments(
     if favourite is not None:
         sql += " AND is_favourite=?"
         parameters.append(int(favourite))
-    if colour and colour.strip():
-        sql += " AND LOWER(TRIM(primary_colour))=?"
-        parameters.append(colour.strip().lower())
+    # Qualified owner family is filtered after projection; never trust a raw JSON label.
     sql += f" ORDER BY {SORT_SQL.get(sort, SORT_SQL['updated_desc'])}"
     with connection() as conn:
         garments = [_serialise_garment(row) for row in conn.execute(sql, parameters).fetchall()]
@@ -174,6 +173,13 @@ def list_garments(
         if include_wearer_eligibility:
             from app.application.wardrobe.wearer_category_service import annotations
             garments=annotations(conn,user_id,profile_id,garments)
+    if colour and colour.strip():
+        target=colour.strip().lower()
+        def matches_colour(g):
+            raw=(g.get('primary_colour') or '').strip().lower();family=g['colour_family_confirmation']
+            if target.startswith('#') or family['state']=='Absent':return raw==target
+            return family['state']=='Known' and family['family']==target
+        garments=[g for g in garments if matches_colour(g)]
     if style and style.strip():
         target = style.strip().casefold()
         def matches(garment):
@@ -199,6 +205,7 @@ def _materialise_candidates(conn, job_id, user_id, profile_id, items, save_mode,
         attrs.pop(CONTEXT_KEY, None)
         attrs.pop(APPEARANCE_KEY, None)
         owner_style_confirmation.transfer(item, user_id, attrs)
+        owner_colour_family.transfer(item, user_id, attrs, garment_id)
         candidate_description = attrs.get(description.KEY)
         try:
             description.transfer(attrs, user_id, item['id'], garment_id)
@@ -340,7 +347,7 @@ def finalize_automatic_candidates(job_id: str, user_id: str, item_ids: list[str]
 
 
 def update_garment(garment_id: str, user_id: str, profile_id: str, payload: dict, expected_tag_revision: str | None = None) -> dict:
-    if {CONTEXT_KEY, APPEARANCE_KEY, owner_style_confirmation.KEY, SOURCE_KEY, automatic.KEY, description.KEY, description.RAW_KEY, 'wearer_category_eligibility','verified_subtype','verified_subtype_evidence','garment_subtype_events_v1'}.intersection(payload.get('attributes') or {}):
+    if {CONTEXT_KEY, APPEARANCE_KEY, owner_style_confirmation.KEY, owner_colour_family.KEY, SOURCE_KEY, automatic.KEY, description.KEY, description.RAW_KEY, 'wearer_category_eligibility','verified_subtype','verified_subtype_evidence','garment_subtype_events_v1'}.intersection(payload.get('attributes') or {}):
         raise HTTPException(422, 'Use the contextual suitability review action.')
     with connection() as conn:
         # Keep the read/merge/write atomic so an unrelated PATCH cannot restore stale style evidence.
@@ -415,6 +422,7 @@ def update_garment(garment_id: str, user_id: str, profile_id: str, payload: dict
                                       name=data['name'], primary_colour=data['primary_colour'], pattern=data['pattern'])
         except description.DescriptionUpdateError as exc:
             raise HTTPException(exc.status, str(exc)) from exc
+        owner_colour_family.apply(row,user_id,data['attributes'],data['category'],row['preferred_media_id'],data['primary_colour'],payload.get('colour_family_confirmation'),utcnow())
         if subtype_update is not None:
             subtype.review(conn,user_id,profile_id,{**dict(row),'category':data['category'],'attributes_json':json.dumps(data['attributes'])},subtype_update)
         if 'category' in payload or subtype_update is not None or {'reviewed_category','garment_type','layering_index'}.intersection(payload.get('attributes') or {}):

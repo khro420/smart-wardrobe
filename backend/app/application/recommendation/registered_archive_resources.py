@@ -5,6 +5,10 @@ from .attribute_support import accepts_resources as current_or_legacy
 
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ attribute=Path(__file__).with_name('config').joinpath('registered_pre_attribute_resources.v1.json').read_bytes()
+ if hashlib.sha256(attribute).hexdigest()!='d183e4cbe0ed5f14eb82159d9f0967caca5efe6a4630ff77c3274d4420931e25':raise ValueError('Changed pre-attribute checkpoint authority')
+ pinned_attribute=json.loads(attribute)['resources']
+ if version in pinned_attribute and value==pinned_attribute[version]:return True
  category=Path(__file__).with_name('config').joinpath('registered_pre_category_resources.v1.json').read_bytes()
  if hashlib.sha256(category).hexdigest()!='7a2aaa98005706bc4c996a2dc57404c55197f04a02f5a5b39b6748bbc18004a7':raise ValueError('Changed pre-category checkpoint authority')
  pinned_category=json.loads(category)['resources']

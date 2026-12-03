@@ -49,7 +49,7 @@ def test_fresh_configuration_is_complete_and_secret_is_local(configured):
     assert module.parse(root / 'frontend/.env.local')['SMART_WARDROBE_BACKEND_URL'] == 'http://127.0.0.1:8108'
     assert values['SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION'] == 'monitored_desktop_v1'
     assert values['SMART_WARDROBE_RECOMMENDATION_PROFILE'] == 'registered_wardrobe_quality_v1'
-    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'] == 'activity_category_v1'
+    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'] == 'attribute_cleanup_v1'
     assert values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION'] == 'outfit-review-request-1.3.0'
     assert values['SMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION'] == 'account_completed_100_v1'
 
@@ -265,3 +265,13 @@ def test_setup_preserves_independent_pre_shared_feature_rollbacks(configured):
     values=module.parse(root/'backend/.env')
     assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=='occasion_expansion_v1'
     assert values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION']=='outfit-review-request-1.2.8'
+
+
+@pytest.mark.parametrize('profile',['activity_category_v1','attribute_cleanup_v1'])
+def test_setup_preserves_attribute_cleanup_or_rollback_selector(configured,profile):
+    module,root=configured
+    (root/'backend/.env').write_text('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE='+profile+'\nSMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.3.0\nSMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION=account_completed_100_v1\n')
+    module.configure();values=module.parse(root/'backend/.env')
+    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']==profile
+    assert values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION']=='outfit-review-request-1.3.0'
+    assert values['SMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION']=='account_completed_100_v1'

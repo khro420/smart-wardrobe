@@ -180,3 +180,28 @@ If source restoration is necessary, inspect the tag and restore reviewed hunks
 only. Never reset the tree, move a tag, overwrite unrelated work, restore a
 database automatically, delete evidence or recreate pruned conversations.
 Earlier rollback commands keep their existing meanings.
+
+
+## Garment attribute cleanup rollback
+
+**ROLLBACK SMART WARDROBE TO PRE-ATTRIBUTE-CLEANUP**
+
+The immutable annotated `smart-wardrobe-v1.8.0-pre-attribute-cleanup` preserves
+`2e6bb43f592637dbd86a2f8c51fac4ba6eb6eefa`, including Assistant 1.8.0 / selection
+1.6.0 and Reviewer 1.3.0 / assessment 1.5.0.
+
+Set only `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=activity_category_v1` in the
+ignored local backend environment. Keep the Reviewer, shared context/activity,
+Student 1, resource, scoring and history-retention settings unchanged. Use
+`scripts/Start-Windows.ps1 -Stop -BackendOnly`, then
+`scripts/Start-Windows.ps1 -BackendOnly`; verify authenticated capabilities show
+Assistant 1.8.0 / selection 1.6.0 and the unchanged Reviewer.
+
+If the interface also needs restoration, review only the affected Add/Edit,
+colour-family and contextual-control hunks against this tag. Preserve unrelated
+work. Keep the additive selection 1.6.1 reader and exact pre-cleanup resource
+manifest so both old and new saved records remain verifiable. Owner colour
+confirmations remain stored; the older selector does not apply that new named
+colour authority. Do not rewrite snapshots, delete confirmations, restore a
+database, move tags, reset Git or force push. No inference is needed. Earlier
+rollback commands retain their original meanings.

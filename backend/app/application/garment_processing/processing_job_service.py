@@ -57,6 +57,8 @@ def _project_job(job,items,user_id):
     result["items"] = [{**{key: value for key, value in dict(item).items() if key != "attributes_json"}, "attributes": json.loads(item["attributes_json"]), "bounding_box": json.loads(item["bounding_box"] or "null"), "embedding": json.loads(item["embedding"] or "null")} for item in items]
     for value, item in zip(result['items'], items):
         value['style_confirmation'] = owner_style_confirmation.candidate_view(item, user_id)
+        from app.application.wardrobe import owner_colour_family
+        value['colour_family_confirmation'] = owner_colour_family.view(item,user_id,candidate=True)
         from app.application.wardrobe import description_projector as description
         description_view = description.view(item, user_id, runtime().description_policy, candidate=True)
         if description_view is not None:
