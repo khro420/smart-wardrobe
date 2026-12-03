@@ -66,7 +66,13 @@ function garmentName(item:PilotGarment,result:OccasionFeedback) {
 
 export function friendlyOccasionCopy(result:OccasionFeedback):FriendlyOccasionCopy {
   if(structuredRequestMatches(result)){
-    const p=result.presentation;return {verdict:p.summary,why:p.explanation,improvement:p.improvement,importantUncertainty:null,thingsToKnow:p.uncertainties};
+    const p=result.presentation;
+    const verdict=p.summary==="The outfit has an appearance contrast to consider for this occasion."
+      ?"Your outfit does not fully match the suggested style for this occasion.":p.summary;
+    // A category-level option describes one piece, not a complete outfit fix.
+    const improvement=p.improvement.startsWith("If you want the recorded smart-casual appearance, consider ")
+      ?p.improvement+" This is one possible change; consider the rest of the outfit too.":p.improvement;
+    return {verdict,why:p.explanation,improvement,importantUncertainty:null,thingsToKnow:p.uncertainties};
   }
   if(result.version.startsWith("active-review-request-feedback-"))return {
     verdict:"This review response could not be displayed safely.",why:"The request and assessment versions do not match a supported response format.",

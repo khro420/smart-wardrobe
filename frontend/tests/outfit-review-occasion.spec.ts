@@ -25,6 +25,19 @@ test("1.2 appearance copy retains qualified positive, priority conflict and no-s
   expect(value.review_assessment.appearance_evaluation.scores).toBeNull();
 });
 
+test("occasion contrast wording and one-piece suggestion remain qualified",()=>{
+  const value=JSON.parse(JSON.stringify(wire.cases.A));
+  value.version="active-review-request-feedback-1.5.0";
+  value.review_assessment={version:value.version,request:{version:"outfit-review-request-1.3.0"},appearance_evaluation:{version:"review-activity-category-appearance-1.0.0"}};
+  value.presentation.summary="The outfit has an appearance contrast to consider for this occasion.";
+  value.presentation.improvement="If you want the recorded smart-casual appearance, consider a shirt. This is a suggested type, not a verified item you own.";
+  const before=JSON.stringify(value),copy=friendlyOccasionCopy(value);
+  expect(copy.verdict).toBe("Your outfit does not fully match the suggested style for this occasion.");
+  expect(copy.improvement).toContain("one possible change");
+  expect(copy.improvement).toContain("not a verified item you own");
+  expect(JSON.stringify(value)).toBe(before);
+});
+
 for(const version of ["active-review-request-feedback-1.0.0","active-review-request-feedback-1.0.1"]){
   test(`${version} preserves server requirement conflicts and unresolved material evidence`,()=>{
     const value=JSON.parse(JSON.stringify(wire.cases.A));
