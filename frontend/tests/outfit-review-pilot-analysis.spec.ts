@@ -24,7 +24,7 @@ test("clothes extraction requires person review and imports corrected facts into
   const calls=await mount(page,{extraction:true});await upload(page);
   await expect(page.getByRole("button",{name:"Extract clothes",exact:true})).toBeDisabled();
   await confirmRealPhoto(page);
-  page.once('dialog',d=>d.accept());
+
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Detected clothes",exact:true})).toBeVisible();
   await expect(page.getByText("#000000 (60%)",{exact:true}).first()).toBeVisible();
@@ -65,7 +65,7 @@ test("clothes resource refusal preserves edits and never starts a second call",a
   const calls=await mount(page,{extraction:true,extractionFailure:true});await upload(page);
   await page.getByLabel("Garment g1 category",{exact:true}).selectOption("shirt");
   await confirmRealPhoto(page);
-  page.once('dialog',d=>d.accept());
+
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByRole("alert")).toContainText("8 GiB minimum");
   await expect(page.getByLabel("Garment g1 category",{exact:true})).toHaveValue("shirt");
@@ -78,7 +78,7 @@ test("clothes resource refusal preserves edits and never starts a second call",a
 test("clothes extraction suppresses duplicate clicks and rejects foreign photo responses",async({page})=>{
   const calls=await mount(page,{extraction:true,delay:true,wrongPhoto:true});await upload(page);
   await confirmRealPhoto(page);
-  page.once('dialog',d=>d.accept());
+
   await page.getByRole("button",{name:"Extract clothes",exact:true}).evaluate((el:HTMLButtonElement)=>{el.click();el.click();});
   await expect(page.getByLabel("My full outfit goal",{exact:true})).toBeDisabled();
   await expect(page.getByRole("alert")).toContainText("another photograph");
@@ -89,7 +89,7 @@ test("clothes extraction suppresses duplicate clicks and rejects foreign photo r
 test("clothes identical masks must be rejected as duplicates before import",async({page})=>{
   await mount(page,{extraction:true,duplicateMasks:true});await upload(page);
   await confirmRealPhoto(page);
-  page.once('dialog',d=>d.accept());
+
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await page.getByLabel("Check detected item 1",{exact:true}).selectOption("keep");
   await page.getByLabel("Check detected item 2",{exact:true}).selectOption("keep");
@@ -106,10 +106,10 @@ test("clothes saved-result recovery keeps newer manual edits until explicit repl
   const calls=await mount(page,{extraction:true,networkLoss:true});await upload(page);
   await page.getByLabel("Garment g1 category",{exact:true}).selectOption("shirt");
   await confirmRealPhoto(page);
-  page.once('dialog',d=>d.accept());
+
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByRole("alert")).toContainText("No retry starts automatically");
-  await page.getByRole("button",{name:"Check extraction status",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Check extraction status",exact:true})).toHaveCount(0);
   await expect(page.getByRole("heading",{name:"Detected clothes",exact:true})).toBeVisible();
   await expect(page.getByRole("alert")).toHaveCount(0);
   await expect(page.getByLabel("Garment g1 category",{exact:true})).toHaveValue("shirt");
@@ -127,7 +127,7 @@ test("normal review uses only Student 1 and sends corrected clothes to existing 
   await expect(page.getByRole("button",{name:"Analyze outfit",exact:true})).toHaveCount(0);
   await expect(page.getByLabel("Review source",{exact:true})).not.toBeVisible();
   await upload(page);await confirmRealPhoto(page);
-  page.once('dialog',d=>d.accept());
+
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   for(const [item,decision] of [[1,"keep"],[2,"duplicate"],[3,"wrong_person"]] as const){await page.getByLabel(`Check detected item ${item}`,{exact:true}).selectOption(decision);}
   await page.getByRole("button",{name:"Use checked clothes",exact:true}).click();
@@ -246,7 +246,7 @@ for(const condition of ["shorts","cotton"] as const){
 
 test("structured clothing suggestions exclude lower-garment necklines and sleeves while preserving source details",async({page})=>{
   await mount(page,{wrapper:true,structuredRequest:true,extraction:true});await upload(page);
-  page.once('dialog',d=>d.accept());
+
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   const lower=page.locator("div.border.p-3").filter({has:page.getByLabel("Check detected item 2",{exact:true})}).last();
   await lower.getByText("Optional clothing suggestions — not confirmed",{exact:true}).click();
@@ -277,6 +277,8 @@ const extractionFailures=[
   ["monitor stopped","Preflight stop: GPU activity monitor ended","System safety monitoring became unavailable"],
   ["context identity","Safety stop: Student 1 research monitoring failed: Unexpected GPU context inventory","The GPU process inventory changed during extraction"],
   ["monitor missing","Safety stop: GPU memory measurement unavailable/stale","System safety monitoring became unavailable"],
+  ["process ended","process PID not found (pid=13204)","A monitored process ended"],
+  ["preparation inventory","GPU context inventory changed during preparation","GPU process inventory changed"],
   ["ownership","Preflight stop: Cannot establish backend/job state: Owned process exited during identity verification","process identity could not be verified"],
   ["timeout","Clothes extraction timed out; manual details are preserved","time limit"],
   ["worker","The clothing extractor failed. Your manual details are preserved.","worker stopped"],
@@ -290,7 +292,7 @@ test("normal desktop review requires visible permission and keeps readiness meta
   await upload(page);await confirmRealPhoto(page);
   await expect(page.getByLabel("My games are closed, processing/try-on",{exact:false})).toHaveCount(0);
   await expect(page.getByRole("button",{name:"Extract clothes",exact:true})).toBeEnabled();
-  page.once('dialog',d=>{expect(d.message()).toContain("monitored desktop activity");d.accept();});
+  await expect(page.getByText(/By clicking Extract clothes/)).toContainText("monitored desktop activity");
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByLabel("Check detected item 1",{exact:true})).toBeVisible();
   expect(calls.findIndex(c=>c.path.endsWith("/readiness"))).toBeLessThan(calls.findIndex(c=>c.path.endsWith("/extract")));
@@ -312,7 +314,7 @@ test("normal desktop review requires visible permission and keeps readiness meta
 
 test("normal extraction can be cancelled while the garment fieldset is busy",async({page})=>{
   const calls=await mount(page,{wrapper:true,extraction:true,desktopAdmission:true,progress:true});await upload(page);
-  await confirmRealPhoto(page);page.once('dialog',d=>d.accept());
+  await confirmRealPhoto(page);
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByLabel("My full outfit goal",{exact:true})).toBeDisabled();
   await expect(page.getByRole("button",{name:"Cancel extraction",exact:true})).toBeEnabled();
@@ -326,14 +328,14 @@ test("normal extraction can be cancelled while the garment fieldset is busy",asy
 for(const [name,reason,visible] of extractionFailures)test(`E18 visible ${name} failure persists through saved-status recovery`,async({page})=>{
   const calls=await mount(page,{wrapper:true,extraction:true,extractionReason:reason});await upload(page);
   await page.getByLabel("Garment g1 category",{exact:true}).selectOption("shirt");
-  await confirmRealPhoto(page);page.once('dialog',d=>d.accept());
+  await confirmRealPhoto(page);
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   const alert=page.getByRole("alert",{name:"Extraction failed",exact:true});
   await expect(alert.getByRole("heading",{name:"Extraction failed",exact:true})).toBeVisible();
   await expect(alert).toContainText(visible);await expect(alert).toContainText("attempt has already been used");
   await expect(alert.getByText("Technical details",{exact:true})).toBeVisible();
   await expect(page.getByLabel("Garment g1 category",{exact:true})).toHaveValue("shirt");
-  await page.getByRole("button",{name:"Check extraction status",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Check extraction status",exact:true})).toHaveCount(0);
   await expect(alert).toContainText(visible);await expect(page.getByRole("button",{name:"Extract clothes",exact:true})).toBeDisabled();
   expect(await page.locator("body").textContent()).not.toContain("PRIVATE_SECRET");
   expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(1);
@@ -343,7 +345,7 @@ for(const [reason,visible] of [["Preload available RAM below8GiB; model not star
 test(`E18 reload recovers the saved failure and manual draft without a new model call: ${visible}`,async({page})=>{
   const calls=await mount(page,{wrapper:true,extraction:true,extractionReason:reason});await upload(page);
   await page.getByLabel("Garment g1 category",{exact:true}).selectOption("shirt");await goal(page);
-  await confirmRealPhoto(page);page.once('dialog',d=>d.accept());
+  await confirmRealPhoto(page);
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();await expect(page.getByRole("alert",{name:"Extraction failed",exact:true})).toBeVisible();
   await page.reload();await page.addScriptTag({path:normalBundle});
   await expect(page.getByRole("alert",{name:"Extraction failed",exact:true})).toContainText(visible);
@@ -371,7 +373,7 @@ for(const failure of [{status:410,detail:"Review photo expired",text:"session ha
 test(`E18 HTTP ${failure.status} is actionable without fabricating a model result`,async({page})=>{
   const calls=await mount(page,{wrapper:true,extraction:true,httpFailure:failure});await upload(page);
   await page.getByLabel("Garment g1 category",{exact:true}).selectOption("shirt");
-  await confirmRealPhoto(page);page.once('dialog',d=>d.accept());
+  await confirmRealPhoto(page);
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByRole("alert",{name:"Extraction status unavailable",exact:true})).toContainText(failure.text);
   await expect(page.getByLabel("Garment g1 category",{exact:true})).toHaveValue("shirt");
@@ -380,7 +382,7 @@ test(`E18 HTTP ${failure.status} is actionable without fabricating a model resul
 
 test("E18 progress follows backend states and production hides technical details",async({page})=>{
   const calls=await mount(page,{wrapper:true,production:true,extraction:true,progress:true,extractionReason:"Sustained external GPU-engine activity detected"});await upload(page);
-  await confirmRealPhoto(page);page.once('dialog',d=>d.accept());
+  await confirmRealPhoto(page);
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByText("Checking system resources",{exact:true})).toBeVisible();
   await expect(page.getByText("Extracting clothes",{exact:true})).toBeVisible();
@@ -392,13 +394,13 @@ test("E18 progress follows backend states and production hides technical details
 test("E18 failed status remains visible if a later recovery request loses the network",async({page})=>{
   const options={wrapper:true,extraction:true,extractionFailure:true,recoveryFailure:undefined as {status:number;detail:string}|undefined};
   const calls=await mount(page,options);await upload(page);
-  await confirmRealPhoto(page);page.once('dialog',d=>d.accept());
+  await confirmRealPhoto(page);
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByRole("alert",{name:"Extraction failed",exact:true})).toContainText("system RAM");
   options.recoveryFailure={status:503,detail:"Private C:\\data\\key.txt SECRET"};
-  await page.getByRole("button",{name:"Check extraction status",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Check extraction status",exact:true})).toHaveCount(0);
   await expect(page.getByRole("alert",{name:"Extraction failed",exact:true})).toContainText("system RAM");
-  await expect(page.getByText("Saved status could not be refreshed. The last recorded failure is still shown.",{exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Extract clothes",exact:true})).toBeDisabled();
   expect(await page.locator("body").textContent()).not.toContain("SECRET");expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(1);
 });
 
@@ -406,7 +408,7 @@ for(const [status,description] of [["gpu_activity","GPU activity"],["insufficien
 test(`automatic readiness ${status} preserves the attempt and draft`,async({page})=>{
   const calls=await mount(page,{wrapper:true,extraction:true,readinessStatus:status});await upload(page);
   await page.getByLabel("Garment g1 category",{exact:true}).selectOption("shirt");
-  await confirmRealPhoto(page);page.once('dialog',d=>d.accept());
+  await confirmRealPhoto(page);
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByRole("alert")).toContainText(description);
   await expect(page.getByRole("alert")).toContainText("No extraction attempt was used");
@@ -418,7 +420,7 @@ test(`automatic readiness ${status} preserves the attempt and draft`,async({page
 
 test("automatic readiness failure does not expose backend details or start extraction",async({page})=>{
   const calls=await mount(page,{wrapper:true,extraction:true,readinessFailure:true});await upload(page);
-  await confirmRealPhoto(page);page.once('dialog',d=>d.accept());
+  await confirmRealPhoto(page);
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   await expect(page.getByRole("alert")).toContainText("Could not check system readiness");
   expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(0);
@@ -707,7 +709,7 @@ test("E16B saved legacy refusal can be refreshed and explicitly imported without
 
 test("modern cards show editable proposals immediately and final review is explicit",async({page})=>{
   const calls=await mount(page,{wrapper:true,modern:true,extraction:true});await upload(page);
-  page.once('dialog',d=>d.accept());
+
   await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
   const upper=page.getByRole("article",{name:"Clothing item 1",exact:true}),lower=page.getByRole("article",{name:"Clothing item 2",exact:true});
   await expect(upper.getByLabel("Clothing type 1",{exact:true})).toHaveValue("top");
@@ -827,4 +829,32 @@ test("normal current review persists, supports another question and never fetche
  // Starting a new upload clears the bound result and confirmation.
  await page.getByLabel("JPEG or PNG",{exact:false}).setInputFiles({name:"next.png",mimeType:"image/png",buffer:Buffer.from("second CPU-only upload control")});
  await expect(current).toHaveCount(0);await expect(confirm).not.toBeChecked();
+});
+
+test("disclosed extraction action polls serially and stops at completion",async({page})=>{
+  const calls=await mount(page,{wrapper:true,extraction:true,desktopAdmission:true,progress:true});
+  page.on("dialog",()=>{throw new Error("Extraction must not open a dialog");});
+  await upload(page);await confirmRealPhoto(page);
+  await expect(page.getByText(/By clicking Extract clothes/)).toContainText("monitored desktop activity");
+  await page.getByRole("button",{name:"Extract clothes",exact:true}).dblclick();
+  await expect(page.getByText("Extraction completed",{exact:true})).toBeVisible({timeout:15000});
+  expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(1);
+  const reads=calls.filter(c=>/\/extraction\//.test(c.path)).length;
+  await page.waitForTimeout(3500);
+  expect(calls.filter(c=>/\/extraction\//.test(c.path))).toHaveLength(reads);
+  await expect(page.getByRole("button",{name:"Check extraction status",exact:true})).toHaveCount(0);
+});
+
+test("reload recovers a saved failure without extraction or polling",async({page})=>{
+  const calls=await mount(page,{wrapper:true,extraction:true,extractionFailure:true});
+  await upload(page);await confirmRealPhoto(page);
+  await page.getByRole("button",{name:"Extract clothes",exact:true}).click();
+  await expect(page.getByRole("alert",{name:"Extraction failed",exact:true})).toBeVisible();
+  await page.reload();await page.addScriptTag({path:normalBundle});
+  await expect(page.getByRole("alert",{name:"Extraction failed",exact:true})).toBeVisible();
+  expect(calls.filter(c=>c.path.endsWith("/extract"))).toHaveLength(1);
+  const reads=calls.filter(c=>c.path.includes("/extraction")).length;
+  await page.waitForTimeout(3500);
+  expect(calls.filter(c=>c.path.includes("/extraction"))).toHaveLength(reads);
+  await expect(page.getByRole("button",{name:"Extract clothes",exact:true})).toBeDisabled();
 });

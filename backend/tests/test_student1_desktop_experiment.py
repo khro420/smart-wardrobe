@@ -722,3 +722,22 @@ def test_cancel_kills_only_actual_harmless_owned_worker_and_cleanup(rig,monkeypa
         except e.psutil.NoSuchProcess:pass
     assert session.cleanup_state()['verified']
     rig.store.release(session)
+
+def test_changed_preparation_contexts_remain_refused_with_exact_inventory(rig,monkeypatch):
+    preparation_probe(rig,monkeypatch)
+    original=e.WindowsProbe
+    class Changed(original):
+        def inventory(self):
+            if getattr(self,'seen',False):
+                return {99,100}
+            self.seen=True
+            return {99}
+    monkeypatch.setattr(e,'WindowsProbe',Changed)
+    with pytest.raises(RuntimeError,match='GPU context inventory changed') as caught:
+        e.capture_snapshot()
+    evidence=caught.value.preparation_diagnostics
+    assert evidence['stage']=='gpu_context_inventory'
+    assert evidence['added_contexts']==[100]
+    assert evidence['removed_contexts']==[]
+    assert evidence['actual_contexts']==[99,100]
+    assert evidence['model_execution'] is False

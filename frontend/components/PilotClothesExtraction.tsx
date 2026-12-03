@@ -33,6 +33,7 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
   const [checkedSaved,setCheckedSaved]=useState(false),[inFlight,setInFlight]=useState(false),[recoveryError,setRecoveryError]=useState("");
   const [decisions,setDecisions]=useState<Record<string,ExtractionDecision>>({}),[imported,setImported]=useState(false);
   const [readinessError,setReadinessError]=useState("");
+  const [recoverPending,setRecoverPending]=useState(false);
   const pending=useRef(false),active=useRef(true);
   const cancellationRequested=useRef(false);const [cancelBusy,setCancelBusy]=useState(false);
   const terminal=useRef<ClothesExtraction["state"]|null>(null);
@@ -46,7 +47,7 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
     if(terminal.current){if(value.state==="checking_resources"||value.state==="extracting")return;
       if(value.state!==terminal.current)throw new ApiError("The saved extraction source changed.",409);}
     if(value.state==="failed"||value.state==="review_needed")terminal.current=value.state;
-    setAttempt(request);setRecoveryError("");
+    setAttempt(request);setRecoveryError("");setRecoverPending(false);
     setResult(value);
     onResult?.(value);
     setMessage(extractionProgress(value.state));
@@ -67,14 +68,17 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
   }
   async function recover(initial=false){
     try{const value=await pilotRequest<ClothesExtraction>(`/photos/${photo}/extraction`);receive(value,value?.binding?.request_id);}
-    catch(error){if(initial&&error instanceof ApiError&&error.status===404&&/no saved extraction|extraction not found/i.test(error.message)){if(active.current)setMessage("Ready");return;}fail(error);}
+    catch(error){if(initial&&error instanceof ApiError&&error.status===404&&/no saved extraction|extraction not found/i.test(error.message)){if(active.current){setMessage("Ready");setNotice(null);setRecoverPending(false);}return;}fail(error);if(initial&&(!(error instanceof ApiError)||error.status===0||error.status>=500))setRecoverPending(true);}
   }
+  useEffect(()=>{
+    if(!recoverPending||attempt||expired)return;
+    const timer=setTimeout(()=>{setRecoverPending(false);void recover(true);},5000);
+    return()=>clearTimeout(timer);
+  },[recoverPending,attempt,expired]);
   async function extract(){
     if(pending.current||attempt)return;
-    const permit=window.confirm(desktopAdmission
-      ? "Start clothes extraction? Confirm that games are closed and processing/try-on are idle. You permit this extraction with monitored desktop activity. Your other applications may stay open if the safety checks pass."
-      : "Start clothes extraction? Confirm that games are closed and processing/try-on are idle, and that you permit this extraction.");
-    if(!permit)return;
+    // The disclosed action records this click's execution permission.
+    const permit=true;
     pending.current=true;setInFlight(true);
     setNotice(null);setReadinessError("");
     try{
@@ -86,7 +90,7 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
         if(!active.current)return;
         const reasons:Record<string,string>={insufficient_ram:"Insufficient system resources. Please close unnecessary applications and try again.",insufficient_vram:"Insufficient GPU memory. Close unnecessary GPU applications or wait for other work to finish, then try again.",gpu_activity:"GPU activity could not be safely accommodated. Wait for other GPU work to finish, then try again.",conflicting_processing:"Other processing or try-on work is active. Wait for it to finish, then try again.",unable_to_verify:"The system could not verify that extraction is safe. Check the backend and try again."};
         if(!["student1-readiness-e18-3-0.1.0","student1-review-readiness-1.0.0"].includes(readiness?.version)||readiness.resources_reserved!==false||readiness.attempt_consumed!==false||readiness.extraction_rechecks!==true||readiness.status!=="ready"||readiness.ready!==true){
-          setMessage("Ready");setReadinessError((reasons[readiness?.status]??reasons.unable_to_verify)+" No extraction attempt was used.");return;
+          setMessage(["insufficient_ram","insufficient_vram"].includes(readiness?.status)?"Insufficient system resources":"Extraction unavailable");setReadinessError((reasons[readiness?.status]??reasons.unable_to_verify)+" No extraction attempt was used.");return;
         }
       }
       if(!active.current)return;
@@ -113,17 +117,35 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
     });
     return()=>onCancelReady(null);
   },[onCancelReady,desktopAdmission,attempt,inFlight,result?.state,cancelBusy,photo]);
-  useEffect(()=>{if(!attempt||expired||terminal.current||(!inFlight&&result?.state!=="checking_resources"&&result?.state!=="extracting"))return;
-    const timer=setInterval(()=>{pilotRequest<ClothesExtraction>(`/photos/${photo}/extraction/${attempt}`).then(value=>receive(value,attempt)).catch(error=>{if(!(error instanceof ApiError&&error.status===404))fail(error);});},1500);
-    return()=>clearInterval(timer);
-  },[attempt,inFlight,result?.state,expired]);
+  useEffect(()=>{
+    if(!attempt||expired||terminal.current)return;
+    let cancelled=false;
+    let timer:ReturnType<typeof setTimeout>;
+    async function poll(){
+      try{
+        const value=await pilotRequest<ClothesExtraction>(`/photos/${photo}/extraction/${attempt}`);
+        if(cancelled)return;
+        receive(value,attempt);
+        if(value.state==="failed"||value.state==="review_needed")return;
+      }catch(error){
+        if(cancelled)return;
+        if(error instanceof ApiError&&[401,403,404,409,410].includes(error.status)){
+          fail(error);return;
+        }
+        fail(error);
+      }
+      if(!cancelled)timer=setTimeout(poll,1500);
+    }
+    timer=setTimeout(poll,1500);
+    return()=>{cancelled=true;clearTimeout(timer);};
+  },[attempt,expired,photo]);
   const rows=result?.proposals?.garments??[];
   const keptMasks=(result?.proposals?.supporting??[]).filter(g=>decisions[g.source_item_id]==="keep").map(g=>g.mask_sha256).filter((m):m is string=>!!m);
   const duplicateKept=new Set(keptMasks).size!==keptMasks.length;
   const ready=result?.state==="review_needed"&&!!result.capture_sha256&&rows.every(g=>!!decisions[g.id])&&!duplicateKept;
   return <section aria-label="Clothes extraction" className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600 sm:p-7">
     <h3 className="font-semibold">Extract clothes</h3>
-    <p>{unified?'Find clothing in your photo, then edit the suggestions in the cards below. Nothing is accepted until you confirm the outfit.':'Use the existing clothing detector to suggest categories, original colour swatches and available attributes. This uses the existing garment pipeline and its configured device, with safety checks. It does not require a second image analysis.'}</p>
+    <p>By clicking Extract clothes, you confirm games are closed and processing/try-on are idle, and permit this extraction{desktopAdmission?" with monitored desktop activity":""}. Safety checks run automatically. You can also enter clothes manually.</p>
     <p role="status" aria-live="polite">{result||notice||available?message:"Clothes extraction unavailable — use manual entry."}</p>
     {notice&&<div role="alert" aria-label={notice.heading} className="space-y-2 rounded border border-red-300 bg-red-50 p-4 text-red-950">
       <h4 className="font-semibold">{notice.heading}</h4><p>{notice.reason}</p><p>{notice.explanation}</p><p>{notice.next}</p>
@@ -133,8 +155,8 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
     {recoveryError&&<p role="status">{recoveryError}</p>}
     {!real&&<p>Check “This is my real example” below before extraction.</p>}
     <div className="flex flex-wrap gap-2"><button className={button} disabled={!checkedSaved||!available||!real||!!attempt||expired||!!notice||inFlight} onClick={()=>run("Extraction request in progress",extract)}>Extract clothes</button>
-    <button className={button} disabled={!checkedSaved} onClick={()=>run("Checking saved extraction status (no inference)",()=>recover())}>Check extraction status</button></div>
-    {attempt&&<p>This upload retains one extraction attempt. Checking its status or editing clothes never starts another model call. Manual entry remains available.</p>}
+    </div>
+    {attempt&&<p>This photo has one extraction attempt. Manual entry remains available.</p>}
     {result?.state==="review_needed"&&!unified&&<>
       <h4 className="font-semibold">Detected clothes</h4>
       <p>Check the highlighted mask against the original photograph. Keep only distinct garments worn by the person you are reviewing. Reject false items, another person’s clothes and duplicate fragments. These selections are your assertions, not detector-verified identity.</p>

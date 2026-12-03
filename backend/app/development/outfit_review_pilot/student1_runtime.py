@@ -256,6 +256,8 @@ class Student1Extractor:
             # creation. The old failed attempt remains untouched.
             diagnostics=dict(getattr(error,'extraction_diagnostics',None) or {})
             diagnostics['stage']=stage
+            if getattr(error,'preparation_diagnostics',None) is not None:
+                diagnostics['preparation']=error.preparation_diagnostics
             diagnostics.update(external_gpu_contexts=locals().get('external'),
                 backend_identity=locals().get('identity'),safety_stop=getattr(locals().get('guard'),'unsafe',None),
                 worker_spawned=worker_spawned,worker_pid=getattr(locals().get('proc'),'pid',None),

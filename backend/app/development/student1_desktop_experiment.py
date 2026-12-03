@@ -215,7 +215,12 @@ def capture_snapshot():
                 evidence['stage']='backend_identity'
                 if g.discover_backend()!=identity:raise RuntimeError('Backend identity changed during preparation')
                 evidence['stage']='gpu_context_inventory'
-                if probe.inventory()!=contexts:raise RuntimeError('GPU context inventory changed during preparation')
+                current_contexts=probe.inventory()
+                if current_contexts!=contexts:
+                    evidence['actual_contexts']=sorted(current_contexts)
+                    evidence['added_contexts']=sorted(current_contexts-contexts)
+                    evidence['removed_contexts']=sorted(contexts-current_contexts)
+                    raise RuntimeError('GPU context inventory changed during preparation')
                 evidence['stage']='gpu_process_identity'
                 for pid,created in expected.items():
                     if psutil.Process(pid).create_time()!=created:raise RuntimeError('GPU process birth changed')
