@@ -1,4 +1,5 @@
 "use client";
+import AssistantNavigation from "@/components/AssistantNavigation";
 import { Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -32,4 +33,4 @@ function Detail(){
     </>}
   </div>;
 }
-export default function ChatPage(){return <Layout><Suspense fallback={<p role="status">Loading saved outfit…</p>}><Detail/></Suspense></Layout>;}
+export default function ChatPage(){return <Layout><AssistantNavigation/><Suspense fallback={<p role="status">Loading saved outfit…</p>}><Detail/></Suspense></Layout>;}

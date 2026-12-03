@@ -2,16 +2,15 @@
 import { useWearerCategoryEligibility } from "@/lib/wearer-category-eligibility";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError, getCompletedChat, createRecommendation, getRecommendationCapabilities, type RefinementCategory, type RefinementAction, type ContextSummary, type RecommendationCapabilities, type RecommendationEvidenceAssessment, type IntegratedRecommendation } from "@/lib/api";
+import { ApiError, getCompletedChat, createRecommendation, getRecommendationCapabilities, type ContextSummary, type RecommendationCapabilities, type RecommendationEvidenceAssessment, type IntegratedRecommendation } from "@/lib/api";
 import { readAssistantDraft, writeAssistantDraft, singleFlight, sessionOwner, type AssistantDraft } from "@/lib/recommendation-session";
 import { contextEvidenceMessage, errorMessage, outcomeMessage } from "@/lib/recommendation-messages";
 import { captureWearer } from "@/lib/wearer-selection";
 import RecommendationEvidence from "./RecommendationEvidence";
 import RecommenderCandidate from "./RecommenderCandidate";
 import RecommendationResult from "./RecommendationResult";
-import AttributeRequestControls from "./AttributeRequestControls";
 import { CapturedAttributeRequirements } from "./AttributeRequirements";
-import { attributeDraftVersion, copyAttributeConditions, storedTypedAttributes, codePointCount, stableAttributeText, type AttributeConditions } from "@/lib/attribute-request";
+import { attributeDraftVersion, storedTypedAttributes, codePointCount, stableAttributeText, type AttributeConditions } from "@/lib/attribute-request";
 import { continuationDescriptor, eligibleContinuation, followUpChatId, historyFollowUpDraft } from "@/lib/assistant-follow-up";
 import { conciseNotice } from "@/lib/recommendation-presentation";
 import { Sparkles, ArrowUpRight } from "lucide-react";
@@ -44,6 +43,7 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
   const [continuationEnded,setContinuationEnded] = useState(false);
   const [historical,setHistorical] = useState(false);
   const [message,setMessage] = useState("");
+  const [responseOutcome,setResponseOutcome] = useState<string>();
   const [retryable,setRetryable] = useState(false);
   const [capabilities, setCapabilities] = useState<RecommendationCapabilities>();
   const [capabilityError,setCapabilityError] = useState("");
@@ -51,8 +51,6 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
   const capabilityFlight=useRef(false);
   const [contextSummary, setContextSummary] = useState<ContextSummary>();
   const [failedAssessment, setFailedAssessment] = useState<RecommendationEvidenceAssessment>();
-  const [editingExclusions,setEditingExclusions] = useState(false);
-  const [excludedDraft,setExcludedDraft] = useState<RefinementCategory[]>([]);
   const outcomeRegion = useRef<HTMLDivElement>(null);
   const focusOutcomeKey = useRef<string | undefined>(undefined);
   const remember = (value: AssistantDraft) => { current.current = value; writeAssistantDraft(value); setDraft(value); };
@@ -76,11 +74,16 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
     if (busy.current || !value.submitted || !value.wearerProfileId) return;
     const owner = sessionOwner();
     if (focusOutcome) focusOutcomeKey.current = value.key;
-    busy.current = true; setPending(true); setMessage(""); setRetryable(false); setContextSummary(undefined); setFailedAssessment(undefined);
+    busy.current = true; setPending(true); setMessage(""); setResponseOutcome(undefined); setRetryable(false); setContextSummary(undefined); setFailedAssessment(undefined);
     try {
       const actionKey = stableAttributeText({ text: value.submitted, refinement: value.refinement ?? null, attributes: value.attributeConditions ?? null, preferenceProfile: value.preferenceProfile ?? null, compatibilityProfile: value.compatibilityProfile ?? null, syntheticFixture: value.syntheticFixture === true });
       const response = await singleFlight(`assistant:${value.key}:${actionKey}`, () => createRecommendation(value.submitted!, value.key, value.refinement, value.wearerProfileId, recovery, value.attributeConditions, value.preferenceProfile, value.compatibilityProfile), value.wearerProfileId);
+      if (sessionOwner() === owner && readAssistantDraft(value.wearerProfileId).key === value.key
+          && response.outcome === "Selected" && response.complete && response.recommendation?.chat_id) {
+        writeAssistantDraft({ ...value, chatId: response.recommendation.chat_id });
+      }
       if (!alive.current || current.current?.key !== value.key || sessionOwner() !== owner) return;
+      setResponseOutcome(response.outcome);
       if (response.outcome === "Selected" && response.complete && response.recommendation?.chat_id) {
         const completed = { ...value, chatId: response.recommendation.chat_id };
         current.current = completed; writeAssistantDraft(completed); setDraft(completed);
@@ -91,7 +94,7 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
       if (alive.current && current.current?.key === value.key && sessionOwner() === owner) {
         if (cause instanceof ApiError && continuationRefusals.includes(cause.outcome ?? "")) setContinuationEnded(true);
         if (cause instanceof ApiError && cause.payload && typeof cause.payload === "object" && "context_summary" in cause.payload) setContextSummary(cause.payload.context_summary as ContextSummary);
-        setMessage(errorMessage(cause)); setRetryable(!(cause instanceof ApiError) || cause.status >= 500);
+        setResponseOutcome(cause instanceof ApiError ? cause.outcome : undefined); setMessage(errorMessage(cause)); setRetryable(!(cause instanceof ApiError) || cause.status >= 500);
       }
     } finally { busy.current = false; if (alive.current) setPending(false); }
   },[]);
@@ -144,7 +147,9 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
           catch { /* Retry remains authoritative even if the prior card cannot be restored. */ }
         }
         if (!alive.current || current.current?.key !== value.key || sessionOwner() !== owner) return;
-        await send(value, false, true);
+        setPending(false);
+        setRetryable(true);
+        setMessage("This request has not been confirmed as completed. Use Retry same request to resume it with its saved conditions.");
       }
     }).catch(cause => { if (alive.current) { setMessage(errorMessage(cause)); setDraft({ key: crypto.randomUUID(), text: "" }); } });
     return () => { alive.current = false; };
@@ -158,8 +163,8 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
     if (busy.current) return;
     clearFollowUpLink();
     focusOutcomeKey.current = undefined;
-    remember({ preferenceProfile: !capabilities?.mixed_wardrobe?.enabled && !capabilities?.registered_wardrobe?.enabled && capabilities?.attribute_preferences?.enabled ? capabilities.attribute_preferences.profile : undefined, key: crypto.randomUUID(), text: "", wearerProfileId: draft?.wearerProfileId, wearerName: draft?.wearerName }); setPending(false); setResult(undefined); setMessage(""); setHistorical(false); setRetryable(false); setContextSummary(undefined); setFailedAssessment(undefined);
-    setContinuationEnded(false); setEditingExclusions(false); setExcludedDraft([]);
+    remember({ preferenceProfile: !capabilities?.mixed_wardrobe?.enabled && !capabilities?.registered_wardrobe?.enabled && capabilities?.attribute_preferences?.enabled ? capabilities.attribute_preferences.profile : undefined, key: crypto.randomUUID(), text: "", wearerProfileId: draft?.wearerProfileId, wearerName: draft?.wearerName }); setPending(false); setResult(undefined); setMessage(""); setResponseOutcome(undefined); setHistorical(false); setRetryable(false); setContextSummary(undefined); setFailedAssessment(undefined);
+    setContinuationEnded(false);
   };
   const editRequest = () => {
     if (!draft || pending || !(result?.request_text ?? draft.submitted)) return;
@@ -174,42 +179,13 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
       attributeConditions:attributes,attributeDraftVersion:attributes ? attributeDraftVersion : undefined,
       refinement:excluded.length ? {version:"assistant-refinement-request-1.0.0",kind:"initial",excluded_categories:excluded} : undefined});
   };
-  const refinementEnabled = capabilities?.refinement?.version === "recommendation-refinement-capabilities-1.0.0" && capabilities.refinement.available;
-  const garmentEnabled = capabilities?.garment_continuation?.version === "garment-only-continuation-capabilities-1.0.0" && capabilities.garment_continuation.available;
   const descriptor = continuationDescriptor(result);
   const canContinue = !categoryPolicy.blocked && eligibleContinuation(result,capabilities,draft?.wearerProfileId,continuationEnded);
-  const openExclusions = () => {
-    setExcludedDraft(descriptor?.excluded_categories ?? (draft?.refinement?.kind === "initial" ? draft.refinement.excluded_categories : []));
-    setEditingExclusions(true);
-  };
-  const applyExclusions = () => {
-    if (!draft || busy.current || !refinementEnabled) return;
-    const action: RefinementAction = { version: "assistant-refinement-request-1.0.0", kind: "initial", excluded_categories: [...excludedDraft].sort() };
-    setEditingExclusions(false);
-    if (draft.submitted) {
-      const text = result?.request_text ?? draft.submitted;
-      let attributes: AttributeConditions | undefined;
-      try { attributes = result ? storedTypedAttributes(result) : copyAttributeConditions(draft.attributeConditions); }
-      catch (cause) { setMessage(errorMessage(cause)); return; }
-      const next: AssistantDraft = { compatibilityProfile: draft.compatibilityProfile, preferenceProfile: draft?.preferenceProfile, wearerProfileId: draft?.wearerProfileId, wearerName: draft?.wearerName, key: crypto.randomUUID(), text, submitted: text, refinement: action, previousChatId: result?.chat_id ?? undefined, attributeDraftVersion: attributes ? attributeDraftVersion : undefined, attributeConditions: attributes };
-      remember(next); void send(next, true);
-    } else remember({ ...draft, refinement: action });
-  };
   const another = () => {
     if (!canContinue || !descriptor?.next_action || !result?.request_text || busy.current) return;
     let attributes: AttributeConditions | undefined;
     try { attributes = storedTypedAttributes(result); } catch (cause) { setMessage(errorMessage(cause)); return; }
     const next: AssistantDraft = { wearerProfileId: draft?.wearerProfileId, wearerName: draft?.wearerName, compatibilityProfile: descriptor.next_action.compatibility_profile ?? draft?.compatibilityProfile, preferenceProfile: descriptor.next_action.preference_profile ?? draft?.preferenceProfile, key: descriptor.next_action.submission_key, text: result.request_text, submitted: result.request_text, refinement: descriptor.next_action.refinement, previousChatId: result.chat_id ?? undefined, attributeDraftVersion: attributes ? attributeDraftVersion : undefined, attributeConditions: attributes };
-    remember(next); void send(next, true);
-  };
-  const applyAttributes = (attributes: AttributeConditions | undefined) => {
-    if (!draft || busy.current) return;
-    const captured = copyAttributeConditions(attributes);
-    const fields = { attributeDraftVersion: captured ? attributeDraftVersion : undefined, attributeConditions: captured };
-    if (!draft.submitted) { remember({ ...draft, ...fields }); return; }
-    const text = result?.request_text ?? draft.submitted;
-    const action: RefinementAction | undefined = descriptor ? { version: "assistant-refinement-request-1.0.0", kind: "initial", excluded_categories: [...descriptor.excluded_categories] } : draft.refinement?.kind === "initial" ? draft.refinement : undefined;
-    const next: AssistantDraft = { compatibilityProfile: draft.compatibilityProfile, preferenceProfile: draft?.preferenceProfile, wearerProfileId: draft.wearerProfileId, wearerName: draft.wearerName, key: crypto.randomUUID(), text, submitted: text, refinement: action, previousChatId: result?.chat_id ?? undefined, ...fields };
     remember(next); void send(next, true);
   };
   return <section className="aura-workflow mx-auto max-w-5xl space-y-6">
@@ -223,44 +199,18 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
       <label htmlFor="outfit-request" className="block text-sm font-semibold">What would you like to wear?</label><textarea id="outfit-request" value={draft.text} onChange={event => { if (codePointCount(event.target.value) <= 500) remember({ ...draft, text: event.target.value }); else setMessage("Requests can contain up to 500 characters. Shorten the text before submitting."); }} className="min-h-32 w-full resize-y rounded-2xl border border-slate-200 bg-[#fcfbfa] p-4 text-sm leading-relaxed" placeholder="I’m going shopping with friends and want a casual look…" /><p className="text-right text-xs text-slate-500">{codePointCount(draft.text)}/500</p><button disabled={pending || categoryPolicy.blocked || !draft.wearerProfileId || !draft.text.trim() || codePointCount(draft.text) > 500 || capabilities?.wearer_identity?.version !== "assistant-wearer-intent-1.0.0"} className="aura-button-primary"><Sparkles size={17} aria-hidden="true"/>Suggest an outfit</button>
     </form>}
     {draft&&!draft.submitted&&<div aria-label="Request ideas" className="space-y-2"><p className="text-xs font-medium text-slate-500">Or start with an idea</p><div className="flex flex-wrap gap-2">{[
-      ["Anything from my wardrobe","Suggest anything"],
-      ["Shopping with friends","I'm going shopping with my friends"],
-      ["A sporty look","I want to look sporty"],
-      ["Black trousers","I need black trousers."],
-      ...(["occasion_expansion_v1","shared_occasion_v1","manual_corrections_v1","activity_category_v1","attribute_cleanup_v1"].includes(capabilities?.registered_wardrobe?.semantic_context_profile??"") ? [["Gym or exercise","I'm going to the gym."],["A picnic","I'm going for a picnic."],["Music festival","I'm attending a music festival."],["A party","I'm going to a party."]] : [])
+      ["Shopping", "I'm going shopping."],
+      ["Black cotton shorts", "I need black cotton shorts."],
+      ["Smart casual", "I want to look smart casual."],
+      ["Badminton with a white top", "I'm playing badminton and would prefer a white top."]
     ].map(([label,text])=><button key={label} type="button" disabled={pending} onClick={()=>{remember({...draft,text});document.getElementById("outfit-request")?.focus();}} className="min-h-9 rounded-full border border-[#ead7e2] bg-[#faf5f8] px-3 py-2 text-xs font-medium text-[#6d335b] transition-colors hover:bg-[#f3e5ee] disabled:opacity-50">{label}</button>)}</div></div>}
     {categoryPolicy.blocked&&<p role="status" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{categoryPolicy.text} <Link href="/profile" className="underline">Wearer information</Link></p>}
-    <details className="aura-disclosure" aria-label="Optional clothing settings"><summary>Preferences &amp; clothing details</summary><div className="space-y-4 pt-4">
-    {capabilities?.local_preferences?.enabled && <section aria-label="Text preference support" className="space-y-2 rounded-xl border border-slate-200 p-4 text-sm">
-      <p>You can include one optional preference for a top or bottom. Try “I’d prefer black trousers.” or “I need trousers, preferably black.”</p>
-      <p>Optional preferences work with a general clothing request. Use a new request to change the occasion or ask for another outfit with an optional preference.</p>
-      {draft && !capabilities.mixed_wardrobe?.enabled && capabilities.attribute_preferences?.enabled && <label className="flex min-h-11 items-center gap-2"><input type="checkbox" disabled={pending || !!draft.submitted || draft.syntheticFixture === true} checked={!!draft.preferenceProfile} onChange={event => remember({...draft, preferenceProfile: event.target.checked ? capabilities.attribute_preferences?.profile : undefined})} />Use my saved clothing preferences. Turn this off to use a preference in this request instead.</label>}
-      <p>For a preference in your request, leave detailed colour comparison off. Required clothing conditions still apply.</p>
-    </section>}
-    {draft?.preferenceProfile && <p className="text-sm">Saved likes and avoids for this wearer influence ranking softly. Required conditions still apply. <Link href="/profile" className="underline">Edit saved preferences</Link>.</p>}
-    <p data-testid="wearer-category-guidance" role="status">{categoryPolicy.text} <Link href="/profile" className="underline">Wearer information</Link></p>
     <CapturedAttributeRequirements value={draft?.attributeConditions} />
-    {draft && !capabilities?.mixed_wardrobe?.enabled && capabilities?.palette_compatibility?.version === "palette-compatibility-capabilities-1.0.0" && capabilities.palette_compatibility.enabled && <fieldset disabled={pending || !!draft.submitted || draft.syntheticFixture === true} className="space-y-2 rounded-xl border border-slate-200 p-4 text-sm">
-      <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={draft.compatibilityProfile === "recorded_palette_compatibility_v1"} onChange={event => remember({...draft, compatibilityProfile: event.target.checked ? "recorded_palette_compatibility_v1" : undefined})} />Use detailed colour comparison</label>
-      <p>Compare the saved colour palettes where available. Missing colours are not assumed. This choice stays the same for retries and alternatives.</p>
-    </fieldset>}
-    {draft && !capabilities?.mixed_wardrobe?.enabled && capabilities?.attributes?.enabled && <AttributeRequestControls key={draft.key} capability={capabilities.attributes} allowedCategories={categoryPolicy.data?.enabled ? categoryPolicy.data.allowed_categories : undefined} value={draft.attributeConditions} disabled={pending || categoryPolicy.blocked || !draft.wearerProfileId || draft.syntheticFixture === true} submitted={!!draft.submitted} onApply={applyAttributes} />}
-    {!capabilities?.mixed_wardrobe?.enabled && (refinementEnabled || garmentEnabled && descriptor) && (!draft?.submitted || descriptor) && <section aria-label="Optional recommendation controls" className="min-w-0 space-y-3 rounded-xl border border-slate-200 p-4 text-sm">
-      {!editingExclusions ? <button type="button" onClick={openExclusions} disabled={pending} className="min-h-11 font-semibold underline">Exclude garment categories</button> : <fieldset disabled={pending} className="space-y-3">
-        <legend className="font-semibold">Exclude garment categories</legend>
-        <p>Hard exclusions for this request only. These are not your saved preferences.</p>
-        <div className="flex flex-wrap gap-2">{Object.entries((capabilities.refinement?.shortcuts ?? {})).map(([label,values]) => <button type="button" key={label} className="min-h-11 rounded-lg border px-3" onClick={() => setExcludedDraft(current => Array.from(new Set([...current,...values])))}>{label}</button>)}</div>
-        <details><summary className="min-h-11 cursor-pointer py-3 font-semibold">All garment categories</summary><div className="grid gap-2 sm:grid-cols-2">{(capabilities.refinement?.categories ?? []).map(category => <label key={category} className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={excludedDraft.includes(category)} onChange={event => setExcludedDraft(current => event.target.checked ? [...current,category] : current.filter(c => c !== category))} />{category.replaceAll("_", " ")}</label>)}</div></details>
-        <p>Selected: {excludedDraft.map(c => c.replaceAll("_", " ")).join(", ") || "none"}</p>
-        <div className="flex flex-wrap gap-3"><button type="button" onClick={applyExclusions} className="min-h-11 rounded-lg border px-3 font-semibold">Apply exclusions</button><button type="button" onClick={() => setEditingExclusions(false)} className="min-h-11 px-3 underline">Cancel</button><button type="button" onClick={() => setExcludedDraft([])} className="min-h-11 px-3 underline">Clear draft</button></div>
-      </fieldset>}
-      {!editingExclusions && draft?.refinement?.kind === "initial" && !draft.submitted && <p>Request exclusions: {draft.refinement.excluded_categories.map(c => c.replaceAll("_", " ")).join(", ") || "none"}.</p>}
-    </section>}
-    </div></details>
+    {draft?.refinement?.kind === "initial" && draft.refinement.excluded_categories.length > 0 && <p className="text-sm text-slate-600">Saved exclusions for this request: {draft.refinement.excluded_categories.map(value => value.replaceAll("_", " ")).join(", ")}. These remain part of your request.</p>}
     {draft?.submitted && !result && message && <button type="button" disabled={pending} onClick={editRequest} className="min-h-11 rounded-xl border px-4">Edit this request</button>}
     {pending && <p role="status">Interpreting your request and checking complete outfits…</p>}
     {(message || result) && <div ref={outcomeRegion} tabIndex={-1} role="region" aria-label="Recommendation outcome" className="min-w-0 scroll-mt-24 space-y-3 focus:outline-none">
-      {message && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><h2 className="mb-2 text-lg font-semibold">{retryable ? "Request could not be completed" : result ? "Recommendation update" : "No outfit generated"}</h2><p>{conciseNotice(message)}</p><details className="mt-3"><summary className="cursor-pointer text-xs">More about this request</summary><p className="mt-2">{message}</p></details><Link href="/wardrobe" className="mt-2 inline-flex min-h-11 items-center font-semibold underline">Open wardrobe <ArrowUpRight className="ml-1" size={15} aria-hidden="true"/></Link>{retryable && !pending && draft?.submitted && !draft.chatId && <button onClick={() => void send(draft, true, true)} className="ml-3 min-h-11 font-semibold underline">Retry same request</button>}</div>}
+      {message && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><h2 className="mb-2 text-lg font-semibold">{retryable ? "Request could not be completed" : result ? "Recommendation update" : responseOutcome?.includes("Clarification") || responseOutcome === "ContextSelectionRequired" ? "One detail to confirm" : responseOutcome?.startsWith("Unsupported") ? "Request not supported" : "No outfit generated"}</h2><p>{conciseNotice(message)}</p><details className="mt-3"><summary className="cursor-pointer text-xs">More about this request</summary><p className="mt-2">{message}</p></details><Link href="/wardrobe" className="mt-2 inline-flex min-h-11 items-center font-semibold underline">Open wardrobe <ArrowUpRight className="ml-1" size={15} aria-hidden="true"/></Link>{retryable && !pending && draft?.submitted && !draft.chatId && <button onClick={() => void send(draft, true, true)} className="ml-3 min-h-11 font-semibold underline">Retry same request</button>}</div>}
       {!result && <RecommendationEvidence value={failedAssessment} />}
       {result && <RecommendationResult key={result.id} recommendation={result} onAnother={canContinue?another:undefined} onEdit={editRequest} pending={pending} historical={historical || categoryPolicy.blocked || result.items.some(item => !categoryPolicy.permitsItem(item.garment_id, item.category))} />}
     </div>}

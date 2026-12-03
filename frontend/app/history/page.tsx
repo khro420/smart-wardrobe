@@ -1,4 +1,5 @@
 "use client";
+import AssistantNavigation from "@/components/AssistantNavigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -71,4 +72,4 @@ function History() {
   </div>;
 }
 
-export default function RecommendationHistoryPage(){return <Layout><Suspense fallback={<p role="status">Loading your outfits…</p>}><History/></Suspense></Layout>;}
+export default function RecommendationHistoryPage(){return <Layout><AssistantNavigation/><Suspense fallback={<p role="status">Loading your outfits…</p>}><History/></Suspense></Layout>;}

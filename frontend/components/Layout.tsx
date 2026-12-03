@@ -18,7 +18,6 @@ const navItems = [
   { href: "/activity", label: "Current processes", icon: ListTodo },
   { href: "/try-on/history", label: "Try-on history", icon: History },
   { href: "/extract", label: "Add an outfit", icon: PlusCircle },
-  { href: "/history", label: "Recommendation history", icon: History },
   { href: "/profile", label: "Profile", icon: User },
 ];
 
@@ -34,7 +33,7 @@ function SidebarContent({ pathname, onNavigate, profiles, selectedProfileId, onP
       <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Your space</p>
       {navItems.map((item) => {
         const Icon = item.icon;
-        const isActive = item.href === "/" ? pathname === "/" : item.href === "/try-on/group" ? pathname.startsWith("/try-on") && !pathname.startsWith("/try-on/history") : pathname.startsWith(item.href);
+        const isActive = item.href === "/" ? pathname === "/" : item.href === "/try-on/group" ? pathname.startsWith("/try-on") && !pathname.startsWith("/try-on/history") : item.href === "/assistant" ? pathname.startsWith("/assistant") || pathname.startsWith("/history") : pathname.startsWith(item.href);
         return <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={isActive ? "page" : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${isActive ? "bg-[#f5eaf1] text-[#6d335b]" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"}`}><Icon className="h-[18px] w-[18px]" strokeWidth={isActive ? 2.4 : 2} aria-hidden="true" /><span>{item.label}</span>{item.href === "/activity" && activityCount > 0 && <span className="ml-auto rounded-full bg-[#6d335b] px-2 py-0.5 text-xs text-white" aria-label={`${activityCount} active or review-ready processes`}>{activityCount}</span>}</Link>;
       })}
     </nav>

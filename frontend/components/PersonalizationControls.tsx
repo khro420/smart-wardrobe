@@ -36,7 +36,6 @@ function RatingControls({value,recommendationId,wearerId}:{value?:Personalizatio
     return()=>{generation.current+=1;};
   },[recommendationId,wearerId,profile,attempt]);
   if(!value||!wearerId)return null;
-  const registered=value.profile==="registered_wardrobe_quality_v1";
   async function save(choice:"like"|"dislike"|"clear") {
     if(saving.current||loading||loadError||!wearerId)return;saving.current=true;setBusy(true);setMessage("");const identity=generation.current;
     try {const r=await saveOutfitFeedback(recommendationId,wearerId,choice);const verdict=checkedRating(r,profile,recommendationId,wearerId);if(generation.current===identity){setVerdict(verdict);setMessage(verdict==="like"?"Liked outfit saved.":verdict==="dislike"?"Disliked outfit saved.":"Outfit rating cleared.");}}
@@ -57,13 +56,6 @@ function RatingControls({value,recommendationId,wearerId}:{value?:Personalizatio
       {message&&<p role="status" className={["Liked outfit saved.","Disliked outfit saved.","Outfit rating cleared."].includes(message)?"font-medium text-emerald-800":"text-amber-800"}>{message}</p>}
     </div>
     {loadError&&<button type="button" onClick={()=>setAttempt(n=>n+1)} className="min-h-11 underline">Check current rating again</button>}
-    <details className="text-xs text-slate-500"><summary className="cursor-pointer py-1">How ratings and variety work</summary><div className="space-y-2 pt-2">
-    {registered ? <p>Your explicit rating takes precedence for this complete outfit. Otherwise recorded clothing preferences contribute to ranking; without either, a neutral reference applies. Variety chooses among equal highest-total scores; required conditions stay unchanged.</p> : <p>Recorded clothing preferences contribute to P. Variety and explicit feedback only reorder outfits with identical R, C, P and total scores. No hard requirement is relaxed.</p>}
-    <p>{value.reason==="request_policy_unchanged"?"Request-local preferences and continuation ordering are unchanged.":`Compared ${value.eligible_ties} exact-score ties; ${value.applied?`a less repeated or explicitly preferred ${registered?"outfit":"base"} was selected`:"the existing winner was retained"}.`}</p>
-    <p>Like or dislike applies only to this exact {registered ? "complete" : "base"} outfit, not every garment, colour or style. Viewing, saving and “Suggest another outfit” never imply dislike. Feedback affects future new chats, not this result or its continuation. A disliked outfit can still be selected when it remains the highest eligible result.</p>
-    {registered && <p>Alternatives can share a base outfit with a different outer layer. Previous alternatives count as exposure only; they never imply dislike.</p>}
-    <p>Variety uses the last 10 completed recommendations for this wearer. The newest 20 explicit {registered ? "complete" : "base"}-outfit feedback choices are retained; older choices fall outside this bounded profile.</p>
-    <a href="/profile" className="underline">Edit clothing preferences for the selected wearer</a>
-    </div></details>
+    <p className="text-xs text-slate-500">Ratings apply to this exact outfit and influence future new requests. Viewing or saving an outfit does not rate it.</p>
   </section>;
 }

@@ -85,3 +85,14 @@ hunks; the additive atomic preference API may remain for backward compatibility.
 Preserve all preferences, exact-outfit ratings, wearer records, configuration,
 historical evidence and earlier checkpoints. Never reset Git, restore a database
 or delete records to roll back the interface.
+
+## Assistant interface rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-ASSISTANT-UI-CLEANUP`, follow
+[docs/ASSISTANT_UI_CLEANUP.md](docs/ASSISTANT_UI_CLEANUP.md). Preserve the immutable
+annotated `smart-wardrobe-pre-assistant-ui-cleanup` checkpoint at
+`da9224843a1f2b8f54befa79cc6e5f6983b3fd4d`. Restore only reviewed Assistant,
+History navigation, presentation and Profile slider hunks. Preserve all saved
+records, wearer preferences, exact weights, pending typed drafts, configuration,
+historical readers and earlier checkpoints. Never reset Git, restore a database
+or rerun inference to roll back the interface.

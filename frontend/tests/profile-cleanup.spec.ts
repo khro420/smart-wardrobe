@@ -38,19 +38,35 @@ test("compact groups, precision, atomic persistence, staged clear and cancel", a
   await expect(form).not.toContainText("category:"); await expect(form).not.toContainText("group:");
   await expect(form.getByLabel("Colours importance", { exact: true })).not.toBeVisible();
   await form.getByText("Advanced preference importance (optional)", { exact: true }).click();
-  await expect(form.getByLabel("Colours importance", { exact: true })).toHaveValue("0.123456789");
-  await expect(form.getByLabel("Styles importance", { exact: true })).toHaveValue("0.765432109");
-  await form.getByLabel("Colours importance", { exact: true }).fill("0.234567891");
+  await expect(form.getByLabel("Colours importance", { exact: true })).toHaveValue("0.1");
+  await expect(form.getByLabel("Styles importance", { exact: true })).toHaveValue("0.8");
   await form.getByRole("button", { name: "White", exact: true }).click();
   await form.getByRole("button", { name: "Classic", exact: true }).click();
   await form.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(form.getByRole("status")).toHaveText("Clothing preferences saved.");
   let saved = await (await request.get(info.api + path, { headers: headers() })).json();
-  expect(saved.preferences.find((r: any) => r.preference_type === "colours").weight).toBe(.234567891);
+  expect(saved.preferences.find((r: any) => r.preference_type === "colours").weight).toBe(.123456789);
   expect(saved.preferences.find((r: any) => r.preference_type === "styles").weight).toBe(.765432109);
   expect(saved.preferences.find((r: any) => r.preference_type === "garment_categories").weight).toBeNull();
   await page.reload(); await expect(form.getByRole("button", { name: "White", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(form.getByRole("button", { name: "Classic", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await form.getByText("Advanced preference importance (optional)", { exact: true }).click();
+  const sliders = form.getByRole("slider"); await expect(sliders).toHaveCount(4);
+  for (const slider of await sliders.all()) { await expect(slider).toHaveAttribute("step", "0.1"); await expect(slider).toHaveAttribute("aria-valuetext", /Ignored|Intermediate importance|Most important/); }
+  const colourSlider = form.getByRole("slider", { name: "Colours importance", exact: true });
+  await colourSlider.focus(); await page.keyboard.press("ArrowRight");
+  await form.getByRole("button", { name: "Save changes", exact: true }).click(); await expect(form.getByRole("button", { name: "Save changes", exact: true })).toBeDisabled();
+  saved = await (await request.get(info.api + path, { headers: headers() })).json();
+  expect(saved.preferences.find((r: any) => r.preference_type === "colours").weight).toBe(.2);
+  expect(saved.preferences.find((r: any) => r.preference_type === "styles").weight).toBe(.765432109);
+  expect(saved.preferences.find((r: any) => r.preference_type === "garment_categories").weight).toBeNull();
+  await form.getByRole("button", { name: "Reset to default", exact: true }).click();
+  expect(await (await request.get(info.api + path, { headers: headers() })).json()).toEqual(saved);
+  page.once("dialog", dialog => dialog.accept()); await form.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(colourSlider).toHaveValue("0.2");
+  await form.getByRole("button", { name: "Reset to default", exact: true }).click(); await form.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect(form.getByRole("button", { name: "Save changes", exact: true })).toBeDisabled();
+  saved = await (await request.get(info.api + path, { headers: headers() })).json(); expect(saved.preferences.every((r: any) => r.weight === 1)).toBeTruthy();
   await form.getByRole("button", { name: "Clear all", exact: true }).click();
   expect(await (await request.get(info.api + path, { headers: headers() })).json()).toEqual(saved);
   page.once("dialog", dialog => dialog.dismiss()); await form.getByRole("button", { name: "Cancel", exact: true }).click();
@@ -86,11 +102,12 @@ test("failed saves retain draft; actual stale revisions recover explicitly", asy
   // Wearer details use the original independent revision protection.
   const detailsPath = `/api/v1/account/wardrobe-profiles/${info.profile}/details`;
   const view = await (await request.get(info.api + detailsPath, { headers: headers() })).json();
-  expect((await request.put(info.api + detailsPath, { headers: headers(), data: { version: "wearer-profile-details-1.0.0", expected_revision: view.revision, gender_identity: "male" } })).ok()).toBeTruthy();
-  const wearer = page.getByRole("form", { name: "Wearer information" }); await wearer.getByLabel("Gender (optional)").selectOption("female");
+  expect((await request.put(info.api + detailsPath, { headers: headers(), data: { version: "wearer-profile-details-1.0.0", expected_revision: view.revision, gender_identity: null } })).ok()).toBeTruthy();
+  const draftGender = view.gender_identity === "female" ? "male" : "female";
+  const wearer = page.getByRole("form", { name: "Wearer information" }); await wearer.getByLabel("Gender (optional)").selectOption(draftGender);
   await wearer.getByRole("button", { name: "Save changes", exact: true }).click(); await expect(wearer.getByRole("alert")).toBeVisible();
   await wearer.getByRole("button", { name: "Reload latest information", exact: true }).click();
-  await expect(wearer.getByLabel("Gender (optional)")).toHaveValue("female");
+  await expect(wearer.getByLabel("Gender (optional)")).toHaveValue(draftGender);
   await wearer.getByRole("button", { name: "Save changes", exact: true }).click(); await expect(wearer.getByRole("status")).toHaveText("Wearer information saved.");
 });
 

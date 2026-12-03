@@ -3,11 +3,11 @@ import { attributeLabels, roleLabels, quantifierLabels, describeAttributeValue, 
 
 export function CapturedAttributeRequirements({ value }: { value: AttributeConditions | undefined }) {
   if (!value) return null;
-  return <details className="min-w-0 rounded-xl border border-slate-200 p-3 text-sm [overflow-wrap:anywhere]">
-    <summary className="min-h-11 cursor-pointer font-semibold">Captured typed requirements</summary>
-    <p>These requirements are part of this request and are kept on retry.</p>
-    {value.groups.map(group => <p key={group.id} className="mt-2">{quantifierLabels[group.quantifier]} · {roleLabels[group.role]} · same garment: {group.conditions.map(c => `${attributeLabels[c.attribute]}: ${c.values.map(v => c.attribute === "verified_subtype" && typeof v === "string" ? subtypeLabel(v) : describeAttributeValue(v)).join(c.operator === "contains_all" ? " and " : " or ")}`).join("; ")}.</p>)}
-  </details>;
+  return <section aria-label="Saved clothing requirements" className="min-w-0 rounded-xl border border-slate-200 p-3 text-sm [overflow-wrap:anywhere]">
+    <h4 className="font-semibold">Saved clothing requirements</h4>
+    <p className="mt-1 text-slate-600">These saved conditions remain part of this request. Start a new request to leave them behind.</p>
+    {value.groups.map(group => <p key={group.id} className="mt-2">{quantifierLabels[group.quantifier]} ? {roleLabels[group.role]}: {group.conditions.map(c => `${attributeLabels[c.attribute]}: ${c.values.map(v => c.attribute === "verified_subtype" && typeof v === "string" ? subtypeLabel(v) : describeAttributeValue(v)).join(c.operator === "contains_all" ? " and " : " or ")}`).join("; ")}. Conditions in each group apply to the same garment.</p>)}
+  </section>;
 }
 
 export default function AttributeRequirements({ value }: { value: AttributeDisplay | undefined }) {
