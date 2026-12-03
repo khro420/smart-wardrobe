@@ -429,7 +429,7 @@ test("automatic readiness failure does not expose backend details or start extra
 const unknown={state:"unknown",values:[]};
 const proposals=[{id:"ai1",source_item_id:"raw-jersey",person_id:"p1",category:"jersey",role:"upper",colours:{state:"observed",values:["red","black"]},pattern:{state:"observed",values:["graphic"]},style:unknown,region:{xyxy:[100,100,800,500]},category_alternatives:[],visibility:"visible",unit:"single"},
   {id:"ai2",source_item_id:"false-shoes",person_id:"p1",category:"footwear",role:"footwear",colours:{state:"observed",values:["blue"]},pattern:unknown,style:unknown,region:{xyxy:[100,700,800,950]},category_alternatives:[],visibility:"visible",unit:"footwear_pair"}];
-async function mount(page:Page,options:{candidateVersion?:boolean;badCandidateVersion?:boolean;candidateCase?:keyof typeof rendering.cases;modern?:boolean;assessmentCondition?:"shorts"|"cotton";structuredRequest?:boolean;desktopAdmission?:boolean;unavailable?:boolean;failure?:boolean;delay?:boolean;wrongPhoto?:boolean;layers?:boolean;ambiguous?:boolean;networkLoss?:boolean;partial?:boolean;partialAfterRefresh?:boolean;extraction?:boolean;extractionFailure?:boolean;extractionReason?:string;httpFailure?:{status:number;detail:string};recoveryFailure?:{status:number;detail:string};progress?:boolean;duplicateMasks?:boolean;wrapper?:boolean;production?:boolean;readinessStatus?:string;readinessFailure?:boolean}={}){
+async function mount(page:Page,options:{ambiguousQuestion?:boolean;request14?:boolean;candidateVersion?:boolean;badCandidateVersion?:boolean;candidateCase?:keyof typeof rendering.cases;modern?:boolean;assessmentCondition?:"shorts"|"cotton";structuredRequest?:boolean;desktopAdmission?:boolean;unavailable?:boolean;failure?:boolean;delay?:boolean;wrongPhoto?:boolean;layers?:boolean;ambiguous?:boolean;networkLoss?:boolean;partial?:boolean;partialAfterRefresh?:boolean;extraction?:boolean;extractionFailure?:boolean;extractionReason?:string;httpFailure?:{status:number;detail:string};recoveryFailure?:{status:number;detail:string};progress?:boolean;duplicateMasks?:boolean;wrapper?:boolean;production?:boolean;readinessStatus?:string;readinessFailure?:boolean}={}){
   const calls:{path:string;body:Record<string,any>|null}[]=[];
   let uploads=0,posts=0,statusReads=0,cancelled=false,saved:Record<string,any>|null=null,extracted:Record<string,any>|null=null;
   await page.addInitScript(()=>sessionStorage.setItem("smart_wardrobe_access_token","DISPOSABLE_BROWSER_DOUBLE"));
@@ -449,7 +449,7 @@ async function mount(page:Page,options:{candidateVersion?:boolean;badCandidateVe
         checks:{ram:{met:status!=="insufficient_ram",available_gib:status==="insufficient_ram"?7:9,required_gib:8},gpu_memory:{met:status!=="insufficient_vram",free_mib:status==="insufficient_vram"?400:4096,required_mib:512},jobs:{met:status!=="conflicting_processing",active_count:status==="conflicting_processing"?1:0},coordination:{met:true},quiet_gpu:{met:status==="ready",consecutive:status==="ready"?5:0,required:5}},
         diagnostics:{contributors:status==="gpu_activity"?[{pid:99,name:"desktop.exe",scope:"external",engine:"3d",percent:.2}]:[]}}});
     }
-    if(url.pathname.endsWith("/capabilities"))return route.fulfill({json:{enabled:true,request_feedback_version:options.candidateVersion&&!options.badCandidateVersion?"active-review-request-feedback-1.3.0":options.modern?"active-review-request-feedback-1.1.0":undefined,request_interpretation_version:options.candidateVersion?"outfit-review-request-1.1.0":options.structuredRequest||options.modern?"outfit-review-request-1.0.0":undefined,analysis_version:"quick-photo-analysis-e16a-0.1.0",analysis_enabled:!options.unavailable,student1_extraction_version:options.extraction||options.wrapper?"quick-student1-extraction-e17b-0.1.0":undefined,student1_extraction_enabled:!!options.extraction,extraction_admission_profile:options.desktopAdmission?"monitored_desktop_v1":"strict_quiet_v1",quick_feedback_version:"quick-outfit-relationships-e6-0.1.0",occasion_feedback_version:"interactive-occasion-pilot-e14b-0.1.0"}});
+    if(url.pathname.endsWith("/capabilities"))return route.fulfill({json:{enabled:true,request_feedback_version:options.candidateVersion&&!options.badCandidateVersion?"active-review-request-feedback-1.3.0":options.modern?"active-review-request-feedback-1.1.0":undefined,request_interpretation_version:options.candidateVersion?"outfit-review-request-1.1.0":options.structuredRequest||options.modern?"outfit-review-request-1.0.0":undefined,analysis_version:"quick-photo-analysis-e16a-0.1.0",analysis_enabled:!options.unavailable,student1_extraction_version:options.extraction||options.wrapper?"quick-student1-extraction-e17b-0.1.0":undefined,student1_extraction_enabled:!!options.extraction,extraction_admission_profile:options.desktopAdmission?"monitored_desktop_v1":"strict_quiet_v1",...(options.request14?{request_interpretation_version:"outfit-review-request-1.4.0",request_feedback_version:"active-review-request-feedback-1.6.2"}:{}),quick_feedback_version:"quick-outfit-relationships-e6-0.1.0",occasion_feedback_version:"interactive-occasion-pilot-e14b-0.1.0"}});
     if(url.pathname.endsWith("/photos")){uploads++;return route.fulfill({json:{id:uploads===1?"unitphoto":"replacement-photo"}});}
     if(req.method()==="GET"&&/\/photos\/[^/]+$/.test(url.pathname))return route.fulfill({contentType:"image/png",body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j3U0AAAAASUVORK5CYII=","base64")});
     if(url.pathname.endsWith("/cancel")){
@@ -511,6 +511,19 @@ async function mount(page:Page,options:{candidateVersion?:boolean;badCandidateVe
         occasion.presentation.improvement="No verified replacement garment is available.";
       }
       if(options.candidateCase)Object.assign(occasion,structuredClone(rendering.cases[options.candidateCase]));
+      if(options.request14){
+        occasion.version="active-review-request-feedback-1.6.2";
+        occasion.review_assessment={...occasion.review_assessment,version:occasion.version,
+          request:{...occasion.review_assessment?.request,version:"outfit-review-request-1.4.0"},
+          appearance_evaluation:{...occasion.review_assessment?.appearance_evaluation,version:"review-activity-category-appearance-1.0.2"}};
+      }
+      if(options.ambiguousQuestion){
+        occasion.presentation.summary="Which occasion should this outfit be assessed for?";
+        occasion.presentation.explanation="Shopping and wedding are both stated. Please choose the occasion.";
+        occasion.presentation.improvement="Clarify the occasion while retaining your confirmed clothing details.";
+        occasion.review_assessment.request.fully_interpreted=false;
+        occasion.review_assessment.request.unresolved=[{kind:"event_conflict",reason:"Choose the occasion"}];
+      }
       return route.fulfill({json:{mode:"quick",exposure:"CPU intercepted response",human_validation_credit:0,feedback:wire.cases.A.assessment.e6,baseline:{text:"Unit summary",renderer:"Unit renderer"},candidate:{text:"CPU only",confirmed_facts:{},unconfirmed_details:{},wearer_declared_layers:body.layers,interpretations:[],known_requirements:[],policy_verification:"Unverified"},...(body.occasion_review?{occasion_feedback:occasion}:{})}});
     }
     return route.fulfill({status:422,json:{detail:"No unapproved browser request"}});
@@ -857,4 +870,50 @@ test("reload recovers a saved failure without extraction or polling",async({page
   await page.waitForTimeout(3500);
   expect(calls.filter(c=>c.path.includes("/extraction"))).toHaveLength(reads);
   await expect(page.getByRole("button",{name:"Extract clothes",exact:true})).toBeDisabled();
+});
+
+for(const [kind,question] of [
+  ["ordinary","Is this outfit suitable for a job interview?"],
+  ["combined","I'm going shopping and I want my colours to contrast."],
+  ["ambiguous","Is this outfit suitable for shopping or a wedding?"],
+  ["mandatory","I must not wear trousers."],
+] as const)test(`request 1.4 question-only ${kind} submission and stale annotation isolation`,async({page})=>{
+  const calls=await mount(page,{wrapper:true,modern:true,request14:true,ambiguousQuestion:kind==="ambiguous",candidateCase:kind==="mandatory"?"prohibition":"colour"});
+  for(const label of ["Advanced settings","Intended occasion (Unknown if not known)","Known requirements (one per line; leave blank if unknown)","My colour goal","My saved-style goal","Appearance I want for this occasion","What do I know about the requirements?"]){
+    await expect(page.getByText(label,{exact:true})).toHaveCount(0);
+  }
+  await upload(page);
+  await page.getByLabel("Clothing type 1",{exact:true}).selectOption("top");
+  await page.getByLabel("Add colour to item 1",{exact:true}).selectOption("white");
+  await page.getByRole("button",{name:"Add garment",exact:true}).click();
+  await page.getByLabel("Clothing type 2",{exact:true}).selectOption("trousers");
+  await page.getByLabel("Add colour to item 2",{exact:true}).selectOption("black");
+  const goal=page.getByLabel("What would you like to know about your outfit?",{exact:true});
+  await goal.fill(question);
+  // Simulate the tab draft produced by an older version's advanced controls.
+  await page.evaluate(()=>{
+    const key=Object.keys(sessionStorage).find(k=>k.startsWith("smart_wardrobe_review_draft_v1:"));
+    if(!key)throw new Error("Draft key was not saved");
+    const draft=JSON.parse(sessionStorage.getItem(key)!);
+    Object.assign(draft,{occasion:"wedding",requirements:"formal",palette:"ambiguous",style:"intentional_contrast",
+      colourDifference:true,occasionUse:"informal_physical_activity",footwearOutside:true,
+      occasionChoice:{intended_style:"formal",requirements_state:"code_only",dress_code:"formal",confirmed:true}});
+    sessionStorage.setItem(key,JSON.stringify(draft));
+  });
+  await page.reload();await page.addScriptTag({path:normalBundle});
+  await expect(goal).toHaveValue(question);
+  const confirm=page.getByLabel("I checked the clothes for the intended person",{exact:false});
+  const submit=page.getByRole("button",{name:"Review my outfit",exact:true});
+  await expect(submit).toBeDisabled();await confirm.check();await submit.click();
+  await expect(page.getByRole("region",{name:"Quick preview results",exact:true})).toBeVisible();
+  if(kind==="ambiguous")await expect(page.getByText("Which occasion should this outfit be assessed for?",{exact:true})).toBeVisible();
+  if(kind==="mandatory")await expect(page.getByText(rendering.cases.prohibition.presentation.summary,{exact:true})).toBeVisible();
+  const sent=calls.find(c=>c.path.endsWith("/evaluate"))!.body!;
+  expect(sent).toMatchObject({review_request_version:"outfit-review-request-1.4.0",goal:question,occasion:"",requirements:"",
+    palette_goal:"not_requested",style_goal:"not_requested",manual_confirmed:true,
+    occasion_review:{goal_text:question,occasion_text:"",requirements_text:"",intended_style:null,requirements_state:"none_known",dress_code:null,confirmed:true},
+    preview_options:{intentional_colour_difference:false,occasion_use:"unspecified",occasion_use_source:null,footwear_outside_review:false}});
+  expect(calls.filter(c=>/\/(extract|analyze)$/.test(c.path))).toHaveLength(0);
+  await goal.fill(question+" Please explain.");
+  await expect(confirm).not.toBeChecked();await expect(submit).toBeDisabled();
 });

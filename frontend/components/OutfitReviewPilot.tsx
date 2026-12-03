@@ -129,6 +129,11 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
   const inapplicable=active&&requestReady&&garments.some(g=>(["sleeve_length","sleeve_state"] as const).some(field=>applicableAttribute(field,g.role)===false&&g[field]&&g[field]!.state!=="unknown"));
   const retainedMasks=(extractionResult?.proposals?.supporting??[]).filter(row=>garments.some(g=>g.id===row.source_item_id)).map(row=>row.mask_sha256).filter(Boolean);
   const duplicatedMask=new Set(retainedMasks).size!==retainedMasks.length;
+  const questionOnly=active&&requestVersion==="outfit-review-request-1.4.0";
+  // Hidden annotations from an older tab draft cannot influence a new question.
+  const assessmentOccasion=questionOnly?"":occasion;
+  const assessmentRequirements=questionOnly?"":requirements;
+  const assessmentChoice=questionOnly?{...emptyOccasionChoice,confirmed:occasionChoice.confirmed}:occasionChoice;
   const canEvaluate=!duplicatedMask&&!inapplicable&&!expired&&photo&&goal.trim()&&garments.length&&manual&&annotated&&real&&(mode==="quick"||unexposed)&&(mode!=="quick"||typesReviewed)&&(mode!=="quick"||!withOccasion||(occasionChoice.confirmed&&(occasion.trim()||requestReady)));
   const extractionReference=extractionSource?{...extractionSource,reviewed:manual,garment_reviews:extractionSource.garment_reviews.map(r=>
     r.decision==="keep"&&!garments.some(g=>g.id===r.id)?{...r,decision:"removed_by_user" as const}:r)}:null;
@@ -145,9 +150,9 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
       <section className={panel}><h2 className="text-lg font-semibold">{modern?"3. What would you like to know?":"2. Your actual goal and occasion"}</h2>
         <Text label={modern?"What would you like to know about your outfit?":"My full outfit goal"} value={goal} max={600} onChange={v=>{edit();setGoal(v);}}/>
         {modern&&<p className="text-sm text-slate-500">For example: Does this outfit look suitable for playing volleyball? Include any look you want or clothing rule you were given.</p>}
-        {active?<details className="aura-disclosure"><summary>Advanced settings</summary><div className="mt-3 space-y-3">{advancedInputs}
+        {active?(!questionOnly&&<details className="aura-disclosure"><summary>Advanced settings</summary><div className="mt-3 space-y-3">{advancedInputs}
           {mode==="quick"&&occasionReady&&withOccasion&&<details><summary>Optional appearance settings</summary><OccasionControls active languageAppearance={requestVersion==="outfit-review-request-1.4.0"} value={occasionChoice} onChange={v=>{if(!v.confirmed)edit();else setPreview(null);setOccasionChoice(v);}}/></details>}
-        </div></details>:advancedInputs}
+        </div></details>):advancedInputs}
       </section>
   );
   return <div className={`mx-auto max-w-5xl space-y-6 text-sm leading-relaxed text-slate-700 ${active?"":"p-4 sm:p-6"}`}>
@@ -220,7 +225,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
             if(!reviewerCapabilitiesMatch(current.request_interpretation_version,current.request_feedback_version))throw new Error("The reviewer versions do not match this page. Refresh before submitting; your outfit edits are kept.");
             if(current.request_interpretation_version!==requestVersion){setRequestVersion(current.request_interpretation_version!);edit();throw new Error("The reviewer was updated. Your outfit and question are kept. Check the details again, then submit using the updated reviewer.");}
           }
-          const result=await pilotRequest<Preview|{mode:"formal";status:PilotStatus}>(`/photos/${photo}/evaluate`,pilotJSON({...(active&&requestReady?{review_request_version:requestVersion}:{}),mode,case_id:caseId,goal,occasion,requirements,palette_goal:palette,style_goal:style,garments,layers,manual_confirmed:manual,goal_confirmed:annotated,real_photo_confirmed:real,not_previously_exposed:unexposed,...(mode==="quick"&&sourceReference?{analysis_source:sourceReference}:{}),...(mode==="quick"&&extractionReference?{student1_source:extractionReference}:{}),...(mode==="quick"&&withOccasion?{occasion_review:{...occasionChoice,goal_text:goal,occasion_text:occasion,requirements_text:requirements}}:{}),...(mode==="quick"&&e5Ready?{preview_options:{intentional_colour_difference:colourDifference,occasion_use:occasionUse,footwear_outside_review:footwearOutside,...(quickVersion==="quick-outfit-relationships-e6-0.1.0"?{occasion_use_source:occasionUse==="unspecified"?null:occasion}:{})}}:{})}));
+          const result=await pilotRequest<Preview|{mode:"formal";status:PilotStatus}>(`/photos/${photo}/evaluate`,pilotJSON({...(active&&requestReady?{review_request_version:requestVersion}:{}),mode,case_id:caseId,goal,occasion:assessmentOccasion,requirements:assessmentRequirements,palette_goal:questionOnly?"not_requested":palette,style_goal:questionOnly?"not_requested":style,garments,layers,manual_confirmed:manual,goal_confirmed:annotated,real_photo_confirmed:real,not_previously_exposed:unexposed,...(mode==="quick"&&sourceReference?{analysis_source:sourceReference}:{}),...(mode==="quick"&&extractionReference?{student1_source:extractionReference}:{}),...(mode==="quick"&&withOccasion?{occasion_review:{...assessmentChoice,goal_text:goal,occasion_text:assessmentOccasion,requirements_text:assessmentRequirements}}:{}),...(mode==="quick"&&e5Ready?{preview_options:{intentional_colour_difference:questionOnly?false:colourDifference,occasion_use:questionOnly?"unspecified":occasionUse,footwear_outside_review:questionOnly?false:footwearOutside,...(quickVersion==="quick-outfit-relationships-e6-0.1.0"?{occasion_use_source:questionOnly||occasionUse==="unspecified"?null:occasion}:{})}}:{})}));
           if(result.mode==="quick")setPreview(result);else{setStatus(result.status);setNotice("Formal intake saved. No feedback is released until both independent Part A submissions are locked.");}
         },true)}>{mode==="quick"?(modern?"Review my outfit":withOccasion?"Review occasion suitability":"Show quick preview"):"Register formal example"}</button>
         <div ref={submissionFeedback}>
