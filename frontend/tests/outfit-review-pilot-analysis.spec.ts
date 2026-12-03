@@ -154,6 +154,30 @@ test("normal review uses only Student 1 and sends corrected clothes to existing 
   expect(new URL(page.url()).pathname).toBe("/outfit-review");
 });
 
+test("advanced settings are collapsed and preserve every choice",async({page})=>{
+  const calls=await mount(page,{wrapper:true,structuredRequest:true});await upload(page);
+  const advanced=page.locator("details").filter({has:page.locator(":scope > summary",{hasText:"Advanced settings"})});
+  await expect(advanced).not.toHaveAttribute("open","");
+  await expect(page.getByLabel("Intended occasion (Unknown if not known)",{exact:true})).not.toBeVisible();
+  await page.getByText("Advanced settings",{exact:true}).click();
+  const occasion=page.getByText("Optional occasion and requirements",{exact:true});
+  if(!await occasion.locator('..').evaluate((e:HTMLDetailsElement)=>e.open))await occasion.click();
+  await page.getByLabel("Intended occasion (Unknown if not known)",{exact:true}).fill("A presentation");
+  await page.getByLabel("Known requirements (one per line; leave blank if unknown)",{exact:true}).fill("smart casual");
+  const goals=page.getByText("Optional colour and style goal choices",{exact:true});
+  if(!await goals.locator('..').evaluate((e:HTMLDetailsElement)=>e.open))await goals.click();
+  await page.getByLabel("My colour goal",{exact:true}).selectOption("coordination");
+  await page.getByLabel("My saved-style goal",{exact:true}).selectOption("intentional_contrast");
+  await page.getByText("Optional appearance settings",{exact:true}).click();
+  await page.getByLabel("Appearance I want for this occasion",{exact:true}).selectOption("vintage");
+  await page.getByLabel("What do I know about the requirements?",{exact:true}).selectOption("code_only");
+  await page.getByLabel("Explicit dress code",{exact:true}).selectOption("smart_casual");
+  await page.getByLabel("My full outfit goal",{exact:true}).fill("Is this outfit suitable for the event?");
+  await confirms(page);await page.getByRole("button",{name:"Review occasion suitability",exact:true}).click();
+  await expect.poll(()=>calls.some(c=>c.path.endsWith("/evaluate"))).toBe(true);
+  expect(calls.find(c=>c.path.endsWith("/evaluate"))?.body).toMatchObject({occasion:"A presentation",requirements:"smart casual",palette_goal:"coordination",style_goal:"intentional_contrast",occasion_review:{intended_style:"vintage",requirements_state:"code_only",dress_code:"smart_casual",confirmed:true}});
+});
+
 test("normal review accepts Unknowns through one scoped confirmation and invalidates it after edits",async({page})=>{
   const calls=await mount(page,{wrapper:true});await upload(page);await goal(page);
   await page.getByLabel("Garment g1 category",{exact:true}).selectOption("jersey");
@@ -498,7 +522,15 @@ async function upload(page:Page){
   await expect(page.getByText("Photo saved privately",{exact:false})).toBeVisible();
 }
 async function permit(page:Page){await confirmRealPhoto(page);await page.getByLabel("My games are closed",{exact:false}).check();}
-async function goal(page:Page){await page.getByLabel("My full outfit goal",{exact:true}).fill("Does my sporty outfit suit playing volleyball?");await page.getByLabel("Intended occasion (Unknown if not known)",{exact:true}).fill("Playing volleyball");}
+async function openAdvanced(page:Page){
+  const advanced=page.getByText("Advanced settings",{exact:true});
+  if(await advanced.count()&&!await advanced.locator('..').evaluate((e:HTMLDetailsElement)=>e.open))await advanced.click();
+  const occasion=page.getByText("Optional occasion and requirements",{exact:true});
+  if(await occasion.count()&&!await occasion.locator('..').evaluate((e:HTMLDetailsElement)=>e.open))await occasion.click();
+  const appearance=page.getByText("Optional appearance settings",{exact:true});
+  if(await appearance.count()&&await appearance.isVisible()&&!await appearance.locator('..').evaluate((e:HTMLDetailsElement)=>e.open))await appearance.click();
+}
+async function goal(page:Page){await page.getByLabel("My full outfit goal",{exact:true}).fill("Does my sporty outfit suit playing volleyball?");await openAdvanced(page);await page.getByLabel("Intended occasion (Unknown if not known)",{exact:true}).fill("Playing volleyball");}
 function inventoryConfirmation(page:Page){return page.getByLabel(/I confirmed every|I reviewed the listed garments for the intended person/);}
 async function confirmRealPhoto(page:Page){const old=page.getByLabel("This is my real example",{exact:false});if(await old.count())await old.check();else await expect(page.getByLabel("I have permission to use this real photo for outfit review.",{exact:true})).toBeChecked();}
 async function confirmChoices(page:Page){const old=page.getByLabel("I checked these choices",{exact:false});if(await old.count())await old.check();}
@@ -774,7 +806,7 @@ test("normal current review persists, supports another question and never fetche
  await goal.fill("Do the colours of my outfit match?");await confirm.check();await submit.click();
  await expect(current.getByText(rendering.cases.colour.presentation.summary,{exact:true})).toBeVisible();
  // UI-only disclosure and clock updates cannot replace the current result.
- await page.getByText("Optional occasion and requirements",{exact:true}).click();
+ await page.getByText("Advanced settings",{exact:true}).click();
  await expect(current.getByText(rendering.cases.colour.presentation.summary,{exact:true})).toBeVisible();
  await expect(current.getByText("Compare existing feedback",{exact:true})).toHaveCount(0);
  await expect(current.getByText("D2-style factual feedback",{exact:true})).toHaveCount(0);

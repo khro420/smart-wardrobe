@@ -22,46 +22,49 @@ SHARED='outfit-review-request-1.2.9'
 MANUAL='outfit-review-request-1.2.10'
 CATEGORY='outfit-review-request-1.3.0'
 MULTI='outfit-review-request-1.3.1'
+SHOPPING='outfit-review-request-1.3.2'
 OVERRIDE='SMART_WARDROBE_REVIEWER_REQUEST_VERSION'
 
 
 def selected():
     version=os.getenv(OVERRIDE,OCCASION)
-    if version not in (LEGACY,CURRENT,CANDIDATE,PRACTICAL,DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):raise ValueError('Unsupported reviewer request version')
+    if version not in (LEGACY,CURRENT,CANDIDATE,PRACTICAL,DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):raise ValueError('Unsupported reviewer request version')
     return version
 
 
 def resolve(version):
     if version==LEGACY:
         from .review_feedback import build,VERSION
-    elif version==CURRENT and selected() in (CURRENT,CANDIDATE,PRACTICAL,DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==CURRENT and selected() in (CURRENT,CANDIDATE,PRACTICAL,DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .request_assessment_candidate import build,VERSION
-    elif version==CANDIDATE and selected() in (CANDIDATE,PRACTICAL,DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==CANDIDATE and selected() in (CANDIDATE,PRACTICAL,DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v14 import build,VERSION
-    elif version==PRACTICAL and selected() in (PRACTICAL,DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==PRACTICAL and selected() in (PRACTICAL,DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v141 import build,VERSION
-    elif version==DIVERSE and selected() in (DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==DIVERSE and selected() in (DIVERSE,COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v142 import build,VERSION
-    elif version==COLOUR and selected() in (COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==COLOUR and selected() in (COLOUR,PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v143 import build,VERSION
-    elif version==PATTERN and selected() in (PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==PATTERN and selected() in (PATTERN,STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v144 import build,VERSION
-    elif version==STABLE and selected() in (STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==STABLE and selected() in (STABLE,SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v145 import build,VERSION
-    elif version==SCENARIO and selected() in (SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==SCENARIO and selected() in (SCENARIO,CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v146 import build,VERSION
-    elif version==CONVERSATION and selected() in (CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==CONVERSATION and selected() in (CONVERSATION,OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v147 import build,VERSION
-    elif version==OCCASION and selected() in (OCCASION,SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==OCCASION and selected() in (OCCASION,SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v148 import build,VERSION
-    elif version==SHARED and selected() in (SHARED,MANUAL,CATEGORY,MULTI):
+    elif version==SHARED and selected() in (SHARED,MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v149 import build,VERSION
-    elif version==MANUAL and selected() in (MANUAL,CATEGORY,MULTI):
+    elif version==MANUAL and selected() in (MANUAL,CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v1410 import build,VERSION
-    elif version==CATEGORY and selected() in (CATEGORY,MULTI):
+    elif version==CATEGORY and selected() in (CATEGORY,MULTI,SHOPPING):
         from .review_feedback_v15 import build,VERSION
-    elif version==MULTI and selected()==MULTI:
+    elif version==MULTI and selected() in (MULTI,SHOPPING):
         from .review_feedback_v151 import build,VERSION
+    elif version==SHOPPING and selected()==SHOPPING:
+        from .review_feedback_v152 import build,VERSION
     else:raise ValueError('This reviewer version is unavailable; refresh the page before submitting again')
     return build,VERSION
 
@@ -69,8 +72,8 @@ def resolve(version):
 def capabilities():
     version=selected();_,assessment=resolve(version)
     return dict(request_interpretation_version=version,request_feedback_version=assessment,
-        shared_occasion_policy=shared_capabilities() if version in (SHARED,MANUAL,CATEGORY,MULTI) else None,default_request_interpretation_version=OCCASION,request_version_source='environment_override' if OVERRIDE in os.environ else 'current_default',
-        historical_request_override=version!=OCCASION,occasion_category_preferences=category_capabilities() if version in (CATEGORY,MULTI) else None,language_resources=language_resources())
+        shared_occasion_policy=shared_capabilities() if version in (SHARED,MANUAL,CATEGORY,MULTI,SHOPPING) else None,default_request_interpretation_version=OCCASION,request_version_source='environment_override' if OVERRIDE in os.environ else 'current_default',
+        historical_request_override=version!=OCCASION,occasion_category_preferences=category_capabilities() if version in (CATEGORY,MULTI,SHOPPING) else None,language_resources=language_resources())
 
 
 def category_capabilities():
@@ -105,7 +108,7 @@ def language_resources():
         installed_versions=versions,expected_syntax_versions={'spacy':'3.8.18','en-core-web-sm':'3.8.0'},
         missing_or_wrong_size_files=missing,metadata_matches=not missing and versions['spacy']=='3.8.18' and versions['en-core-web-sm']=='3.8.0',
         check='file_presence_size_and_package_metadata_only',full_integrity_verified=False,models_loaded=False,
-        implementation_sha256=digest({name:sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() for name in ('review_request_v127.py','review_request_v128.py','review_conversation.py','review_request_consolidated.py','review_feedback_v148.py','review_request_v129.py','review_feedback_v149.py','shared_occasion_adapter.py','review_request_v1210.py','review_feedback_v1410.py','shared_occasion_adapter_v2.py','review_request_v13.py','review_feedback_v15.py','review_reference_v2.py','review_request_v131.py','review_feedback_v151.py')}))
+        implementation_sha256=digest({name:sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() for name in ('review_request_v127.py','review_request_v128.py','review_conversation.py','review_request_consolidated.py','review_feedback_v148.py','review_request_v129.py','review_feedback_v149.py','shared_occasion_adapter.py','review_request_v1210.py','review_feedback_v1410.py','shared_occasion_adapter_v2.py','review_request_v13.py','review_feedback_v15.py','review_reference_v2.py','review_request_v131.py','review_feedback_v151.py','review_request_v132.py','review_feedback_v152.py','shared_occasion_adapter_v3.py')}))
 
 
 def shared_capabilities():

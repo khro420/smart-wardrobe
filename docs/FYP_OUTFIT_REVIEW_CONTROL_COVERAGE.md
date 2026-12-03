@@ -2,7 +2,7 @@
 
 Checkpoint: `smart-wardrobe-pre-fyp-outfit-review` (committed tree at `4aaf2e6`). This checkpoint does not contain pre-existing uncommitted monitoring changes. The active reviewer at audit time was `outfit-review-request-1.3.0`, with `active-review-request-feedback-1.5.0`.
 
-This is an audit, not an equivalence certification. The controls remain available. Explicit, separately recorded choices and free text have different source and confirmation semantics; recognizing some words does not prove equivalent assessment behaviour.
+This is an audit, not an equivalence certification. The controls remain available inside the closed-by-default Advanced settings disclosure. Explicit, separately recorded choices and free text have different source and confirmation semantics; recognizing some words does not prove equivalent assessment behaviour.
 
 | Control / value | Candidate natural language | Observed coverage and limitation |
 |---|---|---|
@@ -37,3 +37,11 @@ The additive reviewer selector `outfit-review-request-1.3.1` uses `active-review
 Activate by setting `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.3.1` and restarting the owned backend after ensuring all jobs are idle. To roll back only this selector, set it to `outfit-review-request-1.3.0` and restart the owned backend. Retain both readers, all user data, and the immutable `smart-wardrobe-pre-fyp-outfit-review` checkpoint; never reset the tree or restore a database.
 
 The 1.3.1 / 1.5.1 selector was verified with guarded genuine CPU inference through the actual bearer-token and loopback dependencies, using a disposable database and temporary review store. The tested casual interview and presentation each produced separate hypothetical shirt and trouser options; a smart-casual interview produced none. Chrome component tests used intercepted HTTP and therefore do not establish authenticated browser-to-backend integration.
+
+## Shopping and interface refinement
+
+The optional active review controls are grouped under one initially closed **Advanced settings** disclosure. Their values, confirmation requirements and existing API fields remain unchanged; free-text equivalence is still incomplete. The experimental pilot retains its existing layout.
+
+The new reviewer selector `outfit-review-request-1.3.2` / feedback `active-review-request-feedback-1.5.2` uses source-bound shopping interpretation and retains the 1.3.1 multi-garment advice. The Assistant selector `shopping_purpose_v1` uses registered selection `registered-wardrobe-quality-1.6.2`. Both are additive; older readers remain available. The guarded model thresholds and shared occasion policies are unchanged.
+
+To activate, set `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.3.2` and `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=shopping_purpose_v1` in the local backend environment and restart the owned backend only after jobs are idle. To roll back this refinement, independently restore reviewer `outfit-review-request-1.3.1` and Assistant `attribute_cleanup_v1`, then restart the owned backend. Preserve the checkpoint `smart-wardrobe-pre-fyp-outfit-review`, historic readers, data, and unrelated changes; never reset Git or restore a database.

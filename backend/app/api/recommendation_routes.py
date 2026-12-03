@@ -106,7 +106,7 @@ def capabilities(request: Request, user_id: str = Depends(current_user_id), home
         if result['registered_wardrobe'].get('context_count') in (18,22):
             from app.application.recommendation.context_policy_registry import ContextPolicyRegistry
             selected=result['registered_wardrobe'].get('semantic_context_profile')
-            selected_bundle='context_22_v2' if selected in ('shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1') else 'context_22_v1' if selected=='occasion_expansion_v1' else 'context_18_v1'
+            selected_bundle='context_22_v2' if selected in ('shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1','shopping_purpose_v1') else 'context_22_v1' if selected=='occasion_expansion_v1' else 'context_18_v1'
             result['context_support']=ContextPolicyRegistry.load(bundle_id=selected_bundle).capabilities()
             from app.application.recommendation.occasion_catalogue import policy as occasion_policy
             from app.application.recommendation.shared_occasion_policy import policy as shared_policy
