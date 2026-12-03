@@ -152,3 +152,31 @@ remain readable. Do not reset Git, move tags or restore the whole checkpoint.
 **Application rollback does not restore permanently pruned history.** Read
 [the recovery procedure](RECOMMENDATION_HISTORY_RETENTION.md) before any database
 recovery. Never overwrite newer data or silently recreate expired records.
+
+## Occasion category preferences rollback
+
+**ROLLBACK SMART WARDROBE TO PRE-CATEGORY-PREFERENCES**
+
+The immutable annotated `smart-wardrobe-v1.7.1-pre-category-preferences` points
+to `e8fdbba91ac3e93876d55b9f051908859cdbdbc1`. It preserves Assistant interpreter
+1.7.1 / selection 1.5.1 / explanation 1.0.1 and Reviewer 1.2.10 / 1.4.10.
+
+Restore only the necessary ignored backend selectors:
+
+```dotenv
+SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=manual_corrections_v1
+SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.10
+```
+
+Keep `context_22_v2` feature policies, the global context setting, Student 1,
+model/device configuration and `account_completed_100_v1` retention unchanged.
+Restart only the owned backend with `scripts/Start-Windows.ps1 -Stop -BackendOnly`
+then `scripts/Start-Windows.ps1 -BackendOnly`. Verify the above versions through
+authenticated read-only capabilities. This requires no model inference.
+
+The additive versioned consumers and exact historical resource manifests must
+remain available so existing and newer signed records retain their readers.
+If source restoration is necessary, inspect the tag and restore reviewed hunks
+only. Never reset the tree, move a tag, overwrite unrelated work, restore a
+database automatically, delete evidence or recreate pruned conversations.
+Earlier rollback commands keep their existing meanings.

@@ -115,6 +115,9 @@ def select(catalog, raw, wearer_id, engine='reference', *, independent=False, se
                 values = [public_facts.rows[gid][1] for role, gid in key if role != 'outerwear']
                 low = F(sum(v for v in values if v is not None), len(values))
                 high = low + F(sum(v is None for v in values), len(values))
+                if r.summary.value is not None and callable(getattr(_quality,'relevance',None)):
+                    r=_quality.relevance(verified,r,rows,data)
+                    low=high=r.contribution
                 p = PreferenceScorer.independent_component(baseline.preference, normalized, objective)
                 if _quality is not None:p=_quality.preference(key,p)
                 score = RecommendationScore(r, baseline.compatibility, p, F(3,5)*r.contribution + F(1,5)*baseline.compatibility.contribution + F(1,5)*p.contribution, PROFILE, policy.policy_version, policy.weights)

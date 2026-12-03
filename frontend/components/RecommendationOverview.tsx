@@ -8,6 +8,7 @@ export default function RecommendationOverview({assessment,fashion,items}:{asses
   return <section aria-label="Why this outfit" className="space-y-3">
     <h4 className="text-lg font-semibold text-slate-900">{copy?.title??"About this outfit"}</h4>
     {copy&&<p className="max-w-3xl text-sm leading-relaxed text-slate-600">{copy.text}</p>}
+    {assessment?.category_explanation&&<p className="max-w-3xl text-sm leading-relaxed text-slate-600">{assessment.category_explanation}</p>}
     {facts.length>0&&<ul className="space-y-2 text-sm leading-relaxed text-slate-600">{facts.slice(0,2).map(text=><li key={text}>{text.replace(/^Recorded colours:/,"Colours:").replace(/share the saved (.+) style label\./,"share the $1 style label in your wardrobe.")}</li>)}</ul>}
     {assessment?.target_authority==="prototype_convention"&&<p className="text-xs leading-relaxed text-slate-500">This style target is a general starting point. Check any dress code for your event.</p>}
     {assessment&&'optional_state' in assessment&&assessment.optional_state==='Unsatisfied'&&<p className="text-sm text-amber-800">Your optional preference wasn’t met by this outfit.</p>}

@@ -41,3 +41,13 @@ The Assistant, Reviewer and retention selectors can be restored independently.
 Keep additive signed-history/capsule readers and schema. Code rollback does not
 restore deleted history. Never overwrite subsequent user data with a backup or
 silently reset records. Earlier rollback commands retain their original meaning.
+
+## Occasion category preference rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-CATEGORY-PREFERENCES`, follow
+[docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
+Preserve the immutable annotated `smart-wardrobe-v1.7.1-pre-category-preferences`
+checkpoint. Restore only Assistant `manual_corrections_v1` and Reviewer
+`outfit-review-request-1.2.10` selectors as needed. Keep additive readers and
+unrelated changes. History retention remains `account_completed_100_v1`;
+rollback never restores deleted history or overwrites current user data.

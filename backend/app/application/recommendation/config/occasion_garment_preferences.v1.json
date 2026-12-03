@@ -1,0 +1,87 @@
+{
+  "version": "occasion-garment-preferences-1.0.0",
+  "canonical_context": "activity.sports_exercise",
+  "authority": "owner_approved_recreational_appearance_default",
+  "human_validated": false,
+  "mandatory": false,
+  "style_weight": "4/5",
+  "category_weight": "1/5",
+  "explicit_optional": "disable_all_category_defaults",
+  "explicit_category_or_sleeve": "disable_default_for_affected_role",
+  "one_piece": "no_structure_preference_or_penalty",
+  "activities": {
+    "volleyball": [
+      "volleyball"
+    ],
+    "badminton": [
+      "badminton"
+    ],
+    "running": [
+      "run",
+      "jog"
+    ]
+  },
+  "preferences": {
+    "volleyball": {
+      "upper": {
+        "category": [
+          "short_sleeve_top"
+        ],
+        "sleeve_length": [
+          "short"
+        ]
+      },
+      "lower": {
+        "category": [
+          "shorts"
+        ]
+      }
+    },
+    "badminton": {
+      "upper": {
+        "category": [
+          "short_sleeve_top"
+        ],
+        "sleeve_length": [
+          "short"
+        ]
+      },
+      "lower": {
+        "category": [
+          "shorts"
+        ]
+      }
+    },
+    "running": {
+      "upper": {
+        "category": [
+          "short_sleeve_top"
+        ],
+        "sleeve_length": [
+          "short"
+        ]
+      },
+      "lower": {
+        "category": [
+          "shorts"
+        ]
+      }
+    }
+  },
+  "general_activity_lemmas": {
+    "gym": [
+      "gym",
+      "workout",
+      "fitness"
+    ],
+    "weightlifting": [
+      "weightlifting",
+      "weightlift"
+    ],
+    "general_exercise": [
+      "exercise",
+      "cardio"
+    ]
+  },
+  "limits": "Soft recreational appearance defaults only; no verified comfort, movement, material, breathability, performance, safety, weather or organiser compliance."
+}

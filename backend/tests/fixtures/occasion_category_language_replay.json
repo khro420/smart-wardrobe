@@ -1,0 +1,2766 @@
+{
+  "syntax": {
+    "i'm going to play volleyball.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "to",
+        "space": true,
+        "head": 4,
+        "dep": "aux",
+        "pos": "PART",
+        "tag": "TO",
+        "lemma": "to",
+        "sent_start": false
+      },
+      {
+        "text": "play",
+        "space": true,
+        "head": 2,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "play",
+        "sent_start": false
+      },
+      {
+        "text": "volleyball",
+        "space": false,
+        "head": 4,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "volleyball",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 2,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "recreational exercise sports and exercise Someone is exercising.": [
+      {
+        "text": "recreational",
+        "space": true,
+        "head": 2,
+        "dep": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "recreational",
+        "sent_start": true
+      },
+      {
+        "text": "exercise",
+        "space": true,
+        "head": 2,
+        "dep": "compound",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "exercise",
+        "sent_start": false
+      },
+      {
+        "text": "sports",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "sport",
+        "sent_start": false
+      },
+      {
+        "text": "and",
+        "space": true,
+        "head": 2,
+        "dep": "cc",
+        "pos": "CCONJ",
+        "tag": "CC",
+        "lemma": "and",
+        "sent_start": false
+      },
+      {
+        "text": "exercise",
+        "space": true,
+        "head": 2,
+        "dep": "conj",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "exercise",
+        "sent_start": false
+      },
+      {
+        "text": "Someone",
+        "space": true,
+        "head": 7,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "NN",
+        "lemma": "someone",
+        "sent_start": false
+      },
+      {
+        "text": "is",
+        "space": true,
+        "head": 7,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "exercising",
+        "space": false,
+        "head": 2,
+        "dep": "relcl",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "exercise",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 2,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i'm going to play badminton.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "to",
+        "space": true,
+        "head": 4,
+        "dep": "aux",
+        "pos": "PART",
+        "tag": "TO",
+        "lemma": "to",
+        "sent_start": false
+      },
+      {
+        "text": "play",
+        "space": true,
+        "head": 2,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "play",
+        "sent_start": false
+      },
+      {
+        "text": "badminton",
+        "space": false,
+        "head": 4,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "badminton",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 2,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i'm going running.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 3,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBG",
+        "lemma": "going",
+        "sent_start": false
+      },
+      {
+        "text": "running",
+        "space": false,
+        "head": 3,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "run",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 3,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i'm going jogging.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "jogging",
+        "space": false,
+        "head": 2,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "jog",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 2,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i'm going somewhere to lift weights and do cardio.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "somewhere",
+        "space": true,
+        "head": 2,
+        "dep": "advmod",
+        "pos": "ADV",
+        "tag": "RB",
+        "lemma": "somewhere",
+        "sent_start": false
+      },
+      {
+        "text": "to",
+        "space": true,
+        "head": 5,
+        "dep": "aux",
+        "pos": "PART",
+        "tag": "TO",
+        "lemma": "to",
+        "sent_start": false
+      },
+      {
+        "text": "lift",
+        "space": true,
+        "head": 2,
+        "dep": "advcl",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "lift",
+        "sent_start": false
+      },
+      {
+        "text": "weights",
+        "space": true,
+        "head": 5,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "weight",
+        "sent_start": false
+      },
+      {
+        "text": "and",
+        "space": true,
+        "head": 5,
+        "dep": "cc",
+        "pos": "CCONJ",
+        "tag": "CC",
+        "lemma": "and",
+        "sent_start": false
+      },
+      {
+        "text": "do",
+        "space": true,
+        "head": 5,
+        "dep": "conj",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "do",
+        "sent_start": false
+      },
+      {
+        "text": "cardio",
+        "space": false,
+        "head": 8,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "cardio",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 2,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i'm going to play volleyball and i need trousers.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "to",
+        "space": true,
+        "head": 4,
+        "dep": "aux",
+        "pos": "PART",
+        "tag": "TO",
+        "lemma": "to",
+        "sent_start": false
+      },
+      {
+        "text": "play",
+        "space": true,
+        "head": 2,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "play",
+        "sent_start": false
+      },
+      {
+        "text": "volleyball",
+        "space": true,
+        "head": 4,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "volleyball",
+        "sent_start": false
+      },
+      {
+        "text": "and",
+        "space": true,
+        "head": 8,
+        "dep": "cc",
+        "pos": "CCONJ",
+        "tag": "CC",
+        "lemma": "and",
+        "sent_start": false
+      },
+      {
+        "text": "i",
+        "space": true,
+        "head": 8,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": false
+      },
+      {
+        "text": "need",
+        "space": true,
+        "head": 2,
+        "dep": "conj",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "need",
+        "sent_start": false
+      },
+      {
+        "text": "trousers",
+        "space": false,
+        "head": 8,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "trouser",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 8,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i'm going to play volleyball and i would prefer trousers.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "to",
+        "space": true,
+        "head": 4,
+        "dep": "aux",
+        "pos": "PART",
+        "tag": "TO",
+        "lemma": "to",
+        "sent_start": false
+      },
+      {
+        "text": "play",
+        "space": true,
+        "head": 2,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "play",
+        "sent_start": false
+      },
+      {
+        "text": "volleyball",
+        "space": true,
+        "head": 4,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "volleyball",
+        "sent_start": false
+      },
+      {
+        "text": "and",
+        "space": true,
+        "head": 2,
+        "dep": "cc",
+        "pos": "CCONJ",
+        "tag": "CC",
+        "lemma": "and",
+        "sent_start": false
+      },
+      {
+        "text": "i",
+        "space": true,
+        "head": 9,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": false
+      },
+      {
+        "text": "would",
+        "space": true,
+        "head": 9,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "MD",
+        "lemma": "would",
+        "sent_start": false
+      },
+      {
+        "text": "prefer",
+        "space": true,
+        "head": 2,
+        "dep": "conj",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "prefer",
+        "sent_start": false
+      },
+      {
+        "text": "trousers",
+        "space": false,
+        "head": 9,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "trouser",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 9,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i'm playing badminton and i need black shorts.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "playing",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "play",
+        "sent_start": false
+      },
+      {
+        "text": "badminton",
+        "space": true,
+        "head": 2,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "badminton",
+        "sent_start": false
+      },
+      {
+        "text": "and",
+        "space": true,
+        "head": 2,
+        "dep": "cc",
+        "pos": "CCONJ",
+        "tag": "CC",
+        "lemma": "and",
+        "sent_start": false
+      },
+      {
+        "text": "i",
+        "space": true,
+        "head": 6,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": false
+      },
+      {
+        "text": "need",
+        "space": true,
+        "head": 2,
+        "dep": "conj",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "need",
+        "sent_start": false
+      },
+      {
+        "text": "black",
+        "space": true,
+        "head": 8,
+        "dep": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "black",
+        "sent_start": false
+      },
+      {
+        "text": "shorts",
+        "space": false,
+        "head": 6,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "short",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 6,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i want to look sporty.": [
+      {
+        "text": "i",
+        "space": true,
+        "head": 1,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "want",
+        "space": true,
+        "head": 1,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "want",
+        "sent_start": false
+      },
+      {
+        "text": "to",
+        "space": true,
+        "head": 3,
+        "dep": "aux",
+        "pos": "PART",
+        "tag": "TO",
+        "lemma": "to",
+        "sent_start": false
+      },
+      {
+        "text": "look",
+        "space": true,
+        "head": 1,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "look",
+        "sent_start": false
+      },
+      {
+        "text": "sporty",
+        "space": false,
+        "head": 3,
+        "dep": "acomp",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "sporty",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 1,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i need black trousers.": [
+      {
+        "text": "i",
+        "space": true,
+        "head": 1,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "need",
+        "space": true,
+        "head": 1,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "need",
+        "sent_start": false
+      },
+      {
+        "text": "black",
+        "space": true,
+        "head": 3,
+        "dep": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "black",
+        "sent_start": false
+      },
+      {
+        "text": "trousers",
+        "space": false,
+        "head": 1,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "trouser",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 1,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "my friend is attending a wedding, but i need a black shirt.": [
+      {
+        "text": "my",
+        "space": true,
+        "head": 1,
+        "dep": "poss",
+        "pos": "PRON",
+        "tag": "PRP$",
+        "lemma": "my",
+        "sent_start": true
+      },
+      {
+        "text": "friend",
+        "space": true,
+        "head": 3,
+        "dep": "nsubj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "friend",
+        "sent_start": false
+      },
+      {
+        "text": "is",
+        "space": true,
+        "head": 3,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "attending",
+        "space": true,
+        "head": 3,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "attend",
+        "sent_start": false
+      },
+      {
+        "text": "a",
+        "space": true,
+        "head": 5,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "a",
+        "sent_start": false
+      },
+      {
+        "text": "wedding",
+        "space": false,
+        "head": 3,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "wedding",
+        "sent_start": false
+      },
+      {
+        "text": ",",
+        "space": true,
+        "head": 3,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ",",
+        "lemma": ",",
+        "sent_start": false
+      },
+      {
+        "text": "but",
+        "space": true,
+        "head": 3,
+        "dep": "cc",
+        "pos": "CCONJ",
+        "tag": "CC",
+        "lemma": "but",
+        "sent_start": false
+      },
+      {
+        "text": "i",
+        "space": true,
+        "head": 9,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": false
+      },
+      {
+        "text": "need",
+        "space": true,
+        "head": 3,
+        "dep": "conj",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "need",
+        "sent_start": false
+      },
+      {
+        "text": "a",
+        "space": true,
+        "head": 12,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "a",
+        "sent_start": false
+      },
+      {
+        "text": "black",
+        "space": true,
+        "head": 12,
+        "dep": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "black",
+        "sent_start": false
+      },
+      {
+        "text": "shirt",
+        "space": false,
+        "head": 9,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "shirt",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 9,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i'm going to watch a football match.": [
+      {
+        "text": "i",
+        "space": false,
+        "head": 2,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "'m",
+        "space": true,
+        "head": 2,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBP",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 2,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "to",
+        "space": true,
+        "head": 4,
+        "dep": "aux",
+        "pos": "PART",
+        "tag": "TO",
+        "lemma": "to",
+        "sent_start": false
+      },
+      {
+        "text": "watch",
+        "space": true,
+        "head": 2,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "watch",
+        "sent_start": false
+      },
+      {
+        "text": "a",
+        "space": true,
+        "head": 7,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "a",
+        "sent_start": false
+      },
+      {
+        "text": "football",
+        "space": true,
+        "head": 7,
+        "dep": "compound",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "football",
+        "sent_start": false
+      },
+      {
+        "text": "match",
+        "space": false,
+        "head": 4,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "match",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 2,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "Is this outfit suitable for volleyball?": [
+      {
+        "text": "Is",
+        "space": true,
+        "head": 0,
+        "dep": "ROOT",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": true
+      },
+      {
+        "text": "this",
+        "space": true,
+        "head": 2,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "this",
+        "sent_start": false
+      },
+      {
+        "text": "outfit",
+        "space": true,
+        "head": 0,
+        "dep": "nsubj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "outfit",
+        "sent_start": false
+      },
+      {
+        "text": "suitable",
+        "space": true,
+        "head": 0,
+        "dep": "acomp",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "suitable",
+        "sent_start": false
+      },
+      {
+        "text": "for",
+        "space": true,
+        "head": 3,
+        "dep": "prep",
+        "pos": "ADP",
+        "tag": "IN",
+        "lemma": "for",
+        "sent_start": false
+      },
+      {
+        "text": "volleyball",
+        "space": false,
+        "head": 4,
+        "dep": "pobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "volleyball",
+        "sent_start": false
+      },
+      {
+        "text": "?",
+        "space": false,
+        "head": 0,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": "?",
+        "sent_start": false
+      }
+    ],
+    "is this outfit suitable for volleyball.": [
+      {
+        "text": "is",
+        "space": true,
+        "head": 0,
+        "dep": "ROOT",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": true
+      },
+      {
+        "text": "this",
+        "space": true,
+        "head": 2,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "this",
+        "sent_start": false
+      },
+      {
+        "text": "outfit",
+        "space": true,
+        "head": 0,
+        "dep": "nsubj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "outfit",
+        "sent_start": false
+      },
+      {
+        "text": "suitable",
+        "space": true,
+        "head": 2,
+        "dep": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "suitable",
+        "sent_start": false
+      },
+      {
+        "text": "for",
+        "space": true,
+        "head": 3,
+        "dep": "prep",
+        "pos": "ADP",
+        "tag": "IN",
+        "lemma": "for",
+        "sent_start": false
+      },
+      {
+        "text": "volleyball",
+        "space": false,
+        "head": 4,
+        "dep": "pobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "volleyball",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 0,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "Is this outfit suitable for volleyball? I need trousers.": [
+      {
+        "text": "Is",
+        "space": true,
+        "head": 0,
+        "dep": "ROOT",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": true
+      },
+      {
+        "text": "this",
+        "space": true,
+        "head": 2,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "this",
+        "sent_start": false
+      },
+      {
+        "text": "outfit",
+        "space": true,
+        "head": 0,
+        "dep": "nsubj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "outfit",
+        "sent_start": false
+      },
+      {
+        "text": "suitable",
+        "space": true,
+        "head": 0,
+        "dep": "acomp",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "suitable",
+        "sent_start": false
+      },
+      {
+        "text": "for",
+        "space": true,
+        "head": 3,
+        "dep": "prep",
+        "pos": "ADP",
+        "tag": "IN",
+        "lemma": "for",
+        "sent_start": false
+      },
+      {
+        "text": "volleyball",
+        "space": false,
+        "head": 4,
+        "dep": "pobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "volleyball",
+        "sent_start": false
+      },
+      {
+        "text": "?",
+        "space": true,
+        "head": 0,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": "?",
+        "sent_start": false
+      },
+      {
+        "text": "I",
+        "space": true,
+        "head": 8,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "need",
+        "space": true,
+        "head": 8,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "need",
+        "sent_start": false
+      },
+      {
+        "text": "trousers",
+        "space": false,
+        "head": 8,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "trouser",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 8,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "i need trousers.": [
+      {
+        "text": "i",
+        "space": true,
+        "head": 1,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "PRP",
+        "lemma": "I",
+        "sent_start": true
+      },
+      {
+        "text": "need",
+        "space": true,
+        "head": 1,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBP",
+        "lemma": "need",
+        "sent_start": false
+      },
+      {
+        "text": "trousers",
+        "space": false,
+        "head": 1,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "trouser",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 1,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "Is this outfit suitable for badminton?": [
+      {
+        "text": "Is",
+        "space": true,
+        "head": 0,
+        "dep": "ROOT",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": true
+      },
+      {
+        "text": "this",
+        "space": true,
+        "head": 2,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "this",
+        "sent_start": false
+      },
+      {
+        "text": "outfit",
+        "space": true,
+        "head": 0,
+        "dep": "nsubj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "outfit",
+        "sent_start": false
+      },
+      {
+        "text": "suitable",
+        "space": true,
+        "head": 0,
+        "dep": "acomp",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "suitable",
+        "sent_start": false
+      },
+      {
+        "text": "for",
+        "space": true,
+        "head": 3,
+        "dep": "prep",
+        "pos": "ADP",
+        "tag": "IN",
+        "lemma": "for",
+        "sent_start": false
+      },
+      {
+        "text": "badminton",
+        "space": false,
+        "head": 4,
+        "dep": "pobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "badminton",
+        "sent_start": false
+      },
+      {
+        "text": "?",
+        "space": false,
+        "head": 0,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": "?",
+        "sent_start": false
+      }
+    ],
+    "is this outfit suitable for badminton.": [
+      {
+        "text": "is",
+        "space": true,
+        "head": 0,
+        "dep": "ROOT",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": true
+      },
+      {
+        "text": "this",
+        "space": true,
+        "head": 2,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "this",
+        "sent_start": false
+      },
+      {
+        "text": "outfit",
+        "space": true,
+        "head": 0,
+        "dep": "nsubj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "outfit",
+        "sent_start": false
+      },
+      {
+        "text": "suitable",
+        "space": true,
+        "head": 2,
+        "dep": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "suitable",
+        "sent_start": false
+      },
+      {
+        "text": "for",
+        "space": true,
+        "head": 3,
+        "dep": "prep",
+        "pos": "ADP",
+        "tag": "IN",
+        "lemma": "for",
+        "sent_start": false
+      },
+      {
+        "text": "badminton",
+        "space": false,
+        "head": 4,
+        "dep": "pobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "badminton",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 0,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ],
+    "Is this outfit suitable for running?": [
+      {
+        "text": "Is",
+        "space": true,
+        "head": 0,
+        "dep": "ROOT",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": true
+      },
+      {
+        "text": "this",
+        "space": true,
+        "head": 2,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "this",
+        "sent_start": false
+      },
+      {
+        "text": "outfit",
+        "space": true,
+        "head": 0,
+        "dep": "nsubj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "outfit",
+        "sent_start": false
+      },
+      {
+        "text": "suitable",
+        "space": true,
+        "head": 0,
+        "dep": "acomp",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "suitable",
+        "sent_start": false
+      },
+      {
+        "text": "for",
+        "space": true,
+        "head": 3,
+        "dep": "prep",
+        "pos": "ADP",
+        "tag": "IN",
+        "lemma": "for",
+        "sent_start": false
+      },
+      {
+        "text": "running",
+        "space": false,
+        "head": 4,
+        "dep": "pcomp",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "run",
+        "sent_start": false
+      },
+      {
+        "text": "?",
+        "space": false,
+        "head": 0,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": "?",
+        "sent_start": false
+      }
+    ],
+    "Is my black T-shirt suitable for shopping?": [
+      {
+        "text": "Is",
+        "space": true,
+        "head": 0,
+        "dep": "ROOT",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": true
+      },
+      {
+        "text": "my",
+        "space": true,
+        "head": 5,
+        "dep": "poss",
+        "pos": "PRON",
+        "tag": "PRP$",
+        "lemma": "my",
+        "sent_start": false
+      },
+      {
+        "text": "black",
+        "space": true,
+        "head": 5,
+        "dep": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "black",
+        "sent_start": false
+      },
+      {
+        "text": "T",
+        "space": false,
+        "head": 5,
+        "dep": "compound",
+        "pos": "PROPN",
+        "tag": "NNP",
+        "lemma": "T",
+        "sent_start": false
+      },
+      {
+        "text": "-",
+        "space": false,
+        "head": 5,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": "HYPH",
+        "lemma": "-",
+        "sent_start": false
+      },
+      {
+        "text": "shirt",
+        "space": true,
+        "head": 0,
+        "dep": "nsubj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "shirt",
+        "sent_start": false
+      },
+      {
+        "text": "suitable",
+        "space": true,
+        "head": 5,
+        "dep": "amod",
+        "pos": "ADJ",
+        "tag": "JJ",
+        "lemma": "suitable",
+        "sent_start": false
+      },
+      {
+        "text": "for",
+        "space": true,
+        "head": 6,
+        "dep": "prep",
+        "pos": "ADP",
+        "tag": "IN",
+        "lemma": "for",
+        "sent_start": false
+      },
+      {
+        "text": "shopping",
+        "space": false,
+        "head": 7,
+        "dep": "pobj",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "shopping",
+        "sent_start": false
+      },
+      {
+        "text": "?",
+        "space": false,
+        "head": 0,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": "?",
+        "sent_start": false
+      }
+    ],
+    "shopping shopping trip Someone is going shopping or going to buy some things.": [
+      {
+        "text": "shopping",
+        "space": true,
+        "head": 1,
+        "dep": "compound",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "shopping",
+        "sent_start": true
+      },
+      {
+        "text": "shopping",
+        "space": true,
+        "head": 2,
+        "dep": "compound",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "shopping",
+        "sent_start": false
+      },
+      {
+        "text": "trip",
+        "space": true,
+        "head": 5,
+        "dep": "npadvmod",
+        "pos": "NOUN",
+        "tag": "NN",
+        "lemma": "trip",
+        "sent_start": false
+      },
+      {
+        "text": "Someone",
+        "space": true,
+        "head": 5,
+        "dep": "nsubj",
+        "pos": "PRON",
+        "tag": "NN",
+        "lemma": "someone",
+        "sent_start": false
+      },
+      {
+        "text": "is",
+        "space": true,
+        "head": 5,
+        "dep": "aux",
+        "pos": "AUX",
+        "tag": "VBZ",
+        "lemma": "be",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 5,
+        "dep": "ROOT",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "shopping",
+        "space": true,
+        "head": 5,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "shop",
+        "sent_start": false
+      },
+      {
+        "text": "or",
+        "space": true,
+        "head": 6,
+        "dep": "cc",
+        "pos": "CCONJ",
+        "tag": "CC",
+        "lemma": "or",
+        "sent_start": false
+      },
+      {
+        "text": "going",
+        "space": true,
+        "head": 6,
+        "dep": "conj",
+        "pos": "VERB",
+        "tag": "VBG",
+        "lemma": "go",
+        "sent_start": false
+      },
+      {
+        "text": "to",
+        "space": true,
+        "head": 10,
+        "dep": "aux",
+        "pos": "PART",
+        "tag": "TO",
+        "lemma": "to",
+        "sent_start": false
+      },
+      {
+        "text": "buy",
+        "space": true,
+        "head": 8,
+        "dep": "xcomp",
+        "pos": "VERB",
+        "tag": "VB",
+        "lemma": "buy",
+        "sent_start": false
+      },
+      {
+        "text": "some",
+        "space": true,
+        "head": 12,
+        "dep": "det",
+        "pos": "DET",
+        "tag": "DT",
+        "lemma": "some",
+        "sent_start": false
+      },
+      {
+        "text": "things",
+        "space": false,
+        "head": 10,
+        "dep": "dobj",
+        "pos": "NOUN",
+        "tag": "NNS",
+        "lemma": "thing",
+        "sent_start": false
+      },
+      {
+        "text": ".",
+        "space": false,
+        "head": 5,
+        "dep": "punct",
+        "pos": "PUNCT",
+        "tag": ".",
+        "lemma": ".",
+        "sent_start": false
+      }
+    ]
+  },
+  "scores": {
+    "i'm going somewhere to lift weights and do cardio.": {
+      "labels": {
+        "contradiction": 0,
+        "entailment": 1,
+        "neutral": 2
+      },
+      "rows": [
+        {
+          "context": "ceremony.wedding",
+          "entailment": -3.511908531188965,
+          "contradiction": 3.1884636878967285,
+          "neutral": 0.5622060894966125,
+          "entailment_minus_neutral": -4.074114620685577,
+          "entailment_minus_contradiction": -6.700372219085693
+        },
+        {
+          "context": "social.meal",
+          "entailment": -2.3593099117279053,
+          "contradiction": 4.96077299118042,
+          "neutral": -2.32812237739563,
+          "entailment_minus_neutral": -0.03118753433227539,
+          "entailment_minus_contradiction": -7.320082902908325
+        },
+        {
+          "context": "social.date",
+          "entailment": -3.8231236934661865,
+          "contradiction": 4.394279956817627,
+          "neutral": -0.2044883370399475,
+          "entailment_minus_neutral": -3.618635356426239,
+          "entailment_minus_contradiction": -8.217403650283813
+        },
+        {
+          "context": "professional.job_interview",
+          "entailment": -2.403822422027588,
+          "contradiction": 1.146697759628296,
+          "neutral": 1.310286521911621,
+          "entailment_minus_neutral": -3.714108943939209,
+          "entailment_minus_contradiction": -3.550520181655884
+        },
+        {
+          "context": "academic.presentation",
+          "entailment": -2.7367124557495117,
+          "contradiction": 2.551511526107788,
+          "neutral": 0.3052982687950134,
+          "entailment_minus_neutral": -3.042010724544525,
+          "entailment_minus_contradiction": -5.2882239818573
+        },
+        {
+          "context": "everyday.academic_attendance",
+          "entailment": -1.8076157569885254,
+          "contradiction": -0.3477064371109009,
+          "neutral": 2.1503074169158936,
+          "entailment_minus_neutral": -3.957923173904419,
+          "entailment_minus_contradiction": -1.4599093198776245
+        },
+        {
+          "context": "academic.library_study",
+          "entailment": -3.20843243598938,
+          "contradiction": 4.825909614562988,
+          "neutral": -1.2847367525100708,
+          "entailment_minus_neutral": -1.923695683479309,
+          "entailment_minus_contradiction": -8.034342050552368
+        },
+        {
+          "context": "academic.group_study",
+          "entailment": -3.7172038555145264,
+          "contradiction": 3.393010139465332,
+          "neutral": 0.6000374555587769,
+          "entailment_minus_neutral": -4.317241311073303,
+          "entailment_minus_contradiction": -7.110213994979858
+        },
+        {
+          "context": "everyday.shopping",
+          "entailment": -3.0855801105499268,
+          "contradiction": 4.262633323669434,
+          "neutral": -0.9146150350570679,
+          "entailment_minus_neutral": -2.170965075492859,
+          "entailment_minus_contradiction": -7.34821343421936
+        },
+        {
+          "context": "professional.office_day",
+          "entailment": -3.167332887649536,
+          "contradiction": 4.149068832397461,
+          "neutral": -0.7254689931869507,
+          "entailment_minus_neutral": -2.4418638944625854,
+          "entailment_minus_contradiction": -7.316401720046997
+        },
+        {
+          "context": "professional.workplace_meeting",
+          "entailment": -4.03985595703125,
+          "contradiction": 4.391697883605957,
+          "neutral": 0.059016287326812744,
+          "entailment_minus_neutral": -4.098872244358063,
+          "entailment_minus_contradiction": -8.431553840637207
+        },
+        {
+          "context": "everyday.casual_outing",
+          "entailment": -3.4284393787384033,
+          "contradiction": 3.4276487827301025,
+          "neutral": 0.23718379437923431,
+          "entailment_minus_neutral": -3.6656231731176376,
+          "entailment_minus_contradiction": -6.856088161468506
+        },
+        {
+          "context": "social.birthday_gathering",
+          "entailment": -3.9287233352661133,
+          "contradiction": 1.9227581024169922,
+          "neutral": 2.2892208099365234,
+          "entailment_minus_neutral": -6.217944145202637,
+          "entailment_minus_contradiction": -5.8514814376831055
+        },
+        {
+          "context": "social.house_gathering",
+          "entailment": -2.7815818786621094,
+          "contradiction": -0.5512405633926392,
+          "neutral": 3.4752423763275146,
+          "entailment_minus_neutral": -6.256824254989624,
+          "entailment_minus_contradiction": -2.23034131526947
+        },
+        {
+          "context": "leisure.cinema_outing",
+          "entailment": -3.121555805206299,
+          "contradiction": 5.138895511627197,
+          "neutral": -1.6335930824279785,
+          "entailment_minus_neutral": -1.4879627227783203,
+          "entailment_minus_contradiction": -8.260451316833496
+        },
+        {
+          "context": "social.cafe_meetup",
+          "entailment": -3.280597686767578,
+          "contradiction": 5.1098527908325195,
+          "neutral": -1.4246591329574585,
+          "entailment_minus_neutral": -1.8559385538101196,
+          "entailment_minus_contradiction": -8.390450477600098
+        },
+        {
+          "context": "leisure.city_sightseeing",
+          "entailment": -3.878511428833008,
+          "contradiction": 3.016817331314087,
+          "neutral": 1.143239140510559,
+          "entailment_minus_neutral": -5.021750569343567,
+          "entailment_minus_contradiction": -6.895328760147095
+        },
+        {
+          "context": "travel.journey",
+          "entailment": -1.903786540031433,
+          "contradiction": 2.146958112716675,
+          "neutral": -0.2138385772705078,
+          "entailment_minus_neutral": -1.6899479627609253,
+          "entailment_minus_contradiction": -4.050744652748108
+        },
+        {
+          "context": "activity.sports_exercise",
+          "entailment": 3.397822380065918,
+          "contradiction": -4.078978538513184,
+          "neutral": 0.19567309319972992,
+          "entailment_minus_neutral": 3.202149286866188,
+          "entailment_minus_contradiction": 7.476800918579102
+        },
+        {
+          "context": "leisure.outdoor_recreation",
+          "entailment": -2.5746896266937256,
+          "contradiction": 0.949397623538971,
+          "neutral": 1.6938343048095703,
+          "entailment_minus_neutral": -4.268523931503296,
+          "entailment_minus_contradiction": -3.5240872502326965
+        },
+        {
+          "context": "social.festival_carnival",
+          "entailment": -3.4957082271575928,
+          "contradiction": 1.0742803812026978,
+          "neutral": 2.6248514652252197,
+          "entailment_minus_neutral": -6.1205596923828125,
+          "entailment_minus_contradiction": -4.5699886083602905
+        },
+        {
+          "context": "social.general_party",
+          "entailment": -3.653578281402588,
+          "contradiction": 1.9776501655578613,
+          "neutral": 1.9013243913650513,
+          "entailment_minus_neutral": -5.554902672767639,
+          "entailment_minus_contradiction": -5.631228446960449
+        }
+      ]
+    }
+  },
+  "classifiers": {
+    "Is this outfit suitable for volleyball?": {
+      "version": "review-appearance-intent-nli-1.0.0",
+      "source": "Is this outfit suitable for volleyball?",
+      "source_sha256": "2df84d3e671ced2a37869174d7e19b293adf76d6d9b7c37510dd19dd8f40cba4",
+      "model": {
+        "version": "extractive-semantic-models-1.0.0",
+        "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+        "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+        "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+        "syntax_model": "en_core_web_sm-3.8.0",
+        "syntax_runtime": "spacy-3.8.18",
+        "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+        "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+        "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+      },
+      "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+      "logits": {
+        "general_appearance": [
+          -2.362159490585327,
+          1.4689748287200928,
+          0.547431230545044
+        ],
+        "colour_coordination": [
+          -1.3552602529525757,
+          -0.3992832601070404,
+          1.600067138671875
+        ],
+        "style_relationship": [
+          -2.5858371257781982,
+          1.9502938985824585,
+          0.24938981235027313
+        ],
+        "pattern_relationship": [
+          -0.7564606070518494,
+          -0.6632192134857178,
+          1.287442684173584
+        ],
+        "layering_relationship": [
+          -0.9486274123191833,
+          -0.5785566568374634,
+          1.391319751739502
+        ],
+        "improvement": [
+          -2.5700571537017822,
+          0.5845870971679688,
+          1.7460761070251465
+        ],
+        "style_transformation": [
+          -1.1526907682418823,
+          -0.08161976933479309,
+          1.0358532667160034
+        ],
+        "occasion_appearance": [
+          -3.470853567123413,
+          2.5738210678100586,
+          0.4570010006427765
+        ],
+        "unsupported": [
+          -3.036473512649536,
+          1.9076014757156372,
+          0.7492544651031494
+        ],
+        "purchase": [
+          0.18734075129032135,
+          -2.304900884628296,
+          2.1679797172546387
+        ]
+      },
+      "labels": {
+        "contradiction": 0,
+        "entailment": 1,
+        "neutral": 2
+      },
+      "entailed": [
+        "general_appearance",
+        "style_relationship",
+        "occasion_appearance",
+        "unsupported"
+      ]
+    },
+    "Is this outfit suitable for badminton?": {
+      "version": "review-appearance-intent-nli-1.0.0",
+      "source": "Is this outfit suitable for badminton?",
+      "source_sha256": "e4ccba37fe7730e98d3df0b6cb512d9bf67855cac6d3458637b574835cd6cc98",
+      "model": {
+        "version": "extractive-semantic-models-1.0.0",
+        "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+        "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+        "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+        "syntax_model": "en_core_web_sm-3.8.0",
+        "syntax_runtime": "spacy-3.8.18",
+        "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+        "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+        "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+      },
+      "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+      "logits": {
+        "general_appearance": [
+          -2.105350971221924,
+          1.3970967531204224,
+          0.3681770861148834
+        ],
+        "colour_coordination": [
+          -1.1453189849853516,
+          -0.17286156117916107,
+          1.1335524320602417
+        ],
+        "style_relationship": [
+          -2.515011787414551,
+          2.0708584785461426,
+          0.04747893288731575
+        ],
+        "pattern_relationship": [
+          -0.6361103653907776,
+          -0.3333185613155365,
+          0.799046516418457
+        ],
+        "layering_relationship": [
+          -0.4952889382839203,
+          -0.5675873756408691,
+          0.9199201464653015
+        ],
+        "improvement": [
+          -2.2704946994781494,
+          0.49828022718429565,
+          1.5335478782653809
+        ],
+        "style_transformation": [
+          -0.9960798621177673,
+          -0.09029188752174377,
+          0.8876684308052063
+        ],
+        "occasion_appearance": [
+          -3.237621784210205,
+          2.517587184906006,
+          0.28392136096954346
+        ],
+        "unsupported": [
+          -2.600327730178833,
+          1.6864913702011108,
+          0.5507832169532776
+        ],
+        "purchase": [
+          1.1050039529800415,
+          -2.3758678436279297,
+          1.3243286609649658
+        ]
+      },
+      "labels": {
+        "contradiction": 0,
+        "entailment": 1,
+        "neutral": 2
+      },
+      "entailed": [
+        "general_appearance",
+        "style_relationship",
+        "occasion_appearance",
+        "unsupported"
+      ]
+    },
+    "Is this outfit suitable for running?": {
+      "version": "review-appearance-intent-nli-1.0.0",
+      "source": "Is this outfit suitable for running?",
+      "source_sha256": "2f40fc6be1f60c2b7db103c719618e15766aeaccfbe8d2cd0463d4761c5eba1e",
+      "model": {
+        "version": "extractive-semantic-models-1.0.0",
+        "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+        "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+        "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+        "syntax_model": "en_core_web_sm-3.8.0",
+        "syntax_runtime": "spacy-3.8.18",
+        "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+        "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+        "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+      },
+      "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+      "logits": {
+        "general_appearance": [
+          -2.5192697048187256,
+          1.6512166261672974,
+          0.5062373876571655
+        ],
+        "colour_coordination": [
+          -1.6746023893356323,
+          -0.4451993405818939,
+          1.9786261320114136
+        ],
+        "style_relationship": [
+          -2.8637709617614746,
+          2.0588529109954834,
+          0.4100600779056549
+        ],
+        "pattern_relationship": [
+          -1.2980047464370728,
+          -0.6436785459518433,
+          1.8169293403625488
+        ],
+        "layering_relationship": [
+          -1.307393193244934,
+          -0.34357044100761414,
+          1.4936037063598633
+        ],
+        "improvement": [
+          -2.2804055213928223,
+          0.2923104763031006,
+          1.7760082483291626
+        ],
+        "style_transformation": [
+          -0.7931845784187317,
+          -0.4376526474952698,
+          1.0682867765426636
+        ],
+        "occasion_appearance": [
+          -2.977529287338257,
+          2.1172263622283936,
+          0.4550994038581848
+        ],
+        "unsupported": [
+          -3.0029523372650146,
+          1.7052974700927734,
+          0.9372350573539734
+        ],
+        "purchase": [
+          0.8206474184989929,
+          -2.463780403137207,
+          1.7085986137390137
+        ]
+      },
+      "labels": {
+        "contradiction": 0,
+        "entailment": 1,
+        "neutral": 2
+      },
+      "entailed": [
+        "general_appearance",
+        "style_relationship",
+        "occasion_appearance",
+        "unsupported"
+      ]
+    },
+    "Is my black T-shirt suitable for shopping?": {
+      "version": "review-appearance-intent-nli-1.0.0",
+      "source": "Is my black T-shirt suitable for shopping?",
+      "source_sha256": "50703de3af1a4503259f5c6b67ec345397bb8244bf66b3b3c534bd4bceb0014b",
+      "model": {
+        "version": "extractive-semantic-models-1.0.0",
+        "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+        "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+        "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+        "syntax_model": "en_core_web_sm-3.8.0",
+        "syntax_runtime": "spacy-3.8.18",
+        "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+        "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+        "inference": "cpu-eval-dependency-focus-zero-shot-v1"
+      },
+      "hypotheses_sha256": "4806c872e2a26b7c38acddb8bee9d045927bdc37e82280d5449778f580d9ed7d",
+      "logits": {
+        "general_appearance": [
+          -1.8914018869400024,
+          1.1307717561721802,
+          0.4425926208496094
+        ],
+        "colour_coordination": [
+          -1.8848934173583984,
+          1.5035088062286377,
+          0.03154417499899864
+        ],
+        "style_relationship": [
+          -2.3999881744384766,
+          1.8823679685592651,
+          0.1342732459306717
+        ],
+        "pattern_relationship": [
+          -0.5184556841850281,
+          -1.287969946861267,
+          1.740064263343811
+        ],
+        "layering_relationship": [
+          -0.5554161667823792,
+          -0.9220853447914124,
+          1.371832013130188
+        ],
+        "improvement": [
+          -2.057236671447754,
+          0.18012689054012299,
+          1.6703767776489258
+        ],
+        "style_transformation": [
+          -1.9001781940460205,
+          0.6833184957504272,
+          0.9428330063819885
+        ],
+        "occasion_appearance": [
+          -2.735727310180664,
+          2.03442120552063,
+          0.30407193303108215
+        ],
+        "unsupported": [
+          -1.4209247827529907,
+          -0.37524083256721497,
+          1.6377719640731812
+        ],
+        "purchase": [
+          -1.388163447380066,
+          -0.5310619473457336,
+          1.7844746112823486
+        ]
+      },
+      "labels": {
+        "contradiction": 0,
+        "entailment": 1,
+        "neutral": 2
+      },
+      "entailed": [
+        "general_appearance",
+        "colour_coordination",
+        "style_relationship",
+        "occasion_appearance"
+      ]
+    }
+  },
+  "compilers": {
+    "I need trousers.": {
+      "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+      "grammar_version": "hybrid-semantic-intent-1.4.1",
+      "hard_intent": {
+        "conditions": {
+          "groups": [
+            {
+              "conditions": [
+                {
+                  "attribute": "category",
+                  "id": "c01",
+                  "operator": "in",
+                  "values": [
+                    "trousers"
+                  ]
+                }
+              ],
+              "id": "g01",
+              "quantifier": "exists",
+              "role": "lower"
+            }
+          ],
+          "version": "attribute-conditions-1.0.0"
+        },
+        "grammar_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+        "intent_sha256": "fc79cfc60b0bf6115a8b6d9a8de8355058f3891e46d20921f9235e0384fcd703",
+        "original_text": "i need trousers.",
+        "policy_sha256": "64d1136a148b6ead70c8e038c1ccc082cbb1ad30136a6708dfdab1a4a6db8d6e",
+        "spans": [
+          {
+            "condition_id": "c01",
+            "end": 15,
+            "source": "nlp",
+            "start": 7,
+            "text": "trousers"
+          }
+        ],
+        "typed_input": null,
+        "version": "assistant-attribute-intent-1.0.0"
+      },
+      "normalization": {
+        "character_map": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ],
+        "normalized_text": "i need trousers.",
+        "original_text": "I need trousers.",
+        "transformations": [
+          {
+            "after": "i",
+            "before": "I",
+            "raw_end": 1,
+            "raw_start": 0,
+            "raw_text": "I",
+            "rule": "case_apostrophe",
+            "stage": "normalization_1_8",
+            "stage_end": 1,
+            "stage_start": 0
+          }
+        ],
+        "version": "raw-normalized-span-map-2.0.0"
+      },
+      "optional": null,
+      "original_context_spans": [],
+      "original_hard_spans": [
+        {
+          "condition_id": "c01",
+          "end": 15,
+          "source": "nlp",
+          "start": 7,
+          "text": "trousers"
+        }
+      ],
+      "original_optional_spans": [],
+      "request": {
+        "colours": null,
+        "formality": null,
+        "garment_categories": null,
+        "intent": "outfit_recommendation",
+        "occasion": null,
+        "style": null
+      },
+      "semantic_metadata": {
+        "compilation": "unified-typed-context-clothing-style-1.1.0",
+        "context_resource_identity": "shared-context18-schema-and-vocabulary-not-producer",
+        "model_is_not_garment_evidence": true,
+        "primary": "none",
+        "role": "unspecified",
+        "secondary": [],
+        "intent_route": "clothing_only"
+      },
+      "semantic_proposal": {
+        "analysis": {
+          "appearance": [],
+          "coarse_categories": [],
+          "context": "none",
+          "coverage": [
+            {
+              "end": 1,
+              "reason": "grammatical_link",
+              "start": 0
+            },
+            {
+              "end": 6,
+              "reason": "speech_frame",
+              "start": 2
+            },
+            {
+              "end": 15,
+              "reason": "attribute",
+              "start": 7
+            },
+            {
+              "end": 15,
+              "reason": "garment_role",
+              "start": 7
+            },
+            {
+              "end": 16,
+              "reason": "punctuation",
+              "start": 15
+            }
+          ],
+          "event_spans": [],
+          "facets": [],
+          "hard": {
+            "groups": [
+              {
+                "conditions": [
+                  {
+                    "attribute": "category",
+                    "id": "c01",
+                    "operator": "in",
+                    "values": [
+                      "trousers"
+                    ]
+                  }
+                ],
+                "id": "g01",
+                "quantifier": "exists",
+                "role": "lower"
+              }
+            ],
+            "version": "attribute-conditions-1.0.0"
+          },
+          "hard_spans": [
+            {
+              "condition_id": "c01",
+              "end": 15,
+              "source": "nlp",
+              "start": 7,
+              "text": "trousers"
+            }
+          ],
+          "normalization": {
+            "character_map": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                9,
+                10
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                14,
+                15
+              ],
+              [
+                15,
+                16
+              ]
+            ],
+            "normalized_text": "i need trousers.",
+            "original_text": "I need trousers.",
+            "transformations": [
+              {
+                "after": "i",
+                "before": "I",
+                "raw_end": 1,
+                "raw_start": 0,
+                "raw_text": "I",
+                "rule": "case_apostrophe",
+                "stage": "normalization_1_8",
+                "stage_end": 1,
+                "stage_start": 0
+              }
+            ],
+            "version": "raw-normalized-span-map-2.0.0"
+          },
+          "observations": [],
+          "optional": null,
+          "requested_actions": {
+            "actions": [],
+            "coverage": [],
+            "mask_spans": [],
+            "outfit_advice_spans": [
+              [
+                2,
+                6
+              ]
+            ],
+            "shopping_tokens": [],
+            "version": "source-requested-actions-1.1.1"
+          },
+          "role": "unspecified",
+          "role_span": null,
+          "secondary": [],
+          "units": [
+            {
+              "end": 15,
+              "kind": "hard",
+              "start": 0
+            }
+          ]
+        },
+        "identity": {
+          "compiler_sha256": "4506f77aa3411f2e5483b52c14e6491af54fb0b44cfb05ebb057fae7cb06166e",
+          "models": {
+            "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+            "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+            "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+            "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+            "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+            "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+            "syntax_model": "en_core_web_sm-3.8.0",
+            "syntax_runtime": "spacy-3.8.18",
+            "version": "extractive-semantic-models-1.0.0"
+          },
+          "selection": "unified-outfit-appearance-source-1.0.0"
+        },
+        "selection": {
+          "grounded_candidates": [],
+          "prediction": "none",
+          "unrestricted_prediction": null
+        },
+        "slots": {
+          "context": "none"
+        },
+        "source_sha256": "1a938b7296c6b2666e833ae54f2aaa7a0a825ffcb63362310f88d2403243b5dc",
+        "source_text": "I need trousers.",
+        "version": "unified-appearance-goal-proposal-1.0.0"
+      },
+      "version": "hybrid-semantic-intent-1.4.1",
+      "revision": "8ea00219d43f45ece5fae9c4130f09c549bf867ced20a997a6dc335f3c5ded51"
+    }
+  },
+  "method": "Retained genuine targeted CPU traces; fresh original results 14/20 preserved privately. No repeat inference."
+}

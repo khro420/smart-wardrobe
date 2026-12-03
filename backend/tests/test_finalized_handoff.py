@@ -49,7 +49,8 @@ def test_fresh_configuration_is_complete_and_secret_is_local(configured):
     assert module.parse(root / 'frontend/.env.local')['SMART_WARDROBE_BACKEND_URL'] == 'http://127.0.0.1:8108'
     assert values['SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION'] == 'monitored_desktop_v1'
     assert values['SMART_WARDROBE_RECOMMENDATION_PROFILE'] == 'registered_wardrobe_quality_v1'
-    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'] == 'manual_corrections_v1'
+    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'] == 'activity_category_v1'
+    assert values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION'] == 'outfit-review-request-1.3.0'
     assert values['SMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION'] == 'account_completed_100_v1'
 
 
@@ -58,6 +59,15 @@ def test_configuration_preserves_explicit_semantic_rollback(configured):
     (root/'backend/.env').write_text('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=stable_source_v1\n')
     module.configure()
     assert module.parse(root/'backend/.env')['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=='stable_source_v1'
+
+
+def test_category_preferences_rollback_is_independent_of_retention(configured):
+    module,root=configured
+    (root/'backend/.env').write_text('SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=manual_corrections_v1\nSMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.10\nSMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION=account_completed_100_v1\n')
+    module.configure();values=module.parse(root/'backend/.env')
+    assert values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=='manual_corrections_v1'
+    assert values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION']=='outfit-review-request-1.2.10'
+    assert values['SMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION']=='account_completed_100_v1'
 
 
 def test_retention_can_be_rolled_back_independently(configured):

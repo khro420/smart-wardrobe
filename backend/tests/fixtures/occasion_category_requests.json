@@ -1,0 +1,131 @@
+{
+  "method": "Targeted genuine CPU source/transport check with disposable garment facts; no fashion accuracy claim",
+  "assistant": [
+    [
+      "I'm going to play volleyball.",
+      "Selected",
+      "volleyball"
+    ],
+    [
+      "I'm going to play badminton.",
+      "Selected",
+      "badminton"
+    ],
+    [
+      "I'm going running.",
+      "Selected",
+      "running"
+    ],
+    [
+      "I'm going jogging.",
+      "Selected",
+      "running"
+    ],
+    [
+      "I'm going somewhere to lift weights and do cardio.",
+      "Selected",
+      "general_exercise"
+    ],
+    [
+      "I'm going to play volleyball and I need trousers.",
+      "Selected",
+      "volleyball"
+    ],
+    [
+      "I'm going to play volleyball and I would prefer trousers.",
+      "Selected",
+      "volleyball"
+    ],
+    [
+      "I'm playing badminton and I need black shorts.",
+      "Selected",
+      "badminton"
+    ],
+    [
+      "I want to look sporty.",
+      "Selected",
+      null
+    ],
+    [
+      "I need black trousers.",
+      "Selected",
+      null
+    ],
+    [
+      "My friend is attending a wedding, but I need a black shirt.",
+      "Selected",
+      null
+    ],
+    [
+      "I'm going to watch a football match.",
+      "refused",
+      null
+    ]
+  ],
+  "reviewer": [
+    [
+      "Is this outfit suitable for volleyball?",
+      "jersey",
+      "trousers",
+      "sporty",
+      "volleyball",
+      null
+    ],
+    [
+      "Is this outfit suitable for volleyball?",
+      "jersey",
+      "shorts",
+      "sporty",
+      "volleyball",
+      null
+    ],
+    [
+      "Is this outfit suitable for volleyball? I need trousers.",
+      "jersey",
+      "trousers",
+      "sporty",
+      "volleyball",
+      "no_lower_default"
+    ],
+    [
+      "Is this outfit suitable for badminton?",
+      "jersey",
+      "trousers",
+      "sporty",
+      "badminton",
+      null
+    ],
+    [
+      "Is this outfit suitable for running?",
+      "jersey",
+      "shorts",
+      "sporty",
+      "running",
+      null
+    ],
+    [
+      "Is my black T-shirt suitable for shopping?",
+      "shirt",
+      "trousers",
+      "casual",
+      null,
+      "category_mismatch"
+    ],
+    [
+      "Is my black T-shirt suitable for shopping?",
+      "top",
+      "trousers",
+      "casual",
+      null,
+      "unknown_category"
+    ],
+    [
+      "Is my black T-shirt suitable for shopping?",
+      "t_shirt",
+      "trousers",
+      "casual",
+      null,
+      "exact"
+    ]
+  ]
+}

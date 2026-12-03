@@ -113,7 +113,7 @@ def _events(raw,tokens,reader,wearer_reader=None):
     return reader(raw[a:b])
 
 
-def interpret(goal,occasion,requirements,*,parser=None,compiler=None,occasion_reader=None,classifier=None,proposal_reader=None,condition_compiler=None,occasion_scope=None,wearer_reader=None,conversation=None,event_reader=None,_version=VERSION,_axis_reference=False):
+def interpret(goal,occasion,requirements,*,parser=None,compiler=None,occasion_reader=None,classifier=None,proposal_reader=None,condition_compiler=None,occasion_scope=None,wearer_reader=None,conversation=None,event_reader=None,event_anchor_reader=None,_version=VERSION,_axis_reference=False):
     parser=parser or language.parse;compiler=compiler or language.compile_clause;occasion_reader=occasion_reader or language.activity;classifier=classifier or semantics.classify
     sources=dict(goal=goal,occasion=occasion,requirements=requirements)
     result=dict(version=_version,assembly=ASSEMBLY,sources=sources,intents=[],clauses=[],occasions=[],appearance_targets=[],comparison_scopes=[],restrictions=[],unresolved=[],components=[],semantic_evidence=[],retained_evidence_gaps=[],fully_interpreted=False,adapter_sha256=sha256(Path(__file__).read_bytes()).hexdigest())
@@ -176,7 +176,7 @@ def interpret(goal,occasion,requirements,*,parser=None,compiler=None,occasion_re
             # merely because its event noun is outside the role-specific frames.
             # Interpret the complete component through the existing adapter.
             purpose=any(t.lower_ in ('for','to') and t.dep_ in ('prep','mark') and any(c.pos_ in ('NOUN','PROPN') and c.lemma_ not in src.WHOLE|src.CATEGORIES|set(AXES)|{'role','occasion','event'} and not src.selectors(raw,[c]) for c in t.subtree) for t in tokens)
-            event_anchor=event_anchor or purpose
+            event_anchor=event_anchor or purpose or bool(event_anchor_reader and event_anchor_reader(raw,tokens))
             if field=='occasion' or act=='statement' and not stated_aim or event_anchor:event_tokens=tokens
             if scenario:event_tokens=scenario['tokens']
             if event_tokens:

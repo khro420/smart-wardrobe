@@ -2,7 +2,7 @@ import type { RecommendationEvidenceAssessment } from "./api";
 
 /** Presentation only: the server's captured decision remains authoritative. */
 export function assessmentCopy(value?: RecommendationEvidenceAssessment) {
-  if (!value || !["recommendation-evidence-assessment-1.0.0","recommendation-evidence-assessment-1.0.1"].includes(value.version)) return null;
+  if (!value || !["recommendation-evidence-assessment-1.0.0","recommendation-evidence-assessment-1.0.1","recommendation-evidence-assessment-1.1.0"].includes(value.version)) return null;
   const target=value.target?.replaceAll("_"," ");
   const copies:Record<string,{title:string;text:string}>={
     request_facts_satisfied:{title:"Why this outfit",text:"These pieces meet the clothing requirements in your request."},
