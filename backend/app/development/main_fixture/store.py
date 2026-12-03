@@ -108,9 +108,14 @@ class Store:
         if row['parent_id']:
             parent=c.execute('select * from phase2nd_proofs where id=? and owner_id=?',(row['parent_id'],owner)).fetchone()
             if not parent: raise FixtureError('MissingFixtureParent')
-            pp=self.verify_record(c,parent,owner,depth+1)
-            if pp['wearer_id']!=proof['wearer_id'] or pp['raw']!=proof['raw'] or pp['decision']['intent']['optional']: raise FixtureError('ChangedFixtureLineage')
-            expected_seen=pp['seen']+[self.base(pp['decision'])];floor=pp['floor'] if pp['ordinal'] else self.r_value(pp['decision']);ordinal=pp['ordinal']+1
+            from app.infrastructure.persistence.history_retention import boundary,verify_boundary,TABLES
+            if boundary(parent):
+                capsule=verify_boundary(parent,proof,owner,'phase2nd_fixture_selection')
+                expected_seen=capsule['next_seen'];floor=capsule['next_floor'];ordinal=capsule['ordinal']+1
+            else:
+                pp=self.verify_record(c,parent,owner,depth+1)
+                if pp['wearer_id']!=proof['wearer_id'] or pp['raw']!=proof['raw'] or pp['decision']['intent']['optional']: raise FixtureError('ChangedFixtureLineage')
+                expected_seen=pp['seen']+[self.base(pp['decision'])];floor=pp['floor'] if pp['ordinal'] else self.r_value(pp['decision']);ordinal=pp['ordinal']+1
         if proof['seen']!=expected_seen or proof['floor']!=floor or proof['ordinal']!=ordinal or ordinal>9: raise FixtureError('InvalidFixtureChain')
         decision=select(proof['catalog'],proof['raw'],proof['wearer_id'],independent=True,seen=self.seen(proof['seen']),floor=proof['floor'])
         if decision!=proof['decision'] or decision['status']!='Selected': raise FixtureError('IndependentFixtureHistoryMismatch')

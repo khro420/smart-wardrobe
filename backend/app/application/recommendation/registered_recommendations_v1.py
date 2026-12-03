@@ -57,7 +57,7 @@ def restore_rows(catalog,gender):
     from .request_local_selection_verifier import restore_sources
     from app.domain.value_objects.request_local_source_codec import unpack_sources
     from .attribute_evidence_policy import AttributeEvidencePolicy
-    from .attribute_support import accepts_resources
+    from .registered_archive_resources import accepts_resources
     if set(catalog)!={'version','fixture','original','available_ids','attribute_policy','resources'} or catalog['version']!='registered-wardrobe-scope-1.0.0' or not accepts_resources(catalog['resources'],resources(),VERSION):raise ValueError('Unregistered genuine wardrobe source')
     fixture=catalog['fixture'];original=catalog['original'];wearer=original['wearer']['profile_id']
     if fixture['garments'] or original['owner_id']!=fixture['owner_id'] or gender!=fixture['profiles'][wearer]['gender']:raise ValueError('Foreign or synthetic source')

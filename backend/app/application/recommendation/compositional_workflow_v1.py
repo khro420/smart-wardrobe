@@ -183,6 +183,8 @@ class CompositionalWorkflow:
             conn.execute('INSERT INTO recommendation_metadata VALUES(?,?,?)',(identifier,json.dumps({KEY:proof.to_dict()}),json.dumps(wire_score)));self.repository.checkpoint('metadata',conn)
             conn.execute('INSERT INTO recommendation_submissions VALUES(?,?,?,?,?)',(owner,'assistant',key,fingerprint(proof),identifier));self.repository.checkpoint('submission',conn)
             result=self.repository._read(conn,owner,identifier,eligible={r.garment_id for r in scope.usable_rows},account_history=True)
+            from app.infrastructure.persistence.history_retention import enforce
+            enforce(conn,owner)
             self.repository.checkpoint('before_commit',conn);conn.commit()
             return result,False
         except BaseException:conn.rollback();raise

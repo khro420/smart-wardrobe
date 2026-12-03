@@ -11,15 +11,8 @@ from app.infrastructure.security import TOKEN_SECRET
 from app.infrastructure.persistence.recommendation_repository_adapter import SqliteRecommendationRepository
 
 
-ELIGIBLE = """
-FROM nlp_chats c JOIN recommendations r ON r.chat_id=c.id AND r.user_id=c.user_id
-WHERE c.user_id=? AND c.status='completed' AND c.completed_at IS NOT NULL
-AND c.profile_id=? AND r.profile_id=c.profile_id
-AND length(trim(c.request_text, char(9)||char(10)||char(13)||' '))>0
-AND r.status IN ('available','saved') AND r.recommendation_type IN ('assistant','wardrobe_outfit')
-AND EXISTS(SELECT 1 FROM recommendation_items i WHERE i.recommendation_id=r.id)
-AND NOT EXISTS(SELECT 1 FROM recommendations other WHERE other.chat_id=c.id AND other.id<>r.id)
-"""
+from app.application.chat_history.eligibility import COMPLETED_HISTORY_FROM
+ELIGIBLE = COMPLETED_HISTORY_FROM + ' AND c.profile_id=? AND r.profile_id=c.profile_id'
 
 
 class SqliteChatHistoryQuery:

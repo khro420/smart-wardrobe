@@ -50,7 +50,14 @@ def test_mixed_persistence_receipts_history_and_images(mixed):
     data=r.json();assert data['outcome']=='Selected' and data['mixed_wardrobe_display']['contains_synthetic']
     assert {x['source'] for x in data['mixed_wardrobe_display']['items']}=={'normal_B0_B1','synthetic_fixture_declaration'}
     history=client.get('/api/v1/chats/'+data['chat_id'],headers={'X-Wardrobe-Profile-Id':pid});assert history.status_code==200,history.text
-    assert history.json()['recommendation']['mixed_wardrobe_display']==data['mixed_wardrobe_display']
+    saved=history.json()['recommendation']
+    # Finalized history deliberately exposes a read-only saved envelope, not
+    # the old executable development display/continuation contract.
+    assert saved['read_only'] and saved['history_restoration']=='signed_saved_outcome'
+    assert saved['mixed_wardrobe_display']['scope']=='historical_development'
+    assert saved['mixed_wardrobe_display']['decision']==data['mixed_wardrobe_display']['decision']
+    assert saved['provenance']==data['provenance']
+    assert 'development_continuation' not in saved
     for item in data['items']:assert client.get('/api/v1/media/'+item['preferred_media_id']).status_code==200
     assert post(client,pid,'I need a purple top and denim trousers.',data['provenance']['phase2nd_mixed_selection']['receipt']).json()['replayed']
 

@@ -99,6 +99,8 @@ def create_recommendation(user_id: str, request_text: str, profile_id: str) -> d
                 "INSERT INTO recommendation_items (recommendation_id, garment_id, garment_role, item_order, created_at) VALUES (?, ?, ?, ?, ?)",
                 (recommendation_id, garment["id"], garment["garment_role"], order, now),
             )
+        from app.infrastructure.persistence.history_retention import enforce
+        enforce(conn,user_id)
     return get_recommendation(recommendation_id, user_id)
 
 

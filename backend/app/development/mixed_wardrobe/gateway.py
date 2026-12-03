@@ -111,6 +111,8 @@ def mirror(c,s,row):
         c.execute('insert into recommendation_item_snapshots values (?,?,?)',(rid,item['garment_id'],encoded(display).decode()))
     c.execute('insert into recommendation_metadata values (?,?,?)',(rid,encoded({getattr(s,'metadata_key',KEY):p}).decode(),encoded(d['selected']['score']).decode()))
     c.execute('insert into recommendation_submissions values (?,?,?,?,?)',(owner,'assistant',row['receipt'],row['fingerprint'],rid))
+    from app.infrastructure.persistence.history_retention import enforce
+    enforce(c,owner)
 
 def record_from_conn(c,owner,identifier):
     s=open_store();s.require_owner(c,owner)

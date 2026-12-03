@@ -59,7 +59,12 @@ def test_all_twelve_reference_compact_scores_persistence_history_and_real_media(
         sc=score_from_json(json.dumps(data['score_metadata']));assert sc.total==F(3,5)*sc.request_match.contribution+F(1,5)*sc.compatibility.contribution+F(1,5)*sc.preference.contribution
         again=post(client,pid,raw,key);assert again.status_code==200 and again.json()['id']==data['id'] and again.json()['replayed']
         history=client.get('/api/v1/chats/'+data['chat_id'],headers={'X-Wardrobe-Profile-Id':pid});assert history.status_code==200,history.text
-        assert history.json()['request_text']==raw and history.json()['recommendation']['synthetic_fixture_display']==data['synthetic_fixture_display']
+        saved=history.json()['recommendation']
+        assert history.json()['request_text']==raw and saved['read_only']
+        assert saved['history_restoration']=='signed_saved_outcome'
+        assert saved['mixed_wardrobe_display']['scope']=='historical_development'
+        assert saved['mixed_wardrobe_display']['decision']==expected
+        assert saved['provenance']==data['provenance'] and 'development_continuation' not in saved
     for e in s.catalog['garments']:
         image=client.get('/api/v1/media/'+e['media']['id']);assert image.status_code==200 and hashlib.sha256(image.content).hexdigest()==e['image_sha256']
     from app.infrastructure.persistence.confirmed_garment_query_adapter import SqliteConfirmedGarmentQuery
@@ -83,7 +88,10 @@ def test_refusals_profile_off_atomic_rollback_and_scope_conflicts(bank,monkeypat
     assert counts()==start
     key=uuid.uuid4().hex;r=post(client,pid,'I need jeans.',key);assert r.status_code==201
     assert post(client,pid,'I want black trousers.',key).status_code==409
-    normal=client.post('/api/v1/recommendations?pipeline=integrated',headers={'X-Wardrobe-Profile-Id':pid},json={'request_text':'I need jeans.','submission_key':key,'wearer_profile_id':pid});assert normal.status_code==409
+    normal=client.post('/api/v1/recommendations?pipeline=integrated',headers={'X-Wardrobe-Profile-Id':pid},json={'request_text':'I need jeans.','submission_key':key,'wearer_profile_id':pid})
+    # Existing completed receipts are recovered across route defaults without
+    # generating another outfit. A changed request still conflicted above.
+    assert normal.status_code==200 and normal.json()['replayed'] and normal.json()['id']==r.json()['id']
     with monkeypatch.context() as m:
         m.setenv(gateway.ENV,'disabled');assert post(client,pid,'I need jeans.').status_code==503
         assert client.get('/api/v1/chats/'+r.json()['chat_id'],headers={'X-Wardrobe-Profile-Id':pid}).status_code==200

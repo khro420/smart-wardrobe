@@ -4,6 +4,7 @@ export function relativeCoverageMessage(certified: boolean, unresolved: number) 
     : `Best among outfits with computable style alignment. ${unresolved} other eligible outfit${unresolved === 1 ? " has" : "s have"} missing relative evidence and could rank higher.`;
 }
 const messages: Record<string,string> = {
+  RecommendationHistoryExpired: "This older recommendation has been removed from history. Start a new request; it cannot be restored by retrying.",
   SemanticResourceUnavailable: "There is not enough available RAM for local language interpretation. Close optional apps or tabs and retry when resources are available. No conditions were dropped.",
   RegisteredRecommendationDisabled: "Registered wardrobe recommendations are disabled on this backend. Saved history is retained.",
   ChangedFixtureSource: "Your wardrobe or preferences changed during selection. Start a new request so the complete current wardrobe can be checked.",

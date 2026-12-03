@@ -214,6 +214,11 @@ def initialise_database() -> None:
     from app.infrastructure.persistence.recommendation_migrations import migrate_recommendations
     with connection() as conn:
         migrate_recommendations(conn)
+    from app.infrastructure.persistence.history_retention import schema,reconcile
+    with connection() as conn:
+        conn.execute('BEGIN IMMEDIATE')
+        schema(conn)
+        reconcile(conn)
     from app.infrastructure.persistence.session_revocation_migrations import migrate_session_revocations
     from app.infrastructure.persistence.session_revocation_store import record_failure
     try:

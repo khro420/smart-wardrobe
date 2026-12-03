@@ -2,7 +2,7 @@ import type { RecommendationEvidenceAssessment } from "./api";
 
 /** Presentation only: the server's captured decision remains authoritative. */
 export function assessmentCopy(value?: RecommendationEvidenceAssessment) {
-  if (!value || value.version !== "recommendation-evidence-assessment-1.0.0") return null;
+  if (!value || !["recommendation-evidence-assessment-1.0.0","recommendation-evidence-assessment-1.0.1"].includes(value.version)) return null;
   const target=value.target?.replaceAll("_"," ");
   const copies:Record<string,{title:string;text:string}>={
     request_facts_satisfied:{title:"Why this outfit",text:"These pieces meet the clothing requirements in your request."},
@@ -15,7 +15,8 @@ export function assessmentCopy(value?: RecommendationEvidenceAssessment) {
     required_evidence_missing:{title:"Some clothing details need checking",text:"Your wardrobe doesn’t have enough confirmed information to check every requirement. Review the missing details or edit your request."},
     no_required_match:{title:"No matching outfit found",text:"No complete outfit meets all your requirements. Edit your request or check the clothes available in your wardrobe."},
   };
-  return copies[value.kind]??{title:value.title,text:value.explanation};
+  const result=copies[value.kind]??{title:value.title,text:value.explanation};
+  return {...result,text:[result.text,...(value.assumptions??[])].join(" ")};
 }
 
 export function conciseNotice(message:string) {

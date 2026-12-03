@@ -227,7 +227,7 @@ export default function OutfitAssistant({developmentCandidate=false}:{developmen
       ["Shopping with friends","I'm going shopping with my friends"],
       ["A sporty look","I want to look sporty"],
       ["Black trousers","I need black trousers."],
-      ...(["occasion_expansion_v1","shared_occasion_v1"].includes(capabilities?.registered_wardrobe?.semantic_context_profile??"") ? [["Gym or exercise","I'm going to the gym."],["A picnic","I'm going for a picnic."],["Music festival","I'm attending a music festival."],["A party","I'm going to a party."]] : [])
+      ...(["occasion_expansion_v1","shared_occasion_v1","manual_corrections_v1"].includes(capabilities?.registered_wardrobe?.semantic_context_profile??"") ? [["Gym or exercise","I'm going to the gym."],["A picnic","I'm going for a picnic."],["Music festival","I'm attending a music festival."],["A party","I'm going to a party."]] : [])
     ].map(([label,text])=><button key={label} type="button" disabled={pending} onClick={()=>{remember({...draft,text});document.getElementById("outfit-request")?.focus();}} className="min-h-9 rounded-full border border-[#ead7e2] bg-[#faf5f8] px-3 py-2 text-xs font-medium text-[#6d335b] transition-colors hover:bg-[#f3e5ee] disabled:opacity-50">{label}</button>)}</div></div>}
     {categoryPolicy.blocked&&<p role="status" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{categoryPolicy.text} <Link href="/profile" className="underline">Wearer information</Link></p>}
     <details className="aura-disclosure" aria-label="Optional clothing settings"><summary>Preferences &amp; clothing details</summary><div className="space-y-4 pt-4">

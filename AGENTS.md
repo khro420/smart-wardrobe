@@ -30,3 +30,14 @@ follow [docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md](docs/NLP_SEMANTIC_FALLBACK_ROLLB
 The immutable annotated checkpoint is `smart-wardrobe-v1.6.0-pre-shared-occasion-policy`.
 Restore the documented Assistant and Reviewer selectors independently; retain
 additive historical readers, unrelated work and user data. Never reset the tree.
+
+## Manual-test correction and retention rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-MANUAL-TEST-CORRECTION`,
+follow [docs/RECOMMENDATION_HISTORY_RETENTION.md](docs/RECOMMENDATION_HISTORY_RETENTION.md)
+and [docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
+Preserve the immutable `smart-wardrobe-v1.7.0-pre-manual-test-correction` tag.
+The Assistant, Reviewer and retention selectors can be restored independently.
+Keep additive signed-history/capsule readers and schema. Code rollback does not
+restore deleted history. Never overwrite subsequent user data with a backup or
+silently reset records. Earlier rollback commands retain their original meaning.

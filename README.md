@@ -77,17 +77,20 @@ activation setting. Setup generates the real ignored `backend/.env` and
 `frontend/.env.local`, resolving paths for the destination PC. Do not force-add
 live environment files, tokens, database files or config backups to Git.
 
-- Assistant: **registered-wardrobe-quality-1.5.0**;
-  grammar **hybrid-semantic-intent-1.7.0**; 22 supported contexts, including
+- Assistant: **registered-wardrobe-quality-1.5.1**;
+  grammar **hybrid-semantic-intent-1.7.1**; 22 supported contexts, including
   recreational exercise, picnic/park leisure, music festivals/carnivals and general parties.
-- Shared occasion interpretation: `shared_occasion_v1`, optional interview and
+- Shared occasion interpretation: `manual_corrections_v1`, optional interview and
   presentation roles, separately disclosed ordinary wedding-guest assumption.
   Architecture, actual CPU/API/browser evidence and rollback: [shared occasion report](docs/SHARED_OCCASION_POLICY.md).
 - Active normal source: owned, confirmed registered garments only.
-- Reviewer: request **outfit-review-request-1.2.9** and assessment
-  **active-review-request-feedback-1.4.9**, using Student 1's original extraction.
+- Targeted corrections: [manual UI report](docs/MANUAL_UI_TEST_CORRECTIONS.md).
+- History: latest 100 completed recommendation conversations per account, shared
+  across wearers, 12 per page. [Retention and recovery](docs/RECOMMENDATION_HISTORY_RETENTION.md).
+- Reviewer: request **outfit-review-request-1.2.10** and assessment
+  **active-review-request-feedback-1.4.10**, using Student 1's original extraction.
 - `SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED=true`.
-- `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=occasion_expansion_v1`: deterministic
+- `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=manual_corrections_v1`: deterministic
   context first, then source-bound MiniLM fallback for eligible unfamiliar
   activities. Attribute logic and contextual roles remain deterministic. Weak
   or competing evidence requests clarification; no highest-class guessing.
@@ -102,7 +105,7 @@ live environment files, tokens, database files or config backups to Git.
 - `SMART_WARDROBE_RECOMMENDATION_PROFILE=registered_wardrobe_quality_v1`.
 - `SMART_WARDROBE_OUTFIT_REVIEW_ENABLED=true`.
 - `SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION=monitored_desktop_v1`.
-- `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.8`.
+- `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.10`.
 - Existing YOLO, ColorAnalyzer, masks/crops, SigLIP and Fashionpedia are unchanged.
   Extraction's actual device remains selected by Student 1's original code.
 - Existing exact scoring, requirement filters, abstention, ratings and history

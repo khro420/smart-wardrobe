@@ -22,7 +22,7 @@ class QualityEvaluatorSpecification:
 
     def construct(self):
         if type(self) is not QualityEvaluatorSpecification or self.policy_sha256!=POLICY_HASH:raise ValueError('Unregistered quality evaluator')
-        if self.mapper_profile not in (None,'registered_practical_style_aliases_v1'):raise ValueError('Unregistered saved-style mapper')
+        if self.mapper_profile not in (None,'registered_practical_style_aliases_v1','registered_manual_style_sets_v1'):raise ValueError('Unregistered saved-style mapper')
         self.original.construct()
         return QualityContextEvaluator(self.original,self.mapper_profile)
 
@@ -30,7 +30,7 @@ class QualityEvaluatorSpecification:
 class QualityContextEvaluator(GeneralContextEvaluator):
     def __init__(self,original,mapper_profile=None):
         super().__init__(specification=original)
-        if mapper_profile not in (None,'registered_practical_style_aliases_v1'):raise ValueError('Unregistered saved-style mapper')
+        if mapper_profile not in (None,'registered_practical_style_aliases_v1','registered_manual_style_sets_v1'):raise ValueError('Unregistered saved-style mapper')
         self.quality_specification=QualityEvaluatorSpecification(original,mapper_profile=mapper_profile)
         if mapper_profile is not None:
             from .practical_evidence import practical_mapper
@@ -61,12 +61,14 @@ class QualityContextEvaluator(GeneralContextEvaluator):
         plan=self.plan(request)
         # A primary style proxy cannot discharge a separate contextual binding.
         if plan.secondary:return original
-        if request.context.situation.value=='activity.sports_exercise':return original
+        sports=request.context.situation.value=='activity.sports_exercise'
+        if sports and self.quality_specification.mapper_profile!='registered_manual_style_sets_v1':return original
         if plan.binding.evidence_contract!='saved_singleton_style_provisional_v1':return original
         style=self.mapper.classify(garment).style;source=garment.saved_attribute_evidence
         if style.state!='Known' or not style.values or garment.contextual_suitability.review_state=='Malformed' or source.state!='Absent' and not source.current(garment):return original
         allowed=tuple(plan.predicate.value)
         exact=bool(set(style.values)&set(allowed))
+        if sports and not exact:return original
         # Explicit codes/formality require actual matching recorded labels.
         inferred=self.inferred_interview_default(request)
         explicit=request.context.dress_code.state=='Known' or request.context.formality.state=='Known' or request.formality is not None and not inferred

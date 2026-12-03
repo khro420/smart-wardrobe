@@ -333,6 +333,9 @@ class SqliteRecommendationRepository:
             conn.execute("INSERT INTO recommendation_submissions VALUES (?,?,?,?,?)", (command.user_id, command.operation, command.submission_key, fingerprint, identifier))
             self.checkpoint("submission", conn)
             result = self._read(conn, command.user_id, identifier,eligible=set(current) if draft is not None or attribute is not None else None,_local_verification=local_verification)
+            if command.operation=='assistant':
+                from app.infrastructure.persistence.history_retention import enforce
+                enforce(conn,command.user_id)
             self.checkpoint("before_commit", conn)
             conn.commit()
             return result, False
@@ -350,11 +353,12 @@ class SqliteRecommendationRepository:
     def _completed(self,conn,user_id,operation,key,text=None,action=None,wearer_profile_id=None,header_profile_id=None,*,attribute_conditions=None,preference_profile=None,compatibility_profile=None,local_request=None,local_policy=None):
         if not conn.execute("SELECT 1 FROM users WHERE id=? AND account_status='active'",(user_id,)).fetchone():
             raise ValueError('Active authenticated owner required.')
-        row=conn.execute("SELECT s.fingerprint,r.id,r.profile_id,c.extracted_entities_json,m.provenance_json,m.score_json FROM recommendation_submissions s JOIN recommendations r ON r.id=s.recommendation_id AND r.user_id=s.user_id LEFT JOIN nlp_chats c ON c.id=r.chat_id AND c.user_id=r.user_id LEFT JOIN recommendation_metadata m ON m.recommendation_id=r.id WHERE s.user_id=? AND s.operation=? AND s.submission_key=?",(user_id,operation,key)).fetchone()
+        row=conn.execute("SELECT s.fingerprint,r.id,r.profile_id,r.status AS retained_status,c.extracted_entities_json,m.provenance_json,m.score_json FROM recommendation_submissions s JOIN recommendations r ON r.id=s.recommendation_id AND r.user_id=s.user_id LEFT JOIN nlp_chats c ON c.id=r.chat_id AND c.user_id=r.user_id LEFT JOIN recommendation_metadata m ON m.recommendation_id=r.id WHERE s.user_id=? AND s.operation=? AND s.submission_key=?",(user_id,operation,key)).fetchone()
         if row is None:return None
         for assertion in (wearer_profile_id,header_profile_id):
             if assertion is not None and assertion!=row['profile_id']:
                 raise PersistenceConflict('Submission wearer conflict.')
+        if row['retained_status']=='history_expired':raise PersistenceConflict('This completed history record was removed by retention; start a new request.')
         provenance=json.loads(row['provenance_json']) if row['provenance_json'] else {}
         if 'request_local_preference' in provenance or local_request is not None:
             if 'request_local_preference' not in provenance or local_request is None or action is not None or attribute_conditions is not None or preference_profile is not None or compatibility_profile is not None:raise PersistenceConflict('Submission local preference mode conflict.')

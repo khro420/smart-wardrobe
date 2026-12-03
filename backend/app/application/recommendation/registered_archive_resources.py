@@ -5,6 +5,10 @@ from .attribute_support import accepts_resources as current_or_legacy
 
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ manual=Path(__file__).with_name('config').joinpath('registered_pre_manual_resources.v1.json').read_bytes()
+ if hashlib.sha256(manual).hexdigest()!='13633fdacd10a319348454858b0487a827239ea387ae546979a4f9f531e50f67':raise ValueError('Changed pre-manual checkpoint authority')
+ pinned_manual=json.loads(manual)['resources']
+ if version in pinned_manual and value==pinned_manual[version]:return True
  shared=Path(__file__).with_name('config').joinpath('registered_pre_shared_resources.v1.json').read_bytes()
  if hashlib.sha256(shared).hexdigest()!='9ad17307854bb39f1e18bbe759bd56c82b413ca124720f984724c146e868a7a0':raise ValueError('Changed pre-shared checkpoint authority')
  saved=json.loads(shared)['resources']

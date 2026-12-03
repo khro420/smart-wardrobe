@@ -8,15 +8,16 @@ from . import registered_recommendations_v5 as executable
 from . import registered_recommendations_v6 as corrected
 from . import registered_recommendations_v7 as occasions
 from . import registered_recommendations_v8 as shared
+from . import registered_recommendations_v9 as manual
 import os
 
 PRACTICAL_ENV='SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED'
 SEMANTIC_ENV='SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'
 def active():
     selected=os.getenv(SEMANTIC_ENV,'stable_source_v1')
-    if selected not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1','shared_occasion_v1'):raise ValueError('Unknown Assistant semantic profile')
+    if selected not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1','shared_occasion_v1','manual_corrections_v1'):raise ValueError('Unknown Assistant semantic profile')
     if os.getenv(PRACTICAL_ENV,'false').casefold()!='true':return current
-    return shared if selected=='shared_occasion_v1' else occasions if selected=='occasion_expansion_v1' else corrected if selected=='active_minilm_v2' else executable if selected=='active_minilm_v1' else general
+    return manual if selected=='manual_corrections_v1' else shared if selected=='shared_occasion_v1' else occasions if selected=='occasion_expansion_v1' else corrected if selected=='active_minilm_v2' else executable if selected=='active_minilm_v1' else general
 
 def __getattr__(name):return getattr(active(),name)
 
@@ -24,6 +25,7 @@ def __getattr__(name):return getattr(active(),name)
 # current default changes. New practical proofs call their own guarded reader.
 def guarded_propose(raw):return current.guarded_propose(raw)
 def guarded_document(raw,proposal):
+    if isinstance(proposal,dict) and proposal.get('version')==manual.language.PROPOSAL:return manual.guarded_document(raw,proposal)
     if isinstance(proposal,dict) and proposal.get('version')==shared.language.PROPOSAL:return shared.guarded_document(raw,proposal)
     if isinstance(proposal,dict) and proposal.get('version')==occasions.language.PROPOSAL:return occasions.guarded_document(raw,proposal)
     if isinstance(proposal,dict) and proposal.get('version')==corrected.language.PROPOSAL:
@@ -42,15 +44,22 @@ def _reader(version):
     if version==corrected.VERSION:return corrected
     if version==occasions.VERSION:return occasions
     if version==shared.VERSION:return shared
+    if version==manual.VERSION:return manual
     raise current.FixtureError('UnsupportedRecommendationVersion')
 
 def _version(c,owner,identifier,field='id'):
     if field not in ('id','receipt'):raise ValueError('Invalid proof lookup')
+    from app.infrastructure.persistence.history_retention import expired
+    if field=='id' and expired(c,owner,identifier):raise current.FixtureError('RecommendationHistoryExpired',410)
+    if field=='receipt':
+        prior=c.execute("SELECT recommendation_id FROM recommendation_submissions WHERE user_id=? AND operation='assistant' AND submission_key=?",(owner,identifier)).fetchone()
+        if prior and expired(c,owner,prior[0]):raise current.FixtureError('RecommendationHistoryExpired',410)
     if not c.execute('select 1 from sqlite_master where name=?',(current.TABLE,)).fetchone():return None
     row=c.execute(f'select proof_json from {current.TABLE} where owner_id=? and {field}=?',(owner,identifier)).fetchone()
     return json.loads(row[0])['version'] if row else None
 
 def restore_rows(catalog,gender):
+    if catalog.get('resources')==manual.resources():return manual.restore_rows(catalog,gender)
     if catalog.get('resources')==shared.resources():return shared.restore_rows(catalog,gender)
     if catalog.get('resources')==occasions.resources():return occasions.restore_rows(catalog,gender)
     if catalog.get('resources')==corrected.resources():return corrected.restore_rows(catalog,gender)
@@ -60,6 +69,9 @@ def restore_rows(catalog,gender):
     if catalog.get('resources')==practical.resources():return practical.restore_rows(catalog,gender)
     if catalog.get('resources')==general.resources():return general.restore_rows(catalog,gender)
     from .registered_archive_resources import accepts_resources as archive
+    if archive(catalog.get('resources'),historical.resources(),historical.VERSION):return historical.restore_rows(catalog,gender)
+    if archive(catalog.get('resources'),current.resources(),current.VERSION):return current.restore_rows(catalog,gender)
+    if archive(catalog.get('resources'),shared.resources(),shared.VERSION):return shared.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),occasions.resources(),occasions.VERSION):return occasions.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),corrected.resources(),corrected.VERSION):return corrected.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),executable.resources(),executable.VERSION):return executable.restore_rows(catalog,gender)
@@ -77,8 +89,31 @@ def present_record(c,store,owner,row,proof,result):
 
 def submit(owner,body,header):
     with current.RegisteredStore().connection() as c:
-        parent=_version(c,owner,body.refinement.parent_recommendation_id) if body.refinement and body.refinement.kind=='alternative' else None
         receipt=_version(c,owner,body.submission_key,'receipt') if body.submission_key else None
+        if receipt:
+            # Replay the completed child first: retention may have replaced its
+            # parent with a signed boundary. This grants no new selection and
+            # still verifies the original full request/owner/wearer fingerprint.
+            from .wearer_identity import resolve_wearer
+            from app.development.mixed_wardrobe.core import digest
+            import hmac
+            reader=_reader(receipt);store=reader.RegisteredStore()
+            wearer=resolve_wearer(owner,body.wearer_profile_id,header)
+            store.require_owner(c,owner,wearer.profile_id)
+            if any(getattr(body,k) is not None for k in ('attribute_conditions','preference_profile','compatibility_profile')):
+                raise current.FixtureError('IdempotencyConflict')
+            action=body.refinement
+            if action and (action.kind not in ('initial','alternative') or getattr(action,'excluded_categories',())):
+                raise current.FixtureError('IdempotencyConflict')
+            parent_id=action.parent_recommendation_id if action and action.kind=='alternative' else None
+            row=store.lookup(c,owner,body.submission_key)
+            expected=digest(dict(owner=owner,wearer=wearer.profile_id,raw=body.request_text,engine='reference',
+                                 parent_id=parent_id,action_key=body.submission_key if parent_id else None))
+            if row is None or not hmac.compare_digest(row['fingerprint'],expected):raise current.FixtureError('IdempotencyConflict')
+            record=reader.record_from_conn(c,owner,row['id'])
+            return {**record,'status':'Selected','outcome':'Selected','recommendation_status':record['status'],
+                    'recommendation':record,'complete':True,'replayed':True},200
+        parent=_version(c,owner,body.refinement.parent_recommendation_id) if body.refinement and body.refinement.kind=='alternative' else None
         if parent and receipt and parent!=receipt:raise current.FixtureError('IdempotencyConflict')
     return _reader(parent or receipt or active().VERSION).submit(owner,body,header)
 

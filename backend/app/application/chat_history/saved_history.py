@@ -11,6 +11,27 @@ import os
 from pathlib import Path
 
 
+def stored_receipt_signature(conn, owner, namespace, proof):
+    from app.application.recommendation.registered_recommendations import _reader
+    from app.development.mixed_wardrobe.core import encoded
+    if namespace == 'registered_wardrobe_selection':
+        return _reader(proof['version']).RegisteredStore().sign(proof)
+    # Original development records retain their distinct signing authority.
+    # Read its metadata only; do not instantiate a fixture engine or enable it.
+    from app.infrastructure.config import DATABASE_PATH, MEDIA_DIR
+    path = Path(os.getenv('SMART_WARDROBE_MAIN_FIXTURE_CONFIG', DATABASE_PATH.resolve().parent/'phase2nd/runtime.private.json'))
+    config = json.loads(path.read_text(encoding='utf8'))
+    if (Path(config['database']).resolve() != DATABASE_PATH.resolve()
+            or Path(config['media']).resolve() != MEDIA_DIR.resolve()
+            or len(config['proof_secret']) < 32):
+        raise ValueError('Foreign saved development authority.')
+    authority = conn.execute('SELECT * FROM phase2nd_instance').fetchall()
+    if len(authority) != 1 or authority[0]['catalog_sha256'] != config['catalog_sha256']:
+        raise ValueError('Changed saved development authority.')
+    return hmac.new(config['proof_secret'].encode(), b'phase2n-proof-v1\0'+encoded(proof), hashlib.sha256).hexdigest()
+
+
+
 def read_signed_history(conn, owner, identifier, namespace):
     from app.application.recommendation.registered_recommendations import _reader
     from app.application.recommendation.decision_score_codec import score_from_json
@@ -21,22 +42,7 @@ def read_signed_history(conn, owner, identifier, namespace):
               'phase2nd_mixed_selection': 'phase2nd_mixed_proofs', 'phase2nd_fixture_selection': 'phase2nd_proofs'}
     table = tables[namespace]
 
-    def signature(proof):
-        if namespace == 'registered_wardrobe_selection':
-            return _reader(proof['version']).RegisteredStore().sign(proof)
-        # Original development records retain their distinct signing authority.
-        # Read its metadata only; do not instantiate a fixture engine or enable it.
-        from app.infrastructure.config import DATABASE_PATH, MEDIA_DIR
-        path = Path(os.getenv('SMART_WARDROBE_MAIN_FIXTURE_CONFIG', DATABASE_PATH.resolve().parent/'phase2nd/runtime.private.json'))
-        config = json.loads(path.read_text(encoding='utf8'))
-        if (Path(config['database']).resolve() != DATABASE_PATH.resolve()
-                or Path(config['media']).resolve() != MEDIA_DIR.resolve()
-                or len(config['proof_secret']) < 32):
-            raise ValueError('Foreign saved development authority.')
-        authority = conn.execute('SELECT * FROM phase2nd_instance').fetchall()
-        if len(authority) != 1 or authority[0]['catalog_sha256'] != config['catalog_sha256']:
-            raise ValueError('Changed saved development authority.')
-        return hmac.new(config['proof_secret'].encode(), b'phase2n-proof-v1\0'+encoded(proof), hashlib.sha256).hexdigest()
+    def signature(proof):return stored_receipt_signature(conn,owner,namespace,proof)
 
     def receipt(rid, depth=0):
         if depth >= 10:
@@ -60,11 +66,16 @@ def read_signed_history(conn, owner, identifier, namespace):
         if proof['decision']['status'] != 'Selected' or not 0 <= proof['ordinal'] <= 9:
             raise ValueError('Invalid saved recommendation outcome.')
         if proof['parent_id']:
-            _, parent = receipt(proof['parent_id'], depth + 1)
-            if (parent['wearer_id'] != proof['wearer_id'] or parent['raw'] != proof['raw']
-                    or parent['version'] != proof['version'] or parent['catalog'] != catalog
-                    or parent['ordinal'] + 1 != proof['ordinal']):
-                raise ValueError('Changed saved recommendation lineage.')
+            from app.infrastructure.persistence.history_retention import boundary,verify_boundary
+            parent_row=conn.execute(f'SELECT * FROM {table} WHERE id=? AND owner_id=?',(proof['parent_id'],owner)).fetchone()
+            if parent_row is not None and boundary(parent_row):
+                verify_boundary(parent_row,proof,owner,namespace)
+            else:
+                _, parent = receipt(proof['parent_id'], depth + 1)
+                if (parent['wearer_id'] != proof['wearer_id'] or parent['raw'] != proof['raw']
+                        or parent['version'] != proof['version'] or parent['catalog'] != catalog
+                        or parent['ordinal'] + 1 != proof['ordinal']):
+                    raise ValueError('Changed saved recommendation lineage.')
         elif proof['ordinal'] != 0:
             raise ValueError('Missing saved recommendation parent.')
         return row, proof

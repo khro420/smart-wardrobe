@@ -42,13 +42,17 @@ function History() {
     pending.current=true;setFetching(scope);setFailure(undefined);
     try {
       const value=await getChatHistory(term,current.next_cursor,historySelection());
-      if(version===generation.current && sessionOwner()===owner)setBook({scope,pages:[...pages,value],index:index+1});
+      if(version===generation.current && sessionOwner()===owner){
+        if(!value.items.length){setRefresh(n=>n+1);return;}
+        setBook({scope,pages:[...pages,value],index:index+1});
+      }
     }catch(cause){if(version===generation.current && sessionOwner()===owner)setFailure({scope,message:errorMessage(cause)});}
     finally{if(version===generation.current){pending.current=false;setFetching(undefined);}}
   }
   const totalPages=current ? Math.max(1,Math.ceil(current.total/PAGE_SIZE)) : 1;
   return <div className="aura-workflow space-y-6">
     <header><p className="text-xs font-semibold tracking-wide text-[#6d335b]">AURA · Your outfits</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Recommendation history</h1><p className="mt-3 text-sm leading-relaxed text-slate-500">Revisit your outfits and the questions behind them. Saved results stay unchanged.</p></header>
+    {current?.retention?.enabled&&<p className="text-sm text-slate-500">Your latest {current.retention.maximum} completed recommendation conversations are kept. Older history is automatically removed.</p>}
     <form onSubmit={event=>{event.preventDefault();if(input!==term)setTerm(input);else setRefresh(n=>n+1);}} className="flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
       <label className="min-w-0 flex-1 text-sm font-semibold text-slate-700">Search your requests<input value={input} onChange={event=>setInput(event.target.value)} maxLength={500} placeholder="Find an occasion, colour or outfit…" className="mt-2 min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-normal focus:border-[#6d335b] focus:outline-none"/></label>
       <button className="aura-button-primary" type="submit"><Search size={16} aria-hidden="true"/>Search</button>

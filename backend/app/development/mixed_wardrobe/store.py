@@ -266,11 +266,16 @@ class Store(BaseStore):
         if row['parent_id']:
             parent=c.execute(f'select * from {self.proof_table} where id=? and owner_id=?',(row['parent_id'],owner)).fetchone()
             if not parent: raise FixtureError('MissingFixtureParent')
-            pp=self.verify_record(c,parent,owner,depth+1)
-            if pp['wearer_id']!=proof['wearer_id'] or pp['raw']!=proof['raw'] or pp['decision']['intent']['optional']: raise FixtureError('ChangedFixtureLineage')
-            if proof['version']!=VERSION and (pp['version']!=proof['version'] or pp['catalog']!=proof['catalog']):raise FixtureError('ChangedFixtureLineage')
-            if personal and proof['personalization']!=pp.get('personalization'):raise FixtureError('ChangedFixtureLineage')
-            expected_seen=pp['seen']+[self.base(pp['decision'])];floor=pp['floor'] if pp['ordinal'] else self.r_value(pp['decision']);ordinal=pp['ordinal']+1
+            from app.infrastructure.persistence.history_retention import boundary,verify_boundary,TABLES
+            if boundary(parent):
+                capsule=verify_boundary(parent,proof,owner,TABLES[self.proof_table])
+                expected_seen=capsule['next_seen'];floor=capsule['next_floor'];ordinal=capsule['ordinal']+1
+            else:
+                pp=self.verify_record(c,parent,owner,depth+1)
+                if pp['wearer_id']!=proof['wearer_id'] or pp['raw']!=proof['raw'] or pp['decision']['intent']['optional']: raise FixtureError('ChangedFixtureLineage')
+                if proof['version']!=VERSION and (pp['version']!=proof['version'] or pp['catalog']!=proof['catalog']):raise FixtureError('ChangedFixtureLineage')
+                if personal and proof['personalization']!=pp.get('personalization'):raise FixtureError('ChangedFixtureLineage')
+                expected_seen=pp['seen']+[self.base(pp['decision'])];floor=pp['floor'] if pp['ordinal'] else self.r_value(pp['decision']);ordinal=pp['ordinal']+1
         if proof['seen']!=expected_seen or proof['floor']!=floor or proof['ordinal']!=ordinal or ordinal>9: raise FixtureError('InvalidFixtureChain')
         decision=self.select_version(proof['version'],proof['catalog'],proof['raw'],proof['wearer_id'],independent=True,seen=self.seen(proof['seen']),floor=proof['floor'],**({'_personalization':proof['personalization']} if personal else {}),**({'_semantic_proposal':proof['semantic_proposal']} if semantic else {}))
         if decision!=proof['decision'] or decision['status']!='Selected': raise FixtureError('IndependentFixtureHistoryMismatch')

@@ -127,3 +127,28 @@ If source restoration is necessary, inspect this checkpoint and restore only
 reviewed affected hunks, retaining teammate work and all user data. Do not move
 tags, reset Git, force push or delete evidence. The earlier two commands keep
 their original meanings. No model inference is required for rollback.
+
+## Manual UI correction / retention rollback
+
+**ROLLBACK SMART WARDROBE TO PRE-MANUAL-TEST-CORRECTION**
+
+The immutable annotated `smart-wardrobe-v1.7.0-pre-manual-test-correction` tag
+preserves `f8c3708` (Assistant 1.7.0 / selection 1.5.0; Reviewer 1.2.9 / 1.4.9).
+Set only the necessary selectors in the ignored backend environment:
+
+```dotenv
+SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=shared_occasion_v1
+SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.9
+SMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION=disabled
+```
+
+Each can be rolled back independently. Restart only the owned backend using
+`scripts/Start-Windows.ps1 -Stop -BackendOnly`, then `-BackendOnly` and verify
+authenticated capabilities. Keep the global `context_18_v1` setting, model and
+Student 1 configuration unchanged. Preserve the additive archive readers,
+retention lineage boundaries, resource manifests and schema so retained records
+remain readable. Do not reset Git, move tags or restore the whole checkpoint.
+
+**Application rollback does not restore permanently pruned history.** Read
+[the recovery procedure](RECOMMENDATION_HISTORY_RETENTION.md) before any database
+recovery. Never overwrite newer data or silently recreate expired records.

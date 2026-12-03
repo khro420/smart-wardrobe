@@ -11,7 +11,8 @@ class ChatHistoryService:
             raise ValueError('Invalid history search/page size.')
         if cursor is not None and (not isinstance(cursor,str) or not cursor or len(cursor)>4096):
             raise ValueError('Invalid history cursor.')
-        return self.query.search(user_id,search,limit,cursor,profile_id,view)
+        from app.infrastructure.persistence.history_retention import capabilities
+        return {**self.query.search(user_id,search,limit,cursor,profile_id,view),'retention':capabilities()}
 
     def get(self,user_id,chat_id,profile_id=None,view='active'):
         if not isinstance(chat_id,str) or not chat_id or len(chat_id)>200:

@@ -1,5 +1,10 @@
 # Shared occasion policy and optional contextual roles
 
+This report preserves the 1.7.0 / 1.5.0 and 1.2.9 / 1.4.9 upgrade evidence.
+The subsequent targeted correction versions and current activation status are
+documented in [Manual UI test corrections](MANUAL_UI_TEST_CORRECTIONS.md);
+the shared 22-context policy itself is unchanged.
+
 Implementation and evidence report, 3 December 2026. This is a local upgrade of
 both consumer features, not a new recognition model or fashion-accuracy claim.
 
