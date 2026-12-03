@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { pilotJSON, pilotMedia, pilotRequest } from "@/lib/outfit-review-pilot";
 import type { OccasionChoice, OccasionDemo, OccasionFeedback } from "@/lib/outfit-review-pilot";
-import { friendlyOccasionCopy,structuredAppearance } from "@/lib/occasion-feedback-copy";
+import { friendlyOccasionCopy,structuredAppearance,naturalOccasionWording } from "@/lib/occasion-feedback-copy";
 
 const field="block w-full rounded border border-slate-300 p-2";
 const button="rounded bg-slate-900 px-4 py-2 text-white disabled:opacity-40";
@@ -30,7 +30,7 @@ export function OccasionAssessment({result}:{result:OccasionFeedback}) {
     const titles:Record<string,string>=natural?{inventory:'Items you asked about',occasion:'For your occasion',category_preference:'Optional activity preference',colour:'Colours',colour_preference:'Your colour preference',pattern:'Patterns',style:'Style',requirements:'Your requirements',layering:'Layers'}:{occasion:'Occasion compatibility',colour:'Colour coordination',pattern:'Pattern compatibility',style:'Style compatibility',appearance_target:'The appearance you want',requirements:'Your clothing requirements'};
     return <section aria-label="Occasion suitability" className="space-y-5 rounded-2xl border border-[#ead7e2] bg-[#fdf9fb] p-5 sm:p-6">
       <div className="border-b border-[#ead7e2] pb-4"><p className="mb-2 text-xs font-semibold text-[#6d335b]">Outfit assessment</p><h3 className="text-xl font-semibold tracking-tight text-slate-900">{natural?p.verdict:'Overall appearance assessment'}</h3>{!natural&&<p className="mt-1 font-medium">{p.verdict}</p>}</div>
-      {evaluation.dimensions.filter(d=>!natural||d.display!==false).map((d,n)=><div key={`${d.dimension}-${n}`} className="space-y-1.5"><h4 className="text-sm font-semibold text-slate-900">{d.optional?(natural?'Your preference':'Optional preference'):titles[d.dimension]??'About your outfit'}</h4><p className="text-sm leading-relaxed text-slate-600">{d.text}</p></div>)}
+      {evaluation.dimensions.filter(d=>!natural||d.display!==false).map((d,n)=><div key={`${d.dimension}-${n}`} className="space-y-1.5"><h4 className="text-sm font-semibold text-slate-900">{d.optional?(natural?'Your preference':'Optional preference'):titles[d.dimension]??'About your outfit'}</h4><p className="text-sm leading-relaxed text-slate-600">{natural?naturalOccasionWording(d.text):d.text}</p></div>)}
       {!!evaluation.clarifications?.length&&evaluation.clarifications.some(c=>!natural||!evaluation.dimensions.some(d=>d.display!==false&&d.text===c.text))&&<div role="status" className="space-y-1 rounded border border-amber-300 bg-amber-50 p-3"><h4 className="font-semibold">Please clarify</h4>{evaluation.clarifications.filter(c=>!natural||!evaluation.dimensions.some(d=>d.display!==false&&d.text===c.text)).map((c,n)=><p key={n}>{c.text}</p>)}</div>}
       <div className="rounded-xl bg-white p-4"><h4 className="mb-1 font-semibold text-[#6d335b]">{natural?'What you could try':'What could be improved'}</h4><p className="text-sm leading-relaxed text-slate-600">{evaluation.clarifications?.some(c=>c.text===p.improvement)?'Check the clarification above before relying on this part of the review.':p.improvement}</p></div>
       <details className="aura-disclosure"><summary>{natural?'Things to keep in mind':'Important limitations'}</summary><ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-500">{p.thingsToKnow.map(t=><li key={t}>{t}</li>)}</ul></details>

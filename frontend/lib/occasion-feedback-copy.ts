@@ -64,15 +64,25 @@ function garmentName(item:PilotGarment,result:OccasionFeedback) {
   return ({t_shirt:"T-shirt",cargo_pants:"cargo trousers",sneakers:"sneakers"} as Record<string,string>)[category]??(category==="unknown"?"garment":category.replaceAll("_"," "));
 }
 
+/** Display wording only; the saved assessment and its meaning are unchanged. */
+export function naturalOccasionWording(value:string):string {
+  return value
+    .replace(/recorded ([a-z]+(?:[ -][a-z]+)*) appearance convention/g,"suggested $1 style")
+    .replace(/recorded ([a-z]+(?:[ -][a-z]+)*) appearance/g,"suggested $1 style")
+    .replace(/recorded appearance convention/g,"suggested style")
+    .replace(/recorded appearance aligns with the occasion convention/g,"outfit matches the suggested style for this occasion")
+    .replace(/This is an appearance contrast, not proof that the outfit is inappropriate\./g,"This does not mean the outfit is inappropriate.");
+}
+
 export function friendlyOccasionCopy(result:OccasionFeedback):FriendlyOccasionCopy {
   if(structuredRequestMatches(result)){
     const p=result.presentation;
     const verdict=p.summary==="The outfit has an appearance contrast to consider for this occasion."
-      ?"Your outfit does not fully match the suggested style for this occasion.":p.summary;
+      ?"Your outfit does not fully match the suggested style for this occasion.":naturalOccasionWording(p.summary);
     // A category-level option describes one piece, not a complete outfit fix.
     const improvement=p.improvement.startsWith("If you want the recorded smart-casual appearance, consider ")
       ?p.improvement+" This is one possible change; consider the rest of the outfit too.":p.improvement;
-    return {verdict,why:p.explanation,improvement,importantUncertainty:null,thingsToKnow:p.uncertainties};
+    return {verdict,why:naturalOccasionWording(p.explanation),improvement:naturalOccasionWording(improvement),importantUncertainty:null,thingsToKnow:p.uncertainties};
   }
   if(result.version.startsWith("active-review-request-feedback-"))return {
     verdict:"This review response could not be displayed safely.",why:"The request and assessment versions do not match a supported response format.",

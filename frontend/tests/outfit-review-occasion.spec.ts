@@ -35,6 +35,7 @@ test("occasion contrast wording and one-piece suggestion remain qualified",()=>{
   expect(copy.verdict).toBe("Your outfit does not fully match the suggested style for this occasion.");
   expect(copy.improvement).toContain("one possible change");
   expect(copy.improvement).toContain("not a verified item you own");
+  expect(copy.improvement).toContain("suggested smart-casual style");
   expect(JSON.stringify(value)).toBe(before);
 });
 
