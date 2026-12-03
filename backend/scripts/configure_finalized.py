@@ -18,7 +18,7 @@ def configure(storage=None,mode='GPU',port=8000):
     values['SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE']=semantic
     reviewer=old.get('SMART_WARDROBE_REVIEWER_REQUEST_VERSION',values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION'])
     # Preserve explicit per-feature rollback across subsequent setup runs.
-    allowed={f'outfit-review-request-1.2.{i}' for i in range(11)}|{'outfit-review-request-1.0.0','outfit-review-request-1.1.0','outfit-review-request-1.3.0'}
+    allowed={f'outfit-review-request-1.2.{i}' for i in range(11)}|{'outfit-review-request-1.0.0','outfit-review-request-1.1.0','outfit-review-request-1.3.0','outfit-review-request-1.3.1','outfit-review-request-1.3.2','outfit-review-request-1.4.0'}
     if reviewer not in allowed:raise ValueError('Unknown Reviewer request version')
     values['SMART_WARDROBE_REVIEWER_REQUEST_VERSION']=reviewer
     retention=old.get('SMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION',values['SMART_WARDROBE_RECOMMENDATION_HISTORY_RETENTION'])

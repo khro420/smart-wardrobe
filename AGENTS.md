@@ -96,3 +96,12 @@ History navigation, presentation and Profile slider hunks. Preserve all saved
 records, wearer preferences, exact weights, pending typed drafts, configuration,
 historical readers and earlier checkpoints. Never reset Git, restore a database
 or rerun inference to roll back the interface.
+
+## Reviewer intent rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-REVIEWER-INTENT`, follow
+[docs/REVIEWER_INTENT_UPGRADE.md](docs/REVIEWER_INTENT_UPGRADE.md).
+Preserve annotated checkpoint `smart-wardrobe-pre-reviewer-intent-v1` at
+`c55db9614bd8dcb83e656c206df9ba2071f4e2a2`. Restore the documented
+Reviewer selector independently. Preserve user data, historical readers,
+Assistant settings and later work.
