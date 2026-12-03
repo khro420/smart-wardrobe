@@ -268,9 +268,21 @@ class ContextPolicyRegistry:
         return next((b for b in self.bindings if b.situation == situation), None)
 
     def capabilities(self):
+        supported=sum(self.binding_for(s.identifier) is not None for s in self.situations)
         result={'version': self.version, 'situations': [
             {'id': s.identifier, 'label': s.label, 'policy_available': self.binding_for(s.identifier) is not None}
-            for s in self.situations], 'limits': 'Ordinary campus, shopping, outings, date and dinner use exact declarations or provisional saved-style information, which may be unreviewed. Ordinary class excludes lab, PE and uniform requirements. Wedding and university-presentation policies still require their reviewed evidence; interviews additionally require reviewed construction and dated condition observations. Other recognised situations are unavailable.'}
+            for s in self.situations], 'context_count': supported,
+            'limits': f'{supported} occasion policies are available in this selected bundle. Occasion judgments use provisional saved-style evidence where the binding permits it; a separate contextual style-review event is not universally required. This does not establish dress-code compliance, physical condition, comfort, weather protection, equipment or safety. Ordinary academic attendance does not imply lab, PE or uniform suitability. Applicable explicit denials take priority; an Allow does not waive other required conditions. Unsupported modifiers and missing evidence remain unresolved.',
+            'observations_description': 'Construction and dated condition observations are optional recorded evidence, not universal occasion-admission prerequisites. Explicit construction or condition requirements still need their own valid evidence. A current needs-attention observation can block interview admission.'}
+        for item in result['situations']:
+            binding=self.binding_for(item['id'])
+            if binding is not None:
+                item.update(required_context=list(binding.required_context),supported_roles=list(binding.roles),
+                    role_required='role' in binding.required_context,assumed_role=binding.assumed_role,
+                    evidence_contract=binding.evidence_contract,
+                    role_description=('State a supported role for this occasion.' if 'role' in binding.required_context else
+                        'The role is optional; any supplied role must be supported. A guest convention is disclosed when the wedding role is omitted.' if binding.assumed_role=='guest' else
+                        'The role is optional; any supplied role must be supported.'))
         if self.bundle_id!='legacy_8_v1':
             from app.application.recommendation.context_bundle import ContextBundle
             grammar=ContextBundle.load('context_18_v1' if self.bundle_id in ('context_22_v1','context_22_v2') else self.bundle_id).read('application/nlp/config/context_grammar.v2.json')
@@ -284,5 +296,5 @@ class ContextPolicyRegistry:
                 if expression and expression['required_any'] and not any(word in phrase for word in expression['required_any']):
                     example+=' at '+('university' if 'university' in expression['required_any'] else expression['required_any'][0])
                 item['example']=example
-            result.update(bundle_id=self.bundle_id,limits='Contexts use provisional saved labels without a separate garment review. They do not establish dress-code compliance, physical condition, comfort, weather protection, equipment or safety. Explicit owner denials and unsupported modifiers are not ignored.')
+            result.update(bundle_id=self.bundle_id)
         return result

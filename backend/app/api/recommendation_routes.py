@@ -103,13 +103,21 @@ def capabilities(request: Request, user_id: str = Depends(current_user_id), home
     from app.application.recommendation.registered_recommendations import capabilities as registered_capabilities
     result['registered_wardrobe']=registered_capabilities()
     if result['registered_wardrobe']['enabled']:
-        if result['registered_wardrobe'].get('semantic_context_profile') in ('occasion_expansion_v1','shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1'):
+        if result['registered_wardrobe'].get('context_count') in (18,22):
             from app.application.recommendation.context_policy_registry import ContextPolicyRegistry
-            selected_bundle='context_22_v2' if result['registered_wardrobe']['semantic_context_profile'] in ('shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1') else 'context_22_v1'
+            selected=result['registered_wardrobe'].get('semantic_context_profile')
+            selected_bundle='context_22_v2' if selected in ('shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1') else 'context_22_v1' if selected=='occasion_expansion_v1' else 'context_18_v1'
             result['context_support']=ContextPolicyRegistry.load(bundle_id=selected_bundle).capabilities()
             from app.application.recommendation.occasion_catalogue import policy as occasion_policy
             from app.application.recommendation.shared_occasion_policy import policy as shared_policy
-            expanded=shared_policy() if selected_bundle=='context_22_v2' else occasion_policy()
+            if selected_bundle=='context_18_v1':
+                from app.application.recommendation.context_relevance_policy import ContextRelevancePolicy
+                expanded=ContextRelevancePolicy.load(bundle_id=selected_bundle)
+            else:expanded=shared_policy() if selected_bundle=='context_22_v2' else occasion_policy()
+            result['context_support']['style_evidence_description']='The registered consumer uses qualified recorded style evidence, including supported multiple labels. An implicit appearance target guides ranking rather than becoming an unstated clothing ban. Explicit style or dress-code conditions retain their separate matching requirements.'
+            result['context_support']['interview_default_description']='The registered interpreter can apply a disclosed smart-casual interview appearance default when no dress code is supplied. This is a policy convention, not a user-stated or verified dress code.'
+            if result['registered_wardrobe'].get('occasion_category_preferences'):
+                result['context_support']['activity_preferences_description']='Source-stated recreational volleyball, badminton and running/jogging can use soft short-sleeve-top and shorts preferences. Other eligible clothing remains allowed. Explicit category or sleeve requirements suppress the affected default, and explicit optional preferences disable these defaults. General gym or weights/cardio does not acquire a strict shorts preference. Physical performance and safety are not verified.'
             result['context_ranking']={**result.get('context_ranking',{}),'bundle_id':expanded.bundle_id,'policy_version':expanded.policy_version,'catalogue_version':expanded.catalogue_version,'policy_sha256':expanded.policy_sha256,'catalogue_sha256':expanded.catalogue_sha256,'objectives':[dict(situation=e.objective.situation,target=e.objective.target,authority=e.objective.authority) for e in expanded.entries]}
         # A health/capability read must not load development NLP models or
         # depend on another owner's installed fixture catalogue.
