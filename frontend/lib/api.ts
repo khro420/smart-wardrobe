@@ -204,6 +204,9 @@ export type UserPreference = { id: string; preference_type: string; preference_v
 export const getProfile = () => request<Profile>("/account/profile");
 export const updateProfile = (displayName: string) => request<Profile>("/account/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ display_name: displayName }) });
 export const getPreferences = () => request<UserPreference[]>("/account/preferences");
+export type ClothingPreferences = { profile_id: string; revision: string; legacy_style_note?: string | null; preferences: UserPreference[] };
+export const getClothingPreferences = (wearerId: string) => request<ClothingPreferences>("/account/clothing-preferences", { cache: "no-store", headers: { "X-Wardrobe-Profile-Id": wearerId } });
+export const saveClothingPreferences = (wearerId: string, revision: string, groups: Record<keyof PreferenceOptions, { preference_value: Record<string, unknown>; weight: number | null }>) => request<ClothingPreferences>("/account/clothing-preferences", { method: "PUT", headers: { "Content-Type": "application/json", "X-Wardrobe-Profile-Id": wearerId }, body: JSON.stringify({ expected_revision: revision, groups }) });
 export type ClearedPreference = { preference_type: string; preference_value: { values: [] }; weight: number | null; is_active: false };
 export const savePreference = (preferenceType: string, preferenceValue: Record<string, unknown>, weight?: number) => request<UserPreference | ClearedPreference>(`/account/preferences/${encodeURIComponent(preferenceType)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preference_value: preferenceValue, weight }) });
 export type Authentication = { access_token: string; profile: Profile };

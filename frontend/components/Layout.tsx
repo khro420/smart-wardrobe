@@ -119,6 +119,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   const changeProfile = (profileId: string) => {
+    if (!window.dispatchEvent(new Event("smart-wardrobe-before-wearer-change", { cancelable: true }))) return;
     rememberWearer(profileId, true);
     setSelectedProfileId(profileId);
     leaveHomepageFlow();

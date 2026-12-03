@@ -74,3 +74,14 @@ Preserve the immutable annotated `smart-wardrobe-pre-edit-modal` checkpoint at
 additive atomic-save changes if needed. Preserve the 1.6.1 colour-family reader,
 all current confirmation records, data, selectors and older rollback checkpoints.
 Do not reset Git, restore a database or delete evidence to roll back the modal.
+
+## Profile interface rollback
+
+If the user issues `ROLLBACK SMART WARDROBE TO PRE-PROFILE-UI-CLEANUP`, follow
+[docs/PROFILE_UI_CLEANUP.md](docs/PROFILE_UI_CLEANUP.md). Preserve the immutable
+annotated `smart-wardrobe-pre-profile-ui-cleanup` checkpoint at
+`aa49cb20d07bed6c0025bc1ab07bf8d983589787`. Restore only reviewed Profile UI
+hunks; the additive atomic preference API may remain for backward compatibility.
+Preserve all preferences, exact-outfit ratings, wearer records, configuration,
+historical evidence and earlier checkpoints. Never reset Git, restore a database
+or delete records to roll back the interface.

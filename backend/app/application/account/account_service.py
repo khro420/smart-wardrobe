@@ -1,4 +1,5 @@
 import json
+import hashlib
 import uuid
 import re
 import unicodedata
@@ -116,32 +117,37 @@ def upsert_preference(user_id: str, preference_type: str, preference_value: dict
     with connection() as conn:
         conn.execute("BEGIN IMMEDIATE")
         profile_service.require_active_profile(conn,user_id,profile_id)
-        if preference_value is None:
-            conn.execute("UPDATE user_preferences SET is_active=0, updated_at=? WHERE user_id=? AND profile_id=? AND preference_type=? AND is_active=1", (now, user_id, profile_id, preference_type))
-            return {"preference_type": preference_type, "preference_value": {"values": []}, "weight": weight, "is_active": False}
-        existing = conn.execute(
-            "SELECT id FROM user_preferences WHERE user_id=? AND profile_id=? AND preference_type=? AND is_active=1",
-            (user_id, profile_id, preference_type),
-        ).fetchone()
-        if existing:
-            conn.execute(
-                "UPDATE user_preferences SET preference_value_json=?, weight=?, source='user_profile', updated_at=? WHERE id=?",
-                (json.dumps(preference_value), weight, now, existing["id"]),
-            )
-            preference_id = existing["id"]
-        else:
-            preference_id = str(uuid.uuid4())
-            conn.execute(
-                "INSERT INTO user_preferences (id, user_id, profile_id, preference_type, preference_value_json, weight, source, is_active, created_at, updated_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, 'user_profile', 1, ?, ?)",
-                (preference_id, user_id, profile_id, preference_type, json.dumps(preference_value), weight, now, now),
-            )
-        # Project our committed operation under its write lock. A competing clear
-        # after commit must not turn this successful write into StopIteration/500.
-        saved = dict(conn.execute("SELECT * FROM user_preferences WHERE id=?", (preference_id,)).fetchone())
+        return _write_preference(conn, user_id, profile_id, preference_type, preference_value, weight, now)
+
+
+def _write_preference(conn, user_id, profile_id, preference_type, preference_value, weight, now):
+    if preference_value is None:
+        conn.execute("UPDATE user_preferences SET is_active=0, updated_at=? WHERE user_id=? AND profile_id=? AND preference_type=? AND is_active=1", (now, user_id, profile_id, preference_type))
+        return {"preference_type": preference_type, "preference_value": {"values": []}, "weight": weight, "is_active": False}
+    existing = conn.execute(
+        "SELECT id FROM user_preferences WHERE user_id=? AND profile_id=? AND preference_type=? AND is_active=1",
+        (user_id, profile_id, preference_type),
+    ).fetchone()
+    if existing:
+        conn.execute(
+            "UPDATE user_preferences SET preference_value_json=?, weight=?, source='user_profile', updated_at=? WHERE id=?",
+            (json.dumps(preference_value), weight, now, existing["id"]),
+        )
+        preference_id = existing["id"]
+    else:
+        preference_id = str(uuid.uuid4())
+        conn.execute(
+            "INSERT INTO user_preferences (id, user_id, profile_id, preference_type, preference_value_json, weight, source, is_active, created_at, updated_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, 'user_profile', 1, ?, ?)",
+            (preference_id, user_id, profile_id, preference_type, json.dumps(preference_value), weight, now, now),
+        )
+    # Project our committed operation under its write lock. A competing clear
+    # after commit must not turn this successful write into StopIteration/500.
+    saved = dict(conn.execute("SELECT * FROM user_preferences WHERE id=?", (preference_id,)).fetchone())
     return {"id": saved["id"], "preference_type": saved["preference_type"],
             "preference_value": json.loads(saved["preference_value_json"]),
             "weight": saved["weight"], "source": saved["source"], "is_active": bool(saved["is_active"])}
+
 
 
 def register(email: str, password: str, display_name: str, password_confirmation: str) -> dict:
@@ -167,3 +173,45 @@ def login(email: str, password: str) -> dict:
     if not user or user["account_status"] != "active" or not verify_password(password, user["password_hash"]):
         raise HTTPException(401, "Invalid email or password.")
     return {"access_token": issue_access_token(user["id"]), "profile": get_profile(user["id"])}
+
+
+CLOTHING_PREFERENCE_KINDS = ("colours", "styles", "garment_categories", "formality")
+
+
+def _clothing_preferences(conn, user_id, profile_id):
+    rows = conn.execute(
+        "SELECT * FROM user_preferences WHERE user_id=? AND profile_id=? "
+        "AND preference_type IN ('colours','styles','garment_categories','formality') ORDER BY id",
+        (user_id, profile_id),
+    ).fetchall()
+    # Include inactive revisions to detect clears and legacy API writes, including ABA.
+    revision = hashlib.sha256(json.dumps([user_id, profile_id, [dict(row) for row in rows]],
+        sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+    note = conn.execute("SELECT preference_value_json FROM user_preferences WHERE user_id=? AND profile_id=? "
+        "AND preference_type='style_note' AND is_active=1 ORDER BY id LIMIT 1", (user_id, profile_id)).fetchone()
+    legacy_note = json.loads(note[0]).get("value") if note else None
+    return {"profile_id": profile_id, "revision": revision, "legacy_style_note": legacy_note, "preferences": [
+        {"id": r["id"], "preference_type": r["preference_type"],
+         "preference_value": json.loads(r["preference_value_json"]), "weight": r["weight"],
+         "source": r["source"], "is_active": True} for r in rows if r["is_active"]]}
+
+
+def clothing_preferences(user_id, profile_id):
+    with connection() as conn:
+        profile_service.require_active_profile(conn, user_id, profile_id)
+        return _clothing_preferences(conn, user_id, profile_id)
+
+
+def save_clothing_preferences(user_id, profile_id, expected_revision, groups):
+    # Validate the complete draft before opening a write transaction.
+    prepared = {kind: (validated_preference(user_id, kind, groups[kind].preference_value,
+        groups[kind].weight), groups[kind].weight) for kind in CLOTHING_PREFERENCE_KINDS}
+    with connection() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        profile_service.require_active_profile(conn, user_id, profile_id)
+        if _clothing_preferences(conn, user_id, profile_id)["revision"] != expected_revision:
+            raise HTTPException(409, "Your clothing preferences changed. Reload the latest information before saving. Your edits are retained.")
+        now = utcnow()
+        for kind, (value, weight) in prepared.items():
+            _write_preference(conn, user_id, profile_id, kind, value, weight, now)
+        return _clothing_preferences(conn, user_id, profile_id)

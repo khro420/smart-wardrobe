@@ -144,3 +144,28 @@ def wardrobe_profile_details(wardrobe_profile_id: str,user_id: str = Depends(cur
 def update_wardrobe_profile_details(wardrobe_profile_id: str,body: WardrobeProfileDetailsUpdate,user_id: str = Depends(current_user_id),x_wardrobe_profile_id: str | None = Header(default=None)) -> dict:
     from app.application.wardrobe import profile_details_service
     return profile_details_service.update(user_id,wardrobe_profile_id,body.model_dump(),x_wardrobe_profile_id)
+
+
+class ClothingPreferenceGroups(BaseModel):
+    model_config = {"extra": "forbid"}
+    colours: PreferenceUpsert
+    styles: PreferenceUpsert
+    garment_categories: PreferenceUpsert
+    formality: PreferenceUpsert
+
+
+class ClothingPreferencesUpdate(BaseModel):
+    model_config = {"extra": "forbid"}
+    expected_revision: str = Field(pattern=r"^[0-9a-f]{64}$")
+    groups: ClothingPreferenceGroups
+
+
+@router.get("/clothing-preferences")
+def clothing_preferences(user_id: str = Depends(current_user_id), wardrobe_profile_id: str = Depends(active_profile_id)) -> dict:
+    return account_service.clothing_preferences(user_id, wardrobe_profile_id)
+
+
+@router.put("/clothing-preferences")
+def save_clothing_preferences(body: ClothingPreferencesUpdate, user_id: str = Depends(current_user_id), wardrobe_profile_id: str = Depends(active_profile_id)) -> dict:
+    return account_service.save_clothing_preferences(user_id, wardrobe_profile_id, body.expected_revision,
+        {kind: getattr(body.groups, kind) for kind in account_service.CLOTHING_PREFERENCE_KINDS})
