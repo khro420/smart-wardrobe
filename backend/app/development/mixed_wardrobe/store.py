@@ -7,6 +7,14 @@ import json,hashlib,hmac,sqlite3,uuid
 from app.development.main_fixture.store import Store as BaseStore,FixtureError,MAX_PROOF
 from .core import VERSION,ORIGIN,encoded,digest,select,GRAMMAR_SHA
 PROFILE='phase2nd_mixed_v1'
+
+
+def _semantic_failure(error):
+    from app.application.nlp.cpu_resource_guard import SemanticResourceUnavailable
+    return FixtureError('SemanticResourceUnavailable' if isinstance(error, SemanticResourceUnavailable)
+                        else 'SemanticInterpreterUnavailable', 503)
+
+
 SCHEMA="""CREATE TABLE IF NOT EXISTS phase2nd_mixed_proofs (
  id TEXT PRIMARY KEY,owner_id TEXT NOT NULL REFERENCES users(id),wearer_id TEXT NOT NULL REFERENCES wardrobe_profiles(id),
  receipt TEXT NOT NULL,fingerprint TEXT NOT NULL,parent_id TEXT REFERENCES phase2nd_mixed_proofs(id),ordinal INTEGER NOT NULL,
@@ -372,7 +380,7 @@ class Store(BaseStore):
             from .semantic_model import ModelUnavailable
             propose=self.proposer(version)
             try:proposal=pp['semantic_proposal'] if parent_id else propose(raw)
-            except ModelUnavailable as error:raise FixtureError('SemanticInterpreterUnavailable',503) from error
+            except ModelUnavailable as error:raise _semantic_failure(error) from error
             options['_semantic_proposal']=proposal
         decision=self.select_version(version,catalog,raw,wearer,engine,seen=self.seen(seen),floor=floor,**options)
         if decision['status']!='Selected': return {'synthetic':True,'decision':decision,'persisted':False}
@@ -394,7 +402,7 @@ class Store(BaseStore):
                 # later reconstructs the signed frozen interpretation, not a
                 # potentially different model result on another machine.
                 try:reconstructed=propose(raw)
-                except ModelUnavailable as error:raise FixtureError('SemanticInterpreterUnavailable',503) from error
+                except ModelUnavailable as error:raise _semantic_failure(error) from error
                 if reconstructed!=proposal:raise FixtureError('SemanticInterpretationChanged')
             independent=self.select_version(version,fresh,raw,wearer,independent=True,seen=self.seen(seen),floor=floor,**options)
             if independent!=decision: raise FixtureError('IndependentFixtureWriteMismatch')
