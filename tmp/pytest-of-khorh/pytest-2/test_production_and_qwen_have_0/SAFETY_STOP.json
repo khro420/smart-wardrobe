@@ -1,0 +1,67 @@
+{
+  "reason": "Sustained external GPU-engine activity detected; engine activity does not establish model inference",
+  "time": 1796342030.220941,
+  "owned_pid": null,
+  "activity_at_stop": [
+    {
+      "sample_time": 1796342030.220941,
+      "received_at": 1796342030.220941,
+      "valid": true,
+      "peak_percent": 0.27,
+      "global_valid": true,
+      "global_counter_count": 1,
+      "requested_ids": [
+        54976,
+        99
+      ],
+      "observed_gpu_pids": [
+        99
+      ],
+      "counter_count": 1,
+      "samples": [
+        {
+          "instance": "pid_99_luid_0_engtype_3D",
+          "pid": 99,
+          "scope": "external",
+          "engine_type": "3D",
+          "percent": 0.27,
+          "status": 0
+        }
+      ],
+      "diagnostic_samples_truncated": false,
+      "quiet_intervals": 0,
+      "active_intervals": 1
+    },
+    {
+      "sample_time": 1796342030.220941,
+      "received_at": 1796342030.220941,
+      "valid": true,
+      "peak_percent": 0.27,
+      "global_valid": true,
+      "global_counter_count": 1,
+      "requested_ids": [
+        54976,
+        99
+      ],
+      "observed_gpu_pids": [
+        99
+      ],
+      "counter_count": 1,
+      "samples": [
+        {
+          "instance": "pid_99_luid_0_engtype_3D",
+          "pid": 99,
+          "scope": "external",
+          "engine_type": "3D",
+          "percent": 0.27,
+          "status": 0
+        }
+      ],
+      "diagnostic_samples_truncated": false,
+      "quiet_intervals": 0,
+      "active_intervals": 2
+    }
+  ],
+  "jobs_at_stop": [],
+  "helpers_at_stop": {}
+}

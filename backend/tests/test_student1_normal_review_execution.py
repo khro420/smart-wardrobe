@@ -62,6 +62,48 @@ def test_normal_snapshot_failure_releases_request_barrier(normal,monkeypatch):
     assert shared._ACTIVE is None
 
 
+def test_review_restarts_complete_snapshot_after_gpu_process_exits(normal,monkeypatch):
+    import psutil
+    calls=[]
+    def capture():
+        calls.append(1)
+        if len(calls)==1:
+            error=psutil.NoSuchProcess(25640)
+            error.preparation_diagnostics={'stage':'gpu_process_identity'}
+            raise error
+        return deepcopy(normal.snapshot)
+    monkeypatch.setattr(shared,'capture_snapshot',capture)
+    run=create(normal)
+    assert len(calls)==2 and run.snapshot==normal.snapshot
+    run.release()
+
+
+def test_review_process_exit_retry_is_bounded_and_releases_barrier(normal,monkeypatch):
+    import psutil
+    calls=[]
+    def capture():
+        calls.append(1)
+        error=psutil.NoSuchProcess(25640)
+        error.preparation_diagnostics={'stage':'gpu_process_identity'}
+        raise error
+    monkeypatch.setattr(shared,'capture_snapshot',capture)
+    with pytest.raises(psutil.NoSuchProcess):create(normal)
+    assert len(calls)==r._SNAPSHOT_ATTEMPTS and shared._ACTIVE is None and not r._RUNS
+
+
+def test_review_does_not_retry_other_monitoring_errors(normal,monkeypatch):
+    import psutil
+    calls=[]
+    def capture():
+        calls.append(1)
+        error=psutil.NoSuchProcess(25640)
+        error.preparation_diagnostics={'stage':'backend_identity'}
+        raise error
+    monkeypatch.setattr(shared,'capture_snapshot',capture)
+    with pytest.raises(psutil.NoSuchProcess):create(normal)
+    assert len(calls)==1 and shared._ACTIVE is None
+
+
 def test_destination_failure_cannot_leave_coordination_reserved(normal,monkeypatch):
     monkeypatch.setattr(Path,'resolve',lambda self:(_ for _ in ()).throw(OSError('unavailable destination')))
     with pytest.raises(OSError,match='unavailable destination'):create(normal)
@@ -126,6 +168,29 @@ def test_context_changes_record_exact_private_inventory_and_proof(normal,monkeyp
     run.retain(guard);run.release()
     retained=json.loads((run.destination/'guard.json').read_text())
     assert retained['monitoring_failure']==run.monitoring_failure
+
+
+def test_slow_worker_scan_does_not_block_activity_lock(normal,monkeypatch):
+    from threading import Event,Thread
+    run=create(normal);entered=Event();release=Event();errors=[]
+    def scan(*args,**kwargs):
+        entered.set()
+        if not release.wait(5):raise RuntimeError('test scan timeout')
+    monkeypatch.setattr(r.runtime,'check_model_workers',scan)
+    with LOCAL_LOCK,_GPU_LOCK,r.runtime.execution_lease():
+        guard=g.Guard.for_student1_review(normal.tmp,normal.snapshot['backend'],run,monitor_job=None,additional_activity={99:2.})
+        def check():
+            try:run.check(guard)
+            except Exception as exc:errors.append(exc)
+        thread=Thread(target=check);thread.start()
+        try:
+            assert entered.wait(3)
+            assert guard.lock.acquire(timeout=1), 'worker scan blocked GPU telemetry'
+            guard.lock.release()
+        finally:
+            release.set();thread.join(5)
+        assert not thread.is_alive() and not errors
+    run.release()
 
 
 def test_normal_readiness_reports_same_policy_without_upload_or_reservation(normal):

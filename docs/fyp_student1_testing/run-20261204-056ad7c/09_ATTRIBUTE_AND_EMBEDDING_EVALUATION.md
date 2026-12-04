@@ -1,0 +1,3 @@
+# Attributes and embeddings
+
+Historical SigLIP evaluation `backend/runs/embeddings/results.json`: 104 validation crops, 8 per class, leave-one-out top-1 same-category retrieval 0.47115384615384615; historical result, not fresh inference or evidence active recommendations use embeddings. Historical `backend/runs/attributes/results.json` used 39 colour samples with one reviewer and predictions hidden during labelling. Historical `backend/runs/fashionpedia_attributes/results.json` has 30 observations per field; a 2,000-step training record exists. Fresh comprehensive attribute, retrieval and classifier inference was not run. No independent new human labels were created.

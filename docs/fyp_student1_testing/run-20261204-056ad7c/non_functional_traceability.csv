@@ -1,0 +1,17 @@
+requirement,description,status,evidence,limitations
+NFR-01,API Performance,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-02,AI Performance,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-03,Security,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-04,Privacy,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-05,Reliability,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-06,Usability,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-07,User Feedback,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-08,Accessibility,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-09,Maintainability,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-10,Compatibility,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-11,Capacity,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-12,Reproducibility,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-13,Model Availability,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-14,Group Image Integrity,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-15,Evidence Integrity,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed
+NFR-16,Experimental Reproducibility,NOT RUN,See 05_NON_FUNCTIONAL_REQUIREMENTS_EVALUATION.md; exact mapping outstanding,Requirement-specific acceptance not assessed

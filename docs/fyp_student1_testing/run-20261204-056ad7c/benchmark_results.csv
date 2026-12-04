@@ -1,0 +1,3 @@
+name,value,unit,provenance
+64-image YOLO val total,6.272601000033319,seconds,FRESH REAL-MODEL EXECUTION
+YOLO peak allocated,383813632,bytes,FRESH REAL-MODEL EXECUTION

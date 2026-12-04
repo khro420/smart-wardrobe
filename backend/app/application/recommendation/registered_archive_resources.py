@@ -5,6 +5,10 @@ from .attribute_support import accepts_resources as current_or_legacy
 
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ performance=Path(__file__).with_name('config').joinpath('registered_pre_context_performance_resources.v1.json').read_bytes()
+ if hashlib.sha256(performance).hexdigest()!='ba6b1c54cdd33bdca5c194eff66bcdc4a49593e91abb272c31f8cc7e37a191ae':raise ValueError('Changed pre-performance checkpoint authority')
+ saved_performance=json.loads(performance)['resources']
+ if version in saved_performance and value==saved_performance[version]:return True
  attribute=Path(__file__).with_name('config').joinpath('registered_pre_attribute_resources.v1.json').read_bytes()
  if hashlib.sha256(attribute).hexdigest()!='d183e4cbe0ed5f14eb82159d9f0967caca5efe6a4630ff77c3274d4420931e25':raise ValueError('Changed pre-attribute checkpoint authority')
  pinned_attribute=json.loads(attribute)['resources']

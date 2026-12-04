@@ -1,0 +1,24 @@
+{
+  "time": 1000.0,
+  "model_execution": false,
+  "worker_spawned": false,
+  "authorized": false,
+  "exception_type": "RuntimeError",
+  "message": "PRIVATE_MONITOR_FAILURE",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 297, in prepare\n    stage='metadata_snapshot';snapshot=capture_snapshot()\n                                       ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py\", line 493, in fail\n    calls.append(True);raise RuntimeError('PRIVATE_MONITOR_FAILURE')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: PRIVATE_MONITOR_FAILURE\n",
+  "failing_function": "fail",
+  "failing_file": "C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py",
+  "failing_line": 493,
+  "diagnostics": {
+    "stage": "metadata_snapshot",
+    "resources": [
+      {
+        "sampled_at": 893895.906,
+        "available_ram_gib": 9,
+        "commit_headroom_gib": 12,
+        "cpu_percent": 18.8,
+        "preload_ram_sufficient": true
+      }
+    ]
+  }
+}

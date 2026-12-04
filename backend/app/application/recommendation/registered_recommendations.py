@@ -80,6 +80,8 @@ def restore_rows(catalog,gender):
     if catalog.get('resources')==practical.resources():return practical.restore_rows(catalog,gender)
     if catalog.get('resources')==general.resources():return general.restore_rows(catalog,gender)
     from .registered_archive_resources import accepts_resources as archive
+    if archive(catalog.get('resources'),shopping.resources(),shopping.VERSION):return shopping.restore_rows(catalog,gender)
+    if archive(catalog.get('resources'),attributes.resources(),attributes.VERSION):return attributes.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),category.resources(),category.VERSION):return category.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),manual.resources(),manual.VERSION):return manual.restore_rows(catalog,gender)
     if archive(catalog.get('resources'),historical.resources(),historical.VERSION):return historical.restore_rows(catalog,gender)

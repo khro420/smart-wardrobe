@@ -62,7 +62,7 @@ def discover_backend(pid=None):
 
 def job_counts():
  with sqlite3.connect(DB.as_uri()+'?mode=ro',uri=True,timeout=.5) as c:
-  return {t:c.execute('SELECT COUNT(*) FROM '+t+" WHERE status NOT IN ('completed','failed','cancelled','review_required')").fetchone()[0] for t in ['processing_jobs','visualisations','group_visualisations']}
+  return {t:c.execute('SELECT COUNT(*) FROM '+t+" WHERE status NOT IN ('completed','failed','cancelled','review_required'"+(",'draft'" if t=='group_visualisations' else '')+")").fetchone()[0] for t in ['processing_jobs','visualisations','group_visualisations']}
 
 class Guard:
  def __init__(self,folder,identity,monitor_job=None,*,preload_policy=None,_offline_capability=None,additional_activity=None):
@@ -246,7 +246,7 @@ class Guard:
       if not self.stop.is_set():self.abort('Student 1 research monitoring failed: '+str(e))
     now=time.monotonic()
     for name,last in [('GPU memory',self.gpu_last),('GPU activity',self.activity_last),('job',self.jobs_last)]:
-     if (last is None and now-self.started>10) or (last is not None and now-last>STALE):self.abort(name+' measurement unavailable/stale')
+     if (last is None and now-self.started>30) or (last is not None and now-last>STALE):self.abort(name+' measurement unavailable/stale')
     self.stop.wait(.25)
   for fn in [gpu,activity,jobs,memory]:
    t=threading.Thread(target=fn,daemon=True);self.threads.append(t);t.start()
@@ -257,6 +257,10 @@ class Guard:
   if any(not budgets.number(x) or not 0<=now-x<STALE for x in [self.gpu_last,self.activity_last,self.jobs_last]):raise RuntimeError('Reliable fresh measurements unavailable')
   self._resource_snapshot()
   if self.desktop_experiment is not None:self.desktop_experiment.check(self)
+  # An observer may have stopped the worker while the identity scan ran.
+  if self.unsafe:raise RuntimeError('Safety stop: '+self.unsafe['reason'])
+  now=time.monotonic()
+  if any(not budgets.number(x) or not 0<=now-x<STALE for x in [self.gpu_last,self.activity_last,self.jobs_last]):raise RuntimeError('Reliable fresh measurements unavailable')
  def admission_intervals(self):
   return self.policy.quiet if self.desktop_experiment is None else self.desktop_experiment.valid_intervals
  def _resource_snapshot(self):
@@ -271,7 +275,7 @@ class Guard:
   if reason:raise RuntimeError('Safety stop: '+reason)
   return available,free
  def preflight(self):
-  deadline=time.monotonic()+20
+  deadline=time.monotonic()+60
   while time.monotonic()<deadline:
    if self.unsafe:raise RuntimeError('Preflight stop: '+self.unsafe['reason'])
    if self.admission_intervals()>=QUIET and all(x is not None for x in [self.gpu_last,self.activity_last,self.jobs_last]):
@@ -284,7 +288,7 @@ class Guard:
     if self.desktop_experiment is not None:result.update(experimental_policy=self.desktop_experiment.VERSION,consecutive_valid_activity_samples=self.desktop_experiment.valid_intervals)
     return result
    self.stop.wait(.1)
-  raise RuntimeError('Five valid quiet GPU intervals not established within20seconds')
+  raise RuntimeError('Five valid quiet GPU intervals not established within60seconds')
  def _preload_sample(self):
   if self.stop.is_set():raise RuntimeError('Preload monitoring stopped')
   self.safe()

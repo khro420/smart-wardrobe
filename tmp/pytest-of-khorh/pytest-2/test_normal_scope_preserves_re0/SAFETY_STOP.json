@@ -1,0 +1,42 @@
+{
+  "reason": "Explicit foreign GPU compute activity",
+  "time": 1796342029.8140094,
+  "owned_pid": null,
+  "activity_at_stop": [
+    {
+      "sample_time": 1796342029.8120093,
+      "received_at": 1796342029.8120093,
+      "valid": true,
+      "peak_percent": 0.27,
+      "global_valid": true,
+      "global_counter_count": 1,
+      "requested_ids": [
+        54976,
+        99
+      ],
+      "observed_gpu_pids": [
+        99
+      ],
+      "counter_count": 1,
+      "samples": [
+        {
+          "instance": "pid_99_luid_0_engtype_Compute_0",
+          "pid": 99,
+          "scope": "external",
+          "engine_type": "Compute_0",
+          "percent": 0.27,
+          "status": 0
+        }
+      ],
+      "diagnostic_samples_truncated": false,
+      "quiet_intervals": 0,
+      "active_intervals": 1,
+      "experimental_policy": "student1-review-desktop-1.0.0",
+      "valid_intervals": 0,
+      "original_policy_reason": null,
+      "original_policy_would_admit": false
+    }
+  ],
+  "jobs_at_stop": [],
+  "helpers_at_stop": {}
+}

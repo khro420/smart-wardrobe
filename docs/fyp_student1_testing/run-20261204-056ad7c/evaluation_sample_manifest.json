@@ -1,0 +1,119 @@
+{
+  "subset_seed": 20261204,
+  "sample_ids": [
+    "023941.jpg",
+    "016065.jpg",
+    "000257.jpg",
+    "011557.jpg",
+    "002715.jpg",
+    "006689.jpg",
+    "025230.jpg",
+    "005649.jpg",
+    "003281.jpg",
+    "017301.jpg",
+    "027326.jpg",
+    "018359.jpg",
+    "006676.jpg",
+    "012192.jpg",
+    "005764.jpg",
+    "018070.jpg",
+    "021059.jpg",
+    "010991.jpg",
+    "028847.jpg",
+    "000690.jpg",
+    "012180.jpg",
+    "020566.jpg",
+    "002492.jpg",
+    "029262.jpg",
+    "019432.jpg",
+    "031829.jpg",
+    "012191.jpg",
+    "005937.jpg",
+    "029312.jpg",
+    "022647.jpg",
+    "030741.jpg",
+    "012357.jpg",
+    "019324.jpg",
+    "000270.jpg",
+    "015314.jpg",
+    "016406.jpg",
+    "018082.jpg",
+    "031421.jpg",
+    "013075.jpg",
+    "006430.jpg",
+    "000081.jpg",
+    "018519.jpg",
+    "009726.jpg",
+    "029246.jpg",
+    "008783.jpg",
+    "025721.jpg",
+    "005334.jpg",
+    "016355.jpg",
+    "001476.jpg",
+    "018777.jpg",
+    "023227.jpg",
+    "006550.jpg",
+    "002563.jpg",
+    "000562.jpg",
+    "030573.jpg",
+    "027825.jpg",
+    "031382.jpg",
+    "008618.jpg",
+    "018864.jpg",
+    "019322.jpg",
+    "006147.jpg",
+    "012683.jpg",
+    "006632.jpg",
+    "019896.jpg"
+  ],
+  "smoke_rows": [
+    {
+      "image_name": "000001.jpg",
+      "image_sha256": "3c636625b0b7171fb46550ec67a2d57fa19ea4444221ec97fb1c8947723cefb0",
+      "detections": 3,
+      "has_masks": true,
+      "classes": [
+        12,
+        4,
+        0
+      ],
+      "wall_seconds_including_first_call_setup": 3.370788599946536,
+      "model_speed_ms": {
+        "preprocess": 48.90390008222312,
+        "inference": 8.354200050234795,
+        "postprocess": 37.26510005071759
+      }
+    },
+    {
+      "image_name": "000002.jpg",
+      "image_sha256": "0d4ed3417bda800e8cdc23c4159613cdf3dd37e1871e2790b474241680fa7980",
+      "detections": 2,
+      "has_masks": true,
+      "classes": [
+        12,
+        0
+      ],
+      "wall_seconds_including_first_call_setup": 0.03719539998564869,
+      "model_speed_ms": {
+        "preprocess": 1.7878999933600426,
+        "inference": 8.974299998953938,
+        "postprocess": 2.1112000104039907
+      }
+    },
+    {
+      "image_name": "000003.jpg",
+      "image_sha256": "cb2dfd14450b50f15bcc5b980d1a364c8c1b6ad0791386d8d2a4f7c7db04009e",
+      "detections": 1,
+      "has_masks": true,
+      "classes": [
+        9
+      ],
+      "wall_seconds_including_first_call_setup": 0.01679999998304993,
+      "model_speed_ms": {
+        "preprocess": 1.3794000260531902,
+        "inference": 8.468500105664134,
+        "postprocess": 3.305200021713972
+      }
+    }
+  ]
+}

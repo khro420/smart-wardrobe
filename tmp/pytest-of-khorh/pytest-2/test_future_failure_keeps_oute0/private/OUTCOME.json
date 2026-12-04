@@ -1,0 +1,20 @@
+{
+  "state": "failed",
+  "experiment_id": "E187CPUONLY",
+  "cleanup": {
+    "verified": true,
+    "remaining_owned": [],
+    "unverifiable": [],
+    "local_lock_held": false,
+    "gpu_lock_held": false,
+    "lease_exists": false,
+    "post_cleanup_resources": {
+      "available_ram_gib": 9,
+      "commit_headroom_gib": 12,
+      "gpu_free_mib": 4096
+    },
+    "post_cleanup_telemetry_available": true
+  },
+  "full_pipeline_returned": false,
+  "production_activation": false
+}

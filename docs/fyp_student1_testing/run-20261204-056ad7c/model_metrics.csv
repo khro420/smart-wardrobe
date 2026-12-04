@@ -1,0 +1,9 @@
+source,metric,value,provenance
+fresh 64-image validation,precision,0.7850011799001412,FRESH REAL-MODEL EXECUTION
+fresh 64-image validation,recall,0.741576261236322,FRESH REAL-MODEL EXECUTION
+fresh 64-image validation,map50,0.8349604474859741,FRESH REAL-MODEL EXECUTION
+fresh 64-image validation,map50_95,0.6510118092925695,FRESH REAL-MODEL EXECUTION
+historical full validation,precision,0.67847,HISTORICAL RECORDED RESULT
+historical full validation,recall,0.76169,HISTORICAL RECORDED RESULT
+historical full validation,map50,0.73242,HISTORICAL RECORDED RESULT
+historical full validation,map50_95,0.55956,HISTORICAL RECORDED RESULT

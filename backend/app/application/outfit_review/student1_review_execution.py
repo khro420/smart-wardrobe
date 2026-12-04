@@ -22,11 +22,29 @@ PROFILE='monitored_desktop_v1'
 ENVIRONMENT='SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION'
 _RUNS={}
 _RUNS_LOCK=RLock()
+_SNAPSHOT_ATTEMPTS=3
 
 
 def enabled():
     return (os.getenv('SMART_WARDROBE_ENVIRONMENT','').lower()=='development'
         and os.getenv(ENVIRONMENT)==PROFILE)
+
+
+def _capture_review_snapshot():
+    """Restart the complete preflight if a sampled GPU PID exits mid-scan.
+
+    Every retry obtains five new activity intervals and rechecks ownership,
+    resources and jobs. No retry occurs after model execution has started.
+    """
+    from app.development import student1_desktop_experiment as shared
+    for attempt in range(_SNAPSHOT_ATTEMPTS):
+        try:
+            return shared.capture_snapshot()
+        except psutil.NoSuchProcess as error:
+            details=getattr(error,'preparation_diagnostics',{})
+            if details.get('stage')!='gpu_process_identity' or attempt+1==_SNAPSHOT_ATTEMPTS:
+                raise
+    raise RuntimeError('Review GPU snapshot unavailable')
 
 
 class ReviewRun:
@@ -45,7 +63,7 @@ class ReviewRun:
             shared._ACTIVE=self
         try:
             with _RUNS_LOCK:_RUNS[self.key]=self
-            self.snapshot=shared.capture_snapshot()  # Metadata only, under real runner coordination.
+            self.snapshot=_capture_review_snapshot()  # Metadata only, under real runner coordination.
             if self.is_cancelled():raise RuntimeError('User cancelled review extraction')
         except BaseException:self.release();raise
         self.pid=os.getpid();self.guard=None;self.probe=None;self.last_check=0
@@ -103,12 +121,21 @@ class ReviewRun:
         from app.development.student1_desktop_experiment import backend_listener,coordinator_coverage
         stage='coordinator_identity';contexts=set(self.snapshot['contexts']);now=None;proofs=[]
         try:
+            # Process enumeration can take seconds on a busy Windows desktop.
+            # Do not hold the activity-reader lock while enumerating: a delayed
+            # GPU sample must still meet the unchanged freshness requirement.
             with guard.lock:
-                if guard.stop.is_set():return  # Intentional monitor shutdown, before the acknowledged worker exit.
+                if guard.stop.is_set() or guard.unsafe:return
+                worker=guard.proc
+                active=worker is not None and worker.poll() is None
+            stage='model_worker_scan'
+            runtime.check_model_workers(worker.pid if active else None,owned_job=guard.monitor_job if active else None)
+            with guard.lock:
+                if guard.stop.is_set() or guard.unsafe:return
+                if guard.proc is not worker or (worker is not None and (worker.poll() is None)!=active):
+                    raise RuntimeError('Worker state changed during model-worker scan')
+                stage='coordinator_identity'
                 backend_listener();coordinator_coverage()
-                active=guard.proc is not None and guard.proc.poll() is None
-                stage='model_worker_scan'
-                runtime.check_model_workers(guard.proc.pid if active else None,owned_job=guard.monitor_job if active else None)
                 stage='student1_job_scan'
                 if any(g.job_counts().values()):raise RuntimeError('Active Student 1/VTON job')
                 stage='gpu_context_inventory'
@@ -202,7 +229,6 @@ def cancel(destination):
 def readiness():
     """Same metadata policy as execution, without a photo/lease/worker/reservation."""
     from .readiness import CHECK_LOCK,coordination
-    from app.development.student1_desktop_experiment import capture_snapshot
     result=dict(version='student1-review-readiness-1.0.0',activity_policy=PROFILE,status='unable_to_verify',ready=False,
         checked_at=time.time(),informational_only=True,resources_reserved=False,attempt_consumed=False,extraction_rechecks=True,
         checks=dict(ram=dict(met=None,available_gib=None,required_gib=8),gpu_memory=dict(met=None,free_mib=None,required_mib=512),
@@ -210,7 +236,7 @@ def readiness():
         diagnostics=dict(contributors=[]))
     if not CHECK_LOCK.acquire(blocking=False):return result
     try:
-        snapshot=capture_snapshot();resources=snapshot['resources'][-1];counts=g.job_counts();busy=coordination()
+        snapshot=_capture_review_snapshot();resources=snapshot['resources'][-1];counts=g.job_counts();busy=coordination()
         checks=result['checks'];checks['ram'].update(met=resources['available_ram_gib']>=8,available_gib=round(resources['available_ram_gib'],2))
         checks['gpu_memory'].update(met=resources['gpu_free_mib']>=512,free_mib=resources['gpu_free_mib'])
         checks['jobs'].update(met=not any(counts.values()),active_count=sum(counts.values()));checks['coordination']['met']=not busy

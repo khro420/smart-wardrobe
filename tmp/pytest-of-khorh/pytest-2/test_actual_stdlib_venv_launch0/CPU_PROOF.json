@@ -1,0 +1,24 @@
+{
+  "launcher": {
+    "pid": 39376,
+    "identity": [
+      134408156339875186,
+      1796342033.9875185
+    ]
+  },
+  "interpreter": {
+    "pid": 51780,
+    "created": 1796342034.101634,
+    "parent": 39376
+  },
+  "creationflags": "CREATE_SUSPENDED | CREATE_NO_WINDOW",
+  "before_execution_attached": true,
+  "separate_interpreter_pid": true,
+  "model_scan": "mock inventory; both owned",
+  "gpu_scan": "mock context inventory; both owned",
+  "backend_tree": "actual tree; verified job/birth/ancestry",
+  "model_execution": false,
+  "owned_job_closed": true,
+  "launcher_exit": 0,
+  "interpreter_exit_verified": true
+}

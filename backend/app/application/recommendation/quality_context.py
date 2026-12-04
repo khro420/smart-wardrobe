@@ -35,13 +35,23 @@ class QualityContextEvaluator(GeneralContextEvaluator):
         if mapper_profile is not None:
             from .practical_evidence import practical_mapper
             self.mapper=self.legacy.mapper=self.resolver.mapper=practical_mapper()
+        # Each generator/verifier constructs its own evaluator. Resolve the
+        # immutable request policy once per evaluator, never across passes.
+        self._quality_objective_request=None
+        self._quality_objective=None
+
+    def _objective_for(self,request):
+        if self._quality_objective_request != request:
+            self._quality_objective=ContextRelevancePolicy.load(bundle_id=request.context.bundle_id).resolve(request).objective
+            self._quality_objective_request=request
+        return self._quality_objective
 
     def summary(self,request):
         result=super().summary(request)
         result['quality_policy_sha256']=POLICY_HASH
         result['legacy_evidence_contract']=result.get('evidence_contract')
         result['evidence_contract']='qualified_style_set_quality_v1'
-        objective=ContextRelevancePolicy.load(bundle_id=request.context.bundle_id).resolve(request).objective
+        objective=self._objective_for(request)
         if objective is not None and request.context.dress_code.state!='Known' and request.context.formality.state!='Known' and request.formality is None:
             old=result.get('policy_note')
             note='No dress code was supplied. The recorded appearance target guides ranking; it does not exclude other qualified known styles or establish event compliance.'
@@ -72,7 +82,7 @@ class QualityContextEvaluator(GeneralContextEvaluator):
         # Explicit codes/formality require actual matching recorded labels.
         inferred=self.inferred_interview_default(request)
         explicit=request.context.dress_code.state=='Known' or request.context.formality.state=='Known' or request.formality is not None and not inferred
-        objective=ContextRelevancePolicy.load(bundle_id=request.context.bundle_id).resolve(request).objective
+        objective=self._objective_for(request)
         implicit=not explicit and field=='occasion' and objective is not None
         # The inferred appearance objective ranks a known style; it is not an
         # unstated mandatory style ban. Exact/adjacent/other earn 1/3/4/0 in R.

@@ -158,7 +158,7 @@ def graphics_frame(frame,valid,expected,instances=None):
     case_map=str.maketrans('ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')
     approved=None if instances is None else {name.translate(case_map) for name in instances}
     for row in rows:
-        name=row['instance'];match=re.fullmatch(r'pid_(\d+)_.+_engtype_(\S+)',name)
+        name=row['instance'];match=re.fullmatch(r'pid_(\d+)_.+_engtype_(\S*)',name)
         percent=row['percent']
         if (match is None or int(match[1]) not in expected or row['status'] not in (0,1)
                 or type(percent) not in (int,float) or not math.isfinite(percent) or percent<0):

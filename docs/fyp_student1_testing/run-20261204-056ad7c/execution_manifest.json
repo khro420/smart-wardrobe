@@ -1,0 +1,21 @@
+{
+  "status": "incomplete",
+  "commit": "056ad7c7f5aaf4794e555a883a7215a0f4d222a3",
+  "uncommitted_changes": "present before run",
+  "baseline": {
+    "tests": 48,
+    "passed": 34,
+    "failed": 14,
+    "evidence": "raw/student1-baseline-isolated.xml"
+  },
+  "current_wearer_regression": "1 passed; mocked model",
+  "fresh_gpu_subset": "complete: 64 of 32153 validation images",
+  "dataset_inventory": "complete_bounded_inventory",
+  "full_gpu_validation": "NOT RUN",
+  "vtoff_gpu": "NOT RUN",
+  "catvton_gpu": "NOT RUN",
+  "group_gpu": "NOT RUN",
+  "browser_e2e": "NOT RUN",
+  "coverage": "NOT RUN",
+  "traceability": "provisional; not full acceptance"
+}

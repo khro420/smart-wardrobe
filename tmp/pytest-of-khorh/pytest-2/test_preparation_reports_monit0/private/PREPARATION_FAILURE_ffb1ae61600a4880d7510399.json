@@ -1,0 +1,36 @@
+{
+  "time": 1000.0,
+  "model_execution": false,
+  "worker_spawned": false,
+  "authorized": false,
+  "exception_type": "RuntimeError",
+  "message": "CPU_MOCK_PROBE_UNAVAILABLE",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 297, in prepare\n    stage='metadata_snapshot';snapshot=capture_snapshot()\n                                       ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 203, in capture_snapshot\n    with WindowsProbe() as probe:\n         ^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py\", line 542, in __enter__\n    def __enter__(self):raise RuntimeError('CPU_MOCK_PROBE_UNAVAILABLE')\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: CPU_MOCK_PROBE_UNAVAILABLE\n",
+  "failing_function": "__enter__",
+  "failing_file": "C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py",
+  "failing_line": 542,
+  "diagnostics": {
+    "stage": "monitor_initialization",
+    "pid": 54976,
+    "started_at": 1796342032.3286572,
+    "frames": [],
+    "model_execution": false,
+    "worker_spawned": false,
+    "lease_acquired": false,
+    "backend": {
+      "pid": 54976,
+      "created": 1.0,
+      "children": {},
+      "exe": "CPU_TEST_BACKEND"
+    },
+    "resources": [
+      {
+        "sampled_at": 893895.984,
+        "available_ram_gib": 9,
+        "commit_headroom_gib": 12,
+        "cpu_percent": 62.5,
+        "preload_ram_sufficient": true
+      }
+    ]
+  }
+}

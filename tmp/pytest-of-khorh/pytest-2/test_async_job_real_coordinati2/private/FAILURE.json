@@ -1,0 +1,7 @@
+{
+  "type": "TimeoutError",
+  "message": "worker timeout",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 385, in execute\n    result=runtime.Student1Extractor(experiment=session)(png,binding,lambda _:None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py\", line 589, in __call__\n    if failure:raise failure\n               ^^^^^^^^^^^^^\nTimeoutError: worker timeout\n",
+  "activity_failure": null,
+  "diagnostics": null
+}

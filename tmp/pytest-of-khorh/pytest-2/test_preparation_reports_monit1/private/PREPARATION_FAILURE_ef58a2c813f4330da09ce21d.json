@@ -1,0 +1,54 @@
+{
+  "time": 1000.0,
+  "model_execution": false,
+  "worker_spawned": false,
+  "authorized": false,
+  "exception_type": "NoSuchProcess",
+  "message": "process no longer exists (pid=54976)",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 297, in prepare\n    stage='metadata_snapshot';snapshot=capture_snapshot()\n                                       ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 210, in capture_snapshot\n    expected={pid:psutil.Process(pid).create_time() for pid in contexts|set(seed['observed_gpu_pids'])|set(base)}\n                  ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py\", line 546, in <lambda>\n    monkeypatch.setattr(e.psutil,'Process',lambda pid:(_ for _ in ()).throw(e.psutil.NoSuchProcess(pid)))\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py\", line 546, in <genexpr>\n    monkeypatch.setattr(e.psutil,'Process',lambda pid:(_ for _ in ()).throw(e.psutil.NoSuchProcess(pid)))\npsutil.NoSuchProcess: process no longer exists (pid=54976)\n",
+  "failing_function": "<genexpr>",
+  "failing_file": "C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py",
+  "failing_line": 546,
+  "diagnostics": {
+    "stage": "gpu_process_identity",
+    "pid": 54976,
+    "started_at": 1796342032.3488555,
+    "frames": [],
+    "model_execution": false,
+    "worker_spawned": false,
+    "lease_acquired": false,
+    "backend": {
+      "pid": 54976,
+      "created": 1.0,
+      "children": {},
+      "exe": "CPU_TEST_BACKEND"
+    },
+    "resources": [
+      {
+        "sampled_at": 893896.015,
+        "available_ram_gib": 9,
+        "commit_headroom_gib": 12,
+        "cpu_percent": 9.8,
+        "preload_ram_sufficient": true,
+        "gpu_free_mib": 4096,
+        "runtime_vram_floor_met": true
+      }
+    ],
+    "discovery_frame": {
+      "version": "gpu-engine-activity-1.1.0",
+      "time": 1796342033.3488555,
+      "global_valid": true,
+      "global_counter_count": 1,
+      "requested_ids": [],
+      "observed_gpu_pids": [
+        99
+      ],
+      "counter_count": 0,
+      "samples": []
+    },
+    "invalid_counters": [],
+    "contexts": [
+      99
+    ]
+  }
+}

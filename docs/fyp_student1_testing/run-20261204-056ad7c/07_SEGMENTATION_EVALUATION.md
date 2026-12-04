@@ -1,0 +1,7 @@
+# Segmentation evaluation
+
+**FRESH REAL-MODEL EXECUTION:** fixed-seed random subset of 64 DeepFashion2 validation images, 99 instances, 12 represented classes; Ultralytics 8.4.212, CUDA, imgsz 640, batch 4. Box precision 0.8197, recall 0.7389, mAP50 0.8731, mAP50–95 0.7053; mask precision 0.7850, recall 0.7416, mAP50 0.8350, mAP50–95 0.6510. The mean of represented classes and this small sample must not be compared as a controlled improvement against the full historical validation. Peak allocated 383813632 bytes; model.val wall 6.27 seconds including setup. Sample IDs, timing fields, checkpoint hash and missing class index in `raw/yolo_subset.json`.
+
+**HISTORICAL RECORDED RESULT:** full validation `backend/runs/held_out_segmentation/metrics/results.json`: 32,153 images, 49,523 instances; box mAP50 0.75311, mask mAP50 0.73242, mask mAP50–95 0.55956. Validation is not an independent unseen final test. Historical 50-epoch training metadata and checkpoint linkage are described in `FYP_PROJECT_2_REPORT_EVIDENCE_BUNDLE.md`; training hardware and authenticated original weights remain unresolved. Full fresh validation, per-image failures and systematic qualitative analysis were not completed.
+
+The `figures/` directory contains four plots redrawn from the historical training CSV and validation results, not fresh measurements: training and validation loss, mask metrics, and category mAP50. Their source is `figures.py`.

@@ -367,7 +367,7 @@ def preparation_probe(rig,monkeypatch,engine='3D',percent=0):
     return state
 
 
-@pytest.mark.parametrize('engine',['LegacyOverlay','OFA_0','Security','VR','Unrecognized'])
+@pytest.mark.parametrize('engine',['LegacyOverlay','OFA_0','Security','VR','Unrecognized',''])
 def test_active_unclassified_engine_refuses_and_records_exact_stage(rig,monkeypatch,engine):
     state=preparation_probe(rig,monkeypatch,engine,percent=.000001)
     original={p.name:p.read_bytes() for p in rig.root.iterdir()}
@@ -389,7 +389,7 @@ def test_active_unclassified_engine_refuses_and_records_exact_stage(rig,monkeypa
     assert {p.name for p in rig.root.iterdir()}==set(original)|{records[0].name}
 
 
-@pytest.mark.parametrize('engine',['LegacyOverlay','OFA_0','Security','VR','DriverSpecificName'])
+@pytest.mark.parametrize('engine',['LegacyOverlay','OFA_0','Security','VR','DriverSpecificName',''])
 def test_valid_zero_unclassified_engine_remains_recorded_without_classification(rig,monkeypatch,engine):
     state=preparation_probe(rig,monkeypatch,engine)
     result=rig.store.prepare('UNIT_ACCOUNT')

@@ -1,0 +1,7 @@
+{
+  "type": "RuntimeError",
+  "message": "CPU refusal",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 385, in execute\n    result=runtime.Student1Extractor(experiment=session)(png,binding,lambda _:None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py\", line 689, in <lambda>\n    monkeypatch.setattr(e.runtime,'Student1Extractor',lambda **kw:lambda *a:(_ for _ in ()).throw(RuntimeError('CPU refusal')))\n                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py\", line 689, in <genexpr>\n    monkeypatch.setattr(e.runtime,'Student1Extractor',lambda **kw:lambda *a:(_ for _ in ()).throw(RuntimeError('CPU refusal')))\nRuntimeError: CPU refusal\n",
+  "activity_failure": null,
+  "diagnostics": null
+}

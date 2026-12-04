@@ -1,0 +1,24 @@
+{
+  "time": 1000.0,
+  "model_execution": false,
+  "worker_spawned": false,
+  "authorized": false,
+  "exception_type": "ValueError",
+  "message": "Frozen research source/model/configuration differs",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 294, in prepare\n    plan=self.plan(owner);stage='frozen_photo_identity';self.source(owner)\n         ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 252, in plan\n    plan=self.owner_plan(owner)\n         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 262, in owner_plan\n    raise ValueError('Frozen research source/model/configuration differs')\nValueError: Frozen research source/model/configuration differs\n",
+  "failing_function": "owner_plan",
+  "failing_file": "C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py",
+  "failing_line": 262,
+  "diagnostics": {
+    "stage": "frozen_plan_identity",
+    "resources": [
+      {
+        "sampled_at": 893895.734,
+        "available_ram_gib": 9,
+        "commit_headroom_gib": 12,
+        "cpu_percent": 0.0,
+        "preload_ram_sufficient": true
+      }
+    ]
+  }
+}

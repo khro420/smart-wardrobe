@@ -1,0 +1,6 @@
+id,category,status,evidence
+ENV-01,test-environment failure,PARTIAL,raw/student1-baseline.log
+TEST-01,fixture/current-policy mismatch; application defect not established,PARTIAL,raw/student1-baseline-isolated.log
+ENV-02,incompatible diagnostic configuration,FAIL,raw/student1-legacy-policy.log
+TEST-02,lint failure,FAIL,raw/frontend-lint.log
+GPU-01,script/environment setup; rerun succeeded,PASS,raw/yolo_subset-isolated.log

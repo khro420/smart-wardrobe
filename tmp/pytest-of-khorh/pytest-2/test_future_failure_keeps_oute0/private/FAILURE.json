@@ -1,0 +1,11 @@
+{
+  "type": "RuntimeError",
+  "message": "Preflight stop: Unexpected GPU engine/context changed",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 385, in execute\n    result=runtime.Student1Extractor(experiment=session)(png,binding,lambda _:None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\tests\\test_student1_desktop_experiment.py\", line 246, in __call__\n    raise RuntimeError('Preflight stop: '+guard.unsafe['reason'])\nRuntimeError: Preflight stop: Unexpected GPU engine/context changed\n",
+  "activity_failure": {
+    "type": "RuntimeError",
+    "message": "Unexpected GPU engine/context changed",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 477, in activity\n    graphics_frame(filtered,valid,expected,set(snapshot['instances']))\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 176, in graphics_frame\n    if approved is not None and name.translate(case_map) not in approved:raise RuntimeError('Unexpected GPU engine/context changed')\n                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Unexpected GPU engine/context changed\n"
+  },
+  "diagnostics": null
+}

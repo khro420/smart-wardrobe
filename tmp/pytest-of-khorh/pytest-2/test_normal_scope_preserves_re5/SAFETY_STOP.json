@@ -1,0 +1,42 @@
+{
+  "reason": "Missing or unreliable research GPU telemetry",
+  "time": 1796342029.9273915,
+  "owned_pid": null,
+  "activity_at_stop": [
+    {
+      "sample_time": 1796342025.9263918,
+      "received_at": 1796342029.9263918,
+      "valid": false,
+      "peak_percent": 0,
+      "global_valid": true,
+      "global_counter_count": 1,
+      "requested_ids": [
+        54976,
+        99
+      ],
+      "observed_gpu_pids": [
+        99
+      ],
+      "counter_count": 1,
+      "samples": [
+        {
+          "instance": "pid_99_luid_0_engtype_3D",
+          "pid": 99,
+          "scope": "external",
+          "engine_type": "3D",
+          "percent": 0.27,
+          "status": 0
+        }
+      ],
+      "diagnostic_samples_truncated": false,
+      "quiet_intervals": 0,
+      "active_intervals": 0,
+      "experimental_policy": "student1-review-desktop-1.0.0",
+      "valid_intervals": 0,
+      "original_policy_reason": "GPU activity measurement invalid or missing",
+      "original_policy_would_admit": false
+    }
+  ],
+  "jobs_at_stop": [],
+  "helpers_at_stop": {}
+}

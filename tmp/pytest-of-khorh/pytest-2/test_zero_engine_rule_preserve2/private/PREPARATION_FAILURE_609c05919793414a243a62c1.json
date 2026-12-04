@@ -1,0 +1,81 @@
+{
+  "time": 1000.0,
+  "model_execution": false,
+  "worker_spawned": false,
+  "authorized": false,
+  "exception_type": "RuntimeError",
+  "message": "Missing or unreliable research GPU telemetry",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 297, in prepare\n    stage='metadata_snapshot';snapshot=capture_snapshot()\n                                       ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 232, in capture_snapshot\n    evidence['stage']='gpu_engine_policy';instances|=graphics_frame(frame,valid,expected);frames.append(frame)\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 152, in graphics_frame\n    if not valid:raise RuntimeError('Missing or unreliable research GPU telemetry')\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Missing or unreliable research GPU telemetry\n",
+  "failing_function": "graphics_frame",
+  "failing_file": "C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py",
+  "failing_line": 152,
+  "diagnostics": {
+    "stage": "gpu_engine_policy",
+    "pid": 54976,
+    "started_at": 1796342032.158137,
+    "frames": [
+      {
+        "version": "gpu-engine-activity-1.1.0",
+        "time": 1796342034.158137,
+        "global_valid": false,
+        "global_counter_count": 1,
+        "requested_ids": [
+          99,
+          54976
+        ],
+        "observed_gpu_pids": [
+          99
+        ],
+        "counter_count": 1,
+        "samples": [
+          {
+            "instance": "pid_99_luid_0_engtype_LegacyOverlay",
+            "status": 0,
+            "percent": 0
+          }
+        ]
+      }
+    ],
+    "model_execution": false,
+    "worker_spawned": false,
+    "lease_acquired": false,
+    "backend": {
+      "pid": 54976,
+      "created": 1.0,
+      "children": {},
+      "exe": "CPU_TEST_BACKEND"
+    },
+    "resources": [
+      {
+        "sampled_at": 893895.828,
+        "available_ram_gib": 9,
+        "commit_headroom_gib": 12,
+        "cpu_percent": 2.3,
+        "preload_ram_sufficient": true,
+        "gpu_free_mib": 4096,
+        "runtime_vram_floor_met": true
+      }
+    ],
+    "discovery_frame": {
+      "version": "gpu-engine-activity-1.1.0",
+      "time": 1796342033.158137,
+      "global_valid": true,
+      "global_counter_count": 1,
+      "requested_ids": [],
+      "observed_gpu_pids": [
+        99
+      ],
+      "counter_count": 0,
+      "samples": []
+    },
+    "invalid_counters": [],
+    "contexts": [
+      99
+    ],
+    "identities": {
+      "54976": 1.0,
+      "99": 2.0
+    },
+    "interval": 1
+  }
+}

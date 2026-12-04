@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "kind": "fresh real-model execution; three non-random validation images; no accuracy labels",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "weights_sha256": "2d162cc52e69e526e715a883ab67dcabba7470a29cc6d9af51558eeaf8de49c0",
+  "peak_allocated_bytes": 129280512,
+  "rows": [
+    {
+      "image_name": "000001.jpg",
+      "image_sha256": "3c636625b0b7171fb46550ec67a2d57fa19ea4444221ec97fb1c8947723cefb0",
+      "detections": 3,
+      "has_masks": true,
+      "classes": [
+        12,
+        4,
+        0
+      ],
+      "wall_seconds_including_first_call_setup": 3.370788599946536,
+      "model_speed_ms": {
+        "preprocess": 48.90390008222312,
+        "inference": 8.354200050234795,
+        "postprocess": 37.26510005071759
+      }
+    },
+    {
+      "image_name": "000002.jpg",
+      "image_sha256": "0d4ed3417bda800e8cdc23c4159613cdf3dd37e1871e2790b474241680fa7980",
+      "detections": 2,
+      "has_masks": true,
+      "classes": [
+        12,
+        0
+      ],
+      "wall_seconds_including_first_call_setup": 0.03719539998564869,
+      "model_speed_ms": {
+        "preprocess": 1.7878999933600426,
+        "inference": 8.974299998953938,
+        "postprocess": 2.1112000104039907
+      }
+    },
+    {
+      "image_name": "000003.jpg",
+      "image_sha256": "cb2dfd14450b50f15bcc5b980d1a364c8c1b6ad0791386d8d2a4f7c7db04009e",
+      "detections": 1,
+      "has_masks": true,
+      "classes": [
+        9
+      ],
+      "wall_seconds_including_first_call_setup": 0.01679999998304993,
+      "model_speed_ms": {
+        "preprocess": 1.3794000260531902,
+        "inference": 8.468500105664134,
+        "postprocess": 3.305200021713972
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "time": 1000.0,
+  "model_execution": false,
+  "worker_spawned": false,
+  "authorized": false,
+  "exception_type": "PermissionError",
+  "message": "Student 1 research task is disabled",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 294, in prepare\n    plan=self.plan(owner);stage='frozen_photo_identity';self.source(owner)\n         ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 252, in plan\n    plan=self.owner_plan(owner)\n         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 258, in owner_plan\n    require_enabled()\n  File \"C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py\", line 89, in require_enabled\n    if not enabled():raise PermissionError('Student 1 research task is disabled')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: Student 1 research task is disabled\n",
+  "failing_function": "require_enabled",
+  "failing_file": "C:\\Users\\khorh\\smart-wardrobe\\backend\\app\\development\\student1_desktop_experiment.py",
+  "failing_line": 89,
+  "diagnostics": {
+    "stage": "frozen_plan_identity",
+    "resources": [
+      {
+        "sampled_at": 893895.718,
+        "available_ram_gib": 9,
+        "commit_headroom_gib": 12,
+        "cpu_percent": 9.5,
+        "preload_ram_sufficient": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "experiment_id": "E187CPUONLY",
+  "plan_sha256": "9304081dbb0b4b77d2687346ad2dd498cef1eb182adba399d3550bc872b73ff1",
+  "snapshot_sha256": "9a912885cd1a7b3584bd148b5290a965ba731368b356f62aa7fe46c0f29f154f",
+  "snapshot": {
+    "backend": {
+      "pid": 54976,
+      "created": 1.0,
+      "children": {},
+      "exe": "CPU_TEST_BACKEND"
+    },
+    "identities": {
+      "54976": 1.0,
+      "99": 2.0
+    },
+    "contexts": [
+      99
+    ],
+    "instances": [
+      "pid_99_luid_0_engtype_3D"
+    ],
+    "prepared_at": 1000.0,
+    "frames": [
+      {
+        "cpu_fixture": true
+      }
+    ]
+  },
+  "owner_sha256": "1a5a4d5ae6be8c67ac6e6d8c955588022bc14fd06bc3c66e7fdfda8eebe5adbc",
+  "token_sha256": "79a6de7e69a03e148f4171b7e6fb5264ea74bc0fdc37b42c2c2fca49fbb6c1d2",
+  "issued_at": 1000.0,
+  "expires_at": 1300.0,
+  "maximum_calls": 1,
+  "retries": 0,
+  "consent": {
+    "execution_permitted": true,
+    "games_closed": true,
+    "jobs_idle": true,
+    "accept_desktop_risk": true
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "status": "complete_bounded_inventory",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu_identifier": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "disk_bytes": {
+    "total": 1021622349824,
+    "used": 690808344576,
+    "free": 330814005248
+  },
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "ultralytics": "8.4.212",
+    "transformers": "4.53.2",
+    "pytest": "9.1.1",
+    "fastapi": "0.162.7"
+  },
+  "datasets": {
+    "deepfashion2/train/image": {
+      "direct_files": 191961,
+      "suffix_counts": {
+        ".jpg": 191961
+      },
+      "subdirectories": []
+    },
+    "deepfashion2/train/annos": {
+      "direct_files": 191961,
+      "suffix_counts": {
+        ".json": 191961
+      },
+      "subdirectories": []
+    },
+    "deepfashion2/validation/image": {
+      "direct_files": 32153,
+      "suffix_counts": {
+        ".jpg": 32153
+      },
+      "subdirectories": []
+    },
+    "deepfashion2/validation/annos": {
+      "direct_files": 32153,
+      "suffix_counts": {
+        ".json": 32153
+      },
+      "subdirectories": []
+    },
+    "deepfashion2_yolo_seg/images/train": {
+      "direct_files": 191961,
+      "suffix_counts": {
+        ".jpg": 191961
+      },
+      "subdirectories": []
+    },
+    "deepfashion2_yolo_seg/images/validation": {
+      "direct_files": 32153,
+      "suffix_counts": {
+        ".jpg": 32153
+      },
+      "subdirectories": []
+    },
+    "deepfashion2_yolo_seg/labels/train": {
+      "direct_files": 191961,
+      "suffix_counts": {
+        ".txt": 191961
+      },
+      "subdirectories": []
+    },
+    "deepfashion2_yolo_seg/labels/validation": {
+      "direct_files": 32153,
+      "suffix_counts": {
+        ".txt": 32153
+      },
+      "subdirectories": []
+    },
+    "fashionpedia/train": {
+      "direct_files": 45623,
+      "suffix_counts": {
+        ".jpg": 45623
+      },
+      "subdirectories": []
+    },
+    "fashionpedia/test": {
+      "direct_files": 3200,
+      "suffix_counts": {
+        ".jpg": 3200
+      },
+      "subdirectories": []
+    },
+    "vitonhd/paired_test": {
+      "direct_files": 0,
+      "suffix_counts": {},
+      "subdirectories": [
+        "cloth",
+        "image"
+      ]
+    },
+    "DressCode/upper_body": {
+      "direct_files": 3,
+      "suffix_counts": {
+        ".txt": 3
+      },
+      "subdirectories": [
+        "dense",
+        "images",
+        "keypoints",
+        "label_maps",
+        "skeletons"
+      ]
+    },
+    "DressCode/lower_body": {
+      "direct_files": 3,
+      "suffix_counts": {
+        ".txt": 3
+      },
+      "subdirectories": [
+        "dense",
+        "images",
+        "keypoints",
+        "label_maps",
+        "skeletons"
+      ]
+    },
+    "DressCode/dresses": {
+      "direct_files": 3,
+      "suffix_counts": {
+        ".txt": 3
+      },
+      "subdirectories": [
+        "dense",
+        "images",
+        "keypoints",
+        "label_maps",
+        "skeletons"
+      ]
+    },
+    "yolo_label_summary_train": {
+      "sample_method": "first 5000 directory entries; not representative or full audit",
+      "files_checked": 5000,
+      "instances_by_zero_based_class": {
+        "0": 1626,
+        "1": 928,
+        "2": 5,
+        "3": 405,
+        "4": 486,
+        "5": 4,
+        "6": 947,
+        "7": 1279,
+        "8": 794,
+        "9": 372,
+        "10": 216,
+        "11": 598,
+        "12": 199
+      },
+      "instances_valid": 7859,
+      "empty_files": 174,
+      "malformed_lines": 0
+    },
+    "yolo_label_summary_validation": {
+      "sample_method": "first 5000 directory entries; not representative or full audit",
+      "files_checked": 5000,
+      "instances_by_zero_based_class": {
+        "0": 1442,
+        "1": 774,
+        "2": 6,
+        "3": 230,
+        "4": 283,
+        "5": 57,
+        "6": 315,
+        "7": 844,
+        "8": 1005,
+        "9": 418,
+        "10": 220,
+        "11": 557,
+        "12": 226
+      },
+      "instances_valid": 6377,
+      "empty_files": 630,
+      "malformed_lines": 0
+    }
+  },
+  "checkpoints": {
+    "backend/models/cv/best.pt": {
+      "bytes": 23835444,
+      "sha256": "2d162cc52e69e526e715a883ab67dcabba7470a29cc6d9af51558eeaf8de49c0"
+    },
+    "backend/models/cv/last.pt": {
+      "bytes": 23835444,
+      "sha256": "58c9bfbf18d26cdbb10010959ac59f942d23da3cf61dda29f7da4b54cb9523e2"
+    },
+    "backend/models/cv/yolov8s-seg.pt": {
+      "bytes": 23914764,
+      "sha256": "0bac0770b55e5eb5b76a61bc535673288dcec36c2bc0cd25ee0d584c632f3413"
+    },
+    "backend/runs/fashionpedia_attribute_heads/step2000.pt": {
+      "bytes": 273225,
+      "sha256": "31f030c9d38f05b27bfef03103b87fa0f5c77e834bcc80e1e2cfe791cc327fdf"
+    },
+    "backend/runs/catvton_dresscode_attention/step1000/attention_experiment.pt": {
+      "bytes": 297562125,
+      "sha256": "15b647352c8a3444e911b202d254b625ff3123cad94f57aa3eb04630877b4af8"
+    }
+  }
+}

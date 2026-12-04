@@ -1,0 +1,3 @@
+# Executed functional tests
+
+The machine-readable `master_test_results.csv` contains all 48 cases in the isolated baseline, individual recorded status and JUnit evidence. A separate new test `test_current_wearer_workflow.py` passed with a configured synthetic wearer and a mocked detector (`raw/current-wearer-regression.xml`). Detailed input, expected assertions and test steps are in the linked test source, not all preserved by JUnit. Do not infer missing screenshots, HTTP bodies or requirement matches. Most tests use synthetic media, stubs or development adapters; the passed group-compositing tests do not establish genuine CatVTON performance. 14 cases failed in the selected run; see `17_DEFECTS_AND_LIMITATIONS.md`.
