@@ -142,3 +142,9 @@ storage/smart_wardrobe.seed.db
 *.private.zip
 model-transfer/
 retained-verification-transfer/
+
+# Reproducible pytest workspaces; retained failure reports already tracked stay
+# intact. Index-only cleanup preserves the existing local generated files.
+/tmp/pytest-of-*/
+# Override earlier vendor source-directory exceptions for compiled bytecode.
+**/__pycache__/

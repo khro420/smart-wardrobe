@@ -122,6 +122,9 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
     let cancelled=false;
     let timer:ReturnType<typeof setTimeout>;
     async function poll(){
+      // The extraction POST can finish after a poll timer was scheduled.
+      // A terminal receipt from either path cancels further status requests.
+      if(cancelled||terminal.current)return;
       try{
         const value=await pilotRequest<ClothesExtraction>(`/photos/${photo}/extraction/${attempt}`);
         if(cancelled)return;
@@ -134,7 +137,7 @@ export default function PilotClothesExtraction({photo,available,automaticReadine
         }
         fail(error);
       }
-      if(!cancelled)timer=setTimeout(poll,1500);
+      if(!cancelled&&!terminal.current)timer=setTimeout(poll,1500);
     }
     timer=setTimeout(poll,1500);
     return()=>{cancelled=true;clearTimeout(timer);};

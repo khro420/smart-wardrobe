@@ -50,7 +50,7 @@ def validate_confirmation(data):
         return None
     if data["mode"] != "quick":
         raise ValueError("Occasion review is Quick Preview only; formal intake is unchanged")
-    reader = ReviewRequestConfirmation if data.get('review_request_version') in ('outfit-review-request-1.0.0','outfit-review-request-1.1.0','outfit-review-request-1.2.0','outfit-review-request-1.2.1','outfit-review-request-1.2.2','outfit-review-request-1.2.3','outfit-review-request-1.2.4','outfit-review-request-1.2.5','outfit-review-request-1.2.6','outfit-review-request-1.2.7','outfit-review-request-1.2.8','outfit-review-request-1.2.9','outfit-review-request-1.2.10','outfit-review-request-1.3.0','outfit-review-request-1.3.1','outfit-review-request-1.3.2','outfit-review-request-1.4.0') else OccasionConfirmation
+    reader = ReviewRequestConfirmation if data.get('review_request_version') in ('outfit-review-request-1.0.0','outfit-review-request-1.1.0','outfit-review-request-1.2.0','outfit-review-request-1.2.1','outfit-review-request-1.2.2','outfit-review-request-1.2.3','outfit-review-request-1.2.4','outfit-review-request-1.2.5','outfit-review-request-1.2.6','outfit-review-request-1.2.7','outfit-review-request-1.2.8','outfit-review-request-1.2.9','outfit-review-request-1.2.10','outfit-review-request-1.3.0','outfit-review-request-1.3.1','outfit-review-request-1.3.2','outfit-review-request-1.4.0','outfit-review-request-1.5.0') else OccasionConfirmation
     checked = reader.model_validate(value)
     if checked.confirmed is not True or (checked.goal_text, checked.occasion_text, checked.requirements_text) != (data["goal"], data["occasion"], data["requirements"]):
         raise ValueError("Confirm the occasion meaning again for the current goal and requirements")
@@ -116,7 +116,7 @@ def demo_source():
 
 def demo_catalog():
     module, manifest = demo_source()
-    return dict(version=VERSION, synthetic=True, label="Synthetic development example — not a real wearer submission.",
+    return dict(version=VERSION, synthetic=True, label="Synthetic development example â€” not a real wearer submission.",
         image_sha256=DEMO_IMAGE_SHA, manifest_sha256=DEMO_MANIFEST_SHA,
         inventory=manifest["visual_descriptions_as_test_fixture_not_owner_confirmations"], scenarios=manifest["scenarios"],
         image_endpoint="/occasion-demo/image", records_saved=False)

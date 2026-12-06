@@ -155,6 +155,10 @@ export function contextEvidenceMessage(version: unknown, status: unknown, reason
     : undefined;
 }
 export function errorMessage(error: unknown) {
+  if(error instanceof ApiError&&error.payload&&typeof error.payload==='object'&&'clarification' in error.payload){
+    const detail=error.payload.clarification;
+    if(detail&&typeof detail==='object'&&'version' in detail&&detail.version==='specialist-interview-clarification-1.0.0'&&'question' in detail&&typeof detail.question==='string')return detail.question;
+  }
   const contextual = error instanceof ApiError && error.payload && typeof error.payload === "object" && "contextual_message" in error.payload ? error.payload.contextual_message : undefined;
   const contextReason = error instanceof ApiError && error.payload && typeof error.payload === "object" && "context_reason" in error.payload ? error.payload.context_reason : undefined;
   return error instanceof ApiError && error.outcome ? outcomeMessage(error.outcome, contextual, contextReason) : error instanceof Error ? error.message : "The service could not be reached.";

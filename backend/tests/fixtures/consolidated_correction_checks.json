@@ -1,0 +1,94 @@
+{
+  "version": "consolidated-targeted-correction-check-2.0.0",
+  "evidence": "Targeted verification after the preserved 31/36 fresh run, not a new independent generalization campaign",
+  "acceptance": {
+    "mandatory_condition_losses_allowed": 0,
+    "false_acceptance_of_unsupported_requests_allowed": 0,
+    "critical_objective_losses_allowed": 0,
+    "no_automatic_retry": true
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "consumer": "assistant",
+      "input": "I want to wear smart casual.",
+      "expected": {
+        "context": "none",
+        "style": "smart casual"
+      }
+    },
+    {
+      "id": "A02",
+      "consumer": "assistant",
+      "input": "I want to dress smart casual.",
+      "expected": {
+        "context": "none",
+        "style": "smart casual"
+      }
+    },
+    {
+      "id": "A03",
+      "consumer": "assistant",
+      "input": "I want to look smart casual.",
+      "expected": {
+        "context": "none",
+        "style": "smart casual"
+      }
+    },
+    {
+      "id": "A15",
+      "consumer": "assistant",
+      "input": "I must not wear shorts.",
+      "expected": {
+        "context": "none",
+        "negative": "shorts"
+      }
+    },
+    {
+      "id": "A17",
+      "consumer": "assistant",
+      "input": "I need waterproof clothes.",
+      "expected": {
+        "unresolved": true
+      }
+    },
+    {
+      "id": "R12",
+      "consumer": "reviewer",
+      "input": "Is this outfit suitable for an interview?",
+      "expected": {
+        "context": "professional.job_interview",
+        "objectives": []
+      }
+    },
+    {
+      "id": "R19",
+      "consumer": "reviewer",
+      "input": "Is this outfit suitable for a visa interview?",
+      "expected": {
+        "unresolved": true
+      }
+    },
+    {
+      "id": "A18",
+      "consumer": "assistant",
+      "input": "I must not wear black shorts.",
+      "expected": {
+        "context": "none",
+        "negative": "shorts",
+        "values": [
+          "black",
+          "shorts"
+        ],
+        "same_member": {
+          "role": "lower",
+          "quantifier": "none",
+          "values": [
+            "black",
+            "shorts"
+          ]
+        }
+      }
+    }
+  ]
+}

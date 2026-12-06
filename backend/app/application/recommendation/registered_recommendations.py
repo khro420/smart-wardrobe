@@ -12,14 +12,16 @@ from . import registered_recommendations_v9 as manual
 from . import registered_recommendations_v10 as category
 from . import registered_recommendations_v11 as attributes
 from . import registered_recommendations_v12 as shopping
+from . import registered_recommendations_v13 as consolidated
 import os
 
 PRACTICAL_ENV='SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED'
 SEMANTIC_ENV='SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE'
 def active():
     selected=os.getenv(SEMANTIC_ENV,'stable_source_v1')
-    if selected not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1','shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1','shopping_purpose_v1'):raise ValueError('Unknown Assistant semantic profile')
+    if selected not in ('stable_source_v1','active_minilm_v1','active_minilm_v2','occasion_expansion_v1','shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1','shopping_purpose_v1','consolidated_v1'):raise ValueError('Unknown Assistant semantic profile')
     if os.getenv(PRACTICAL_ENV,'false').casefold()!='true':return current
+    if selected=='consolidated_v1':return consolidated
     return shopping if selected=='shopping_purpose_v1' else attributes if selected=='attribute_cleanup_v1' else category if selected=='activity_category_v1' else manual if selected=='manual_corrections_v1' else shared if selected=='shared_occasion_v1' else occasions if selected=='occasion_expansion_v1' else corrected if selected=='active_minilm_v2' else executable if selected=='active_minilm_v1' else general
 
 def __getattr__(name):return getattr(active(),name)
@@ -28,6 +30,7 @@ def __getattr__(name):return getattr(active(),name)
 # current default changes. New practical proofs call their own guarded reader.
 def guarded_propose(raw):return current.guarded_propose(raw)
 def guarded_document(raw,proposal):
+    if isinstance(proposal,dict) and proposal.get('version')==consolidated.language.PROPOSAL:return consolidated.guarded_document(raw,proposal)
     if isinstance(proposal,dict) and proposal.get('version')==shopping.language.PROPOSAL:return shopping.guarded_document(raw,proposal)
     if isinstance(proposal,dict) and proposal.get('version')==category.language.PROPOSAL:return category.guarded_document(raw,proposal)
     if isinstance(proposal,dict) and proposal.get('version')==manual.language.PROPOSAL:return manual.guarded_document(raw,proposal)
@@ -41,6 +44,7 @@ def guarded_document(raw,proposal):
     return reader.guarded_document(raw,proposal)
 
 def _reader(version):
+    if version==consolidated.VERSION:return consolidated
     if version==shopping.VERSION:return shopping
     if version==attributes.VERSION:return attributes
     if version==category.VERSION:return category
@@ -67,6 +71,10 @@ def _version(c,owner,identifier,field='id'):
     return json.loads(row[0])['version'] if row else None
 
 def restore_rows(catalog,gender):
+    from .registered_archive_resources import checkpoint_reader_version
+    archived=checkpoint_reader_version(catalog.get('resources'))
+    if archived is not None:return _reader(archived).restore_rows(catalog,gender)
+    if catalog.get('resources')==consolidated.resources():return consolidated.restore_rows(catalog,gender)
     if catalog.get('resources')==shopping.resources():return shopping.restore_rows(catalog,gender)
     if catalog.get('resources')==attributes.resources():return attributes.restore_rows(catalog,gender)
     if catalog.get('resources')==category.resources():return category.restore_rows(catalog,gender)

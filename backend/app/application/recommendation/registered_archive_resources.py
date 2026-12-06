@@ -3,8 +3,30 @@ from pathlib import Path
 import hashlib,json
 from .attribute_support import accepts_resources as current_or_legacy
 
+
+def checkpoint_reader_version(value):
+ """Exact immutable archive dispatch, never a version guessed from one field.
+
+ The selected reader still verifies the catalogue and every restored source.
+ Unknown/tampered resource objects take the original fail-closed dispatch path.
+ Re-read and hash each archive on every pass; no process-wide identity cache.
+ """
+ for filename,expected in (
+  ('registered_pre_consolidated_resources.v1.json','732bf7187c6fa06caf292f1151e034badfce843d5e7b4844593684c0b9aefc23'),
+  ('registered_pre_context_performance_resources.v1.json','ba6b1c54cdd33bdca5c194eff66bcdc4a49593e91abb272c31f8cc7e37a191ae')):
+  raw=Path(__file__).with_name('config').joinpath(filename).read_bytes()
+  if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('Changed checkpoint dispatch authority')
+  versions=[version for version,resources in json.loads(raw)['resources'].items() if value==resources]
+  if len(versions)>1:raise ValueError('Ambiguous checkpoint dispatch authority')
+  if versions:return versions[0]
+ return None
+
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ consolidated=Path(__file__).with_name('config').joinpath('registered_pre_consolidated_resources.v1.json').read_bytes()
+ if hashlib.sha256(consolidated).hexdigest()!='732bf7187c6fa06caf292f1151e034badfce843d5e7b4844593684c0b9aefc23':raise ValueError('Changed pre-consolidated checkpoint authority')
+ saved_consolidated=json.loads(consolidated)['resources']
+ if version in saved_consolidated and value==saved_consolidated[version]:return True
  performance=Path(__file__).with_name('config').joinpath('registered_pre_context_performance_resources.v1.json').read_bytes()
  if hashlib.sha256(performance).hexdigest()!='ba6b1c54cdd33bdca5c194eff66bcdc4a49593e91abb272c31f8cc7e37a191ae':raise ValueError('Changed pre-performance checkpoint authority')
  saved_performance=json.loads(performance)['resources']

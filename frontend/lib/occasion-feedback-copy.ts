@@ -10,6 +10,8 @@ const join=(values:string[])=>values.length<2?(values[0]??"these pieces"):values
 
 // Transport/read compatibility only. Decisions and prose remain server-owned.
 const requestVersions:Record<string,string>={
+  "active-review-request-feedback-1.7.1":"outfit-review-request-1.5.0",
+  "active-review-request-feedback-1.7.0":"outfit-review-request-1.5.0",
   "active-review-request-feedback-1.0.0":"outfit-review-request-1.0.0",
   "active-review-request-feedback-1.0.1":"outfit-review-request-1.0.0",
   "active-review-request-feedback-1.1.0":"outfit-review-request-1.0.0",
@@ -33,7 +35,12 @@ const requestVersions:Record<string,string>={
   "active-review-request-feedback-1.6.0":"outfit-review-request-1.4.0",
   "active-review-request-feedback-1.5.2":"outfit-review-request-1.3.2",
 };
+export function supportedReviewVersions(request:string|undefined,feedback:string|undefined){
+  return !!request&&!!feedback&&requestVersions[feedback]===request;
+}
 const appearanceVersions:Record<string,string>={
+  "active-review-request-feedback-1.7.1":"review-consolidated-appearance-1.0.1",
+  "active-review-request-feedback-1.7.0":"review-consolidated-appearance-1.0.0",
   "active-review-request-feedback-1.2.0":"review-appearance-heuristics-1.0.0",
   "active-review-request-feedback-1.3.0":"review-appearance-heuristics-1.0.0",
   "active-review-request-feedback-1.4.0":"review-appearance-heuristics-1.1.0",
@@ -57,7 +64,7 @@ const appearanceVersions:Record<string,string>={
 function structuredRequestMatches(result:OccasionFeedback){
   const review=object(result.review_assessment);
   return !!requestVersions[result.version]&&review.version===result.version&&object(review.request).version===requestVersions[result.version]
-    &&(!["active-review-request-feedback-1.4.0","active-review-request-feedback-1.4.1","active-review-request-feedback-1.4.2","active-review-request-feedback-1.4.3","active-review-request-feedback-1.4.4","active-review-request-feedback-1.4.5","active-review-request-feedback-1.4.6","active-review-request-feedback-1.4.7","active-review-request-feedback-1.4.8","active-review-request-feedback-1.4.9","active-review-request-feedback-1.4.10","active-review-request-feedback-1.5.0","active-review-request-feedback-1.5.1","active-review-request-feedback-1.5.2","active-review-request-feedback-1.6.0","active-review-request-feedback-1.6.1","active-review-request-feedback-1.6.2"].includes(result.version)||object(review.appearance_evaluation).version===appearanceVersions[result.version]);
+    &&(!["active-review-request-feedback-1.4.0","active-review-request-feedback-1.4.1","active-review-request-feedback-1.4.2","active-review-request-feedback-1.4.3","active-review-request-feedback-1.4.4","active-review-request-feedback-1.4.5","active-review-request-feedback-1.4.6","active-review-request-feedback-1.4.7","active-review-request-feedback-1.4.8","active-review-request-feedback-1.4.9","active-review-request-feedback-1.4.10","active-review-request-feedback-1.5.0","active-review-request-feedback-1.5.1","active-review-request-feedback-1.5.2","active-review-request-feedback-1.6.0","active-review-request-feedback-1.6.1","active-review-request-feedback-1.6.2","active-review-request-feedback-1.7.0","active-review-request-feedback-1.7.1"].includes(result.version)||object(review.appearance_evaluation).version===appearanceVersions[result.version]);
 }
 export function structuredAppearance(result:OccasionFeedback){
   const evaluation=result.review_assessment?.appearance_evaluation;

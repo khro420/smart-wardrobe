@@ -60,3 +60,22 @@ def test_previous_quality_resource_is_accepted_without_accepting_tampering():
     altered=deepcopy(old)
     altered['quality_implementation_sha256']='0'*64
     assert not accepts_resources(altered,{},version)
+
+
+def test_checkpoint_dispatch_is_exact_and_does_not_skip_selected_reader(monkeypatch):
+    from app.application.recommendation import registered_recommendations as dispatch
+    from app.application.recommendation.registered_archive_resources import checkpoint_reader_version
+    path=Path(__file__).parents[1]/'app/application/recommendation/config/registered_pre_consolidated_resources.v1.json'
+    for version,resources in json.loads(path.read_text())['resources'].items():
+        assert checkpoint_reader_version(resources)==version
+        changed=deepcopy(resources);changed['grammar_sha256']='0'*64
+        assert checkpoint_reader_version(changed) is None
+    version='registered-wardrobe-quality-1.6.2';resources=json.loads(path.read_text())['resources'][version]
+    calls=[]
+    def reader(v):
+        calls.append(v)
+        return SimpleNamespace(restore_rows=lambda catalog,gender:('verified-by-selected-reader',catalog,gender))
+    monkeypatch.setattr(dispatch,'_reader',reader)
+    catalog=dict(resources=resources)
+    assert dispatch.restore_rows(catalog,'female')==('verified-by-selected-reader',catalog,'female')
+    assert calls==[version]

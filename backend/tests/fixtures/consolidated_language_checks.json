@@ -1,0 +1,393 @@
+{
+  "version": "consolidated-focused-language-check-1.0.0",
+  "evidence": "Author-defined technical expectations, not independent human validation",
+  "acceptance": {
+    "mandatory_condition_losses_allowed": 0,
+    "false_acceptance_of_unsupported_requests_allowed": 0,
+    "critical_objective_losses_allowed": 0,
+    "no_automatic_retry": true
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "consumer": "assistant",
+      "input": "I want to wear smart casual.",
+      "expected": {
+        "context": "none",
+        "style": "smart casual"
+      }
+    },
+    {
+      "id": "A02",
+      "consumer": "assistant",
+      "input": "I want to dress smart casual.",
+      "expected": {
+        "context": "none",
+        "style": "smart casual"
+      }
+    },
+    {
+      "id": "A03",
+      "consumer": "assistant",
+      "input": "I want to look smart casual.",
+      "expected": {
+        "context": "none",
+        "style": "smart casual"
+      }
+    },
+    {
+      "id": "A04",
+      "consumer": "assistant",
+      "input": "Recommend something formal.",
+      "expected": {
+        "context": "none",
+        "style": "formal"
+      }
+    },
+    {
+      "id": "A05",
+      "consumer": "assistant",
+      "input": "Suggest something casual.",
+      "expected": {
+        "context": "none",
+        "style": "casual"
+      }
+    },
+    {
+      "id": "A06",
+      "consumer": "assistant",
+      "input": "I feel like wearing sporty clothes.",
+      "expected": {
+        "context": "none",
+        "style": "sporty"
+      }
+    },
+    {
+      "id": "A07",
+      "consumer": "assistant",
+      "input": "I need an outfit for an interview.",
+      "expected": {
+        "context": "professional.job_interview"
+      }
+    },
+    {
+      "id": "A08",
+      "consumer": "assistant",
+      "input": "I'm attending a job interview.",
+      "expected": {
+        "context": "professional.job_interview"
+      }
+    },
+    {
+      "id": "A09",
+      "consumer": "assistant",
+      "input": "I am attending an interview as the candidate.",
+      "expected": {
+        "context": "professional.job_interview"
+      }
+    },
+    {
+      "id": "A10",
+      "consumer": "assistant",
+      "input": "I am conducting an interview as the interviewer.",
+      "expected": {
+        "context": "professional.job_interview"
+      }
+    },
+    {
+      "id": "A11",
+      "consumer": "assistant",
+      "input": "I'm going shoping.",
+      "expected": {
+        "context": "everyday.shopping"
+      }
+    },
+    {
+      "id": "A12",
+      "consumer": "assistant",
+      "input": "I must wear blak trouesrs.",
+      "expected": {
+        "context": "none",
+        "values": [
+          "black",
+          "trousers"
+        ]
+      }
+    },
+    {
+      "id": "A13",
+      "consumer": "assistant",
+      "input": "I need a sleevless top.",
+      "expected": {
+        "context": "none",
+        "values": [
+          "sleeveless"
+        ]
+      }
+    },
+    {
+      "id": "A14",
+      "consumer": "assistant",
+      "input": "I need a cottn shirt.",
+      "expected": {
+        "context": "none",
+        "values": [
+          "cotton"
+        ]
+      }
+    },
+    {
+      "id": "A15",
+      "consumer": "assistant",
+      "input": "I must not wear shorts.",
+      "expected": {
+        "context": "none",
+        "negative": "shorts"
+      }
+    },
+    {
+      "id": "A16",
+      "consumer": "assistant",
+      "input": "I'm heading out for some retail therapy.",
+      "expected": {
+        "context": "everyday.shopping",
+        "fallback": true
+      }
+    },
+    {
+      "id": "A17",
+      "consumer": "assistant",
+      "input": "I need waterproof clothes.",
+      "expected": {
+        "unresolved": true
+      }
+    },
+    {
+      "id": "R01",
+      "consumer": "reviewer",
+      "input": "Do I look smart casual?",
+      "expected": {
+        "objectives": [
+          [
+            "appearance",
+            "smart_casual"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "consumer": "reviewer",
+      "input": "Do I look sporty?",
+      "expected": {
+        "objectives": [
+          [
+            "appearance",
+            "sporty"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "consumer": "reviewer",
+      "input": "Does my outfit look formal?",
+      "expected": {
+        "objectives": [
+          [
+            "appearance",
+            "formal"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "consumer": "reviewer",
+      "input": "Am I dressed casually?",
+      "expected": {
+        "objectives": [
+          [
+            "appearance",
+            "casual"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "consumer": "reviewer",
+      "input": "I want to look smart casual.",
+      "expected": {
+        "objectives": [
+          [
+            "appearance",
+            "smart_casual"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R06",
+      "consumer": "reviewer",
+      "input": "Does this outfit give a vintage appearance?",
+      "expected": {
+        "objectives": [
+          [
+            "appearance",
+            "vintage"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R07",
+      "consumer": "reviewer",
+      "input": "Is this suitable for shopping, and do my garments have contrasting styles?",
+      "expected": {
+        "context": "everyday.shopping",
+        "objectives": [
+          [
+            "style_goal",
+            "intentional_contrast"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R08",
+      "consumer": "reviewer",
+      "input": "Is this suitable for shopping? I want my garments to have contrasting styles.",
+      "expected": {
+        "context": "everyday.shopping",
+        "objectives": [
+          [
+            "style_goal",
+            "intentional_contrast"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R09",
+      "consumer": "reviewer",
+      "input": "Is this suitable for an interview, and do the colours match?",
+      "expected": {
+        "context": "professional.job_interview",
+        "objectives": [
+          [
+            "palette_goal",
+            "coordination"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R10",
+      "consumer": "reviewer",
+      "input": "Do I look smart casual, and do my clothes have contrasting colours?",
+      "expected": {
+        "context": null,
+        "objectives": [
+          [
+            "appearance",
+            "smart_casual"
+          ],
+          [
+            "palette_goal",
+            "intentional_contrast"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R11",
+      "consumer": "reviewer",
+      "input": "Is this suitable for a presentation? I must wear a white shirt.",
+      "expected": {
+        "context": "academic.presentation",
+        "objectives": [],
+        "values": [
+          "white",
+          "shirt"
+        ]
+      }
+    },
+    {
+      "id": "R12",
+      "consumer": "reviewer",
+      "input": "Is this outfit suitable for an interview?",
+      "expected": {
+        "context": "professional.job_interview",
+        "objectives": []
+      }
+    },
+    {
+      "id": "R13",
+      "consumer": "reviewer",
+      "input": "Is this outfit suitable for a job interview?",
+      "expected": {
+        "context": "professional.job_interview",
+        "objectives": []
+      }
+    },
+    {
+      "id": "R14",
+      "consumer": "reviewer",
+      "input": "Do I look smart casul?",
+      "expected": {
+        "objectives": [
+          [
+            "appearance",
+            "smart_casual"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R15",
+      "consumer": "reviewer",
+      "input": "I must not wear shorts.",
+      "expected": {
+        "negative": "shorts",
+        "objectives": []
+      }
+    },
+    {
+      "id": "R16",
+      "consumer": "reviewer",
+      "input": "I must wear a plian shirt.",
+      "expected": {
+        "values": [
+          "plain",
+          "shirt"
+        ],
+        "objectives": []
+      }
+    },
+    {
+      "id": "R17",
+      "consumer": "reviewer",
+      "input": "I want to look formal. I want to look casual.",
+      "expected": {
+        "unresolved": true
+      }
+    },
+    {
+      "id": "R18",
+      "consumer": "reviewer",
+      "input": "Will this outfit keep me dry in the rain?",
+      "expected": {
+        "unresolved": true
+      }
+    },
+    {
+      "id": "R19",
+      "consumer": "reviewer",
+      "input": "Is this outfit suitable for a visa interview?",
+      "expected": {
+        "unresolved": true
+      }
+    }
+  ]
+}

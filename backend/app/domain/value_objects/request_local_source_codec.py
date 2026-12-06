@@ -62,11 +62,16 @@ def unpack_sources(table):
     exact(table,('version','entries','blobs'))
     if table['version'] not in (VERSION,COMPRESSED_VERSION) or type(table['entries']) is not list or not 1<=len(table['entries'])<=MAX_SOURCES or type(table['blobs']) is not list or not 1<=len(table['blobs'])<=MAX_BLOBS:raise ValueError('Invalid codec version/counts.')
     if len(encode(table))>MAX_TABLE_BYTES:raise ValueError('Oversized codec source table.')
-    leaves=[];identities=set();used=set()
+    leaves=[];identities=set();used=set();leaf_bytes=0
     for blob in table['blobs']:
         # Leaves contain only literal text, never another reference or segments.
         # Cycles and reference chains consequently have no valid representation.
-        if type(blob.get('utf8_bytes')) is not int or not 0<=blob['utf8_bytes']<=MAX_SOURCE_BYTES:raise ValueError('Invalid codec blob leaf.')
+        if type(blob) is not dict or type(blob.get('utf8_bytes')) is not int or not 0<=blob['utf8_bytes']<=MAX_SOURCE_BYTES:raise ValueError('Invalid codec blob leaf.')
+        # Unique literal leaves cannot exceed the reconstructed source budget.
+        # Enforce this before inflating, rather than materialising up to 300
+        # individually valid leaves before the source-level aggregate check.
+        leaf_bytes+=blob['utf8_bytes']
+        if leaf_bytes>MAX_EXPANDED_BYTES:raise ValueError('Oversized codec leaf expansion.')
         if table['version']==VERSION:
             exact(blob,('sha256','utf8_bytes','text'))
             if type(blob['text']) is not str:raise ValueError('Invalid codec blob leaf.')

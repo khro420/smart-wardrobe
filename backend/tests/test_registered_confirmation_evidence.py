@@ -144,7 +144,7 @@ def test_owned_registered_query_reaches_hard_and_optional_comparators_without_re
     from app.application.recommendation.attribute_evidence_policy import AttributeEvidencePolicy
     from app.development.mixed_wardrobe import core
     from app.development.recommender_language import soft_selection
-    from tests.test_attribute_qualification import condition
+    from app.domain.value_objects.attribute_conditions import AttributeConditions
     client, _ = description_api; gid = add(client)
     if field != 'style':
         change = {'pattern':value} if field == 'pattern' else {'attributes':{'material':[value]}}
@@ -155,7 +155,11 @@ def test_owned_registered_query_reaches_hard_and_optional_comparators_without_re
     item=next(m for m in members if m.snapshot.garment_id==gid)
     original=core.OriginalRow(item.snapshot,item.description.to_dict(),{},AttributeEvidencePolicy.load())
     rows={gid:original};key=(('one_piece',gid),);op='in' if field=='pattern' else 'contains_any'
-    groups=condition(field,value,op=op,role='one_piece').to_dict()['groups']
+    # This integration check needs one explicit condition, not the historical
+    # finite-label suite's private coverage artefact at module import time.
+    groups=AttributeConditions.from_dict(dict(version='attribute-conditions-1.0.0',groups=[
+        dict(id='g01',role='one_piece',quantifier='exists',conditions=[
+            dict(id='c01',attribute=field,operator=op,values=[value])])])).to_dict()['groups']
     assert core.first_hard(key,groups,rows,'owned') == core.independent_hard(key,groups,rows,'owned') == 'Pass'
     wish=dict(id='w01',role='one_piece',quantifier='exists',negative=False,source={'kind':'disposable_owner_event'},predicates=[dict(attribute=field,operator=op,values=[value])])
     assert soft_selection.evaluate(key,wish,rows,'owned') == soft_selection.evaluate(key,wish,rows,'owned',independent=True)

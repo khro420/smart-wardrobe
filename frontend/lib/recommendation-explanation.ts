@@ -1,5 +1,16 @@
 import type { FashionCompatibilityDisplay } from "./api";
 
+/** Explain a server-recorded provisional convention; never infer it from text. */
+export function ordinaryInterviewNote(provenance: unknown): string | undefined {
+  const object=(value:unknown):Record<string,unknown>=>value!==null&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{};
+  const proof=object(object(provenance).registered_wardrobe_selection);
+  const analysis=object(object(proof.semantic_proposal).analysis);
+  if(proof.version!=="registered-wardrobe-quality-1.7.0"||analysis.context!=="professional.job_interview")return undefined;
+  const details=analysis.context_details;
+  return Array.isArray(details)&&details.some(d=>object(d).kind==="provisional_interview_convention")
+    ?"For an ordinary interview, smart casual is a provisional appearance suggestion. The interview type and actual dress code are unspecified.":undefined;
+}
+
 /** Read only qualified selected-item facts. Repetition is not fashion approval. */
 export function recommendationFacts(value: FashionCompatibilityDisplay, items: {garment_id:string;name?:string|null}[]) {
   const names = new Map(items.map(item => [item.garment_id, item.name || "Recorded garment"]));

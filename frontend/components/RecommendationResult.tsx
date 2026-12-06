@@ -2,7 +2,7 @@
 import SelectionDetails from "./SelectionDetails";
 import RecommendationOverview from "./RecommendationOverview";
 import { Bookmark, Check, LoaderCircle, Shuffle, PencilLine, WandSparkles } from "lucide-react";
-import { optionalSelectionExplanation } from "../lib/recommendation-explanation";
+import { optionalSelectionExplanation, ordinaryInterviewNote } from "../lib/recommendation-explanation";
 import PersonalizationControls from "./PersonalizationControls";
 import { useWearerCategoryEligibility } from "@/lib/wearer-category-eligibility";
 import Link from "next/link";
@@ -93,6 +93,7 @@ function RecommendationResultContent({ recommendation, historical = false, histo
       {onEdit&&<button type="button" disabled={pending} onClick={onEdit} className="aura-button-quiet"><PencilLine size={16} aria-hidden="true"/>Edit this request</button>}
     </div>
     <RecommendationOverview assessment={evidence?.decision.evidence_assessment} fashion={evidence?.decision.fashion} items={recommendation.items}/>
+    {!historical&&ordinaryInterviewNote(recommendation.provenance)&&<p className="text-sm text-slate-600">{ordinaryInterviewNote(recommendation.provenance)}</p>}
     {evidence?.decision.context?.summary.situation === "activity.sports_exercise" && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">Appearance-based suggestion only. Activity safety, comfort and performance remain unverified.</p>}
     {!historical && <PersonalizationControls value={evidence?.decision.personalization} recommendationId={recommendation.id} wearerId={recommendation.intended_wearer?.profile_id ?? recommendation.wearer_association?.profile_id}/>}
     <SelectionDetails recommendation={recommendation} />
