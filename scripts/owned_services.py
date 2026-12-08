@@ -63,6 +63,16 @@ def discover(root,ports,backend_only=False):
     return list(held.values()),listeners
 
 
+def discover_stable(root,ports,backend_only=False):
+    # A short-lived child can exit between enumeration and identity inspection.
+    # Restart the complete discovery; never accept a partial or unverified set.
+    for attempt in range(3):
+        try:
+            return discover(root,ports,backend_only)
+        except psutil.NoSuchProcess:
+            if attempt == 2:raise
+
+
 def stop_verified(entries):
     # Validate the entire captured set before touching any process.
     for entry in entries:
@@ -98,7 +108,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,required=True);parser.add_argument('--backend-port',type=int,default=8000);parser.add_argument('--frontend-port',type=int,default=3000)
     parser.add_argument('--stop',action='store_true');parser.add_argument('--register',action='store_true');parser.add_argument('--backend-only',action='store_true')
     args=parser.parse_args();root=args.root.resolve();record=root/'storage/launcher/processes.private.json'
-    entries,listeners=discover(root,(args.backend_port,args.frontend_port),args.backend_only)
+    entries,listeners=discover_stable(root,(args.backend_port,args.frontend_port),args.backend_only)
     if record.is_file():
         saved=json.loads(record.read_text(encoding='utf-8-sig'))
         if not same_path(saved['root'],root):raise RuntimeError('Foreign launcher record; nothing stopped')

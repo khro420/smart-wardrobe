@@ -90,6 +90,9 @@ frontend/.next-*/
 frontend/test-results/
 frontend/playwright-report/
 test-results/
+/frontend/*.tsbuildinfo
+/.tmp_summary_render/
+/tmp/
 
 # Retain the canonical experiment directory without tracking generated runs.
 !backend/runs/

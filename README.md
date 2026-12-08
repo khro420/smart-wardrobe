@@ -70,57 +70,30 @@ features explicitly and **is not equivalent to the complete finalized profile**.
 requires the pinned local NLP assets. `-WithTests` is retained for command
 compatibility; the exact environment lock already includes the tested tools.
 
-## Exact active functionality and configuration
+## Active functionality and configuration
 
-`backend/.env.portable` and `backend/.env.example` contain every finalized
-activation setting. Setup generates the real ignored `backend/.env` and
-`frontend/.env.local`, resolving paths for the destination PC. Do not force-add
-live environment files, tokens, database files or config backups to Git.
+The application provides a digital wardrobe, wearer profiles and preferences,
+Outfit Assistant, AI Outfit Review, recommendation history, garment extraction,
+and virtual try-on. Recommendations use confirmed wardrobe information and
+retain historical readers for saved results.
 
-- Assistant: **registered-wardrobe-quality-1.5.1**;
-  grammar **hybrid-semantic-intent-1.7.1**; 22 supported contexts, including
-  recreational exercise, picnic/park leisure, music festivals/carnivals and general parties.
-- Shared occasion interpretation: `manual_corrections_v1`, optional interview and
-  presentation roles, separately disclosed ordinary wedding-guest assumption.
-  Architecture, actual CPU/API/browser evidence and rollback: [shared occasion report](docs/SHARED_OCCASION_POLICY.md).
-- Active normal source: owned, confirmed registered garments only.
-- Targeted corrections: [manual UI report](docs/MANUAL_UI_TEST_CORRECTIONS.md).
-- History: latest 100 completed recommendation conversations per account, shared
-  across wearers, 12 per page. [Retention and recovery](docs/RECOMMENDATION_HISTORY_RETENTION.md).
-- Reviewer: request **outfit-review-request-1.2.10** and assessment
-  **active-review-request-feedback-1.4.10**, using Student 1's original extraction.
-- `SMART_WARDROBE_REGISTERED_PRACTICAL_ENABLED=true`.
-- `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=manual_corrections_v1`: deterministic
-  context first, then source-bound MiniLM fallback for eligible unfamiliar
-  activities. Attribute logic and contextual roles remain deterministic. Weak
-  or competing evidence requests clarification; no highest-class guessing.
-  The previous `active_minilm_v2` (1.5.1), `active_minilm_v1` (1.5.0) and
-  `stable_source_v1` remain selectable. Existing installations
-  without this additive setting retain the stable profile; setup preserves an
-  explicit rollback. See the [occasion catalogue and verification](docs/ASSISTANT_OCCASION_EXPANSION.md),
-  [earlier implementation evidence](docs/NLP_ACTIVE_MINILM.md)
-  and [rollback procedure](docs/NLP_SEMANTIC_FALLBACK_ROLLBACK.md).
-  The [manual-test correction report](docs/NLP_MINILM_1_5_1_CORRECTION.md)
-  separates language results from real wardrobe evidence limitations.
-- `SMART_WARDROBE_RECOMMENDATION_PROFILE=registered_wardrobe_quality_v1`.
-- `SMART_WARDROBE_OUTFIT_REVIEW_ENABLED=true`.
-- `SMART_WARDROBE_OUTFIT_REVIEW_ADMISSION=monitored_desktop_v1`.
-- `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.2.10`.
-- Existing YOLO, ColorAnalyzer, masks/crops, SigLIP and Fashionpedia are unchanged.
-  Extraction's actual device remains selected by Student 1's original code.
-- Existing exact scoring, requirement filters, abstention, ratings and history
-  readers remain. Scores are prototype rankings, not validated fashion accuracy.
-- Candidate remains development-only: explicit
-  `/assistant?development=recommender`, development server mode, normal
-  authentication and the original backend opt-in/owner gates are all required.
-  It is never the default recommender. Production frontend builds hide it.
-- Formal E4 and historical research implementations are retained separately;
-  they do not become consumer history or validated human judgments.
+The finalized configuration selects Assistant grammar
+`hybrid-semantic-intent-1.9.0` and selection `registered-wardrobe-quality-1.7.0`,
+Reviewer request `outfit-review-request-1.5.0` and feedback
+`active-review-request-feedback-1.7.1`, and 22 shared occasions. The relevant
+selectors are `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=consolidated_v1`,
+`SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.5.0`, and
+`SMART_WARDROBE_REVIEWER_CONSOLIDATED_FEEDBACK=1.7.1`. The foundational
+`SMART_WARDROBE_ASSISTANT_CONTEXT_BUNDLE=context_18_v1` setting is intentional:
+the registered consumer supplies the 22-context bundle.
 
-The frontend uses same-origin `/api/v1` proxying. The local verified development
-proxy keeps its existing bounded 300-second transport window; backend worker
-limits and admission floors are unchanged. Extraction currently requires the
-verified backend on **port 8000**; use default ports for the full workflow.
+Setup preserves explicit existing selectors, including rollback profiles.
+Changes to environment settings require restarting the owned backend. Inspect
+authenticated capabilities to confirm the versions actually loaded. Outfit
+review and recommendations are provisional guidance, not verified dress-code,
+fit, comfort or safety assessments. Model-intensive features remain subject to
+the configured resource admission and monitoring safeguards. See the
+[selector and historical-data rollback runbook](docs/SELECTOR_ROLLBACK.md).
 
 ## Reproducible dependencies and resources
 
@@ -242,20 +215,5 @@ than an unsupported wedding or other occasion question. Setup writes the
 current Reviewer selector; an explicit older process/environment override still
 selects its historical reader. Stop the owned backend and restart after setup.
 
-The handoff was checked in an independent source export with a new virtual
-environment, `npm ci`, a successful production build, full 36-file resource
-verification, fresh SQLite initialization and normal browser sign-in. Assistant
-and Reviewer capabilities matched the versions above. No model inference was
-performed as part of these setup checks. A new wearer still needs their own
-garments and profile information; setup does not manufacture wardrobe evidence.
-
-Focused setup checks (CPU/file operations only):
-
-```powershell
-.\backend\.venv\Scripts\python.exe -m pytest -q backend/tests/test_finalized_handoff.py backend/tests/test_setup_component_recovery.py backend/tests/test_owned_services.py
-```
-
-Historical composition tests establish their own feature selectors and require
-an isolated test environment, rather than inheriting an active local `.env`.
-Archive-dependent tests additionally require their original private evidence;
-this does not affect ordinary application startup.
+A new wearer needs their own garments and profile information; setup does not
+manufacture wardrobe evidence.
