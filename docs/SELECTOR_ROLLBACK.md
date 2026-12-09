@@ -4,6 +4,12 @@ Wait until processing and try-on work is idle. Stop only owned services with
 `./scripts/Start-Windows.ps1 -Stop -BackendOnly`. Preserve the current database,
 wearer preferences, uploaded media, configuration, model assets and Git tags.
 
+For the latest formal-testing corrections release, use the
+[focused update and rollback runbook](FORMAL_TEST_CORRECTIONS_RELEASE.md).
+Leave `formal_corrections_v1` unchanged during a feedback-only rollback;
+restoring Assistant `consolidated_v1` is a separate, deliberate language rollback.
+The older consolidated release combinations below remain available.
+
 For a feedback-only rollback, set
 `SMART_WARDROBE_REVIEWER_CONSOLIDATED_FEEDBACK=1.7.0`. Keep Reviewer request
 `outfit-review-request-1.5.0` and Assistant `consolidated_v1` selected. Restart

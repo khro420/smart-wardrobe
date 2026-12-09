@@ -106,7 +106,7 @@ def capabilities(request: Request, user_id: str = Depends(current_user_id), home
         if result['registered_wardrobe'].get('context_count') in (18,22):
             from app.application.recommendation.context_policy_registry import ContextPolicyRegistry
             selected=result['registered_wardrobe'].get('semantic_context_profile')
-            selected_bundle='context_22_v2' if selected in ('shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1','shopping_purpose_v1','consolidated_v1') else 'context_22_v1' if selected=='occasion_expansion_v1' else 'context_18_v1'
+            selected_bundle='context_22_v2' if selected in ('shared_occasion_v1','manual_corrections_v1','activity_category_v1','attribute_cleanup_v1','shopping_purpose_v1','consolidated_v1','formal_corrections_v1') else 'context_22_v1' if selected=='occasion_expansion_v1' else 'context_18_v1'
             result['context_support']=ContextPolicyRegistry.load(bundle_id=selected_bundle).capabilities()
             from app.application.recommendation.occasion_catalogue import policy as occasion_policy
             from app.application.recommendation.shared_occasion_policy import policy as shared_policy
@@ -190,7 +190,7 @@ def create(body: AssistantRecommendationCreate, request: Request, user_id: str =
         except Exception as error:
             from app.domain.value_objects.attribute_conditions import AttributeRequestError
             if isinstance(error,AttributeRequestError):
-                from app.application.nlp.specialist_clarification import refusal
+                from app.application.nlp.formal_request_clarification import refusal
                 return JSONResponse(status_code=422,content=refusal(error,body.request_text))
             from app.application.recommendation.failure_diagnostics import log_failure
             log_failure('assistant','registered_wardrobe','PersistenceFailure',error)

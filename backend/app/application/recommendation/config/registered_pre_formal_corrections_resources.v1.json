@@ -1,0 +1,1063 @@
+{
+  "checkpoint": "54ad79df9e37034903ef0388aeeb586f33bee4de",
+  "resources": {
+    "registered-wardrobe-quality-1.0.0": {
+      "grammar_sha256": "094b815a5b8bbe03ba48819343948d077fbbe803c7af479601ee12fdc3d8906f",
+      "model_identity": {
+        "compiler_sha256": "094b815a5b8bbe03ba48819343948d077fbbe803c7af479601ee12fdc3d8906f",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "selection": "conversation-source-relations-1.0.0"
+      },
+      "quality_implementation_sha256": "99049b058d36ead8cb994545daa4e2fdc7473fb47781bcd294ba6435b9f0036e",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.1.0": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "4d836bd120ea6d02d09349d88add7df627eaabf591ba75afc39a654e43101e22",
+      "model_identity": {
+        "compiler_sha256": "4d836bd120ea6d02d09349d88add7df627eaabf591ba75afc39a654e43101e22",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "selection": "dialogue-dependency-bindings-1.0.0"
+      },
+      "quality_implementation_sha256": "7c8707c56c0a7d4100d3dedc31dfe4a3aa1fe67ffac9f4fdf30c6564304b0d8c",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.2.0": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "9d8b8c0cc92e8b858e4d21282506b739a2a0a52e255e589bddef347a2ac0e416",
+      "model_identity": {
+        "compiler_sha256": "9d8b8c0cc92e8b858e4d21282506b739a2a0a52e255e589bddef347a2ac0e416",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "selection": "dialogue-dependency-bindings-1.0.0"
+      },
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "5a6e6387b3763f11f30277771fe1655b2c69bebf6463b6603a1358a924fc6601",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.2.1": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "236d7dbe87901b32315ec6374ba5145c59429ae7c5fa3edf94d74a5b83b6a771",
+      "model_identity": {
+        "compiler_sha256": "236d7dbe87901b32315ec6374ba5145c59429ae7c5fa3edf94d74a5b83b6a771",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "selection": "dialogue-dependency-bindings-1.0.0"
+      },
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "a26753c596be7e2538044ec275d54b550d66675d683a5c97f71b5af3556ac454",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.3.0": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "ab927c4f4956592e7ba04a953609d6eebbecc947d19dba9e63dc4712cffa17ba",
+      "model_identity": {
+        "compiler_sha256": "ab927c4f4956592e7ba04a953609d6eebbecc947d19dba9e63dc4712cffa17ba",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "selection": "source-bound-executable-minilm-context-1.0.0"
+      },
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "1cc7bc99b86bd1ce1b8e3cbfe8b0309cacc6f38b4562ec595ec52d2f87109bbc",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.3.1": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "8cd21dd0f40deeae55277ec81bf13d2cecf0feabf99ecd8b84815fa031e7f906",
+      "model_identity": {
+        "compiler_sha256": "8cd21dd0f40deeae55277ec81bf13d2cecf0feabf99ecd8b84815fa031e7f906",
+        "context_hypotheses_sha256": "8c64f3f27719cce57f6c27d3023c1a6e8b08f189a298bc6acb1e6a3b99ba9de3",
+        "context_score_policy": "minilm-context-admission-1.1.0",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "selection": "source-projected-executable-minilm-context-1.1.0"
+      },
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "2e6dbaa7f13537a5c37561ef25af77288d4448d6504df04c01c32efa4c43dd50",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.4.0": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "eff921b06ec7610aba63f96dde474551f585290851c4e4f4c9069fdd8f3ba636",
+      "model_identity": {
+        "compiler_sha256": "eff921b06ec7610aba63f96dde474551f585290851c4e4f4c9069fdd8f3ba636",
+        "context_hypotheses_sha256": "f29c45910071efc44cd9174c815e6232e0882ef8d92b03a21efdd36197b854a2",
+        "context_score_policy": "minilm-context-admission-2.0.0",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "occasion_catalogue_sha256": "9714c914a481b273fbb4ca2f904a15f15f7c23e66e44d2fe22cbb622647858f1",
+        "selection": "source-projected-executable-minilm-context-1.1.0"
+      },
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "0de19f13477be589fd4a532009f587343619ccf856db45a07a9a9fe37ec89062",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.5.0": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "7f64e186561bbbdd45bcd7822c8a4480616d6fee3af749e746c414fd5a49c0c2",
+      "model_identity": {
+        "compiler_sha256": "7f64e186561bbbdd45bcd7822c8a4480616d6fee3af749e746c414fd5a49c0c2",
+        "context_hypotheses_sha256": "f29c45910071efc44cd9174c815e6232e0882ef8d92b03a21efdd36197b854a2",
+        "context_score_policy": "minilm-context-admission-2.0.0",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "occasion_catalogue_sha256": "c889d1117d0efc35fe35c388582d690154433405c15a2ac7b865628be0032738",
+        "selection": "shared-source-occasion-context-1.0.0"
+      },
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "8b315f10cd41df04867f3eb78ba44881f026e3b165b24aa4b359ae1873c9097e",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.5.1": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "7bafb05a1ab450db7095ad7c3e02341f278e05c76704d74aa84c06c17f20bbc7",
+      "model_identity": {
+        "compiler_sha256": "7bafb05a1ab450db7095ad7c3e02341f278e05c76704d74aa84c06c17f20bbc7",
+        "context_hypotheses_sha256": "f29c45910071efc44cd9174c815e6232e0882ef8d92b03a21efdd36197b854a2",
+        "context_score_policy": "minilm-context-admission-2.0.0",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "occasion_catalogue_sha256": "c889d1117d0efc35fe35c388582d690154433405c15a2ac7b865628be0032738",
+        "selection": "shared-source-occasion-context-1.0.0"
+      },
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "d5678019a35c4e50dc4f4600de2c2c6315bfda617f9fe0decb26d331a65c9362",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.6.0": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "0ff5b78e05b158db0eec449bfb8c706e59c150d5457e01bc0c5ff63dfd50a978",
+      "model_identity": {
+        "activity_policy_sha256": "e48fbcb39d3b118d3f6a56614f3ad0f1cd6859acfad11cbd2a080a4858465281",
+        "compiler_sha256": "0ff5b78e05b158db0eec449bfb8c706e59c150d5457e01bc0c5ff63dfd50a978",
+        "context_hypotheses_sha256": "f29c45910071efc44cd9174c815e6232e0882ef8d92b03a21efdd36197b854a2",
+        "context_score_policy": "minilm-context-admission-2.0.0",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "occasion_catalogue_sha256": "c889d1117d0efc35fe35c388582d690154433405c15a2ac7b865628be0032738",
+        "selection": "shared-source-occasion-context-1.0.0"
+      },
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "b37dbdf2435d4fd51e94a2c32578fa808dcaa4a05fbd52d58575d874396a16e4",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.6.1": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "0ff5b78e05b158db0eec449bfb8c706e59c150d5457e01bc0c5ff63dfd50a978",
+      "model_identity": {
+        "activity_policy_sha256": "e48fbcb39d3b118d3f6a56614f3ad0f1cd6859acfad11cbd2a080a4858465281",
+        "compiler_sha256": "0ff5b78e05b158db0eec449bfb8c706e59c150d5457e01bc0c5ff63dfd50a978",
+        "context_hypotheses_sha256": "f29c45910071efc44cd9174c815e6232e0882ef8d92b03a21efdd36197b854a2",
+        "context_score_policy": "minilm-context-admission-2.0.0",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "occasion_catalogue_sha256": "c889d1117d0efc35fe35c388582d690154433405c15a2ac7b865628be0032738",
+        "selection": "shared-source-occasion-context-1.0.0"
+      },
+      "owner_colour_family_implementation_sha256": "c28ad28ccaa7008563bfaa9ee60c67d220ad46591b01bcf020af1ee3dcfbb2e8",
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "b60489bf7c010f4577d16778ebd8adaa2533b2eb09cd65cf1f7453b5b8d4971f",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.6.2": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "734de1c633f43d9950e503369b2410aada9b9486661c1d5c91c1007cfbe201a6",
+      "model_identity": {
+        "activity_policy_sha256": "e48fbcb39d3b118d3f6a56614f3ad0f1cd6859acfad11cbd2a080a4858465281",
+        "compiler_sha256": "734de1c633f43d9950e503369b2410aada9b9486661c1d5c91c1007cfbe201a6",
+        "context_hypotheses_sha256": "f29c45910071efc44cd9174c815e6232e0882ef8d92b03a21efdd36197b854a2",
+        "context_score_policy": "minilm-context-admission-2.0.0",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "occasion_catalogue_sha256": "c889d1117d0efc35fe35c388582d690154433405c15a2ac7b865628be0032738",
+        "selection": "shared-source-occasion-context-1.0.0"
+      },
+      "owner_colour_family_implementation_sha256": "c28ad28ccaa7008563bfaa9ee60c67d220ad46591b01bcf020af1ee3dcfbb2e8",
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "3dd6ec592dd7498a0a86f6068be69eb061efb9fa6812ebf77e65a4a014511abb",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    },
+    "registered-wardrobe-quality-1.7.0": {
+      "attribute_contract": {
+        "interpretation": "Execution support is separate from active natural-language grammar coverage.",
+        "mandatory_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "preference_fields": [
+          "category",
+          "colour_dominance",
+          "colour_temperature",
+          "condition",
+          "construction_collared",
+          "construction_structured",
+          "construction_tailored",
+          "descriptive_tag",
+          "garment_name",
+          "material",
+          "neckline",
+          "palette_colour",
+          "palette_coverage",
+          "pattern",
+          "primary_colour",
+          "secondary_colour",
+          "silhouette",
+          "sleeve_length",
+          "style"
+        ],
+        "sha256": "29aa8eb54073cc3d26a77ad08fef0303b1f08ec8dfae29e0b7ef4a3a461cf336",
+        "source": "qualified_confirmed_garment_evidence",
+        "unknown": "unresolved_not_satisfied",
+        "version": "recommendation-attribute-support-1.0.0"
+      },
+      "grammar_sha256": "771ccde45ee15b85490ec8e06419dd3d7d08d9e9f9498ca03ef1bb1fd53da9dc",
+      "model_identity": {
+        "activity_policy_sha256": "e48fbcb39d3b118d3f6a56614f3ad0f1cd6859acfad11cbd2a080a4858465281",
+        "compiler_sha256": "771ccde45ee15b85490ec8e06419dd3d7d08d9e9f9498ca03ef1bb1fd53da9dc",
+        "context_hypotheses_sha256": "f29c45910071efc44cd9174c815e6232e0882ef8d92b03a21efdd36197b854a2",
+        "context_score_policy": "minilm-context-admission-2.0.0",
+        "models": {
+          "assets_sha256": "aa4773f53ce4b43fc287daa36dad8e9b5a5470bafc143a62b336fc04621c979d",
+          "extractor_sha256": "2ccbd8cecefe8d126be8dd6858d63bc9994c5ebd4d6df8ec042b2c62b7c65eb9",
+          "inference": "cpu-eval-dependency-focus-zero-shot-v1",
+          "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+          "ontology_sha256": "5b991763ff35353bfddcf0428c1013049140387f112c2910a72a55ed33bee5e7",
+          "syntax_model": "en_core_web_sm-3.8.0",
+          "syntax_runtime": "spacy-3.8.18",
+          "version": "extractive-semantic-models-1.0.0"
+        },
+        "occasion_catalogue_sha256": "c889d1117d0efc35fe35c388582d690154433405c15a2ac7b865628be0032738",
+        "selection": "shared-source-occasion-context-1.0.0"
+      },
+      "owner_colour_family_implementation_sha256": "c28ad28ccaa7008563bfaa9ee60c67d220ad46591b01bcf020af1ee3dcfbb2e8",
+      "practical_evidence_sha256": "db7b717cf6e663534222d89da93cf1f3d34121559b719083b63402abeabbede8",
+      "quality_implementation_sha256": "2c25e0a66cfb3e9a5fdeed45f9a5f54a31d9b4dbd5f06e26492229a832e5aed7",
+      "quality_policy_sha256": "800515ec3abda24f9e12af23162142f72205f717a768a88546d49375273efeba",
+      "shared": {
+        "B0": "6327d9b227e8c42e0ba8517e49e29b5d1939e4a9fbdd7f72a211e2f283652bc8",
+        "C1": {
+          "hash": "b3e5bccbd6925908154ca8e1e61637d37ba67ba7fcca3eca33617fd4467fb4c1",
+          "version": "compatibility-decision-1.0.0"
+        },
+        "ranking": "request_local_bounded_preference_v1",
+        "raw_C1": {
+          "sha256": "3c0a2b2dbdf6d574af5394b3841993cede12ac791e6c78040088de38d2f63784",
+          "version": "rule-based-compatibility-1.0.0"
+        },
+        "structure": "1.0.0"
+      }
+    }
+  }
+}

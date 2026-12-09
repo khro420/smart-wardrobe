@@ -8,6 +8,11 @@ access tokens, passwords from the source PC or third-party service credentials.
 
 ## Update an existing checkout
 
+For the formal-testing corrections release, existing working installations can
+use the [focused update instructions](docs/FORMAL_TEST_CORRECTIONS_RELEASE.md).
+No dependency reinstallation, model download or database migration is needed
+for that update. New installations still use the setup procedure below.
+
 Stop this checkout's services before replacing dependencies. Back up your own
 storage privately and preserve any uncommitted work. Do not reset or force-pull.
 
@@ -78,16 +83,19 @@ and virtual try-on. Recommendations use confirmed wardrobe information and
 retain historical readers for saved results.
 
 The finalized configuration selects Assistant grammar
-`hybrid-semantic-intent-1.9.0` and selection `registered-wardrobe-quality-1.7.0`,
+`hybrid-semantic-intent-1.9.1` and selection `registered-wardrobe-quality-1.7.1`,
 Reviewer request `outfit-review-request-1.5.0` and feedback
 `active-review-request-feedback-1.7.1`, and 22 shared occasions. The relevant
-selectors are `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=consolidated_v1`,
+selectors are `SMART_WARDROBE_ASSISTANT_SEMANTIC_PROFILE=formal_corrections_v1`,
 `SMART_WARDROBE_REVIEWER_REQUEST_VERSION=outfit-review-request-1.5.0`, and
 `SMART_WARDROBE_REVIEWER_CONSOLIDATED_FEEDBACK=1.7.1`. The foundational
 `SMART_WARDROBE_ASSISTANT_CONTEXT_BUNDLE=context_18_v1` setting is intentional:
 the registered consumer supplies the 22-context bundle.
 
 Setup preserves explicit existing selectors, including rollback profiles.
+Therefore, pulling this update alone does not change an existing
+`consolidated_v1` selection: use the focused update instructions to deliberately
+select `formal_corrections_v1`. Fresh setup uses the updated public template.
 Changes to environment settings require restarting the owned backend. Inspect
 authenticated capabilities to confirm the versions actually loaded. Outfit
 review and recommendations are provisional guidance, not verified dress-code,

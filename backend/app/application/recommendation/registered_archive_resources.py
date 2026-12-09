@@ -12,6 +12,7 @@ def checkpoint_reader_version(value):
  Re-read and hash each archive on every pass; no process-wide identity cache.
  """
  for filename,expected in (
+  ('registered_pre_formal_corrections_resources.v1.json','a8899b2f70f7d563ed1cd288173fcbd4371686a5041b32d3820507ffee38d936'),
   ('registered_pre_consolidated_resources.v1.json','732bf7187c6fa06caf292f1151e034badfce843d5e7b4844593684c0b9aefc23'),
   ('registered_pre_context_performance_resources.v1.json','ba6b1c54cdd33bdca5c194eff66bcdc4a49593e91abb272c31f8cc7e37a191ae')):
   raw=Path(__file__).with_name('config').joinpath(filename).read_bytes()
@@ -23,6 +24,10 @@ def checkpoint_reader_version(value):
 
 def accepts_resources(value,current,version):
  if current_or_legacy(value,current,version):return True
+ formal=Path(__file__).with_name('config').joinpath('registered_pre_formal_corrections_resources.v1.json').read_bytes()
+ if hashlib.sha256(formal).hexdigest()!='a8899b2f70f7d563ed1cd288173fcbd4371686a5041b32d3820507ffee38d936':raise ValueError('Changed pre-formal-correction checkpoint authority')
+ pinned=json.loads(formal)['resources']
+ if version in pinned and value==pinned[version]:return True
  consolidated=Path(__file__).with_name('config').joinpath('registered_pre_consolidated_resources.v1.json').read_bytes()
  if hashlib.sha256(consolidated).hexdigest()!='732bf7187c6fa06caf292f1151e034badfce843d5e7b4844593684c0b9aefc23':raise ValueError('Changed pre-consolidated checkpoint authority')
  saved_consolidated=json.loads(consolidated)['resources']

@@ -5,7 +5,7 @@ export function ordinaryInterviewNote(provenance: unknown): string | undefined {
   const object=(value:unknown):Record<string,unknown>=>value!==null&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{};
   const proof=object(object(provenance).registered_wardrobe_selection);
   const analysis=object(object(proof.semantic_proposal).analysis);
-  if(proof.version!=="registered-wardrobe-quality-1.7.0"||analysis.context!=="professional.job_interview")return undefined;
+  if(!["registered-wardrobe-quality-1.7.0","registered-wardrobe-quality-1.7.1"].includes(String(proof.version))||analysis.context!=="professional.job_interview")return undefined;
   const details=analysis.context_details;
   return Array.isArray(details)&&details.some(d=>object(d).kind==="provisional_interview_convention")
     ?"For an ordinary interview, smart casual is a provisional appearance suggestion. The interview type and actual dress code are unspecified.":undefined;
