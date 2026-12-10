@@ -41,6 +41,7 @@ class ReviewRequestConfirmation(OccasionConfirmation):
     Empty stays empty. It is neither an occasion nor evidence of suitability.
     The historical pilot/formal DTO continues to use OccasionConfirmation.
     """
+    goal_text: str = Field(max_length=600)
     occasion_text: str = Field(max_length=1600)
 
 
@@ -99,9 +100,10 @@ def real_feedback(record, candidate, baseline, data, image_sha):
         palette_goal="coordination" if data["palette_goal"] == "coordination" else None,
         unresolved_requirements=(data["requirements"] or "Requirements are unclear or conflicting",) if checked.requirements_state == "unresolved" else ())
     raw_rows = [dict(id=g["id"], category=g["category"]) for g in record["data"]["garments"]]
+    manual_source = record["data"]["source"]["kind"] == "manual_garment_declaration"
     result = module.assess_inventory(record["data"], candidate, raw_rows, scenario, typed,
-        image_sha=image_sha, synthetic=False, baseline=baseline)
-    result["source_binding"] = dict(image_sha256=image_sha, inventory_record_sha256=record["sha256"],
+        image_sha=None if manual_source else image_sha, synthetic=False, baseline=baseline)
+    result["source_binding"] = dict(**({"manual_declaration_sha256":image_sha} if manual_source else {"image_sha256":image_sha}), inventory_record_sha256=record["sha256"],
         goal=data["goal"], occasion=data["occasion"], requirements=data["requirements"], confirmation=checked.model_dump(mode="json"))
     return dict(version=VERSION, presentation=presentation(result), assessment=result)
 

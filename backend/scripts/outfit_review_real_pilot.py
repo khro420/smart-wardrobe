@@ -133,12 +133,12 @@ class Pilot:
         if not self._path('reviewers',id).exists() and len(self._records('reviewers'))>=2:raise ValueError('Pilot supports two actual reviewers')
         return self._put('reviewers',id,value)
 
-    def example(self,value):
+    def example(self,value,*,allow_manual=False):
         real_only(value);value=deepcopy(value);id=ident(value['example_id'])
         if id not in {f'REAL-DEV-{n:02}' for n in range(1,5)}:raise ValueError('Use one of four real-development slots')
         if value.get('source_class')!='real_development' or value.get('operator_checked_real_source') is not True:raise ValueError('Synthetic/practice data cannot enter the real pilot')
         ident(value['wearer_ref']);source=value['source']
-        if source['kind'] not in ('real_photo','independently_verified_information') or source['consent_granted'] is not True:raise ValueError('Real source and permission required')
+        if source['kind'] not in (('real_photo','independently_verified_information','manual_garment_declaration') if allow_manual else ('real_photo','independently_verified_information')) or source['consent_granted'] is not True:raise ValueError('Real source and permission required')
         text(source['permission_reference']);text(value['human_confirmation_reference'])
         if value['occasion_text'] is not None:text(value['occasion_text'])
         if not isinstance(value['known_requirements'],list):raise ValueError('Retain requirements as a list of exact statements')

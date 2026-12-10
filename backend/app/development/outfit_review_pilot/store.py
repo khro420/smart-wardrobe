@@ -91,6 +91,9 @@ class LocalPilot:
     def evaluate(self,owner,id,body):
         with self.lock:
             meta=self.photo(owner,id);e=engine();data=dict(body)
+            manual_source=meta.get('source_kind')=='manual' and getattr(self,'active_student1_review',False)
+            if manual_source and (data.get('mode')!='quick' or data.get('analysis_source') or data.get('student1_source')):
+                raise PilotFailure('Manual sessions cannot use photo extraction sources')
             data['garments']=[{k:v for k,v in g.items() if v is not None} for g in data['garments']]
             if data.get('preview_options') is None:data.pop('preview_options',None)
             if data.get('occasion_review') is None:data.pop('occasion_review',None)
@@ -110,18 +113,18 @@ class LocalPilot:
                 occasion_builder,occasion_version=resolve(data['review_request_version'])
             validate_confirmation(data)  # Fail before any request/history writes.
             if data['mode']=='formal' and 'preview_options' in data:raise PilotFailure('E5 annotations are Quick Preview only; formal E4 intake is unchanged')
-            for flag in ('manual_confirmed','goal_confirmed','real_photo_confirmed'):
+            for flag in (('manual_confirmed','goal_confirmed') if manual_source else ('manual_confirmed','goal_confirmed','real_photo_confirmed')):
                 if data.get(flag) is not True:raise PilotFailure('Confirm the real photo, complete garment inventory and full goal annotation')
             from .analysis import confirmation as analysis_confirmation
             from .student1_analysis import confirmation as extraction_confirmation
             extraction_proof=extraction_confirmation(self,owner,id,data)
             ai_confirmation=analysis_confirmation(self,owner,id,data) if extraction_proof is None else extraction_proof
-            mode=data['mode'];seen=self.exposure(owner,meta)
+            mode=data['mode'];seen=None if manual_source else self.exposure(owner,meta)
             if seen and (seen['mode']!=mode or mode=='formal' and (seen['case_id']!=data['case_id'] or seen['owner_sha256']!=sha256(owner.encode()).hexdigest())):
                 raise PilotFailure('This photograph has already entered another mode/case. Exposed previews cannot become blind formal examples.',409)
             if mode=='formal' and not data['not_previously_exposed']:raise PilotFailure('Formal intake requires a truthful declaration of no prior system-output exposure')
             sheets=json.loads(e.e3.sources()['files']['CASE_FACT_SHEETS.json']['raw_utf8'])
-            if meta['original_sha256'] in {s['image_sha256'] for s in sheets['cases']}:raise PilotFailure('Known synthetic practice images are not real pilot examples')
+            if not manual_source and meta['original_sha256'] in {s['image_sha256'] for s in sheets['cases']}:raise PilotFailure('Known synthetic practice images are not real pilot examples')
             # Additive Quick-only namespace: never rewrite an E4A result or alter
             # formal request hashes, sources, output versions or blinding.
             request_hash=e.digest(dict(quick_version=QUICK_VERSION,request=data,**({'occasion_version':occasion_version} if 'occasion_review' in data else {}))) if mode=='quick' else e.digest(data)
@@ -137,10 +140,10 @@ class LocalPilot:
             case_id=data['case_id'] if mode=='formal' else 'REAL-DEV-01'
             case=e.blank_example(case_id)
             case.update(operator_checked_real_source=True,wearer_ref='LOCAL_WEARER',
-                source=dict(kind='real_photo',file=str(self.path(owner,'photos',id,'image.png')),consent_granted=True,
-                    permission_reference='Authenticated upload permission and explicit manual confirmation'),
+                source=dict(kind='manual_garment_declaration' if manual_source else 'real_photo',file=str(statement if manual_source else self.path(owner,'photos',id,'image.png')),consent_granted=True,
+                    permission_reference='Authenticated manual garment declaration' if manual_source else 'Authenticated upload permission and explicit manual confirmation'),
                 wearer_statement_file=str(statement),human_confirmation_reference='Authenticated manual inventory confirmation',
-                wearer_confirmed_goal_annotations=True,actual_goal_text=data['goal'],occasion_text=data['occasion'] or None,
+                wearer_confirmed_goal_annotations=True,actual_goal_text=data['goal'] or None,occasion_text=data['occasion'] or None,
                 known_requirements=[s.strip() for s in data['requirements'].splitlines() if s.strip()],
                 garments=[{k:g[k] for k in ('id','category','role','colours','pattern','style')} for g in data['garments']],
                 layers=[dict(l,source_reference='Explicit authenticated wearer layer confirmation') for l in data['layers']])
@@ -152,7 +155,8 @@ class LocalPilot:
                 # Explicitly authorized unblinded mode. Never call formal release.
                 check_root=request_root/'quick-validation'
                 pilot=e.Pilot(check_root) if check_root.exists() else e.Pilot.create(check_root,Path(__file__).with_name('E2_REVIEWER_FORM.txt'))
-                record=pilot.example(case);baseline,candidate=e.assess_real(record['data'])
+                record=pilot.example(case,allow_manual=True) if manual_source else pilot.example(case)
+                baseline,candidate=e.assess_real(record['data'])
                 result=dict(mode='quick',exposure='Informal unblinded development preview; never human validation',
                     baseline=baseline,candidate=candidate,feedback=feedback(record['data'],candidate,data.get('preview_options')),
                     human_validation_credit=0,production_activation=False)
@@ -160,9 +164,11 @@ class LocalPilot:
                 if any({'sleeve_length','sleeve_state'} & set(g) for g in data['garments']):
                     result['confirmed_garment_details']=data['garments']
                     result['additional_attribute_scope']='Recorded user-confirmed details; unchanged E3/E14C/E15 criteria do not score sleeve properties'
-                if 'occasion_review' in data:
-                    result['occasion_feedback']=occasion_builder(record,candidate,result['feedback'],data,meta['stored_png_sha256'])
-                self.mark(owner,meta,'quick')
+                if 'occasion_review' in data and (not getattr(self,'active_student1_review',False) or data['goal'].strip() or data['occasion'].strip() or data['requirements'].strip()):
+                    source_hash=sha256(statement.read_bytes()).hexdigest() if manual_source else meta['stored_png_sha256']
+                    result['occasion_feedback']=occasion_builder(record,candidate,result['feedback'],data,source_hash)
+                if getattr(self,'active_student1_review',False):result['source_kind']='manual' if manual_source else 'photo'
+                if not manual_source:self.mark(owner,meta,'quick')
             else:
                 pilot=self.formal(owner);pilot.example(case);self.mark(owner,meta,'formal',case_id)
                 link=pilot.root/'photo-links'/(case_id+'.json')

@@ -48,6 +48,9 @@ class TemporaryStore(ActiveStore):
     def upload(self,owner,*args):
         self.prune();value=super().upload(owner,*args);self._register(owner,value['id']);return value
 
+    def create_manual(self,owner):
+        self.prune();value=super().create_manual(owner);self._register(owner,value['id']);return value
+
     def extract(self,owner,photo,body):
         if not self.admission.acquire(blocking=False):raise PilotFailure('Another outfit operation is running. Wait for it to finish.',409)
         try:return super().extract(owner,photo,body)

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import threading
 import time
+import uuid
 
 from app.development.outfit_review_pilot.store import LocalPilot,PilotFailure
 from app.development.outfit_review_pilot import student1_analysis as source,analysis
@@ -46,7 +47,18 @@ class ActiveStore(LocalPilot):
         if self.clock()>=lease['expires_at']:
             self._expire(owner,photo,lease)
             raise PilotFailure('Review photo expired. Saved feedback is retained; upload a new photo to continue.',410)
+        if lease.get('source_kind')=='manual':
+            source=self.path(owner,'photos',photo,'source.json')
+            if not source.is_file() or sha256(source.read_bytes()).hexdigest()!=lease.get('source_sha256'):
+                raise PilotFailure('The manual review source changed',409)
+            meta=self.json(source)
+            if meta.get('id')!=photo or meta.get('source_kind')!='manual':raise PilotFailure('Invalid manual review source',409)
+            return meta
         return super().photo(owner,photo)
+
+    def photo_bytes(self,owner,photo):
+        if self.photo(owner,photo).get('source_kind')=='manual':raise PilotFailure('No photo exists for this manual review',404)
+        return super().photo_bytes(owner,photo)
 
     def renew(self,owner,photo):
         path,lease=self._lease(owner,photo)
@@ -72,7 +84,22 @@ class ActiveStore(LocalPilot):
                 return self.with_expiry(owner,photo,value)
         finally:self.decode_lock.release()
 
+    def create_manual(self,owner):
+        with self.lock:
+            photos=self.path(owner,'photos')
+            if photos.exists() and len(list(photos.iterdir()))>=40:raise PilotFailure('Review session limit reached; wait for older sessions to expire',429)
+            photo=uuid.uuid4().hex
+            meta=dict(id=photo,source_kind='manual')
+            source_path=self.path(owner,'photos',photo,'source.json')
+            self.save(source_path,meta)
+            self.save(self.path(owner,'photos',photo,'session.json'),dict(version=VERSION,photo_id=photo,
+                owner_sha256=sha256(owner.encode()).hexdigest(),expires_at=self.clock()+self.TTL,
+                source_kind='manual',source_sha256=sha256(source_path.read_bytes()).hexdigest()))
+            self._schedule()
+            return self.with_expiry(owner,photo,dict(id=photo,source_kind='manual'))
+
     def extract(self,owner,photo,body):
+        if self.photo(owner,photo).get('source_kind')=='manual':raise PilotFailure('Manual reviews do not have a photo to extract',422)
         if body.get('mode')!='quick' or any(body.get(k) is not True for k in ('execution_permitted','games_closed','jobs_idle','real_photo_confirmed')):
             raise PilotFailure('Confirm permission, this photo and idle games/processing before extraction')
         with self.lock:self.renew(owner,photo)
@@ -97,7 +124,7 @@ class ActiveStore(LocalPilot):
 
     def _expire_files(self,root,lease):
         if not root.resolve().is_relative_to(self.root):return
-        candidates=[(root/'image.png',lease['original_png_sha256'])]
+        candidates=[(root/'image.png',lease['original_png_sha256'])] if lease.get('source_kind')!='manual' else []
         result=root/'student1-extraction/result.json'
         private=root/'student1-extraction/private-execution'
         manifest=private/'unverified-media.json'
@@ -158,4 +185,4 @@ class ActiveStore(LocalPilot):
         for path in self.path(owner,'requests').glob('*/*/result.json'):
             value=self.json(path)
             values.append(dict(photo_id=path.parents[1].name,result=value))
-        return dict(items=values,recognition_source='Student 1',history_is_saved_feedback_not_a_new_source_verification=True)
+        return dict(items=values,recognition_source='Student 1 or manual',history_is_saved_feedback_not_a_new_source_verification=True)

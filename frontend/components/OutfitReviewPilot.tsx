@@ -16,6 +16,7 @@ import type { PilotAnalysis } from "@/lib/outfit-review-pilot";
 import {applicableAttribute} from "@/lib/review-attribute-applicability";
 import {reviewerCapabilitiesMatch} from "@/lib/occasion-feedback-copy";
 import {draftKey,loadDraft,saveDraft} from "@/lib/outfit-review-draft";
+import {reviewReady} from "@/lib/review-readiness";
 
 const panel="rounded-3xl border border-slate-200 bg-white p-5 space-y-4 sm:p-7";
 const input="w-full rounded-xl border border-slate-200 bg-[#fcfbfa] p-3 text-sm leading-relaxed text-slate-900";
@@ -57,7 +58,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
   const [quickVersion,setQuickVersion]=useState(""),[colourDifference,setColourDifference]=useState(false),[occasionUse,setOccasionUse]=useState("unspecified"),[footwearOutside,setFootwearOutside]=useState(false);
   const e5Ready=["quick-outfit-relationships-e5-0.1.0","quick-outfit-relationships-e6-0.1.0"].includes(quickVersion);
   const pending=useRef(false),nextId=useRef(2);
-  const [permission,setPermission]=useState(false),[file,setFile]=useState<File|null>(null),[photo,setPhoto]=useState("");
+  const [permission,setPermission]=useState(false),[file,setFile]=useState<File|null>(null),[photo,setPhoto]=useState(""),[manualSession,setManualSession]=useState("");
   const [analysisReady,setAnalysisReady]=useState(false),[analysisEnabled,setAnalysisEnabled]=useState(false),[analysisResult,setAnalysisResult]=useState<PilotAnalysis|null>(null),[draftEdited,setDraftEdited]=useState(false);
   const [categoryReviews,setCategoryReviews]=useState<Record<string,string>>({});
   const [extractionEnabled,setExtractionEnabled]=useState(false),[extractionReady,setExtractionReady]=useState(false);
@@ -95,7 +96,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
   async function action(label:string,fn:()=>Promise<void>,review=false){if(pending.current)return;pending.current=true;setErrorTarget(review?"review":"global");setBusy(label);setError("");setNotice("");try{await fn();}catch(e){setError(e instanceof Error?e.message:"The action failed. Your input is preserved.");}finally{pending.current=false;setBusy("");}}
   function edit(){setManual(false);setAnnotated(false);setPreview(null);setOccasionChoice(old=>({...old,confirmed:false}));}
   function updateGarment(index:number,value:PilotGarment){edit();setDraftEdited(true);if(garments[index]?.category!==value.category)setCategoryReviews(old=>{const next={...old};delete next[value.id];return next;});setGarments(old=>old.map((g,i)=>i===index?value:g));}
-  function resetPhoto(){if(active&&cacheKey.current){try{sessionStorage.removeItem(cacheKey.current);}catch{}}setPhoto("");setExtractionResult(null);setExtractionSource(null);setAnalysisResult(null);setCategoryReviews({});setGarments([newGarment("g1")]);setLayers([]);setDraftEdited(false);setReal(false);nextId.current=2;edit();}
+  function resetPhoto(){setManualSession("");if(active&&cacheKey.current){try{sessionStorage.removeItem(cacheKey.current);}catch{}}setPhoto("");setExtractionResult(null);setExtractionSource(null);setAnalysisResult(null);setCategoryReviews({});setGarments([newGarment("g1")]);setLayers([]);setDraftEdited(false);setReal(false);nextId.current=2;edit();}
   function useAnalysis(value:PilotAnalysis,importDraft:boolean){
     if(value.binding.photo_id!==photo)return;
     if(extractionSource&&!importDraft)return; // Refreshing another source never replaces the selected source.
@@ -135,7 +136,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
   const assessmentOccasion=questionOnly?"":occasion;
   const assessmentRequirements=questionOnly?"":requirements;
   const assessmentChoice=questionOnly?{...emptyOccasionChoice,confirmed:occasionChoice.confirmed}:occasionChoice;
-  const canEvaluate=!duplicatedMask&&!inapplicable&&!expired&&photo&&goal.trim()&&garments.length&&manual&&annotated&&real&&(mode==="quick"||unexposed)&&(mode!=="quick"||typesReviewed)&&(mode!=="quick"||!withOccasion||(occasionChoice.confirmed&&(occasion.trim()||requestReady)));
+  const canEvaluate=reviewReady({active,photo:!!photo,question:goal,expired,garmentCount:garments.length,manual,annotated,real,duplicatedMask,inapplicable,mode,unexposed,typesReviewed,withOccasion,occasionConfirmed:occasionChoice.confirmed,occasion,requestReady});
   const extractionReference=extractionSource?{...extractionSource,reviewed:manual,garment_reviews:extractionSource.garment_reviews.map(r=>
     r.decision==="keep"&&!garments.some(g=>g.id===r.id)?{...r,decision:"removed_by_user" as const}:r)}:null;
   const advancedInputs=(
@@ -149,7 +150,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
   );
   const requestControls=(
       <section className={panel}><h2 className="text-lg font-semibold">{modern?"3. What would you like to know?":"2. Your actual goal and occasion"}</h2>
-        <Text label={modern?"What would you like to know about your outfit?":"My full outfit goal"} value={goal} max={600} onChange={v=>{edit();setGoal(v);}}/>
+        <Text label={modern?"What would you like to know about your outfit? (optional)":active?"My full outfit goal (optional)":"My full outfit goal"} value={goal} max={600} onChange={v=>{edit();setGoal(v);}}/>
         {modern&&<p className="text-sm text-slate-500">For example: Does this outfit look suitable for playing volleyball? Include any look you want or clothing rule you were given.</p>}
         {active?(!questionOnly&&<details className="aura-disclosure"><summary>Advanced settings</summary><div className="mt-3 space-y-3">{advancedInputs}
           {mode==="quick"&&occasionReady&&withOccasion&&<details><summary>Optional appearance settings</summary><OccasionControls active languageAppearance={requestVersion==="outfit-review-request-1.4.0"} value={occasionChoice} onChange={v=>{if(!v.confirmed)edit();else setPreview(null);setOccasionChoice(v);}}/></details>}
@@ -159,7 +160,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
   return <div className={`mx-auto max-w-5xl space-y-6 text-sm leading-relaxed text-slate-700 ${active?"":"p-4 sm:p-6"}`}>
     <header hidden={active}><h1 className="text-2xl font-semibold">Experimental — Not Production Feedback</h1><p>Local Outfit Evaluation Pilot · Manually confirmed facts · CPU feedback · Optional GPU proposals · No fashion scores</p></header>
     {active&&showHeading&&<header><h1 className="text-2xl font-semibold">Outfit Review</h1><p>Upload a photo, check the suggested clothes, and ask your outfit question. You choose which visible details to accept.</p></header>}
-    {expired&&<p role="alert">The temporary photo expired. Upload a new photo; your current text and saved feedback are preserved.</p>}
+    {expired&&<p role="alert">The temporary review expired. Start a new review; your current text and saved feedback are preserved.</p>}
     {busy&&!(active&&errorTarget==="review")&&<p role="status" aria-live="polite" className="rounded-xl bg-[#f5eaf1] p-4 text-[#6d335b]">{busy}… Please wait. Do not resubmit.</p>}
     {cancelExtraction&&<button className={button} onClick={()=>void cancelExtraction()}>Cancel extraction</button>}
     {error&&!(active&&errorTarget==="review")&&<p role="alert" className="rounded bg-red-50 p-3">{error}</p>}{notice&&<p role="status">{notice}</p>}
@@ -167,7 +168,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
     {enabled===null?<p>Checking local access…</p>:!enabled?<section className={panel}><h2>{active?"Outfit review unavailable":"Local pilot unavailable"}</h2><p>{active?"Sign in, enable the existing Outfit Review feature, and load the updated backend. Your wardrobe is unchanged.":"Enable the separate local development pilot opt-in. See docs/AI_OUTFIT_REVIEW_LOCAL_PILOT.md."}</p></section>:<fieldset disabled={!!busy||!cacheReady} className="space-y-6 disabled:opacity-70">
       <section hidden={active} className={panel}><label className="block">Review source<select aria-label="Review source" className={input} value={inputSource} onChange={e=>{setInputSource(e.target.value);setError("");setNotice("");}}><option value="real">My real outfit</option><option value="demo" disabled={!occasionReady}>Synthetic occasion demonstration</option></select></label>{!occasionReady&&<p>The occasion-aware view needs the updated backend loaded. Original Quick Preview remains available; no service is restarted automatically.</p>}</section>
       {!active&&inputSource==="demo"?<SyntheticOccasionDemo/>:<>
-      <section className={panel}><h2 className="text-lg font-semibold">1. Upload your real outfit photo</h2><p>Enter details manually or explicitly request clothes extraction after upload. Keep other people out of the photo unless they also gave permission.</p>
+      <section className={panel}><h2 className="text-lg font-semibold">1. Upload your real outfit photo{active?" (optional)":""}</h2><p>Enter details manually or explicitly request clothes extraction after upload. Keep other people out of the photo unless they also gave permission.</p>
         <Check label={active?"I have permission to use this real photo for outfit review.":"I have permission to use this real photo for the experiment and show it to my chosen reviewers."} checked={permission} onChange={setPermission}/>
         <label className="block">JPEG or PNG (up to 10 MiB)<input className={input} type="file" accept="image/jpeg,image/png" onChange={e=>{resetPhoto();setFile(e.target.files?.[0]??null);}}/></label>
         <button className={button} disabled={!permission||!file} onClick={()=>action("Uploading private reference",async()=>{const body=new FormData();body.set("file",file!);body.set("permission","true");const result=await pilotRequest<{id:string}>("/photos",{method:"POST",body});resetPhoto();setPhoto(result.id);setNotice("Photo saved privately outside the wardrobe. Confirm the facts below.");})}>Upload reference photo</button>
@@ -178,7 +179,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
       {photo&&mode==="quick"&&(extractionSource||analysisResult?.state==="completed")&&<details className="aura-disclosure"><summary>Clothing source</summary><p className="mt-3">Current draft source: {extractionSource?"checked clothes extraction":"AI observation"}. Sources are kept separately. Switching sources replaces the draft only with your explicit permission; predictions are never merged automatically.</p></details>}
       {!modern&&requestControls}
 
-      <section className={panel}><h2 className="text-lg font-semibold">{modern?"2. Review your clothes":"3. Manually confirm garment information"}</h2><p>{modern?"Check each item against the photo. Correct suggestions, remove false items, or add anything that was missed. Leave details Unknown when you cannot tell.":"Use one record per physical garment. Saved style labels describe your declaration; they do not establish attractiveness or occasion suitability. Unknown is valid."}</p>
+      <section className={panel}><h2 className="text-lg font-semibold">{modern?"2. Review your clothes":"3. Manually confirm garment information"}</h2><p>{modern?"Enter your clothes or check photo suggestions. Correct or remove items and leave details Unknown when you cannot tell.":"Use one record per physical garment. Saved style labels describe your declaration; they do not establish attractiveness or occasion suitability. Unknown is valid."}</p>
         {garments.map((g,index)=>modern?<ReviewGarmentCard key={`${photo}:${g.id}`} garment={g} index={index} photo={photo} extraction={extractionResult} support={extractionResult?.proposals?.supporting.find(row=>row.source_item_id===g.id)} onChange={value=>updateGarment(index,value)} onRemove={()=>{edit();setDraftEdited(true);setGarments(old=>old.filter(item=>item.id!==g.id));setLayers(old=>old.filter(layer=>layer.over!==g.id&&layer.under!==g.id));}}/>:<article key={`${photo}:${g.id}`} className="space-y-3 rounded border p-4"><h3 className="font-semibold">{garmentName(g)}</h3>
           {proposed?.garments.some(p=>p.id===g.id)&&<p>Originally AI-proposed — check every retained detail before confirming.</p>}
           {proposed?.garments.filter(p=>p.id===g.id&&p.category_review_required).map(p=><div key={p.id}><p>AI proposed {pretty(p.category)}; alternatives: {p.category_alternatives.map(pretty).join(" / ")}. Choose the type you can confirm, or keep Unknown.</p>
@@ -218,7 +219,7 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
         </>}
         {inapplicable&&<p role="alert">Clear the inapplicable sleeve details or correct the garment type before confirming.</p>}
         {duplicatedMask&&<p role="alert">Two cards refer to the same detected garment. Remove the duplicate before confirming; add genuinely missing clothes separately.</p>}
-        {!canEvaluate&&<p>{modern?"Add a photo and clothing, enter your question, then confirm the details you kept.":"Before submitting: upload a photo, enter your actual goal, add at least one garment and check the confirmations. Formal intake also requires an unexposed example."}</p>}
+        {!canEvaluate&&<p>{active?"Add clothing and confirm the details you kept. A photo and question are optional.":"Before submitting: upload a photo, enter your actual goal, add at least one garment and check the confirmations. Formal intake also requires an unexposed example."}</p>}
         {mode==="quick"&&!typesReviewed&&<p role="status">Check each uncertain clothing type and its AI alternatives before confirming. Keep Unknown if you cannot decide.</p>}
         <button className={button} disabled={!canEvaluate} onClick={()=>action(mode==="quick"?(requestReady?"Preparing your outfit review":"Preparing unblinded preview"):"Registering formal intake",async()=>{
           if(active&&requestReady){
@@ -226,17 +227,20 @@ export default function OutfitReviewPilot({active=false,showHeading=true}:{activ
             if(!reviewerCapabilitiesMatch(current.request_interpretation_version,current.request_feedback_version))throw new Error("The reviewer versions do not match this page. Refresh before submitting; your outfit edits are kept.");
             if(current.request_interpretation_version!==requestVersion){setRequestVersion(current.request_interpretation_version!);edit();throw new Error("The reviewer was updated. Your outfit and question are kept. Check the details again, then submit using the updated reviewer.");}
           }
-          const result=await pilotRequest<Preview|{mode:"formal";status:PilotStatus}>(`/photos/${photo}/evaluate`,pilotJSON({...(active&&requestReady?{review_request_version:requestVersion}:{}),mode,case_id:caseId,goal,occasion:assessmentOccasion,requirements:assessmentRequirements,palette_goal:questionOnly?"not_requested":palette,style_goal:questionOnly?"not_requested":style,garments,layers,manual_confirmed:manual,goal_confirmed:annotated,real_photo_confirmed:real,not_previously_exposed:unexposed,...(mode==="quick"&&sourceReference?{analysis_source:sourceReference}:{}),...(mode==="quick"&&extractionReference?{student1_source:extractionReference}:{}),...(mode==="quick"&&withOccasion?{occasion_review:{...assessmentChoice,goal_text:goal,occasion_text:assessmentOccasion,requirements_text:assessmentRequirements}}:{}),...(mode==="quick"&&e5Ready?{preview_options:{intentional_colour_difference:questionOnly?false:colourDifference,occasion_use:questionOnly?"unspecified":occasionUse,footwear_outside_review:questionOnly?false:footwearOutside,...(quickVersion==="quick-outfit-relationships-e6-0.1.0"?{occasion_use_source:questionOnly||occasionUse==="unspecified"?null:occasion}:{})}}:{})}));
+          let session=photo;
+          if(active&&!session){if(!manualSession||expired){const created=await pilotRequest<{id:string}>("/sessions/manual",pilotJSON({}));session=created.id;setManualSession(session);}else session=manualSession;}
+          const result=await pilotRequest<Preview|{mode:"formal";status:PilotStatus}>(`/photos/${session}/evaluate`,pilotJSON({...(active&&requestReady?{review_request_version:requestVersion}:{}),mode,case_id:caseId,goal:goal.trim()?goal:"",occasion:assessmentOccasion,requirements:assessmentRequirements,palette_goal:questionOnly?"not_requested":palette,style_goal:questionOnly?"not_requested":style,garments,layers,manual_confirmed:manual,goal_confirmed:annotated,real_photo_confirmed:active?!!photo&&real:real,not_previously_exposed:unexposed,...(mode==="quick"&&sourceReference?{analysis_source:sourceReference}:{}),...(mode==="quick"&&extractionReference?{student1_source:extractionReference}:{}),...(mode==="quick"&&withOccasion?{occasion_review:{...assessmentChoice,goal_text:goal.trim()?goal:"",occasion_text:assessmentOccasion,requirements_text:assessmentRequirements}}:{}),...(mode==="quick"&&e5Ready?{preview_options:{intentional_colour_difference:questionOnly?false:colourDifference,occasion_use:questionOnly?"unspecified":occasionUse,footwear_outside_review:questionOnly?false:footwearOutside,...(quickVersion==="quick-outfit-relationships-e6-0.1.0"?{occasion_use_source:questionOnly||occasionUse==="unspecified"?null:occasion}:{})}}:{})}));
           if(result.mode==="quick")setPreview(result);else{setStatus(result.status);setNotice("Formal intake saved. No feedback is released until both independent Part A submissions are locked.");}
         },true)}>{mode==="quick"?(modern?"Review my outfit":withOccasion?"Review occasion suitability":"Show quick preview"):"Register formal example"}</button>
         <div ref={submissionFeedback}>
         {active&&errorTarget==="review"&&busy&&<p role="status" aria-live="polite" className="rounded-xl bg-[#f5eaf1] p-4 text-[#6d335b]">{busy}... Please wait for feedback or an error before submitting again.</p>}
         {active&&errorTarget==="review"&&error&&<div role="alert" className="rounded bg-red-50 p-3"><h3 className="font-semibold">Review unavailable</h3><p>{error}</p><p>Your clothing edits and question are kept. No automatic retry was made.</p></div>}
-        {active&&expired&&<p role="status">The photo expired. Upload a new photo to continue; your clothing edits and question are preserved.</p>}
+        {active&&expired&&<p role="status">{photo?"The photo review expired. Upload a new photo to continue; your edits are preserved.":"The manual review expired. Submit again to start a new review; your edits are preserved."}</p>}
         </div>
       </section>
       {preview&&<section className={panel} aria-label="Quick preview results"><h2 className="text-lg font-semibold">{modern?"Your outfit review":"Informal unblinded preview — zero human-validation credit"}</h2>
         {preview.occasion_feedback&&<OccasionAssessment result={preview.occasion_feedback}/>}
+        {active&&!preview.occasion_feedback&&<><p className="whitespace-pre-wrap">{preview.baseline.text}</p>{preview.feedback?.sections.map(section=><article key={section.id}><h3 className="font-semibold">{section.title}</h3><p>{section.text}</p></article>)}<p>{goal.trim()?"The assessment uses your confirmed garment details.":"No specific request was supplied; this assessment uses your confirmed garment details."}</p></>}
         {!active&&<details hidden={modern} open={!preview.occasion_feedback}><summary>Compare existing feedback</summary>
         {preview.feedback?<><p>Experimental, goal-dependent interpretations of your confirmed facts. These have not been independently human-validated.</p>
           {preview.feedback.sections.map(s=><article key={s.id}><h3 className="font-semibold">{s.title}</h3><p>{s.text}</p></article>)}

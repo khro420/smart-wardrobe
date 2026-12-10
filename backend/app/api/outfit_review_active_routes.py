@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Literal
 from fastapi import APIRouter,Depends,HTTPException,UploadFile,Form,Response
 from starlette.concurrency import run_in_threadpool
-from pydantic import field_validator
+from pydantic import Field,field_validator
 
 from app.api.outfit_review_routes import owner
 from app.api.outfit_review_pilot_routes import ExtractPhoto,Evaluate,local_transport,invoke
@@ -20,6 +20,7 @@ from app.development.outfit_review_pilot.occasion_view import ReviewRequestConfi
 class ActiveEvaluate(Evaluate):
     # The store retains historical confirmation validation for requests without
     # the structured-review version; Formal E4 keeps its original DTO as well.
+    goal:str=Field(max_length=600)
     occasion_review:ReviewRequestConfirmation|None=None
     review_request_version:Literal['outfit-review-request-1.0.0','outfit-review-request-1.1.0','outfit-review-request-1.2.0','outfit-review-request-1.2.1','outfit-review-request-1.2.2','outfit-review-request-1.2.3','outfit-review-request-1.2.4','outfit-review-request-1.2.5','outfit-review-request-1.2.6','outfit-review-request-1.2.7','outfit-review-request-1.2.8','outfit-review-request-1.2.9','outfit-review-request-1.2.10','outfit-review-request-1.3.0','outfit-review-request-1.3.1','outfit-review-request-1.3.2','outfit-review-request-1.4.0','outfit-review-request-1.5.0']|None=None
 
@@ -87,6 +88,11 @@ def readiness(user:str=Depends(owner)):
 async def upload(file:UploadFile,permission:bool=Form(),user:str=Depends(owner),app=Depends(service)):
     try:return await run_in_threadpool(invoke,app.upload,user,await file.read(store.MAX_IMAGE+1),file.content_type,permission)
     finally:await file.close()
+
+
+@router.post('/sessions/manual',status_code=201)
+def manual_session(user:str=Depends(owner),app=Depends(service)):
+    return invoke(app.create_manual,user)
 
 
 @router.get('/photos/{id}')
